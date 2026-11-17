@@ -3,15 +3,11 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\AttributeRequest;
-use App\Repositories\AttributeRepository;
-use App\Repositories\EntityRepository;
-use App\Repositories\LanguageRepository;
+use App\Services\AttributeService;
 
 class AttributeController extends Controller
 {
-    function __construct(private AttributeRepository $attributeRepository,
-                         private LanguageRepository  $languageRepository
-    )
+    public function __construct(private AttributeService $attributeService)
     {
         $this->middleware('permission:view_attribute', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_attribute', ['only' => ['create', 'store']]);
@@ -24,8 +20,9 @@ class AttributeController extends Controller
      */
     public function index()
     {
-        $attributes = $this->attributeRepository->getAll();
+        $attributes = $this->attributeService->list();
         $rowNumber = 1;
+
         return view('dashboard.attributes.index', compact('attributes', 'rowNumber'));
     }
 
@@ -42,7 +39,8 @@ class AttributeController extends Controller
      */
     public function store(AttributeRequest $request)
     {
-        $this->attributeRepository->create($request);
+        $this->attributeService->create($request->validated());
+
         return redirect()->route('attributes.index')->with('add-success', __('success_messages.attribute.add.success'));
     }
 
@@ -51,9 +49,7 @@ class AttributeController extends Controller
      */
     public function show(string $id)
     {
-        $attribute = $this->attributeRepository->find($id);
-        $values = $this->attributeRepository->getAttributeValues($id);
-        return view('dashboard.attributes.show',compact('values','attribute'));
+        return view('dashboard.attributes.show', $this->attributeService->showData((int) $id));
     }
 
     /**
@@ -61,9 +57,7 @@ class AttributeController extends Controller
      */
     public function edit(string $id)
     {
-        $languages = $this->languageRepository->getAll();
-        $attribute = $this->attributeRepository->find($id);
-        return view('dashboard.attributes.edit', compact('languages', 'attribute'));
+        return view('dashboard.attributes.edit', $this->attributeService->editData((int) $id));
     }
 
     /**
@@ -71,7 +65,8 @@ class AttributeController extends Controller
      */
     public function update(AttributeRequest $request, string $id)
     {
-        $this->attributeRepository->update($request, $id);
+        $this->attributeService->update((int) $id, $request->validated());
+
         return redirect()->route('attributes.index')->with('edit-success', __('success_messages.attribute.edit.success'));
     }
 
@@ -80,24 +75,26 @@ class AttributeController extends Controller
      */
     public function destroy(string $id)
     {
-        $attribute = $this->attributeRepository->find($id);
-        if ($attribute->products->count() > 0)
+        if (! $this->attributeService->delete((int) $id)) {
             return redirect()->route('attributes.index')->with('delete-failed', __('failed_messages.attribute.delete.failed'));
-        $this->attributeRepository->delete($id);
+        }
+
         return redirect()->route('attributes.index')->with('delete-success', __('success_messages.attribute.delete.success'));
     }
 
     public function getAttributeLanguages($langId, $attributeId)
     {
-        $attributeTranslation = $this->attributeRepository->getAttributeLanguages($langId, $attributeId);
+        $attributeTranslation = $this->attributeService->languagesForAttribute((int) $langId, (int) $attributeId);
 
-        if (!$attributeTranslation) {
+        if (! $attributeTranslation) {
             return json_decode('');
         }
+
         return response()->json(['attribute_name' => $attributeTranslation]);
     }
 
-    public function getAttributeValues($id){
-        return json_decode($this->attributeRepository->find($id)->values->pluck('name','id'));
+    public function getAttributeValues($id)
+    {
+        return $this->attributeService->valuesForAttribute((int) $id);
     }
 }
