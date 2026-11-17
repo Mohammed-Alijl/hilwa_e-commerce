@@ -3,17 +3,11 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\StoreRequest;
-use App\Repositories\LanguageRepository;
-use App\Repositories\StateRepository;
-use App\Repositories\StoreRepository;
+use App\Services\StoreService;
 
 class StoreController extends Controller
 {
-    function __construct(
-        private StoreRepository    $storeRepository,
-        private StateRepository    $stateRepository,
-        private LanguageRepository $languageRepository
-    )
+    public function __construct(private StoreService $storeService)
     {
         $this->middleware('permission:view_store', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_store', ['only' => ['create', 'store']]);
@@ -27,7 +21,8 @@ class StoreController extends Controller
     public function index()
     {
         $rowNumber = 1;
-        $stores = $this->storeRepository->getAll();
+        $stores = $this->storeService->list();
+
         return view('dashboard.stores.index', compact('stores', 'rowNumber'));
     }
 
@@ -36,7 +31,8 @@ class StoreController extends Controller
      */
     public function create()
     {
-        $states = $this->stateRepository->getAll();
+        $states = $this->storeService->states();
+
         return view('dashboard.stores.create', compact('states'));
     }
 
@@ -45,7 +41,8 @@ class StoreController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $this->storeRepository->create($request);
+        $this->storeService->create($request->validated());
+
         return redirect()->route('stores.index')->with('add-success', __('success_messages.store.add.success'));
     }
 
@@ -62,10 +59,7 @@ class StoreController extends Controller
      */
     public function edit(string $id)
     {
-        $store = $this->storeRepository->find($id);
-        $languages = $this->languageRepository->getAll();
-        $states = $this->stateRepository->getAll();
-        return view('dashboard.stores.edit', compact('store', 'languages', 'states'));
+        return view('dashboard.stores.edit', $this->storeService->editData((int) $id));
     }
 
     /**
@@ -73,7 +67,8 @@ class StoreController extends Controller
      */
     public function update(StoreRequest $request, string $id)
     {
-        $this->storeRepository->update($request, $id);
+        $this->storeService->update((int) $id, $request->validated());
+
         return redirect()->route('stores.index')->with('edit-success', __('success_messages.store.edit.success'));
     }
 
@@ -82,22 +77,21 @@ class StoreController extends Controller
      */
     public function destroy(string $id)
     {
-        $store = $this->storeRepository->find($id);
-        if ($store->zones->count() > 0) {
+        if (! $this->storeService->delete((int) $id)) {
             return redirect()->route('stores.index')->with('delete-failed', __('failed_messages.store.delete.failed'));
-        } else {
-            $this->storeRepository->delete($id);
-            return redirect()->route('stores.index')->with('delete-success', __('success_messages.store.delete.success'));
         }
+
+        return redirect()->route('stores.index')->with('delete-success', __('success_messages.store.delete.success'));
     }
 
     public function getStoreLanguages($langId, $storeId)
     {
-        $storeTranslation = $this->storeRepository->getStoreLanguages($langId, $storeId);
+        $storeTranslation = $this->storeService->languagesForStore((int) $langId, (int) $storeId);
 
-        if (!$storeTranslation) {
+        if (! $storeTranslation) {
             return json_decode('');
         }
+
         return response()->json(['store_name' => $storeTranslation]);
     }
 }

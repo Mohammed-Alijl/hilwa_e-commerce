@@ -22,10 +22,10 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'language_id' => 'numeric|exists:languages,id',
-            'name' => 'required|string|max:255,unique:store_translations,name,' . $this->route('store'),
-            'email' => 'required|email|unique:stores,email,' . $this->route('store'),
-            'mobile_number' => 'required|size:8|unique:stores,mobile_number,' . $this->route('store'),
+            'language_id' => $this->isMethod('post') ? 'numeric|exists:languages,id' : 'required|numeric|exists:languages,id',
+            'name' => 'required|string|max:255,unique:store_translations,name,'.$this->route('store'),
+            'email' => 'required|email|unique:stores,email,'.$this->route('store'),
+            'mobile_number' => 'required|size:8|unique:stores,mobile_number,'.$this->route('store'),
             'open_time' => 'required|date_format:H:i',
             'close_time' => 'required|date_format:H:i|after:open_time',
             'city_id' => 'required|numeric|exists:cities,id',

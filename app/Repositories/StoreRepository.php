@@ -2,68 +2,47 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
-use App\Models\Language;
+use App\Interfaces\StoreRepositoryInterface;
 use App\Models\Store;
+use Illuminate\Support\Collection;
 
-class StoreRepository implements BasicRepositoryInterface
+class StoreRepository implements StoreRepositoryInterface
 {
-    public function getAll()
+    public function list(): Collection
     {
         return Store::get();
     }
 
-    public function find($id)
+    public function find(int $id): Store
     {
         return Store::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Store
     {
-        $store = new Store();
-        $store->setTranslation('name','en',$request->name);
-        $store->email = $request->email;
-        $store->mobile_number = $request->mobile_number;
-        $store->open_time = $request->open_time;
-        $store->close_time = $request->close_time;
-        $store->city_id = $request->city_id;
-        $store->latitude = $request->latitude;
-        $store->longitude = $request->longitude;
-        $store->zip_code = $request->zip_code;
-        $store->status = $request->status;
-        $store->save();
+        return Store::create($data);
     }
 
-    public function update($request, $id)
+    public function update(int $id, array $data): Store
     {
-        $store = Store::findOrFail($id);
-        $store->setTranslation('name',Language::findOrFail($request->language_id)->code,$request->name);
-        $store->email = $request->email;
-        $store->mobile_number = $request->mobile_number;
-        $store->open_time = $request->open_time;
-        $store->close_time = $request->close_time;
-        $store->city_id = $request->city_id;
-        $store->latitude = $request->latitude;
-        $store->longitude = $request->longitude;
-        $store->zip_code = $request->zip_code;
-        $store->status = $request->status;
-        $store->save();
+        $store = $this->find($id);
+        $store->update($data);
+
+        return $store;
     }
 
-    public function delete($id)
+    public function delete(int $id): bool
     {
-        $store = Store::findOrFail($id);
-        $store->delete();
+        return (bool) $this->find($id)->delete();
     }
 
-    public function getStoreLanguages($langId, $storeId)
+    public function hasZones(int $id): bool
     {
-        return $this->find($storeId)->getTranslation('name',Language::findOrFail($langId)->code);
+        return $this->find($id)->zones()->exists();
     }
 
-    public function getActiveStores()
+    public function getActiveStores(): Collection
     {
         return Store::where('status', 1)->get();
     }
-
 }
