@@ -24,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Interfaces\DayRepositoryInterface::class, \App\Repositories\DayRepository::class);
         $this->app->bind(\App\Interfaces\AttributeRepositoryInterface::class, \App\Repositories\AttributeRepository::class);
         $this->app->bind(\App\Interfaces\LanguageRepositoryInterface::class, \App\Repositories\LanguageRepository::class);
+        $this->app->bind(\App\Interfaces\AttributeValueRepositoryInterface::class, \App\Repositories\AttributeValueRepository::class);
     }
 
     /**

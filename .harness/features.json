@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "T09",
+  "active": "T10",
   "features": [
     {"id": "T01", "name": "Test infrastructure", "status": "passing"},
     {"id": "T02", "name": "Image service", "status": "passing"},
@@ -10,8 +10,8 @@
     {"id": "T06", "name": "Zone", "status": "passing"},
     {"id": "T07", "name": "Timeslot and Day", "status": "passing"},
     {"id": "T08", "name": "Attribute", "status": "passing"},
-    {"id": "T09", "name": "AttributeValue", "status": "active"},
-    {"id": "T10", "name": "Store", "status": "not_started"},
+    {"id": "T09", "name": "AttributeValue", "status": "passing"},
+    {"id": "T10", "name": "Store", "status": "active"},
     {"id": "T11", "name": "Category", "status": "not_started"},
     {"id": "T12", "name": "Role", "status": "not_started"},
     {"id": "T13", "name": "Admin", "status": "not_started"},
