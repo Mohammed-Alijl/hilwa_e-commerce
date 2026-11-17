@@ -3,13 +3,11 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\ZoneRequest;
-use App\Repositories\StateRepository;
-use App\Repositories\StoreRepository;
-use App\Repositories\ZoneRepository;
+use App\Services\ZoneService;
 
 class ZoneController extends Controller
 {
-    function __construct(private ZoneRepository $zoneRepository, private StateRepository $stateRepository, private StoreRepository $storeRepository)
+    public function __construct(private ZoneService $zoneService)
     {
         $this->middleware('permission:view_zone', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_zone', ['only' => ['create', 'store']]);
@@ -22,8 +20,9 @@ class ZoneController extends Controller
      */
     public function index()
     {
-        $zones = $this->zoneRepository->getAll();
+        $zones = $this->zoneService->list();
         $rowNumber = 1;
+
         return view('dashboard.zones.index', compact('zones', 'rowNumber'));
     }
 
@@ -32,8 +31,9 @@ class ZoneController extends Controller
      */
     public function create()
     {
-        $stores = $this->storeRepository->getActiveStores();
-        $states = $this->stateRepository->getAll();
+        $stores = $this->zoneService->listActiveStores();
+        $states = $this->zoneService->listStates();
+
         return view('dashboard.zones.create', compact('stores', 'states'));
     }
 
@@ -42,7 +42,8 @@ class ZoneController extends Controller
      */
     public function store(ZoneRequest $request)
     {
-        $this->zoneRepository->create($request);
+        $this->zoneService->create($request->validated());
+
         return redirect()->route('zones.index')->with('add-success', __('success_messages.zone.add.success'));
     }
 
@@ -59,9 +60,9 @@ class ZoneController extends Controller
      */
     public function edit(string $id)
     {
-        $zone = $this->zoneRepository->find($id);
-        $stores = $this->storeRepository->getActiveStores();
-        $states = $this->stateRepository->getAll();
+        $zone = $this->zoneService->find((int) $id);
+        $stores = $this->zoneService->listActiveStores();
+        $states = $this->zoneService->listStates();
         $postal_codes = implode(',', $zone->postal_codes);
 
         return view('dashboard.zones.edit', compact('zone', 'stores', 'states', 'postal_codes'));
@@ -72,7 +73,8 @@ class ZoneController extends Controller
      */
     public function update(ZoneRequest $request, string $id)
     {
-        $this->zoneRepository->update($request, $id);
+        $this->zoneService->update((int) $id, $request->validated());
+
         return redirect()->route('zones.index')->with('edit-success', __('success_messages.zone.edit.success'));
     }
 
@@ -81,7 +83,8 @@ class ZoneController extends Controller
      */
     public function destroy(string $id)
     {
-        $this->zoneRepository->delete($id);
+        $this->zoneService->delete((int) $id);
+
         return redirect()->back()->with('delete-success', __('success_messages.zone.delete.success'));
     }
 }

@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(UnitRepositoryInterface::class, UnitRepository::class);
         $this->app->bind(\App\Interfaces\StateRepositoryInterface::class, \App\Repositories\StateRepository::class);
         $this->app->bind(\App\Interfaces\CityRepositoryInterface::class, \App\Repositories\CityRepository::class);
+        $this->app->bind(\App\Interfaces\ZoneRepositoryInterface::class, \App\Repositories\ZoneRepository::class);
     }
 
     /**

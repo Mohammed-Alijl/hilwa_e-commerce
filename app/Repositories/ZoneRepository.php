@@ -2,51 +2,62 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\ZoneRepositoryInterface;
+use App\Models\State;
+use App\Models\Store;
 use App\Models\Zone;
+use Illuminate\Support\Collection;
 
-class ZoneRepository implements BasicRepositoryInterface
+class ZoneRepository implements ZoneRepositoryInterface
 {
-    public function getAll()
+    public function list(): Collection
     {
         return Zone::get();
     }
 
-    public function find($id)
+    public function find(int $id): Zone
     {
         return Zone::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Zone
     {
-        $postalCodes = explode(',', $request->postal_codes);
-        $postalCodes = array_map('trim', $postalCodes);
         $zone = new Zone();
-        $zone->name = $request->name;
-        $zone->city_id = $request->city_id;
-        $zone->status = $request->status;
-        $zone->store_id = $request->store_id;
-        $zone->postal_codes = $postalCodes;
+        $zone->name = $data['name'];
+        $zone->city_id = $data['city_id'];
+        $zone->status = $data['status'];
+        $zone->store_id = $data['store_id'];
+        $zone->postal_codes = $data['postal_codes'];
         $zone->save();
+
+        return $zone;
     }
 
-    public function update($request, $id)
-    {
-        $postalCodes = explode(',', $request->postal_codes);
-        $postalCodes = array_map('trim', $postalCodes);
-        $zone = Zone::findOrFail($id);
-        $zone->name = $request->name;
-        $zone->city_id = $request->city_id;
-        $zone->status = $request->status;
-        $zone->store_id = $request->store_id;
-        $zone->postal_codes = $postalCodes;
-        $zone->save();
-    }
-
-    public function delete($id)
+    public function update(int $id, array $data): Zone
     {
         $zone = Zone::findOrFail($id);
-        $zone->delete();
+        $zone->name = $data['name'];
+        $zone->city_id = $data['city_id'];
+        $zone->status = $data['status'];
+        $zone->store_id = $data['store_id'];
+        $zone->postal_codes = $data['postal_codes'];
+        $zone->save();
+
+        return $zone;
     }
 
+    public function delete(int $id): bool
+    {
+        return (bool) Zone::findOrFail($id)->delete();
+    }
+
+    public function listActiveStores(): Collection
+    {
+        return Store::where('status', 1)->get();
+    }
+
+    public function listStates(): Collection
+    {
+        return State::get();
+    }
 }
