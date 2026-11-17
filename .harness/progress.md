@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T11 — Category.
+- Active feature: T12 — Role.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -20,7 +20,7 @@
 - [x] T08 Attribute
 - [x] T09 AttributeValue
 - [x] T10 Store
-- [ ] T11 Category
+- [x] T11 Category
 - [ ] T12 Role
 - [ ] T13 Admin
 - [ ] T14 Profile
@@ -41,4 +41,5 @@
 - T08 completed: full suite exit 0 (47 passed + 1 deprecation-only result, 149 assertions); 9 PHP files clean under Pint; routes unchanged. Translation, type-transition, deletion protection, and AJAX behavior covered.
 - T09 completed: full suite exit 0 (56 passed + 1 deprecation-only result, 204 assertions); 8 PHP files clean under Pint; routes unchanged. Three upload/deletion failure-safety cases verified RED→GREEN.
 - T10 completed: full suite exit 0 (65 passed + 1 deprecation-only result, 239 assertions); 7 PHP files clean under Pint; routes unchanged. State lookup and update-language regressions verified RED→GREEN.
+- T11 completed: full suite exit 0 (80 passed + 1 deprecation-only result, 337 assertions); 7 PHP files clean under Pint; routes unchanged. Subtree rollback, image safety, and validation cases verified RED→GREEN.
 - Harness verification has not run yet. Static type checking is unavailable.
