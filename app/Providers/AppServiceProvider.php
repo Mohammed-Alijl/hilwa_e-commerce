@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(ImageServiceInterface::class, ImageService::class);
         $this->app->bind(UnitRepositoryInterface::class, UnitRepository::class);
+        $this->app->bind(\App\Interfaces\StateRepositoryInterface::class, \App\Repositories\StateRepository::class);
     }
 
     /**

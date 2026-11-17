@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Dashboard;
 
-use App\Repositories\StateRepository;
-use Illuminate\Http\Request;
+use App\Services\StateService;
 
 class StateController extends Controller
 {
-    public function __construct(private StateRepository $stateRepository)
+    public function __construct(private StateService $stateService)
     {
     }
 
@@ -30,7 +29,7 @@ class StateController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(\Illuminate\Http\Request $request)
     {
         //
     }
@@ -54,7 +53,7 @@ class StateController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(\Illuminate\Http\Request $request, string $id)
     {
         //
     }
@@ -69,8 +68,6 @@ class StateController extends Controller
 
     public function getStateCities($id)
     {
-        $state = $this->stateRepository->find($id);
-        $cities = $state->cities->pluck('name', 'id');
-        return json_encode($cities);
+        return $this->stateService->citiesForState((int) $id);
     }
 }

@@ -2,34 +2,18 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\StateRepositoryInterface;
 use App\Models\State;
 
-class StateRepository implements BasicRepositoryInterface
+class StateRepository implements StateRepositoryInterface
 {
-    public function getAll()
-    {
-        return State::get();
-    }
-
-    public function find($id): State
+    public function find(int $id): State
     {
         return State::findOrFail($id);
     }
 
-    public function create($data)
+    public function citiesForState(int $id): array
     {
-        // TODO: Implement create() method.
+        return $this->find($id)->cities->pluck('name', 'id')->all();
     }
-
-    public function update($data, $id)
-    {
-        // TODO: Implement update() method.
-    }
-
-    public function delete($id)
-    {
-        // TODO: Implement delete() method.
-    }
-
 }
