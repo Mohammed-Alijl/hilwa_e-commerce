@@ -161,3 +161,28 @@ public function createProduct(array $data): Product
 3. Make the smallest correct change that satisfies Section 2's layering.
 4. **Verify before claiming done**: run `php artisan test` when tests cover the area; otherwise at minimum `php artisan route:list`, `php artisan migrate:status` (read-only check), and `vendor/bin/pint --test` on touched files. Report the evidence.
 5. Finish the report with: what changed, which rules it satisfies, and which legacy violations remain nearby.
+
+<!-- project-harness:start -->
+## Agent Harness
+
+This repository uses a portable project harness. Read `.harness/project.json`,
+`.harness/features.json`, and `.harness/progress.md` before changing code.
+
+### Work rules
+
+- Work on one feature at a time; do not start another until the current one is verified.
+- Inspect existing patterns before editing and keep changes within the active feature.
+- Do not claim completion without recorded verification evidence.
+- Treat unavailable checks and failed checks as incomplete, not passing.
+- Preserve unrelated work and report blockers explicitly.
+
+### Lifecycle
+
+```bash
+~/.copilot/skills/project-harness/scripts/harness verify
+~/.copilot/skills/project-harness/scripts/harness handoff
+```
+
+Review detected commands in `.harness/project.json`; update them when project
+tooling changes.
+<!-- project-harness:end -->

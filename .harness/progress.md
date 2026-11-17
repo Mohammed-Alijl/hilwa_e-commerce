@@ -1,0 +1,40 @@
+# Harness Progress
+
+## Current status
+
+- Initialized: 2026-11-17T18:48:41.975916+00:00
+- Active feature: T07 — Timeslot and Day.
+- Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
+- T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
+- Continue in this checkout as previously agreed; no new worktree or dependency installation.
+
+## Task checklist
+
+- [x] T01 Test infrastructure
+- [x] T02 Image service
+- [x] T03 Unit
+- [x] T04 State
+- [x] T05 City
+- [x] T06 Zone
+- [ ] T07 Timeslot and Day
+- [ ] T08 Attribute
+- [ ] T09 AttributeValue
+- [ ] T10 Store
+- [ ] T11 Category
+- [ ] T12 Role
+- [ ] T13 Admin
+- [ ] T14 Profile
+- [ ] T15 Auth
+- [ ] T16 Driver
+- [ ] T17 Setting
+- [ ] T18 Customer
+- [ ] T19 Product
+- [ ] T20 Deprecated plumbing
+- [ ] T21 Documentation and verification
+- [ ] Whole-branch review and human merge decision
+
+## Verification
+
+- Previous T06 evidence: suite passed, 26 tests / 77 assertions (see execution ledger).
+- T07 resume: direct PHPUnit passed, 6 tests / 24 assertions; refactor still in progress.
+- Harness verification has not run yet. Static type checking is unavailable.
