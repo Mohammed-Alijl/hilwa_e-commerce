@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T07 — Timeslot and Day.
+- Active feature: T08 — Attribute.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -16,7 +16,7 @@
 - [x] T04 State
 - [x] T05 City
 - [x] T06 Zone
-- [ ] T07 Timeslot and Day
+- [x] T07 Timeslot and Day
 - [ ] T08 Attribute
 - [ ] T09 AttributeValue
 - [ ] T10 Store
@@ -37,4 +37,5 @@
 
 - Previous T06 evidence: suite passed, 26 tests / 77 assertions (see execution ledger).
 - T07 resume: direct PHPUnit passed, 6 tests / 24 assertions; refactor still in progress.
+- T07 completed: `php artisan test --env=testing` exit 0 (36 passed + 1 deprecation-only result, 110 assertions); 10 touched PHP files clean under Pint. Four regression cases failed first, then passed. Routes unchanged except the previously recorded unit-languages name.
 - Harness verification has not run yet. Static type checking is unavailable.
