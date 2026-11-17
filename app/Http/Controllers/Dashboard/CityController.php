@@ -3,18 +3,12 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\CityRequest;
-use App\Repositories\CityRepository;
-use App\Repositories\StateRepository;
+use App\Services\CityService;
 
 class CityController extends Controller
 {
-    private $cityRepository;
-    private $stateRepository;
-
-    function __construct(CityRepository $cityRepository, StateRepository $stateRepository)
+    public function __construct(private CityService $cityService)
     {
-        $this->cityRepository = $cityRepository;
-        $this->stateRepository = $stateRepository;
         $this->middleware('permission:view_city', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_city', ['only' => ['create', 'store']]);
         $this->middleware('permission:edit_city', ['only' => ['edit', 'update']]);
@@ -23,28 +17,29 @@ class CityController extends Controller
 
     public function index()
     {
-        $cities = $this->cityRepository->getAll();
-        $states = $this->stateRepository->getAll();
+        $cities = $this->cityService->list();
+        $states = $this->cityService->listStates();
         $rowNumber = 1;
+
         return view('dashboard.cities.index', compact('cities', 'rowNumber', 'states'));
     }
 
     public function store(CityRequest $request)
     {
-        $this->cityRepository->create($request->only(['name', 'state_id']));
+        $this->cityService->create($request->validated());
+
         return redirect()->back()->with('add-success', __('success_messages.city.add.success'));
     }
 
     public function update(CityRequest $request)
     {
-        $this->cityRepository->update($request->only(['name', 'state_id']), $request->id);
+        $this->cityService->update((int) $request->id, $request->validated());
+
         return redirect()->back()->with('edit-success', __('success_messages.city.edit.success'));
     }
 
     public function getCityZones($id)
     {
-        $city = $this->cityRepository->find($id);
-        $zones = $city->zones->where('status', 1)->pluck('name', 'id');
-        return json_decode($zones);
+        return $this->cityService->zonesForCity((int) $id);
     }
 }

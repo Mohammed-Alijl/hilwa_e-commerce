@@ -3,9 +3,17 @@
 namespace App\Interfaces;
 
 use App\Models\State;
+use Illuminate\Support\Collection;
 
 interface StateRepositoryInterface
 {
+    /**
+     * All states.
+     *
+     * @return Collection<int, State>
+     */
+    public function list(): Collection;
+
     /**
      * Find a state or fail with a ModelNotFoundException.
      */

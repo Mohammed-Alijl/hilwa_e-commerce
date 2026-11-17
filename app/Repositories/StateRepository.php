@@ -4,9 +4,15 @@ namespace App\Repositories;
 
 use App\Interfaces\StateRepositoryInterface;
 use App\Models\State;
+use Illuminate\Support\Collection;
 
 class StateRepository implements StateRepositoryInterface
 {
+    public function list(): Collection
+    {
+        return State::get();
+    }
+
     public function find(int $id): State
     {
         return State::findOrFail($id);
