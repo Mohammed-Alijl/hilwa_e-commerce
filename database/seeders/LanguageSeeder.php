@@ -14,18 +14,18 @@ class LanguageSeeder extends Seeder
     {
         $languages = [
             [
-                'name'=>'English',
-                'code'=>'en'
+                'name' => 'English',
+                'code' => 'en',
             ],
             [
-                'name'=>'Arabic',
-                'code'=>'ar'
-            ]
+                'name' => 'Arabic',
+                'code' => 'ar',
+            ],
         ];
-        foreach ($languages as $language){
-            Language::create([
-                'name'=>$language['name'],
-                'code'=>$language['code']
+        foreach ($languages as $language) {
+            Language::firstOrCreate([
+                'name' => $language['name'],
+                'code' => $language['code'],
             ]);
         }
     }

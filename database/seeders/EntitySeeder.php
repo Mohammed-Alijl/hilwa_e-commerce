@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Entity;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class EntitySeeder extends Seeder
@@ -15,11 +14,12 @@ class EntitySeeder extends Seeder
     {
         $names = [
             'products',
-            'category'
+            'category',
         ];
-        foreach ($names as $name)
-        Entity::create([
-            'name'=>$name
-        ]);
+        foreach ($names as $name) {
+            Entity::firstOrCreate([
+                'name' => $name,
+            ]);
+        }
     }
 }
