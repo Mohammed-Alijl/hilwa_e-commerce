@@ -50,7 +50,7 @@ Route::prefix('admin')->group(function () {
                 'products' => ProductController::class,
             ]);
 
-            Route::get('/',[\App\Http\Controllers\Dashboard\DashboardController::class,'create']);
+            Route::get('/',[\App\Http\Controllers\Dashboard\DashboardController::class,'create'])->name('dashboard');
 
             //==========================================
             //==AJAX====================================
