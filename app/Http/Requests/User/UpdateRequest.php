@@ -2,13 +2,10 @@
 
 namespace App\Http\Requests\User;
 
-use App\Traits\AttachmentTrait;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateRequest extends FormRequest
 {
-    use AttachmentTrait;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -26,15 +23,19 @@ class UpdateRequest extends FormRequest
      */
     public function rules()
     {
+        if ($this->isMethod('delete')) {
+            return ['id' => 'required|integer|exists:admins,id'];
+        }
+
         return [
             'first_name' => 'max:255|string',
             'last_name' => 'max:255|string',
-            'email' => 'email|unique:admins,email,' . $this->route('user'),
-            'password' => 'same:confirm-password',
+            'email' => 'email|unique:admins,email,'.$this->route('user'),
+            'password' => 'nullable|string|same:confirm-password',
             'roles_name' => 'exists:roles,name',
             'pic' => 'nullable|file|mimes:jpeg,jpg,png,svg|max:5000',
-            'code' => 'string|size:8||unique:users,code',
-            'mobile_number' => 'size:8|unique:admins,mobile_number,' . $this->route('user'),
+            'code' => 'string|size:8|unique:admins,code,'.$this->route('user'),
+            'mobile_number' => 'size:8|unique:admins,mobile_number,'.$this->route('user'),
             'city_id' => 'numeric|exists:cities,id',
             'address' => 'nullable|string|max:255',
         ];
