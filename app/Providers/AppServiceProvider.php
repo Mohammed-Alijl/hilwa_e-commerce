@@ -31,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Interfaces\PermissionRepositoryInterface::class, \App\Repositories\PermissionRepository::class);
         $this->app->bind(\App\Interfaces\AdminRepositoryInterface::class, \App\Repositories\AdminRepository::class);
         $this->app->bind(\App\Interfaces\DriverRepositoryInterface::class, \App\Repositories\DriverRepository::class);
+        $this->app->bind(\App\Interfaces\SettingRepositoryInterface::class, \App\Repositories\SettingRepository::class);
+        $this->app->bind(\App\Interfaces\ZipCodeRepositoryInterface::class, \App\Repositories\ZipCodeRepository::class);
+        $this->app->bind(\App\Interfaces\StaticSettingRepositoryInterface::class, \App\Repositories\StaticSettingRepository::class);
     }
 
     /**
