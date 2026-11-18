@@ -58,6 +58,7 @@ A FormRequest may contain **only** these members:
 | `rules()` | Validation rules only. |
 | `messages()` | Custom error messages only (from `lang/` files when they exist). |
 | `attributes()` | Custom attribute names, optional. |
+| `withValidator()` | Cross-field / array-shape validation only. Add errors with `$validator->errors()->add(...)`; no DB, uploads, redirects, or other side effects. Prefer `withValidator()` over `after()` callbacks for repeated checking. |
 
 **Forbidden inside FormRequests:**
 
@@ -161,6 +162,15 @@ public function createProduct(array $data): Product
 3. Make the smallest correct change that satisfies Section 2's layering.
 4. **Verify before claiming done**: run `php artisan test` when tests cover the area; otherwise at minimum `php artisan route:list`, `php artisan migrate:status` (read-only check), and `vendor/bin/pint --test` on touched files. Report the evidence.
 5. Finish the report with: what changed, which rules it satisfies, and which legacy violations remain nearby.
+
+### Lessons learned during the service-layer refactor
+
+- Cross-field array checks belong in `withValidator()`. A failed plain POST redirects back with errors (302), so tests assert `assertRedirect()->assertSessionHasErrors(...)`, not `assertUnprocessable()`.
+- MySQL enum columns (for example `stock_status`) reject integer fixtures — use the string form (`'0'`) in tests and payloads.
+- Guarded attributes (for example `password` on `User`) must be written with `forceFill()` in repositories; plain assignment silently drops them.
+- Delete old uploaded files only after the new row is persisted, so a failed write cannot destroy the only copy.
+- Pin broken legacy relations (for example `relatedProducts`, `childCategories`) with raw pivot-row assertions. Fixing them is a separate behavior change, not part of a behavior-preserving refactor.
+- Dynamic form keys (for example `old_variant_image{id}`) cannot be enumerated in `$request->only()`; pass `$request->all()` (an array, never the Request object) to the service and keep validation in the FormRequest.
 
 <!-- project-harness:start -->
 ## Agent Harness

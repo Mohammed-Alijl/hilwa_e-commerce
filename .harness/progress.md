@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T21 — Documentation and verification.
+- Active feature: none — all 21 tasks are complete; only the human merge gate remains.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -30,7 +30,7 @@
 - [x] T18 Customer
 - [x] T19 Product
 - [x] T20 Deprecated plumbing
-- [ ] T21 Documentation and verification
+- [x] T21 Documentation and verification
 - [ ] Whole-branch review and human merge decision
 
 ## Verification
@@ -51,4 +51,12 @@
 - T18 completed: CustomerTest 16 tests / 122 assertions; full suite exit 0 (166 passed + 1 deprecation-only result, 814 assertions); 20 touched PHP files clean under Pint; route files unchanged.
 - T19 completed: ProductTest 11 tests / 94 assertions; full suite exit 0 (177 passed + 1 deprecation-only result, 908 assertions); 6 touched PHP files clean under Pint; route files unchanged.
 - T20 completed: deleted `AttachmentTrait`, `BasicRepositoryInterface` and the orphaned `EntityRepository`; zero hits for `use App\Traits|BasicRepositoryInterface|AttachmentTrait|->run(` under `app/`; full suite exit 0 (177 passed + 1 deprecation-only result, 907 assertions — one redundant trait assertion removed from DriverTest); `pint --test --dirty` clean; route files unchanged and `route:list` exit 0.
-- Harness verification has not run yet. Static type checking is unavailable.
+- T21 completed: `php artisan test` exit 0 (177 passed + 1 deprecation-only result, 907 assertions); `php artisan route:list` exit 0; route files differ from `main` only by the two previously recorded `->name(...)` additions (`dashboard`, `unit-languages`), with no URI/method/middleware changes; `pint --test --dirty` clean (0 PHP files dirty); deprecated-plumbing grep zero hits; `git diff --check` clean.
+- Harness verify (rerun 2026-11-18): test passed (exit 0), lint passed (exit 0, 145 PHP files), smoke passed (exit 0), typecheck unavailable, build failed (exit 127 — `vite: not found`, node_modules absent and installs frozen). Build is recorded as unavailable, not passing; this branch changes zero frontend/build files, so the gate is unrelated to the PHP-only refactor.
+- Harness handoff completed (2026-11-18T08:44:41Z, exit 0); record appended below.
+
+## Handoff 2026-11-18T08:44:41.155871+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.

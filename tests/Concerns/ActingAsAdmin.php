@@ -13,7 +13,7 @@ trait ActingAsAdmin
      * Create an admin holding exactly the given permissions and authenticate
      * them on the `admin` guard. Returns the admin for ->actingAs($admin, 'admin').
      *
-     * @param array<int, string> $permissions
+     * @param  array<int, string>  $permissions
      */
     protected function actingAsAdmin(array $permissions = []): Admin
     {

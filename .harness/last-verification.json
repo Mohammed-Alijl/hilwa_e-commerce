@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-11-18T08:43:20.778015+00:00",
+  "results": [
+    {
+      "name": "test",
+      "status": "passed",
+      "command": "php artisan test --env=testing",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "command": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r vendor/bin/pint --test",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "status": "unavailable",
+      "command": null
+    },
+    {
+      "name": "build",
+      "status": "failed",
+      "command": "npm run build -- --outDir /tmp/opencode/hilwa-refactor-build --emptyOutDir=false",
+      "exitCode": 127
+    },
+    {
+      "name": "smoke",
+      "status": "passed",
+      "command": "php artisan route:list --json && php artisan migrate:status",
+      "exitCode": 0
+    }
+  ]
+}

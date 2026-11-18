@@ -22,7 +22,7 @@
     {"id": "T18", "name": "Customer", "status": "passing"},
     {"id": "T19", "name": "Product", "status": "passing"},
     {"id": "T20", "name": "Remove deprecated plumbing", "status": "passing"},
-    {"id": "T21", "name": "Documentation and verification", "status": "active"}
+    {"id": "T21", "name": "Documentation and verification", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
