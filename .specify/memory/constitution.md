@@ -40,7 +40,7 @@ empty catch blocks are forbidden. Multi-step writes MUST run inside
 Repositories accept plain arrays/ids, return models/collections/bool, and MUST
 NOT contain business rules, file uploads, redirects, or flash messages. Each
 repository implements a small domain-specific interface bound in
-`AppServiceProvider`; the generic `BasicRepositoryInterface` is deprecated.
+`AppServiceProvider`; the generic `BasicRepositoryInterface` has been removed.
 
 ### VI. Behavior Preservation (NON-NEGOTIABLE)
 Refactoring MUST NOT change observable behavior: same routes and route names,

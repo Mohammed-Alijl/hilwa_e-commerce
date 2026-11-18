@@ -9,7 +9,6 @@ use App\Models\Store;
 use App\Models\User;
 use App\Models\Zone;
 use App\Services\DriverService;
-use App\Traits\AttachmentTrait;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Mockery;
@@ -170,7 +169,6 @@ class DriverTest extends TestCase
     public function test_update_request_is_validation_only_without_the_run_method(): void
     {
         $this->assertFalse(method_exists(UpdateRequest::class, 'run'));
-        $this->assertNotContains(AttachmentTrait::class, class_uses_recursive(UpdateRequest::class));
     }
 
     public function test_service_discards_upload_when_persistence_fails(): void

@@ -43,7 +43,7 @@ Route → FormRequest (validation only) → Controller (tiny) → Service (busin
 
 - Services **never** receive `Illuminate\Http\Request`. The controller extracts `$request->validated()` (or specific fields) and passes **arrays or ids** to the service.
 - Repositories **never** receive `Request`. They accept plain arrays, models, or ids.
-- File/image upload logic lives in a **service** (may reuse `App\Traits\AttachmentTrait`), never in a Request or Repository.
+- File/image upload logic lives in a **service** (may reuse `App\Services\ImageService`), never in a Request or Repository.
 - Multi-step writes (e.g. product + images + discounts) are wrapped in `DB::transaction` **inside the service**.
 
 ---
@@ -62,7 +62,7 @@ A FormRequest may contain **only** these members:
 **Forbidden inside FormRequests:**
 
 - Any method that writes to the DB, uploads files, hashes passwords, sends mail, dispatches jobs, or **returns a redirect** (the old `run($id)` pattern is banned and must be deleted).
-- `use` of `AttachmentTrait`, `Hash`, `DB`, `Auth`, or model writes inside a request.
+- `use` of `Hash`, `DB`, `Auth`, or model writes inside a request.
 - Breeze scaffolding logic such as `authenticate()` / `ensureIsNotRateLimited()` — that logic belongs in an `AuthService` (or similar service), not in the request.
 - `prepareForValidation()` is allowed only for pure input reshaping (trimming/merging fields) — no side effects, and prefer to avoid it.
 
@@ -116,7 +116,7 @@ public function createProduct(array $data): Product
 ## 6. Repositories — pure data access
 
 - One repository per model in `app/Repositories/`, implementing a per-domain interface in `app/Interfaces/`.
-- `BasicRepositoryInterface` with its `create($request)` / `update($request, $id)` signatures is **deprecated**: interfaces must be domain-specific and accept arrays/ids, never `Request`.
+- The old generic `BasicRepositoryInterface` (`create($request)` / `update($request, $id)`) has been **removed**; interfaces must be domain-specific and accept arrays/ids, never `Request`.
 - Repositories return models/collections/bool — **never** views, redirects, or flash messages.
 - Complex repeated queries may live as query scopes on the model or dedicated repository methods — still no business decisions.
 

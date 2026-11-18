@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T20 — Remove deprecated plumbing.
+- Active feature: T21 — Documentation and verification.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -29,7 +29,7 @@
 - [x] T17 Setting
 - [x] T18 Customer
 - [x] T19 Product
-- [ ] T20 Deprecated plumbing
+- [x] T20 Deprecated plumbing
 - [ ] T21 Documentation and verification
 - [ ] Whole-branch review and human merge decision
 
@@ -50,4 +50,5 @@
 - T17 completed: SettingTest 10 tests / 41 assertions; full suite exit 0 (150 passed + 1 deprecation-only result, 692 assertions); 10 touched PHP files clean under Pint; route files unchanged.
 - T18 completed: CustomerTest 16 tests / 122 assertions; full suite exit 0 (166 passed + 1 deprecation-only result, 814 assertions); 20 touched PHP files clean under Pint; route files unchanged.
 - T19 completed: ProductTest 11 tests / 94 assertions; full suite exit 0 (177 passed + 1 deprecation-only result, 908 assertions); 6 touched PHP files clean under Pint; route files unchanged.
+- T20 completed: deleted `AttachmentTrait`, `BasicRepositoryInterface` and the orphaned `EntityRepository`; zero hits for `use App\Traits|BasicRepositoryInterface|AttachmentTrait|->run(` under `app/`; full suite exit 0 (177 passed + 1 deprecation-only result, 907 assertions — one redundant trait assertion removed from DriverTest); `pint --test --dirty` clean; route files unchanged and `route:list` exit 0.
 - Harness verification has not run yet. Static type checking is unavailable.

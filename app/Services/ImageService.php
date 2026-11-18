@@ -29,7 +29,7 @@ class ImageService implements ImageServiceInterface
         $extension = pathinfo($fileName, PATHINFO_EXTENSION);
 
         return match ($extension) {
-            // Original AttachmentTrait list contained dot-prefixed arms ('.png')
+            // The legacy attachment list contained dot-prefixed arms ('.png')
             // that can never match a pathinfo() extension — only jpg ever worked.
             'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'gif', 'GIF', 'svg', 'SVG', 'jfif', 'JFIF', 'pjpeg', 'PJPEG', 'pjp', 'PJP', 'webp', 'WEBP', 'avif', 'AVIF' => true,
             default => false,
