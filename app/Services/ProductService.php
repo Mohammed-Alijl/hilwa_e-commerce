@@ -72,21 +72,19 @@ class ProductService
     public function delete(int $id): bool
     {
         try {
-            return DB::transaction(function () use ($id) {
-                $imageNames = $this->products->images($id)->pluck('name')->all();
-                $variantImages = $this->products->variants($id)->pluck('image')->all();
-                $deleted = $this->products->delete($id);
-                if ($deleted) {
-                    foreach ($imageNames as $name) {
-                        $this->images->delete('img/products/'.$name);
-                    }
-                    foreach ($variantImages as $name) {
-                        $this->images->delete('img/variants/'.$name);
-                    }
+            $imageNames = $this->products->images($id)->pluck('name')->all();
+            $variantImages = $this->products->variants($id)->pluck('image')->all();
+            $deleted = DB::transaction(fn () => $this->products->delete($id));
+            if ($deleted) {
+                foreach ($imageNames as $name) {
+                    $this->images->delete('img/products/'.$name);
                 }
+                foreach ($variantImages as $name) {
+                    $this->images->delete('img/variants/'.$name);
+                }
+            }
 
-                return $deleted;
-            });
+            return $deleted;
         } catch (Throwable $e) {
             Log::error('Product deletion failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -162,7 +160,9 @@ class ProductService
     public function updateWithRelations(int $id, array $data): Product
     {
         try {
-            return DB::transaction(function () use ($id, $data) {
+            $oldNames = [];
+            $obsoleteVariantImages = [];
+            $product = DB::transaction(function () use ($id, $data, &$oldNames, &$obsoleteVariantImages) {
                 $product = $this->products->update($id, $this->productData($data));
 
                 if (! empty($data['images'])) {
@@ -172,9 +172,6 @@ class ProductService
                         $names[] = $this->images->save($image, 'img/products');
                     }
                     $this->products->replaceImages($id, $names);
-                    foreach ($oldNames as $oldName) {
-                        $this->images->delete('img/products/'.$oldName);
-                    }
                 }
 
                 $this->writeDiscounts($id, $data);
@@ -183,15 +180,24 @@ class ProductService
                 $this->products->syncRelated($id, $data['related_products'] ?? []);
 
                 if ($data['product_type'] === 'complex') {
-                    $this->writeComplex($id, $data);
+                    $obsoleteVariantImages = $this->writeComplex($id, $data);
                 } else {
                     $this->products->syncAttributes($id, []);
                     $this->products->syncOptions($id, []);
-                    $this->removeVariants($id);
+                    $obsoleteVariantImages = $this->removeVariants($id);
                 }
 
                 return $product;
             });
+
+            foreach ($oldNames as $oldName) {
+                $this->images->delete('img/products/'.$oldName);
+            }
+            foreach ($obsoleteVariantImages as $image) {
+                $this->images->delete('img/variants/'.$image);
+            }
+
+            return $product;
         } catch (Throwable $e) {
             Log::error('Product update with relations failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -264,22 +270,27 @@ class ProductService
         ];
     }
 
-    private function writeComplex(int $id, array $data): void
+    /** @return array<int, string> images made obsolete by the update */
+    private function writeComplex(int $id, array $data): array
     {
         $this->products->syncAttributes($id, $data['attribute_id'] ?? []);
         $this->products->syncOptions($id, $data['attribute_value_id'] ?? []);
 
         if (! empty($data['old_variant_price'])) {
-            $this->updateOldVariants($data);
+            $obsolete = $this->updateOldVariants($data);
         } else {
-            $this->removeVariants($id);
+            $obsolete = $this->removeVariants($id);
         }
 
         $this->createVariants($id, $data);
+
+        return $obsolete;
     }
 
-    private function updateOldVariants(array $data): void
+    /** @return array<int, string> images made obsolete by the update */
+    private function updateOldVariants(array $data): array
     {
+        $obsolete = [];
         foreach ($data['old_variant_price'] as $index => $price) {
             $variantId = (int) $data['old_variant_id'][$index];
             $variant = $this->products->findVariant($variantId);
@@ -287,17 +298,15 @@ class ProductService
                 'price' => $price,
                 'quantity' => $data['old_variant_quantity'][$index],
             ];
-            $oldImage = null;
             $key = 'old_variant_image'.$variantId;
             if (isset($data[$key]) && $data[$key] instanceof UploadedFile) {
                 $fields['image'] = $this->images->save($data[$key], 'img/variants');
-                $oldImage = $variant->image;
+                $obsolete[] = $variant->image;
             }
             $this->products->updateVariant($variantId, $fields);
-            if ($oldImage !== null) {
-                $this->images->delete('img/variants/'.$oldImage);
-            }
         }
+
+        return $obsolete;
     }
 
     private function createVariants(int $id, array $data): void
@@ -323,11 +332,15 @@ class ProductService
         }
     }
 
-    private function removeVariants(int $id): void
+    /** @return array<int, string> images made obsolete by the update */
+    private function removeVariants(int $id): array
     {
+        $obsolete = [];
         foreach ($this->products->variants($id) as $variant) {
-            $this->images->delete('img/variants/'.$variant->image);
+            $obsolete[] = $variant->image;
             $this->products->deleteVariant($variant->id);
         }
+
+        return $obsolete;
     }
 }

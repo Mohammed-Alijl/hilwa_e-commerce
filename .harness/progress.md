@@ -54,6 +54,8 @@
 - T21 completed: `php artisan test` exit 0 (177 passed + 1 deprecation-only result, 907 assertions); `php artisan route:list` exit 0; route files differ from `main` only by the two previously recorded `->name(...)` additions (`dashboard`, `unit-languages`), with no URI/method/middleware changes; `pint --test --dirty` clean (0 PHP files dirty); deprecated-plumbing grep zero hits; `git diff --check` clean.
 - Harness verify (rerun 2026-11-18): test passed (exit 0), lint passed (exit 0, 145 PHP files), smoke passed (exit 0), typecheck unavailable, build failed (exit 127 — `vite: not found`, node_modules absent and installs frozen). Build is recorded as unavailable, not passing; this branch changes zero frontend/build files, so the gate is unrelated to the PHP-only refactor.
 - Harness handoff completed (2026-11-18T08:44:41Z, exit 0); record appended below.
+- Whole-branch review (fresh context): "With fixes" — two Critical defects fixed with RED→GREEN proof: four services caught `Throwable` without importing it (no logging), and two services deleted old uploads inside DB transactions before later writes could fail. `php artisan test` exit 0 (183 passed + 1 deprecation-only result, 928 assertions, 6 new tests); harness verify test/lint/smoke passed, typecheck and build unavailable (unchanged); `git diff --check` clean.
+- Outstanding for owner at merge: driver `mobile_number` is validated but not written (pre-existing legacy gap, deliberately preserved by T16); `.env.testing` is gitignored so the suite needs local DB setup; frontend build cannot run here (no node_modules, installs frozen, zero frontend files changed).
 
 ## Handoff 2026-11-18T08:44:41.155871+00:00
 

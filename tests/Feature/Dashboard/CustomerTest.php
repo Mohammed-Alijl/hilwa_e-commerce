@@ -12,6 +12,7 @@ use App\Services\CustomerService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Mockery;
+use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\Concerns\IsolatesImageUploads;
 use Tests\TestCase;
@@ -263,6 +264,33 @@ class CustomerTest extends TestCase
         $customer->refresh();
         $this->assertFileExists('img/customers/'.$customer->image);
         $this->assertFileDoesNotExist('img/customers/existing.png');
+    }
+
+    public function test_update_keeps_old_image_when_geocoding_fails(): void
+    {
+        $customer = $this->customer(['image' => 'existing.png']);
+        $address = $this->address($customer);
+        mkdir('img/customers', 0777, true);
+        $this->pngUpload()->move('img/customers', 'existing.png');
+
+        $map = Mockery::mock(GoogleMapServiceInterface::class);
+        $map->shouldReceive('geocode')->andThrow(new RuntimeException('map down'));
+        $this->app->instance(GoogleMapServiceInterface::class, $map);
+
+        try {
+            $this->app->make(CustomerService::class)->updateWithAddresses(
+                $customer->id,
+                ['name' => 'Renamed', 'email' => 'customer@example.test', 'mobile_number' => '11112222'],
+                $this->addressArrays(),
+                $this->pngUpload(),
+                [$address->id],
+            );
+            $this->fail('Expected the geocoding failure to abort the update');
+        } catch (RuntimeException $e) {
+            $this->assertSame('map down', $e->getMessage());
+        }
+
+        $this->assertFileExists('img/customers/existing.png');
     }
 
     public function test_update_missing_address_redirects_back_with_errors(): void

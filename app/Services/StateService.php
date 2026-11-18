@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Interfaces\StateRepositoryInterface;
 use App\Models\State;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class StateService
 {

@@ -6,6 +6,7 @@ use App\Interfaces\UnitRepositoryInterface;
 use App\Models\Unit;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class UnitService
 {

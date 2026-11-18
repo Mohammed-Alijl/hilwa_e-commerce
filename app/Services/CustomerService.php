@@ -171,26 +171,24 @@ class CustomerService
         array $addressIds,
     ): User {
         try {
-            return DB::transaction(function () use ($id, $customerData, $addresses, $image, $addressIds) {
-                $customer = $this->customers->find($id);
-                $oldImage = $customer->image;
+            $oldImage = null;
+            $customer = DB::transaction(function () use ($id, $customerData, $addresses, $image, $addressIds, &$oldImage) {
+                $existing = $this->customers->find($id);
 
                 $data = [
-                    'name' => $customerData['name'] ?? $customer->name,
-                    'email' => $customerData['email'] ?? $customer->email,
-                    'mobile_number' => $customerData['mobile_number'] ?? $customer->mobile_number,
+                    'name' => $customerData['name'] ?? $existing->name,
+                    'email' => $customerData['email'] ?? $existing->email,
+                    'mobile_number' => $customerData['mobile_number'] ?? $existing->mobile_number,
                 ];
                 if (! empty($customerData['password'])) {
                     $data['password'] = Hash::make($customerData['password']);
                 }
                 if ($image) {
                     $data['image'] = $this->images->save($image, self::IMAGE_PATH);
+                    $oldImage = $existing->image;
                 }
 
                 $customer = $this->customers->update($id, $data);
-                if ($image && $oldImage !== 'default.png') {
-                    $this->images->delete(self::IMAGE_PATH.'/'.$oldImage);
-                }
 
                 foreach ($addresses['latitude'] as $index => $latitude) {
                     // The edit form appends a placeholder card at this index.
@@ -227,6 +225,12 @@ class CustomerService
 
                 return $customer;
             });
+
+            if ($oldImage !== null && $oldImage !== 'default.png') {
+                $this->images->delete(self::IMAGE_PATH.'/'.$oldImage);
+            }
+
+            return $customer;
         } catch (ValidationException $e) {
             throw $e;
         } catch (Throwable $e) {

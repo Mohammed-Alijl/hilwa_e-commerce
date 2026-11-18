@@ -6,6 +6,7 @@ use App\Interfaces\ZoneRepositoryInterface;
 use App\Models\Zone;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ZoneService
 {

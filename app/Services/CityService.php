@@ -7,6 +7,7 @@ use App\Interfaces\StateRepositoryInterface;
 use App\Models\City;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class CityService
 {

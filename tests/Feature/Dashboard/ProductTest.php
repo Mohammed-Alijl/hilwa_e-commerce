@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Dashboard;
 
+use App\Interfaces\ProductRepositoryInterface;
 use App\Models\Attribute;
 use App\Models\AttributeValue;
 use App\Models\Category;
@@ -11,9 +12,12 @@ use App\Models\ProductFeatured;
 use App\Models\ProductImage;
 use App\Models\Unit;
 use App\Models\Variant;
+use App\Repositories\ProductRepository;
 use App\Services\ProductService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Mockery;
+use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\Concerns\IsolatesImageUploads;
 use Tests\TestCase;
@@ -213,6 +217,29 @@ class ProductTest extends TestCase
         $discount = ProductDiscount::where('product_id', $product->id)->firstOrFail();
         $this->assertSame('percent', $discount->discount_type);
         $this->assertSame('2026-04-01', $discount->start_date);
+    }
+
+    public function test_update_keeps_old_image_when_a_later_write_fails(): void
+    {
+        $product = $this->product();
+        mkdir('img/products', 0777, true);
+        $this->pngUpload('old.png')->move('img/products', 'keep-me.png');
+        ProductImage::create(['product_id' => $product->id, 'name' => 'keep-me.png']);
+
+        $repository = Mockery::mock(ProductRepository::class)->makePartial();
+        $repository->shouldReceive('syncCities')->andThrow(new RuntimeException('write failed'));
+        $this->app->instance(ProductRepositoryInterface::class, $repository);
+
+        try {
+            $this->app->make(ProductService::class)->updateWithRelations($product->id,
+                $this->payload(['images' => [$this->pngUpload('new.png')]]));
+            $this->fail('Expected the later write failure to abort the update');
+        } catch (RuntimeException $e) {
+            $this->assertSame('write failed', $e->getMessage());
+        }
+
+        $this->assertFileExists('img/products/keep-me.png');
+        $this->assertDatabaseHas('product_images', ['product_id' => $product->id, 'name' => 'keep-me.png']);
     }
 
     public function test_complex_product_creates_variants_and_attribute_links(): void
