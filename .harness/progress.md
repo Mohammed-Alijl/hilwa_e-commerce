@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T14 — Profile.
+- Active feature: T15 — Auth.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -23,7 +23,7 @@
 - [x] T11 Category
 - [x] T12 Role
 - [x] T13 Admin
-- [ ] T14 Profile
+- [x] T14 Profile
 - [ ] T15 Auth
 - [ ] T16 Driver
 - [ ] T17 Setting
@@ -44,4 +44,5 @@
 - T11 completed: full suite exit 0 (80 passed + 1 deprecation-only result, 337 assertions); 7 PHP files clean under Pint; routes unchanged. Subtree rollback, image safety, and validation cases verified RED→GREEN.
 - T12 completed: full suite exit 0 (92 passed + 1 deprecation-only result, 382 assertions); 9 PHP files clean under Pint; routes unchanged. Role show, input validation, and permission-write rollback verified RED→GREEN.
 - T13 completed: AdminTest 22 tests / 146 assertions; full suite exit 0 (114 passed + 1 deprecation-only result, 528 assertions); 9 touched PHP files clean under Pint; route:list diff against T12 empty.
+- T14 completed: ProfileUpdateTest 9 tests / 30 assertions; full suite exit 0 (123 passed + 1 deprecation-only result, 558 assertions); 8 touched PHP files clean under Pint; route files unchanged.
 - Harness verification has not run yet. Static type checking is unavailable.
