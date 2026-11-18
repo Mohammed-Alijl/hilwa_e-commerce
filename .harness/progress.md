@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
-- Active feature: T16 — Driver.
+- Active feature: T17 — Setting.
 - Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
@@ -25,7 +25,7 @@
 - [x] T13 Admin
 - [x] T14 Profile
 - [x] T15 Auth
-- [ ] T16 Driver
+- [x] T16 Driver
 - [ ] T17 Setting
 - [ ] T18 Customer
 - [ ] T19 Product
@@ -46,4 +46,5 @@
 - T13 completed: AdminTest 22 tests / 146 assertions; full suite exit 0 (114 passed + 1 deprecation-only result, 528 assertions); 9 touched PHP files clean under Pint; route:list diff against T12 empty.
 - T14 completed: ProfileUpdateTest 9 tests / 30 assertions; full suite exit 0 (123 passed + 1 deprecation-only result, 558 assertions); 8 touched PHP files clean under Pint; route files unchanged.
 - T15 completed: AdminLoginTest 7 tests / 27 assertions (5 baseline pass + 2 service tests RED→GREEN); full suite exit 0 (130 passed + 1 deprecation-only result, 585 assertions); 6 touched PHP files clean under Pint; route files unchanged.
+- T16 completed: DriverTest 10 tests / 66 assertions; full suite exit 0 (140 passed + 1 deprecation-only result, 651 assertions); 7 touched PHP files clean under Pint; route files unchanged.
 - Harness verification has not run yet. Static type checking is unavailable.

@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\Driver\StoreRequest;
 use App\Http\Requests\Driver\UpdateRequest;
-use App\Repositories\DriverRepository;
-use App\Repositories\StateRepository;
+use App\Services\DriverService;
 
 class DriverController extends Controller
 {
-    public function __construct(private DriverRepository $driverRepository, private StateRepository $stateRepository)
+    public function __construct(private DriverService $driverService)
     {
         $this->middleware('permission:view_driver', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_driver', ['only' => ['create', 'store']]);
@@ -17,14 +16,12 @@ class DriverController extends Controller
         $this->middleware('permission:delete_driver', ['only' => ['destroy']]);
     }
 
-
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $drivers = $this->driverRepository->getAll();
-        return view('dashboard.drivers.index', compact('drivers'));
+        return view('dashboard.drivers.index', ['drivers' => $this->driverService->list()]);
     }
 
     /**
@@ -32,8 +29,7 @@ class DriverController extends Controller
      */
     public function create()
     {
-        $states = $this->stateRepository->getAll();
-        return view('dashboard.drivers.create', compact('states'));
+        return view('dashboard.drivers.create', ['states' => $this->driverService->states()]);
     }
 
     /**
@@ -41,7 +37,8 @@ class DriverController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $this->driverRepository->create($request);
+        $this->driverService->create($request->validated(), $request->file('pic'));
+
         return redirect()->route('drivers.index')
             ->with('add-success', __('success_messages.driver.add.success'));
     }
@@ -51,8 +48,7 @@ class DriverController extends Controller
      */
     public function show(string $id)
     {
-        $driver = $this->driverRepository->find($id);
-        return view('dashboard.drivers.show', compact('driver'));
+        return view('dashboard.drivers.show', ['driver' => $this->driverService->find((int) $id)]);
     }
 
     /**
@@ -60,9 +56,10 @@ class DriverController extends Controller
      */
     public function edit(string $id)
     {
-        $driver = $this->driverRepository->find($id);
-        $states = $this->stateRepository->getAll();
-        return view('dashboard.drivers.edit', compact('driver', 'states'));
+        return view('dashboard.drivers.edit', [
+            'driver' => $this->driverService->find((int) $id),
+            'states' => $this->driverService->states(),
+        ]);
     }
 
     /**
@@ -70,7 +67,8 @@ class DriverController extends Controller
      */
     public function update(UpdateRequest $request, string $id)
     {
-        $this->driverRepository->update($request, $id);
+        $this->driverService->update((int) $id, $request->validated(), $request->file('pic'));
+
         return redirect()->route('drivers.index')->with('edit-success', __('success_messages.driver.edit.success'));
     }
 
@@ -79,7 +77,8 @@ class DriverController extends Controller
      */
     public function destroy(string $id)
     {
-        $this->driverRepository->delete($id);
+        $this->driverService->delete((int) $id);
+
         return redirect()->route('drivers.index')->with('delete-success', __('success_messages.driver.delete.success'));
     }
 }
