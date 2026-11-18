@@ -18,6 +18,11 @@ class StateRepository implements StateRepositoryInterface
         return State::findOrFail($id);
     }
 
+    public function findByName(string $name): ?State
+    {
+        return State::where('name', $name)->first();
+    }
+
     public function citiesForState(int $id): array
     {
         return $this->find($id)->cities->pluck('name', 'id')->all();

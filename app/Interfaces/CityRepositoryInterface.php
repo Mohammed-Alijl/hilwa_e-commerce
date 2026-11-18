@@ -19,6 +19,9 @@ interface CityRepositoryInterface
      */
     public function find(int $id): City;
 
+    /** Find a city by exact name, or null. */
+    public function findByName(string $name): ?City;
+
     /**
      * Create a city.
      */

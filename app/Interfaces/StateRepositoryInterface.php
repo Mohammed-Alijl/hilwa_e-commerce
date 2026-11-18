@@ -19,6 +19,9 @@ interface StateRepositoryInterface
      */
     public function find(int $id): State;
 
+    /** Find a state by exact name, or null. */
+    public function findByName(string $name): ?State;
+
     /**
      * The state's cities as an id => name map.
      */

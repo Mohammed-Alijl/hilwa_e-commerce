@@ -34,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Interfaces\SettingRepositoryInterface::class, \App\Repositories\SettingRepository::class);
         $this->app->bind(\App\Interfaces\ZipCodeRepositoryInterface::class, \App\Repositories\ZipCodeRepository::class);
         $this->app->bind(\App\Interfaces\StaticSettingRepositoryInterface::class, \App\Repositories\StaticSettingRepository::class);
+        $this->app->bind(\App\Interfaces\CustomerRepositoryInterface::class, \App\Repositories\CustomerRepository::class);
+        $this->app->bind(\App\Interfaces\CustomerAddressRepositoryInterface::class, \App\Repositories\CustomerAddressRepository::class);
+        $this->app->bind(\App\Interfaces\AddressTypeRepositoryInterface::class, \App\Repositories\AddressTypeRepository::class);
+        $this->app->bind(\App\Interfaces\GoogleMapServiceInterface::class, \App\Services\GoogleMapService::class);
     }
 
     /**

@@ -18,6 +18,11 @@ class CityRepository implements CityRepositoryInterface
         return City::findOrFail($id);
     }
 
+    public function findByName(string $name): ?City
+    {
+        return City::where('name', $name)->first();
+    }
+
     public function create(array $data): City
     {
         $city = new City();

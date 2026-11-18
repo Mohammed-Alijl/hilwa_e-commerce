@@ -2,60 +2,41 @@
 
 namespace App\Repositories;
 
-
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\CustomerRepositoryInterface;
 use App\Models\User;
-use App\Traits\AttachmentTrait;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Collection;
 
-class CustomerRepository implements BasicRepositoryInterface
+class CustomerRepository implements CustomerRepositoryInterface
 {
-    use AttachmentTrait;
-
-    public function getAll()
+    public function list(): Collection
     {
         return User::where('type', 'customer')->get();
     }
 
-    public function find($id)
+    public function find(int $id): User
     {
         return User::findOrFail($id);
     }
 
-
-    public function create($data): User
+    public function create(array $data): User
     {
+        // User guards `password`; the legacy repository assigned it directly.
         $customer = new User();
-        $customer->name = $data['first_name'] . ' ' . $data['last_name'];
-        $customer->email = $data['email'];
-        $customer->password = Hash::make($data['password']);
-        $customer->mobile_number = $data['mobile_number'];
-        $customer->image = $data['image'];
-        $customer->type = 'customer';
-        $customer->save();
+        $customer->forceFill($data)->save();
+
         return $customer;
     }
 
-    public function update($data, $id)
+    public function update(int $id, array $data): User
     {
-        $customer = User::findOrFail($id);
-        $customer->name = $data['name'];
-        $customer->email = $data['email'];
-        if (isset($data['password']))
-            $customer->password = Hash::make($data['password']);
-        $customer->mobile_number = $data['mobile_number'];
-        if (isset($data['image']))
-            $customer->image = $data['image'];
-        $customer->type = 'customer';
-        return $customer->save();
+        $customer = $this->find($id);
+        $customer->forceFill($data)->save();
+
+        return $customer;
     }
 
-    public function delete($id): bool
+    public function delete(int $id): bool
     {
-        $customer = User::findOrFail($id);
-        if ($customer->image != 'default.png')
-            $this->delete_attachment('img/customers/' . $customer->image);
-        return $customer->delete();
+        return (bool) $this->find($id)->delete();
     }
-
 }
