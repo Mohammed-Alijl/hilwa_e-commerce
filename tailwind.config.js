@@ -28,6 +28,7 @@ export default {
                 primary: {
                     DEFAULT: 'var(--primary)',
                     foreground: 'var(--primary-foreground)',
+                    hover: 'var(--primary-hover)',
                 },
                 accent: {
                     DEFAULT: 'var(--accent)',
@@ -45,6 +46,8 @@ export default {
                 danger: {
                     DEFAULT: 'var(--danger)',
                     soft: 'var(--danger-soft)',
+                    foreground: 'var(--danger-foreground)',
+                    hover: 'var(--danger-hover)',
                 },
                 ring: 'var(--ring)',
                 chart: {

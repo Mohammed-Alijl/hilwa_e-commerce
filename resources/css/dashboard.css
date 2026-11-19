@@ -27,6 +27,7 @@
     --muted-foreground: #5e717c;
     --primary: #087f8c;
     --primary-foreground: #ffffff;
+    --primary-hover: #086f7a;
     --accent: #e6f5f4;
     --accent-foreground: #086f7a;
     --success: #167d64;
@@ -36,6 +37,8 @@
     --warning-foreground: #936009;
     --danger: #a74854;
     --danger-soft: #fbecee;
+    --danger-foreground: #ffffff;
+    --danger-hover: #8e3a45;
     --ring: #087f8c;
     --chart-1: #087f8c;
     --chart-2: #0e8d9a;

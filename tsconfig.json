@@ -17,5 +17,5 @@
             "@/*": ["./resources/js/dashboard/*"]
         }
     },
-    "include": ["resources/js/dashboard"]
+    "include": ["resources/js/dashboard", "tests/js"]
 }

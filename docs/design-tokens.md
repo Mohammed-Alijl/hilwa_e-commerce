@@ -16,6 +16,7 @@ Semantic tokens live in `resources/css/dashboard.css` and are mapped once in `ta
 | `--muted-foreground` | `#5e717c` | `text-muted` | Secondary text, axis labels, table meta |
 | `--primary` | `#087f8c` | `bg-primary` | Primary action, links, unread badge |
 | `--primary-foreground` | `#ffffff` | `text-primary-foreground` | Text on primary |
+| `--primary-hover` | `#086f7a` | `bg-primary-hover` | Primary hover/pressed state (node `#086f7a`) |
 | `--accent` | `#e6f5f4` | `bg-accent` | Active nav pill, selected row |
 | `--accent-foreground` | `#086f7a` | `text-accent-foreground` | Text/icon on accent |
 | `--success` | `#167d64` | `text-success` | Positive delta (`↑ 8.2% vs yesterday`) |
@@ -25,6 +26,8 @@ Semantic tokens live in `resources/css/dashboard.css` and are mapped once in `ta
 | `--warning-foreground` | `#936009` | `text-warning-foreground` | Warning badge text |
 | `--danger` | `#a74854` | `text-danger` | Destructive text (Out of Stock) |
 | `--danger-soft` | `#fbecee` | `bg-danger-soft` | Destructive badge fill |
+| `--danger-foreground` | `#ffffff` | `text-danger-foreground` | Text on a destructive button |
+| `--danger-hover` | `#8e3a45` | `bg-danger-hover` | Destructive button hover (darker ramp of `#a74854`) |
 | `--ring` | `#087f8c` | `ring-ring` | Focus ring |
 
 Node evidence: card border `#e4ebf0`; canvas `#f5f8fa`; active nav `#e6f5f4` with label `#086f7a`; positive delta `#167d64`; warning badge `#fff4dd` / `#936009`; destructive badge `#fbecee` / `#a74854`; primary fill `#087f8c` in the unread badge.
