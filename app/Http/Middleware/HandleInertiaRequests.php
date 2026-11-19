@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Inertia\Middleware;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Symfony\Component\HttpFoundation\Response;
+
+class HandleInertiaRequests extends Middleware
+{
+    /**
+     * The root template that is loaded on the first page visit.
+     *
+     * @var string
+     */
+    protected $rootView = 'dashboard-react';
+
+    /**
+     * Determine the current asset version.
+     */
+    public function version(Request $request): ?string
+    {
+        return parent::version($request);
+    }
+
+    /**
+     * Define the props that are shared by default.
+     *
+     * @return array<string, mixed>
+     */
+    public function share(Request $request): array
+    {
+        $admin = $request->user('admin');
+
+        return array_merge(parent::share($request), [
+            'auth' => [
+                'admin' => $admin ? fn () => [
+                    'id' => $admin->id,
+                    'first_name' => $admin->first_name,
+                    'last_name' => $admin->last_name,
+                    'email' => $admin->email,
+                    'image' => $admin->image,
+                    'role' => $admin->roles->pluck('name')->first(),
+                ] : null,
+                'permissions' => $admin ? fn () => $admin->getAllPermissions()->pluck('name') : [],
+            ],
+            'locale' => app()->getLocale(),
+            'locales' => fn () => collect(LaravelLocalization::getSupportedLocales())
+                ->map(fn (array $properties, string $code) => LaravelLocalization::getLocalizedURL($code))
+                ->all(),
+            'flash' => [
+                'success' => fn () => $request->session()->get('add-success')
+                    ?? $request->session()->get('edit-success')
+                    ?? $request->session()->get('delete-success'),
+                'error' => fn () => $request->session()->get('error'),
+            ],
+            'appName' => config('app.name'),
+            'currency' => 'SAR',
+            'timezone' => 'Asia/Riyadh',
+        ]);
+    }
+
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        return parent::handle($request, $next);
+    }
+}
