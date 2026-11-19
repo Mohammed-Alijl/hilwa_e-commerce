@@ -1,0 +1,65 @@
+# React dashboard
+
+Inertia + React frontend for the admin dashboard. Laravel keeps routing, auth, validation and
+persistence; React renders pages from typed props.
+
+## Folder map
+
+```
+resources/js/dashboard/
+├── app.tsx          createInertiaApp, page resolver, i18n and Tailwind entry
+├── pages/           one file per Inertia component name (Dashboard/Preview.tsx)
+├── components/ui/   presentational primitives; no Inertia, no domain data
+│   └── chart/       ChartContainer, ChartTooltip, ChartLegend
+├── hooks/           reusable behaviour (useTableQuery)
+├── lib/             pure helpers (cn, i18n)
+├── types/           shared models and paginator shapes
+└── lang/            en.json and ar.json
+```
+
+Visual contract: [`docs/design-tokens.md`](../../../docs/design-tokens.md). Use semantic utilities
+(`bg-surface`, `text-muted`, `border-subtle`, `bg-primary`); never a raw hex or a Tailwind palette
+class.
+
+## Recipes
+
+**Add a page**
+
+1. Create the default-exported component at `pages/<Name>.tsx`; file name = Inertia name.
+2. Render it from the controller: `Inertia::render('<Name>', $props)`, passing plain arrays or a
+   `JsonResource` — never an Eloquent model.
+3. Declare a `Props` type and destructure it; strings go through `t()` and exist in both lang files.
+
+**Add a form**
+
+Use `useForm<FormShape>()` from `@inertiajs/react` with field names identical to the FormRequest.
+The FormRequest is the only validation source; bind `errors.field` to `aria-invalid` and
+`aria-describedby={`${id}-error`}` with `FieldError`. Disable submit while `processing` and close in
+`onSuccess`; the redirect and flash toast confirm the result.
+
+**Add a list filter**
+
+Use `useTableQuery()`: `setParam`/`setParams` write to the query string, reset `page` to 1 and
+visit with `preserveState`, `preserveScroll` and `replace`. Do not copy filters into React state.
+
+**Add a primitive**
+
+Put it in `components/ui`, forward the ref, type its props, style it with semantic utilities and add
+a colocated `*.test.tsx`. Compose existing primitives before creating a variant.
+
+**Add a chart**
+
+Use `ChartContainer` (fixed height) with `chartAxisProps`, `chartGridProps` and `ChartTooltip`;
+series colours come from `CHART_COLORS` / `--chart-*`.
+
+## Commands
+
+```bash
+npm run typecheck   # tsc --noEmit
+npm run lint        # ESLint on resources/js/dashboard
+npm run test        # Vitest + Testing Library
+npm run format:check
+npm run build
+```
+
+The component gallery is at `/admin/preview` and is registered for `local` and `testing` only.
