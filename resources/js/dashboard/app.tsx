@@ -1,6 +1,7 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
+import '@/lib/i18n';
 import '../../css/dashboard.css';
 
 const pages = import.meta.glob<{ default: ComponentType }>('./pages/**/*.tsx');

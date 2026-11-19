@@ -1,0 +1,26 @@
+{
+    "orders": {
+        "status": {
+            "pending": "قيد الانتظار",
+            "confirmed": "مؤكد",
+            "assigned": "معيّن",
+            "out_for_delivery": "قيد التوصيل",
+            "delivered": "تم التوصيل",
+            "cancelled": "ملغي",
+            "returned": "مرتجع"
+        }
+    },
+    "payments": {
+        "status": {
+            "unpaid": "غير مدفوع",
+            "cash_on_delivery": "الدفع عند الاستلام",
+            "online_paid": "مدفوع أونلاين",
+            "refunded": "مسترد"
+        }
+    },
+    "pagination": {
+        "label": "ترقيم الصفحات",
+        "previous": "السابق",
+        "next": "التالي"
+    }
+}

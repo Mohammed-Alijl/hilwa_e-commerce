@@ -1,0 +1,26 @@
+{
+    "orders": {
+        "status": {
+            "pending": "Pending",
+            "confirmed": "Confirmed",
+            "assigned": "Assigned",
+            "out_for_delivery": "Out for delivery",
+            "delivered": "Delivered",
+            "cancelled": "Cancelled",
+            "returned": "Returned"
+        }
+    },
+    "payments": {
+        "status": {
+            "unpaid": "Unpaid",
+            "cash_on_delivery": "Cash on delivery",
+            "online_paid": "Online paid",
+            "refunded": "Refunded"
+        }
+    },
+    "pagination": {
+        "label": "Pagination",
+        "previous": "Previous",
+        "next": "Next"
+    }
+}
