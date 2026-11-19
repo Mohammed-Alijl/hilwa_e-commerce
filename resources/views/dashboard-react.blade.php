@@ -9,7 +9,7 @@
         @vite(['resources/js/dashboard/app.tsx'])
         @inertiaHead
     </head>
-    <body class="antialiased">
+    <body class="font-dashboard antialiased">
         @inertia
     </body>
 </html>
