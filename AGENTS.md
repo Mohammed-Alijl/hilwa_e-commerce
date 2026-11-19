@@ -197,6 +197,7 @@ The dashboard is being rebuilt as a React frontend **inside** this Laravel app u
 | Forms | Inertia `useForm` + Laravel FormRequest | server validation is the only source of truth |
 | i18n | `i18next` + `react-i18next`, JSON in `resources/js/dashboard/lang` | en + ar, RTL |
 | Icons | `lucide-react` | one icon set |
+| Charts | `recharts` ^2.12 | React 18 compatible; only through `components/ui/chart`, colours from `--chart-*` |
 | Frontend tests | Vitest **0.34** + Testing Library 14 + jsdom | Vitest 1.x requires Vite 5 — do not upgrade |
 
 **Dependency rule:** add a package only in the PR that uses it, only if compatible with Laravel 10 / PHP 8.1 / React 18 / Vite 4 / Tailwind 3, and commit `package-lock.json` / `composer.lock`. Never add a second router, state manager, data-fetching layer, or component framework. The wiring PR must also add the `typecheck`, `lint`, `format:check` and `test` npm scripts used in §11.14.
