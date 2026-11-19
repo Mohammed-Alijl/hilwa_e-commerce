@@ -2,34 +2,19 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\LanguageRepositoryInterface;
 use App\Models\Language;
+use Illuminate\Support\Collection;
 
-class LanguageRepository implements BasicRepositoryInterface
+class LanguageRepository implements LanguageRepositoryInterface
 {
-    public function getAll()
+    public function getAll(): Collection
     {
         return Language::get();
     }
 
-    public function find($id)
+    public function find(int $id): Language
     {
         return Language::findOrFail($id);
     }
-
-    public function create($request)
-    {
-        // TODO: Implement create() method.
-    }
-
-    public function update($request, $id)
-    {
-        // TODO: Implement update() method.
-    }
-
-    public function delete($id)
-    {
-        // TODO: Implement delete() method.
-    }
-
 }

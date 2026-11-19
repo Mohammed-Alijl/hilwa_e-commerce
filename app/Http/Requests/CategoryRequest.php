@@ -22,11 +22,13 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required|max:255|string',
-            'display_order'=>'required|numeric',
-            'parent_category'=>'numeric|exists:categories,id',
-            'status'=>'required|boolean',
-            'image'=>'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'name' => 'required|max:255|string',
+            'display_order' => 'required|numeric',
+            'parent_category' => 'numeric|exists:categories,id',
+            'parent_category_id' => 'nullable|numeric|exists:categories,id',
+            'language_id' => $this->isMethod('post') ? 'nullable|numeric|exists:languages,id' : 'required|numeric|exists:languages,id',
+            'status' => 'required|boolean',
+            'image' => $this->isMethod('post') ? 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048' : 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'color_code' => ['required', 'regex:/^#([0-9a-f]{3}|[0-9a-f]{6})$/i'],
         ];
     }

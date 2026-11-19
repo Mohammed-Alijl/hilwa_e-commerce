@@ -1,14 +1,13 @@
 <?php
 
-
 namespace App\Http\Requests\Customer;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreRequest extends FormRequest
 {
-
     public function authorize(): bool
     {
         return true;
@@ -32,29 +31,28 @@ class StoreRequest extends FormRequest
             'address_type' => 'required|array',
             'address_type.*' => 'required|exists:address_types,id',
             'use_for' => 'required|array',
-            'use_for.*' => ['required', Rule::in(['delivery', 'billing']),],
+            'use_for.*' => ['required', Rule::in(['delivery', 'billing'])],
             'status' => 'required|array',
             'status.*' => 'required|boolean',
         ];
     }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $fields = ['latitude', 'longitude', 'isDefault', 'address_type', 'use_for', 'status'];
+            $count = count($this->input('latitude', []));
+            foreach ($fields as $field) {
+                if (count($this->input($field, [])) !== $count) {
+                    $validator->errors()->add('latitude', 'Some Thing Error');
+
+                    return;
+                }
+            }
+        });
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

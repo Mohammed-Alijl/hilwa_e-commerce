@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\SettingRequest;
-use App\Models\Setting;
-use App\Repositories\SettingRepository;
+use App\Http\Requests\ZipCodeRequest;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
-    function __construct(private SettingRepository $settingRepository)
+    public function __construct(private SettingService $settingService)
     {
         $this->middleware('permission:view_setting', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_setting', ['only' => ['create', 'store']]);
@@ -22,10 +22,7 @@ class SettingController extends Controller
      */
     public function index()
     {
-        $settings = $this->settingRepository->getAll();
-        $setting = new Setting();
-        $zipCodes = $this->settingRepository->getZipCodes();
-        return view('dashboard.settings.index', compact('settings', 'setting', 'zipCodes'));
+        return view('dashboard.settings.index', $this->settingService->indexData());
     }
 
     /**
@@ -41,12 +38,12 @@ class SettingController extends Controller
      */
     public function store(SettingRequest $request)
     {
-        try {
-            $this->settingRepository->create($request);
-            return redirect()->back()->with('add-success', __('success_messages.setting.add.success'));
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->settingService->create($request->validated() + [
+            'value' => $request->input('value'),
+            'boolean_value' => $request->input('boolean_value'),
+        ]);
+
+        return redirect()->back()->with('add-success', __('success_messages.setting.add.success'));
     }
 
     /**
@@ -70,12 +67,12 @@ class SettingController extends Controller
      */
     public function update(SettingRequest $request)
     {
-        try {
-            $this->settingRepository->update($request, $request->id);
-            return redirect()->route('settings.index')->with('edit-success', __('success_messages.setting.edit.success'));
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->settingService->update((int) $request->input('id'), $request->validated() + [
+            'value' => $request->input('value'),
+            'boolean_value' => $request->input('boolean_value'),
+        ]);
+
+        return redirect()->route('settings.index')->with('edit-success', __('success_messages.setting.edit.success'));
     }
 
     /**
@@ -83,25 +80,27 @@ class SettingController extends Controller
      */
     public function destroy(string $id)
     {
-        try {
-            if ($this->settingRepository->delete($id))
-                return redirect()->route('settings.index')->with('delete-success', __('success_messages.setting.delete.success'));
-            else
-                return redirect()->back()->withErrors('failed', 'failed to delete the setting');
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->settingService->delete((int) $id);
+
+        return redirect()->route('settings.index')->with('delete-success', __('success_messages.setting.delete.success'));
     }
 
     public function staticSetting(Request $request)
     {
-        $this->settingRepository->staticSetting($request);
+        $this->settingService->updateStaticSettings([
+            'update_open' => $request->has('update_open'),
+            'confirm_place_order' => $request->has('confirm_place_order'),
+            'create_new_order_back_office' => $request->has('create_new_order_back_office'),
+            'show_unavailable_offers' => $request->has('show_unavailable_offers'),
+        ]);
+
         return redirect()->back();
     }
 
-    public function addZipCode(\App\Http\Requests\ZipCodeRequest $request)
+    public function addZipCode(ZipCodeRequest $request)
     {
-        $zipCode = $this->settingRepository->addZipCode($request);
+        $zipCode = $this->settingService->addZipCode($request->validated());
+
         return response()->json(['zip_code' => $zipCode->zip_code]);
     }
 }

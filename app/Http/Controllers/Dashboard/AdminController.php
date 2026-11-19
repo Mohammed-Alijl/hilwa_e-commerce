@@ -2,26 +2,15 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\User\LookupRequest;
 use App\Http\Requests\User\StoreRequest;
 use App\Http\Requests\User\UpdateRequest;
-use App\Models\User;
-use App\Repositories\RoleRepository;
-use App\Repositories\StateRepository;
-use App\Repositories\UserRepository;
-use App\Traits\AttachmentTrait;
-use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
+use App\Services\AdminService;
 
 class AdminController extends Controller
 {
-    private $userRepository, $stateRepository, $roleRepository;
-    use AttachmentTrait;
-
-    function __construct(UserRepository $userRepository, StateRepository $stateRepository, RoleRepository $roleRepository)
+    public function __construct(private AdminService $adminService)
     {
-        $this->userRepository = $userRepository;
-        $this->stateRepository = $stateRepository;
-        $this->roleRepository = $roleRepository;
         $this->middleware('permission:view_user', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_user', ['only' => ['create', 'store']]);
         $this->middleware('permission:edit_user', ['only' => ['edit', 'update']]);
@@ -35,8 +24,9 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $users = $this->userRepository->getAll();
+        $users = $this->adminService->list();
         $rowNumber = 1;
+
         return view('dashboard.users.index', compact('users', 'rowNumber'));
     }
 
@@ -47,119 +37,89 @@ class AdminController extends Controller
      */
     public function create()
     {
-        $roles = $this->roleRepository->getAll();
-        $states = $this->stateRepository->getAll();
-        return view('dashboard.users.create', compact('roles', 'states'));
+        return view('dashboard.users.create', $this->adminService->createData());
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(StoreRequest $request)
     {
-        try {
-            $adminData = $request->only(['first_name','last_name','email','mobile_number','password','roles_name','city_id','code','address']);
-            $adminData += ['limit_state'=>$request->has('limit_state')];
-            $adminData += ['image' => $request->file('pic') ? $this->save_attachment($request->file('pic'), "img/admins") : 'default.png'];
-            $user = $this->userRepository->create($adminData);
+        $this->adminService->create($request->validated(), $request->file('pic'));
 
-            $user->assignRole($request->roles_name);
-
-            return redirect()->route('users.index')
-                ->with('add-success', __('success_messages.user.add.success'));
-        } catch (Exception $ex) {
-            return redirect()->back()->withErrors('failed', $ex->getMessage());
-        }
+        return redirect()->route('users.index')->with('add-success', __('success_messages.user.add.success'));
     }
 
     /**
      * Display the specified resource.
      *
-     * @param int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
     {
-        try {
-            $user = $this->userRepository->find($id);
-            $userRole = $user->roles->pluck('name', 'name')->all();
-            return view('dashboard.users.show', compact('user', 'userRole'));
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        return view('dashboard.users.show', $this->adminService->showData((int) $id));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
     {
-        try {
-            $user = $this->userRepository->find($id);
-            if ($user->roles->pluck('name', 'name')->first() == "Admin")
-                abort(403);
-            $roles = Role::pluck('name', 'name')->all();
-            $userRole = $user->roles->pluck('name', 'name')->first();
-            $states = $this->stateRepository->getAll();
-            return view('dashboard.users.edit', compact('user', 'roles', 'userRole', 'states'));
-        } catch (Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        return view('dashboard.users.edit', $this->adminService->editData((int) $id));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param \Illuminate\Http\Request $request
-     * @param int $id
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(UpdateRequest $request, $id)
     {
-       $this->userRepository->update($request,$id);
-                return redirect()->route('users.index')->with('edit-success', __('success_messages.data.edit'));
+        $this->adminService->update((int) $id, $request->validated(), $request->file('pic'));
+
+        return redirect()->route('users.index')->with('edit-success', __('success_messages.data.edit'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Request $request)
+    public function destroy(UpdateRequest $request)
     {
-        $this->userRepository->delete($request->id);
+        $this->adminService->delete((int) $request->validated('id'));
+
         return redirect()->back()->with('delete-message', __('success_messages.user.destroy'));
 
     }
 
-
-    public function checkEmail(Request $request)
+    public function checkEmail(LookupRequest $request)
     {
-        $email = $request->input('email');
-        $exists = User::where('email', $email)->exists();
+        $exists = $this->adminService->emailExists($request->validated('email') ?? '');
 
         return response()->json(['exists' => $exists]);
     }
 
-    public function checkMobile(Request $request)
+    public function checkMobile(LookupRequest $request)
     {
-        $mobileNumber = $request->input('mobile_number');
-        $exists = User::where('mobile_number', $mobileNumber)->exists();
+        $exists = $this->adminService->mobileExists($request->validated('mobile_number') ?? '');
 
         return response()->json(['exists' => $exists]);
     }
 
-    public function checkCode(Request $request)
+    public function checkCode(LookupRequest $request)
     {
-        $code = $request->input('code');
-        $exists = User::where('code', $code)->exists();
+        $exists = $this->adminService->codeExists($request->validated('code') ?? '');
 
         return response()->json(['exists' => $exists]);
     }

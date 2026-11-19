@@ -4,12 +4,11 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\Unit\StoreRequest;
 use App\Http\Requests\Unit\UpdateRequest;
-use App\Repositories\LanguageRepository;
-use App\Repositories\UnitRepository;
+use App\Services\UnitService;
 
 class UnitController extends Controller
 {
-    function __construct(private UnitRepository $unitRepository, private LanguageRepository $languageRepository)
+    public function __construct(private UnitService $unitService)
     {
         $this->middleware('permission:view_unit', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_unit', ['only' => ['create', 'store']]);
@@ -23,8 +22,9 @@ class UnitController extends Controller
     public function index()
     {
         $rowNumber = 1;
-        $units = $this->unitRepository->getAll();
-        $languages = $this->languageRepository->getAll();
+        $units = $this->unitService->list();
+        $languages = $this->unitService->listLanguages();
+
         return view('dashboard.units.index', compact('rowNumber', 'units', 'languages'));
     }
 
@@ -41,7 +41,8 @@ class UnitController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $this->unitRepository->create($request);
+        $this->unitService->create($request->validated());
+
         return redirect()->back()->with('add-success', __('success_messages.unit.add.success'));
     }
 
@@ -66,7 +67,8 @@ class UnitController extends Controller
      */
     public function update(UpdateRequest $request, string $id)
     {
-        $this->unitRepository->update($request, $id);
+        $this->unitService->update((int) $id, $request->validated());
+
         return redirect()->back()->with('edit-success', __('success_messages.unit.edit.success'));
     }
 
@@ -75,19 +77,21 @@ class UnitController extends Controller
      */
     public function destroy(string $id)
     {
-        $unit = $this->unitRepository->find($id);
-        if ($unit->products->count() > 0)
+        if (! $this->unitService->delete((int) $id)) {
             return redirect()->back()->with('delete-failed', __('failed_messages.unit.delete.failed'));
-        $this->unitRepository->delete($id);
+        }
+
         return redirect()->back()->with('delete-success', __('success_messages.unit.delete.success'));
     }
 
     public function getUnitLanguages($langId, $unitId)
     {
-        $unitTranslation = $this->unitRepository->getUnitLanguages($langId, $unitId);
-        if (!$unitTranslation) {
+        $unitTranslation = $this->unitService->languagesForUnit((int) $langId, (int) $unitId);
+
+        if (! $unitTranslation) {
             return json_decode('');
         }
+
         return response()->json(['unit_name' => $unitTranslation]);
     }
 }

@@ -21,9 +21,14 @@ class RoleRequest extends FormRequest
      */
     public function rules(): array
     {
+        if ($this->isMethod('delete')) {
+            return ['id' => 'required|integer|exists:roles,id'];
+        }
+
         return [
-            'name' => 'required|string|max:255|unique:roles,name,'  . $this->route('role'),
+            'name' => 'required|string|max:255|unique:roles,name,'.$this->route('role'),
             'permission' => 'required|array',
+            'permission.*' => 'string',
         ];
     }
 }

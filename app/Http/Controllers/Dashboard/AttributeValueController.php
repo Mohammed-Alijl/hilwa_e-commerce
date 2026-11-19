@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Dashboard;
 
-
 use App\Http\Requests\AttributeValueRequest;
-use App\Repositories\AttributeValueRepository;
+use App\Services\AttributeValueService;
 
 class AttributeValueController extends Controller
 {
-    public function __construct(private AttributeValueRepository $attributeValueRepository){
+    public function __construct(private AttributeValueService $attributeValueService)
+    {
 
     }
+
     /**
      * Display a listing of the resource.
      */
@@ -32,8 +33,9 @@ class AttributeValueController extends Controller
      */
     public function store(AttributeValueRequest $request)
     {
-        $this->attributeValueRepository->create($request);
-        return redirect()->back()->with('add-success',__('success_messages.attribute.value.add.success'));
+        $this->attributeValueService->create($request->validated());
+
+        return redirect()->back()->with('add-success', __('success_messages.attribute.value.add.success'));
     }
 
     /**
@@ -57,8 +59,9 @@ class AttributeValueController extends Controller
      */
     public function update(AttributeValueRequest $request)
     {
-        $this->attributeValueRepository->update($request,$request->id);
-        return redirect()->back()->with('edit-success',__('success_messages.attribute.value.edit.success'));
+        $this->attributeValueService->update((int) $request->input('id'), $request->validated());
+
+        return redirect()->back()->with('edit-success', __('success_messages.attribute.value.edit.success'));
     }
 
     /**
@@ -66,10 +69,10 @@ class AttributeValueController extends Controller
      */
     public function destroy(string $id)
     {
-        $value = $this->attributeValueRepository->find($id);
-        if ($value->products->count() > 0)
+        if (! $this->attributeValueService->delete((int) $id)) {
             return redirect()->route('attributes.index')->with('delete-failed', __('failed_messages.attribute.delete.failed'));
-        $this->attributeValueRepository->delete($id);
-        return redirect()->back()->with('delete-success',__('success_messages.attribute.value.delete.success'));
+        }
+
+        return redirect()->back()->with('delete-success', __('success_messages.attribute.value.delete.success'));
     }
 }

@@ -2,69 +2,44 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
-use App\Models\Admin;
-use App\Traits\AttachmentTrait;
-use Spatie\Permission\Models\Permission;
+use App\Interfaces\RoleRepositoryInterface;
+use Illuminate\Support\Collection;
 use Spatie\Permission\Models\Role;
 
-class RoleRepository implements BasicRepositoryInterface
+class RoleRepository implements RoleRepositoryInterface
 {
-    use AttachmentTrait;
-
-    protected $methods = ['view', 'add', 'edit', 'delete'];
-    protected $models = ['dashboard', 'order', 'customer', 'driver', 'contact-request', 'review', 'category', 'product',
-        'attribute', 'return', 'comment', 'advertisement', 'marketing', 'coupon', 'unit', 'store', 'setting', 'timeslot', 'user',
-        'role', 'city', 'zone', 'log', 'reward', 'cms-page', 'holiday', 'chat', 'order-status', 'pre-sales-customer', 'payment-services'];
-
-    public function getAll()
+    public function getAll(): Collection
     {
         return Role::orderBy('id', 'Asc')->get();
     }
 
-    public function find($id): Admin
+    public function find(int $id): Role
     {
-        return Role::findOrFail($id);
+        return Role::with('permissions')->findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Role
     {
-        $role = new Role();
-        $role->name = $request->name;
-        $role->guard_name = 'admin';
-        $role->save();
-        $permissions = Permission::whereIn('name', $request->permission)->get();
+        return Role::create($data);
+    }
+
+    public function update(int $id, array $data): Role
+    {
+        $role = $this->find($id);
+        $role->update($data);
+
+        return $role;
+    }
+
+    public function syncPermissions(Role $role, array $permissions): Role
+    {
         $role->syncPermissions($permissions);
+
+        return $role;
     }
 
-    public function update($request, $id)
+    public function delete(int $id): bool
     {
-        $role = Role::findOrFail($id);
-        $role->name = $request->name;
-        $role->save();
-        $permissions = Permission::whereIn('name', $request->permission)->get();
-        $role->syncPermissions($permissions);
+        return (bool) $this->find($id)->delete();
     }
-
-    public function delete($id)
-    {
-        $role = Role::findOrFail($id);
-        $role->delete();
-    }
-
-    public function getPermissions()
-    {
-        return Permission::get();
-    }
-
-    public function getMethods()
-    {
-        return $this->methods;
-    }
-
-    public function getModels()
-    {
-        return $this->models;
-    }
-
 }

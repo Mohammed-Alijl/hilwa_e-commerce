@@ -2,63 +2,57 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\AttributeRepositoryInterface;
 use App\Models\Attribute;
-use App\Models\Language;
+use Illuminate\Support\Collection;
 
-class AttributeRepository implements BasicRepositoryInterface
+class AttributeRepository implements AttributeRepositoryInterface
 {
-    public function getAll()
+    public function list(): Collection
     {
         return Attribute::get();
     }
 
-    public function find($id)
+    public function find(int $id): Attribute
     {
         return Attribute::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Attribute
     {
-        $attribute = new Attribute();
-        $attribute->setTranslation('name','en',$request->name);
-        $attribute->display_order = $request->display_order;
-        $attribute->frontend_type = $request->frontend_type;
-        $attribute->status = $request->status;
-        $attribute->save();
+        return Attribute::create($data);
     }
 
-    public function update($request, $id)
+    public function update(int $id, array $data): Attribute
     {
-        $attribute = Attribute::findOrFail($id);
-        $attribute->setTranslation('name',Language::findOrFail($request->language_id)->code,$request->name);
-        $attribute->display_order = $request->display_order;
-        $attribute->status = $request->status;
-        if($attribute->frontend_type != $request->frontend_type){
-            if($attribute->values->count() == 0 || ($attribute->frontend_type == 'menu' && $request->frontend_type == 'list') || ($attribute->frontend_type == 'list' && $request->frontend_type == 'menu') )
-                $attribute->frontend_type = $request->frontend_type;
-        }
-        $attribute->save();
+        $attribute = $this->find($id);
+        $attribute->update($data);
+
+        return $attribute;
     }
 
-    public function delete($id)
+    public function delete(int $id): bool
     {
-        $attribute = Attribute::findOrFail($id);
-        $attribute->delete();
+        return (bool) $this->find($id)->delete();
     }
 
-    public function getAttributeLanguages($langId, $attributeId)
+    public function values(int $id): Collection
     {
-        return $this->find($attributeId)->getTranslation('name',Language::findOrFail($langId)->code);
+        return $this->find($id)->values;
     }
 
-    public function getAttributeValues($id){
-        $attribute = Attribute::findOrFail($id);
-        return $attribute->values;
+    public function hasValues(int $id): bool
+    {
+        return $this->find($id)->values()->exists();
     }
 
-    public function getActiveAttributes(){
-        return Attribute::where('status',1)->get();
+    public function hasProducts(int $id): bool
+    {
+        return $this->find($id)->products()->exists();
     }
 
+    public function getActiveAttributes(): Collection
+    {
+        return Attribute::where('status', 1)->get();
+    }
 }

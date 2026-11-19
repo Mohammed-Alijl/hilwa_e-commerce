@@ -5,15 +5,19 @@ namespace App\Http\Controllers\Dashboard\Auth;
 use App\Http\Controllers\Dashboard\Controller;
 use App\Http\Requests\Auth\AdminLoginRequest;
 use App\Providers\RouteServiceProvider;
+use App\Services\AuthService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
 
-
 class AuthenticatedSessionController extends Controller
 {
+    public function __construct(private AuthService $auth)
+    {
+    }
+
     /**
      * Display the login view.
      */
@@ -27,7 +31,10 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(AdminLoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $this->auth->authenticate('admin', $request->validated() + [
+            'remember' => $request->boolean('remember'),
+            'ip' => $request->ip(),
+        ]);
 
         $request->session()->regenerate();
 
@@ -39,7 +46,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $locale =  Session::get('locale');
+        $locale = Session::get('locale');
         Auth::guard('admin')->logout();
 
         $request->session()->invalidate();
@@ -48,8 +55,9 @@ class AuthenticatedSessionController extends Controller
 
         return $this->loggedOut($request, $locale) ?: redirect(RouteServiceProvider::ADMIN);
     }
+
     protected function loggedOut(Request $request, $locale)
     {
-        Session::put('locale',$locale);
+        Session::put('locale', $locale);
     }
 }

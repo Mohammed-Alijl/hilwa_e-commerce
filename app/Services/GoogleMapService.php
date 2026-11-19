@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Interfaces\GoogleMapServiceInterface;
 use Illuminate\Support\Facades\Http;
 
-class GoogleMapService
+class GoogleMapService implements GoogleMapServiceInterface
 {
-    public function geocode($latitude, $longitude){
+    public function geocode($latitude, $longitude): array
+    {
         $apiKey = env('GOOGLE_MAP_API_KEY');
         $apiUrl = "https://maps.googleapis.com/maps/api/geocode/json?latlng={$latitude},{$longitude}&key={$apiKey}";
         $response = Http::get($apiUrl);
@@ -18,8 +20,7 @@ class GoogleMapService
 
                 // Validate if the country is Saudi Arabia
                 if (strcasecmp($country, 'Saudi Arabia') === 0) {
-                    // Country is Saudi Arabia, continue processing
-                    $locationDetails = [
+                    return [
                         'postal_code' => $this->extractAddressComponent($addressComponents, 'postal_code'),
                         'address' => $data['results'][0]['formatted_address'],
                         'district' => $this->extractAddressComponent($addressComponents, 'sublocality_level_1'),
@@ -27,23 +28,23 @@ class GoogleMapService
                         'state' => $this->extractAddressComponent($addressComponents, 'administrative_area_level_1'),
                         'city' => $this->extractAddressComponent($addressComponents, 'administrative_area_level_2'),
                     ];
-                    return $locationDetails;
-                } else {
-                    // Country is not Saudi Arabia, return an error response
-                    return ['error' => 'The provided location is not within Saudi Arabia.'];
                 }
+
+                return ['error' => 'The provided location is not within Saudi Arabia.'];
             }
         }
+
         return ['error' => 'Location not found'];
     }
-    private
-    function extractAddressComponent($addressComponents, $type)
+
+    private function extractAddressComponent(array $addressComponents, string $type): string
     {
         foreach ($addressComponents as $component) {
             if (in_array($type, $component['types'])) {
                 return $component['long_name'];
             }
         }
+
         return '';
     }
 }

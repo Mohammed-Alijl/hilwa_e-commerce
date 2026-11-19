@@ -1,0 +1,201 @@
+<?php
+
+namespace App\Services;
+
+use App\Interfaces\CategoryRepositoryInterface;
+use App\Interfaces\ImageServiceInterface;
+use App\Interfaces\LanguageRepositoryInterface;
+use App\Models\Category;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
+
+class CategoryService
+{
+    public function __construct(
+        private CategoryRepositoryInterface $categories,
+        private LanguageRepositoryInterface $languages,
+        private ImageServiceInterface $images,
+    ) {
+    }
+
+    public function list(): Collection
+    {
+        try {
+            return $this->categories->getParentsCategories();
+        } catch (Throwable $e) {
+            Log::error('Category listing failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function find(int $id): Category
+    {
+        try {
+            return $this->categories->find($id);
+        } catch (Throwable $e) {
+            Log::error('Category lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function active(): Collection
+    {
+        try {
+            return $this->categories->getActiveCategories();
+        } catch (Throwable $e) {
+            Log::error('Active category lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function children(int $id): Collection
+    {
+        try {
+            $this->categories->find($id);
+
+            return $this->categories->getChildCategories($id);
+        } catch (Throwable $e) {
+            Log::error('Category children lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function editData(int $id): array
+    {
+        try {
+            return [
+                'category' => $this->categories->find($id),
+                'categories' => $this->categories->getActiveCategories(),
+                'languages' => $this->languages->getAll(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Category edit lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function create(array $data): Category
+    {
+        $imageName = null;
+        try {
+            $fields = $this->categoryData($data, ['en' => $data['name']]);
+            $fields['image'] = $imageName = $this->images->save($data['image'], 'img/categories');
+
+            return $this->categories->create($fields);
+        } catch (Throwable $e) {
+            Log::error('Category creation failed', ['error' => $e->getMessage()]);
+            $this->discardImage($imageName);
+            throw $e;
+        }
+    }
+
+    public function update(int $id, array $data): Category
+    {
+        $imageName = null;
+        $persisted = false;
+        try {
+            $category = $this->categories->find($id);
+            $oldImage = $category->image;
+            $fields = $this->translatedData($category, $data);
+            if (isset($data['image'])) {
+                $fields['image'] = $imageName = $this->images->save($data['image'], 'img/categories');
+            }
+            $category = DB::transaction(fn () => $this->updateTree($id, $fields));
+            $persisted = true;
+            if ($imageName !== null) {
+                $this->images->delete('img/categories/'.$oldImage);
+            }
+
+            return $category;
+        } catch (Throwable $e) {
+            Log::error('Category update failed', ['error' => $e->getMessage(), 'id' => $id]);
+            if (! $persisted) {
+                $this->discardImage($imageName);
+            }
+            throw $e;
+        }
+    }
+
+    public function delete(int $id): bool
+    {
+        try {
+            $category = $this->categories->find($id);
+            if ($this->categories->hasChildren($id) || $this->categories->hasProducts($id)) {
+                return false;
+            }
+            $deleted = $this->categories->delete($id);
+            if ($deleted) {
+                $this->images->delete('img/categories/'.$category->image);
+            }
+
+            return $deleted;
+        } catch (Throwable $e) {
+            Log::error('Category deletion failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function languagesForCategory(int $languageId, int $categoryId): string
+    {
+        try {
+            return $this->categories->find($categoryId)->getTranslation('name', $this->languages->find($languageId)->code);
+        } catch (Throwable $e) {
+            Log::error('Category translation lookup failed', ['error' => $e->getMessage(), 'category_id' => $categoryId, 'language_id' => $languageId]);
+            throw $e;
+        }
+    }
+
+    private function categoryData(array $data, array $translations): array
+    {
+        $fields = [
+            'name' => $translations, 'display_order' => $data['display_order'],
+            'color_code' => $data['color_code'], 'status' => $data['status'],
+        ];
+        if (! empty($data['parent_category_id'])) {
+            $fields['parent_category_id'] = $data['parent_category_id'];
+        }
+
+        return $fields;
+    }
+
+    private function translatedData(Category $category, array $data): array
+    {
+        $translations = $category->getTranslations('name');
+        $translations[$this->languages->find($data['language_id'])->code] = $data['name'];
+
+        return $this->categoryData($data, $translations);
+    }
+
+    private function updateTree(int $id, array $data): Category
+    {
+        $category = $this->categories->update($id, $data);
+        if (! $data['status']) {
+            $this->disableDescendants($id);
+        }
+
+        return $category;
+    }
+
+    private function disableDescendants(int $id): void
+    {
+        foreach ($this->categories->getChildCategories($id) as $child) {
+            $this->categories->update($child->id, ['status' => 0]);
+            $this->disableDescendants($child->id);
+        }
+    }
+
+    private function discardImage(?string $imageName): void
+    {
+        if ($imageName === null) {
+            return;
+        }
+        try {
+            $this->images->delete('img/categories/'.$imageName);
+        } catch (Throwable $e) {
+            // Preserve the write failure if cleanup also fails.
+            Log::error('Category upload cleanup failed', ['error' => $e->getMessage(), 'image' => $imageName]);
+        }
+    }
+}

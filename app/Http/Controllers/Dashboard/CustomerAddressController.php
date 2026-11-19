@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Dashboard;
 
-use App\Repositories\CustomerAddressRepository;
+use App\Services\CustomerAddressService;
 use Illuminate\Http\Request;
 
 class CustomerAddressController extends Controller
 {
-    public function __construct(private CustomerAddressRepository $addressRepository)
+    public function __construct(private CustomerAddressService $addressService)
     {
-
     }
 
     /**
@@ -65,7 +64,8 @@ class CustomerAddressController extends Controller
      */
     public function destroy(string $id)
     {
-        $this->addressRepository->delete($id);
+        $this->addressService->delete((int) $id);
+
         return redirect()->back()->with('delete-success', __('success_messages.address.delete.success'));
     }
 }

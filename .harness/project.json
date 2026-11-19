@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "detectedAt": "2026-11-17T20:30:53.671272+00:00",
+  "stacks": [
+    "node",
+    "php",
+    "laravel"
+  ],
+  "evidence": [
+    "package.json",
+    "composer.json",
+    "artisan"
+  ],
+  "commands": {
+    "install": null,
+    "test": "php artisan test --env=testing",
+    "lint": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r vendor/bin/pint --test",
+    "typecheck": null,
+    "build": "npm run build -- --outDir /tmp/opencode/hilwa-refactor-build --emptyOutDir=false",
+    "smoke": "php artisan route:list --json && php artisan migrate:status"
+  },
+  "notes": [
+    "Dependency versions are frozen; do not run install or update commands.",
+    "Tests use the gitignored .env.testing MySQL hilwa_test database.",
+    "Lint covers PHP files changed since the refactor branch base, excluding Blade templates.",
+    "Frontend build output is isolated outside the repository; compiled assets must remain unchanged.",
+    "No static type checker is installed; typecheck remains unavailable, not passing."
+  ]
+}

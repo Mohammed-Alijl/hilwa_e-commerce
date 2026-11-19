@@ -12,6 +12,7 @@ use Spatie\Permission\Traits\HasRoles;
 class Admin extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -22,13 +23,14 @@ class Admin extends Authenticatable
         'last_name',
         'mobile_number',
         'email',
+        'email_verified_at',
         'password',
         'image',
         'city_id',
         'address',
         'limit_state',
         'code',
-        'roles_name'
+        'roles_name',
     ];
 
     /**
@@ -48,14 +50,14 @@ class Admin extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'roles_name'=>'array'
+        'roles_name' => 'array',
     ];
-
 
     //=======================================================
     //==================RELATIONSHIPS========================
     //=======================================================
-    public function city(){
-        return $this->belongsTo(City::class,'city_id');
+    public function city()
+    {
+        return $this->belongsTo(City::class, 'city_id');
     }
 }

@@ -29,48 +29,47 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 Route::prefix('admin')->group(function () {
-        Route::middleware(['auth:admin'])->group(function () {
-            Route::resources([
-                'users' => AdminController::class,
-                'customers' => CustomerController::class,
-                'roles' => RoleController::class,
-                'settings' => SettingController::class,
-                'cities' => CityController::class,
-                'zones' => ZoneController::class,
-                'addresses' => CustomerAddressController::class,
-                'drivers' => DriverController::class,
-                'timeslots' => TimeslotController::class,
-                'units' => UnitController::class,
-                'stores' => StoreController::class,
-                'attributes' => AttributeController::class,
-                'values' => AttributeValueController::class,
-                'categories' => CategoryController::class,
-                'products' => ProductController::class,
-            ]);
+    Route::middleware(['auth:admin'])->group(function () {
+        Route::resources([
+            'users' => AdminController::class,
+            'customers' => CustomerController::class,
+            'roles' => RoleController::class,
+            'settings' => SettingController::class,
+            'cities' => CityController::class,
+            'zones' => ZoneController::class,
+            'addresses' => CustomerAddressController::class,
+            'drivers' => DriverController::class,
+            'timeslots' => TimeslotController::class,
+            'units' => UnitController::class,
+            'stores' => StoreController::class,
+            'attributes' => AttributeController::class,
+            'values' => AttributeValueController::class,
+            'categories' => CategoryController::class,
+            'products' => ProductController::class,
+        ]);
 
-            Route::get('/',[\App\Http\Controllers\Dashboard\DashboardController::class,'create']);
+        Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'create'])->name('dashboard');
 
-            //==========================================
-            //==AJAX====================================
-            //==========================================
-            Route::get('state-cities/{id}', [StateController::class, 'getStateCities']);
-            Route::get('city-zones/{id}', [CityController::class, 'getCityZones']);
-            Route::get('attribute-values/{id}', [AttributeController::class, 'getAttributeValues']);
-            Route::get('unit-languages/{langId}/{unitId}', [UnitController::class, 'getUnitLanguages']);
-            Route::get('store-languages/{langId}/{storeId}', [StoreController::class, 'getStoreLanguages']);
-            Route::get('category-languages/{langId}/{categoryId}', [CategoryController::class, 'getCategoryLanguages']);
-            Route::get('attribute-languages/{langId}/{storeId}', [AttributeController::class, 'getAttributeLanguages']);
-            Route::post('/zip-codes', [SettingController::class, 'addZipCode'])->name('zip-codes.store');
-            Route::put('/static-settings', [SettingController::class, 'staticSetting'])->name('staticSetting.update');
-            Route::get('/lookup-location', [CustomerController::class, 'lookupLocation'])->name('location');
-            Route::post('/check-email', [AdminController::class, 'checkEmail']);
-            Route::post('/check-mobile', [AdminController::class, 'checkMobile']);
-            Route::post('/check-code', [AdminController::class, 'checkCode']);
+        //==========================================
+        //==AJAX====================================
+        //==========================================
+        Route::get('state-cities/{id}', [StateController::class, 'getStateCities']);
+        Route::get('city-zones/{id}', [CityController::class, 'getCityZones']);
+        Route::get('attribute-values/{id}', [AttributeController::class, 'getAttributeValues']);
+        Route::get('unit-languages/{langId}/{unitId}', [UnitController::class, 'getUnitLanguages'])->name('unit-languages');
+        Route::get('store-languages/{langId}/{storeId}', [StoreController::class, 'getStoreLanguages']);
+        Route::get('category-languages/{langId}/{categoryId}', [CategoryController::class, 'getCategoryLanguages']);
+        Route::get('attribute-languages/{langId}/{storeId}', [AttributeController::class, 'getAttributeLanguages']);
+        Route::post('/zip-codes', [SettingController::class, 'addZipCode'])->name('zip-codes.store');
+        Route::put('/static-settings', [SettingController::class, 'staticSetting'])->name('staticSetting.update');
+        Route::get('/lookup-location', [CustomerController::class, 'lookupLocation'])->name('location');
+        Route::post('/check-email', [AdminController::class, 'checkEmail']);
+        Route::post('/check-mobile', [AdminController::class, 'checkMobile']);
+        Route::post('/check-code', [AdminController::class, 'checkCode']);
 
-            Route::get('categories/create/child/category/{id}',[CategoryController::class,'createChild'])->name('categories.child.create');
-        });
+        Route::get('categories/create/child/category/{id}', [CategoryController::class, 'createChild'])->name('categories.child.create');
+    });
 
-    require __DIR__ . '/admin_auth.php';
+    require __DIR__.'/admin_auth.php';
 });

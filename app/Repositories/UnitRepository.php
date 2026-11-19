@@ -2,47 +2,65 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\UnitRepositoryInterface;
 use App\Models\Language;
 use App\Models\Unit;
+use Illuminate\Support\Collection;
 
-class UnitRepository implements BasicRepositoryInterface
+class UnitRepository implements UnitRepositoryInterface
 {
-    public function getAll()
+    public function list(): Collection
     {
         return Unit::get();
     }
 
-    public function find($id)
+    public function find(int $id): Unit
     {
         return Unit::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Unit
     {
         $unit = new Unit();
-        $unit->setTranslation('name','en',$request->name);
+        $unit->setTranslation('name', 'en', $data['name']);
         $unit->save();
+
+        return $unit;
     }
 
-    public function update($request, $id)
-    {
-        $unit = Unit::findOrFail($request->id);
-        $unit->setTranslation('name',Language::findOrFail($request->language_id)->code,$request->name);
-        $unit->save();
-    }
-
-    public function delete($id)
+    public function update(int $id, string $languageCode, string $name): Unit
     {
         $unit = Unit::findOrFail($id);
-        //here should edit it when you make product to check if any product use the unit prevent delete
-        $unit->delete();
+        $unit->setTranslation('name', $languageCode, $name);
+        $unit->save();
+
+        return $unit;
     }
 
-    public function getUnitLanguages($langId, $unitId)
+    public function delete(int $id): bool
     {
-        $language = Language::findOrFail($langId);
-        return $this->find($unitId)->getTranslation('name',$language->code);
+        return (bool) Unit::findOrFail($id)->delete();
     }
 
+    public function hasProducts(int $id): bool
+    {
+        return Unit::findOrFail($id)->products()->exists();
+    }
+
+    public function getTranslation(int $languageId, int $unitId): ?string
+    {
+        $language = Language::findOrFail($languageId);
+
+        return $this->find($unitId)->getTranslation('name', $language->code);
+    }
+
+    public function listLanguages(): Collection
+    {
+        return Language::get();
+    }
+
+    public function languageCode(int $languageId): string
+    {
+        return Language::findOrFail($languageId)->code;
+    }
 }

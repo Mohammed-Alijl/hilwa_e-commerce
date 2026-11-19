@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Country;
 use App\Models\State;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class StateSeeder extends Seeder
@@ -28,10 +28,10 @@ class StateSeeder extends Seeder
             'Makkah Province',
             'Najran Province',
         ];
-        foreach ($names as $name){
+        foreach ($names as $name) {
             $state = new State();
             $state->name = $name;
-            $state->country_id = 1;
+            $state->country_id = Country::firstOrCreate(['name' => 'Saudi Arabia'])->id;
             $state->save();
         }
     }

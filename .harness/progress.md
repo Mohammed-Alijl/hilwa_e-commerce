@@ -1,0 +1,64 @@
+# Harness Progress
+
+## Current status
+
+- Initialized: 2026-11-17T18:48:41.975916+00:00
+- Active feature: none — all 21 tasks are complete; only the human merge gate remains.
+- Plan: `plan.md`; detailed evidence and rulings: `.superpowers/sdd/plan/progress.md`.
+- T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
+- Continue in this checkout as previously agreed; no new worktree or dependency installation.
+
+## Task checklist
+
+- [x] T01 Test infrastructure
+- [x] T02 Image service
+- [x] T03 Unit
+- [x] T04 State
+- [x] T05 City
+- [x] T06 Zone
+- [x] T07 Timeslot and Day
+- [x] T08 Attribute
+- [x] T09 AttributeValue
+- [x] T10 Store
+- [x] T11 Category
+- [x] T12 Role
+- [x] T13 Admin
+- [x] T14 Profile
+- [x] T15 Auth
+- [x] T16 Driver
+- [x] T17 Setting
+- [x] T18 Customer
+- [x] T19 Product
+- [x] T20 Deprecated plumbing
+- [x] T21 Documentation and verification
+- [ ] Whole-branch review and human merge decision
+
+## Verification
+
+- Previous T06 evidence: suite passed, 26 tests / 77 assertions (see execution ledger).
+- T07 resume: direct PHPUnit passed, 6 tests / 24 assertions; refactor still in progress.
+- T07 completed: `php artisan test --env=testing` exit 0 (36 passed + 1 deprecation-only result, 110 assertions); 10 touched PHP files clean under Pint. Four regression cases failed first, then passed. Routes unchanged except the previously recorded unit-languages name.
+- T08 completed: full suite exit 0 (47 passed + 1 deprecation-only result, 149 assertions); 9 PHP files clean under Pint; routes unchanged. Translation, type-transition, deletion protection, and AJAX behavior covered.
+- T09 completed: full suite exit 0 (56 passed + 1 deprecation-only result, 204 assertions); 8 PHP files clean under Pint; routes unchanged. Three upload/deletion failure-safety cases verified RED→GREEN.
+- T10 completed: full suite exit 0 (65 passed + 1 deprecation-only result, 239 assertions); 7 PHP files clean under Pint; routes unchanged. State lookup and update-language regressions verified RED→GREEN.
+- T11 completed: full suite exit 0 (80 passed + 1 deprecation-only result, 337 assertions); 7 PHP files clean under Pint; routes unchanged. Subtree rollback, image safety, and validation cases verified RED→GREEN.
+- T12 completed: full suite exit 0 (92 passed + 1 deprecation-only result, 382 assertions); 9 PHP files clean under Pint; routes unchanged. Role show, input validation, and permission-write rollback verified RED→GREEN.
+- T13 completed: AdminTest 22 tests / 146 assertions; full suite exit 0 (114 passed + 1 deprecation-only result, 528 assertions); 9 touched PHP files clean under Pint; route:list diff against T12 empty.
+- T14 completed: ProfileUpdateTest 9 tests / 30 assertions; full suite exit 0 (123 passed + 1 deprecation-only result, 558 assertions); 8 touched PHP files clean under Pint; route files unchanged.
+- T15 completed: AdminLoginTest 7 tests / 27 assertions (5 baseline pass + 2 service tests RED→GREEN); full suite exit 0 (130 passed + 1 deprecation-only result, 585 assertions); 6 touched PHP files clean under Pint; route files unchanged.
+- T16 completed: DriverTest 10 tests / 66 assertions; full suite exit 0 (140 passed + 1 deprecation-only result, 651 assertions); 7 touched PHP files clean under Pint; route files unchanged.
+- T17 completed: SettingTest 10 tests / 41 assertions; full suite exit 0 (150 passed + 1 deprecation-only result, 692 assertions); 10 touched PHP files clean under Pint; route files unchanged.
+- T18 completed: CustomerTest 16 tests / 122 assertions; full suite exit 0 (166 passed + 1 deprecation-only result, 814 assertions); 20 touched PHP files clean under Pint; route files unchanged.
+- T19 completed: ProductTest 11 tests / 94 assertions; full suite exit 0 (177 passed + 1 deprecation-only result, 908 assertions); 6 touched PHP files clean under Pint; route files unchanged.
+- T20 completed: deleted `AttachmentTrait`, `BasicRepositoryInterface` and the orphaned `EntityRepository`; zero hits for `use App\Traits|BasicRepositoryInterface|AttachmentTrait|->run(` under `app/`; full suite exit 0 (177 passed + 1 deprecation-only result, 907 assertions — one redundant trait assertion removed from DriverTest); `pint --test --dirty` clean; route files unchanged and `route:list` exit 0.
+- T21 completed: `php artisan test` exit 0 (177 passed + 1 deprecation-only result, 907 assertions); `php artisan route:list` exit 0; route files differ from `main` only by the two previously recorded `->name(...)` additions (`dashboard`, `unit-languages`), with no URI/method/middleware changes; `pint --test --dirty` clean (0 PHP files dirty); deprecated-plumbing grep zero hits; `git diff --check` clean.
+- Harness verify (rerun 2026-11-18): test passed (exit 0), lint passed (exit 0, 145 PHP files), smoke passed (exit 0), typecheck unavailable, build failed (exit 127 — `vite: not found`, node_modules absent and installs frozen). Build is recorded as unavailable, not passing; this branch changes zero frontend/build files, so the gate is unrelated to the PHP-only refactor.
+- Harness handoff completed (2026-11-18T08:44:41Z, exit 0); record appended below.
+- Whole-branch review (fresh context): "With fixes" — two Critical defects fixed with RED→GREEN proof: four services caught `Throwable` without importing it (no logging), and two services deleted old uploads inside DB transactions before later writes could fail. `php artisan test` exit 0 (183 passed + 1 deprecation-only result, 928 assertions, 6 new tests); harness verify test/lint/smoke passed, typecheck and build unavailable (unchanged); `git diff --check` clean.
+- Outstanding for owner at merge: driver `mobile_number` is validated but not written (pre-existing legacy gap, deliberately preserved by T16); `.env.testing` is gitignored so the suite needs local DB setup; frontend build cannot run here (no node_modules, installs frozen, zero frontend files changed).
+
+## Handoff 2026-11-18T08:44:41.155871+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.

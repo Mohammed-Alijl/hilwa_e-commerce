@@ -2,13 +2,10 @@
 
 namespace App\Http\Requests\User;
 
-use App\Traits\AttachmentTrait;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreRequest extends FormRequest
 {
-    use AttachmentTrait;
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -30,13 +27,14 @@ class StoreRequest extends FormRequest
             'first_name' => 'required|max:255|string',
             'last_name' => 'required|max:255|string',
             'email' => 'required|email|unique:admins,email',
-            'password' => 'required|same:confirm-password',
+            'password' => 'required|string|same:confirm-password',
             'roles_name' => 'required|exists:roles,name',
             'pic' => 'nullable|file|mimes:jpeg,jpg,png,svg|max:5000',
-            'code' => 'required|string|size:8||unique:admins,code',
+            'code' => 'required|string|size:8|unique:admins,code',
             'mobile_number' => 'required|size:8|unique:admins,mobile_number',
             'city_id' => 'required|numeric|exists:cities,id',
             'address' => 'nullable|string|max:255',
+            'limit_state' => 'sometimes',
         ];
     }
 
