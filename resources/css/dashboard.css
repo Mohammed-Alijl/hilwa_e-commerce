@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Only the progress-bar colour for now; the full token set lands in Task 1.1. */
+    --primary: #087f8c;
+}

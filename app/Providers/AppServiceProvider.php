@@ -7,6 +7,7 @@ use App\Interfaces\UnitRepositoryInterface;
 use App\Repositories\UnitRepository;
 use App\Services\ImageService;
 use Illuminate\Support\ServiceProvider;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -46,6 +47,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Inertia::setRootView('dashboard-react');
     }
 }
