@@ -258,7 +258,7 @@ routes/admin.php → FormRequest → Controller → Service → Repository → M
 
 ### 11.6 Shared props and security
 
-- `HandleInertiaRequests` shares only: the authenticated **admin** (`id`, `name`, `email`, avatar), permissions, locale, `flash`, app name and currency. Use lazy closures; resolve the `admin` guard, not the default guard.
+- `HandleInertiaRequests` shares only: the authenticated **admin** (`id`, `first_name`, `last_name`, `email`, `image` — the `Admin` model has no `name`), permissions, role name, locale, `flash`, app name and currency. Use lazy closures; resolve the `admin` guard, not the default guard.
 - Never pass a whole Eloquent model, `->toArray()` on a sensitive model, passwords, remember tokens, API keys, or other users’ private data. Use explicit arrays or a `JsonResource`.
 - `VITE_*` values are public — no secrets.
 - Hiding a button by permission is UX only. Every Inertia route keeps its permission middleware, and every mutation keeps its policy check.
