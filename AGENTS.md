@@ -320,6 +320,7 @@ routes/admin.php → FormRequest → Controller → Service → Repository → M
 ### 11.13 Figma workflow
 
 - Before building a screen, read its node in the Figma file and its screenshot (Figma MCP), and load the design-to-code guidance first.
+- Load `.opencode/skills/hilwa-design` before any UI work: it holds the palette, type and spacing scale, state rules, the AI-slop blocklist and the Figma comparison procedure.
 - Map the design to existing `components/ui` and tokens **before** writing new components. Prefer adapting an existing component over creating a second variant.
 - Never paste generated Figma code as-is. Rewrite it into typed components, semantic tokens and accessible primitives.
 - Compare the rendered page with the Figma screenshot at 1440 px. A deliberate deviation must be listed in the PR description.
