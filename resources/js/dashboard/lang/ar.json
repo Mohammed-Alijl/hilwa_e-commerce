@@ -22,5 +22,113 @@
         "label": "ترقيم الصفحات",
         "previous": "السابق",
         "next": "التالي"
+    },
+    "common": {
+        "close": "إغلاق",
+        "cancel": "إلغاء"
+    },
+    "preview": {
+        "title": "معاينة مكونات لوحة التحكم",
+        "description": "معرض محلي لمراجعة عناصر نظام التصميم.",
+        "sections": {
+            "buttons": "الأزرار",
+            "forms": "عناصر النماذج",
+            "badges": "الشارات وحالات الطلب",
+            "overlays": "الطبقات العلوية",
+            "table": "الجدول وعوامل التصفية",
+            "states": "حالات الفراغ والتحميل",
+            "chart": "الرسوم البيانية"
+        },
+        "buttons": {
+            "primary": "أساسي",
+            "secondary": "ثانوي",
+            "outline": "محدد",
+            "ghost": "شفاف",
+            "danger": "خطر",
+            "small": "صغير",
+            "large": "كبير",
+            "disabled": "معطل",
+            "icon": "إضافة عنصر"
+        },
+        "forms": {
+            "name": "اسم العميل",
+            "namePlaceholder": "عبدالله القحطاني",
+            "email": "البريد الإلكتروني",
+            "invalidEmail": "abdullah@",
+            "emailError": "أدخل بريدًا إلكترونيًا صالحًا.",
+            "notes": "ملاحظات",
+            "notesPlaceholder": "تعليمات التوصيل",
+            "status": "حالة الطلب",
+            "statusPlaceholder": "اختر حالة",
+            "checkbox": "إرسال إيصال",
+            "switch": "استقبال طلبات جديدة"
+        },
+        "badges": {
+            "neutral": "محايد",
+            "info": "معلومات",
+            "success": "نجاح",
+            "warning": "تحذير",
+            "danger": "خطر"
+        },
+        "overlays": {
+            "openDialog": "فتح نافذة",
+            "openConfirm": "فتح تأكيد",
+            "openMenu": "فتح القائمة",
+            "menuLabel": "الحساب",
+            "menuProfile": "الملف الشخصي",
+            "menuSettings": "الإعدادات",
+            "menuSignOut": "تسجيل الخروج",
+            "showToast": "إظهار تنبيه",
+            "tooltip": "إنشاء سجل جديد"
+        },
+        "table": {
+            "tabAll": "كل الطلبات",
+            "tabPending": "قيد الانتظار",
+            "rangeLabel": "النطاق الزمني",
+            "rangeMonth": "هذا الشهر",
+            "rangeQuarter": "هذا الربع",
+            "rangeYear": "هذه السنة",
+            "order": "الطلب",
+            "customer": "العميل",
+            "status": "الحالة",
+            "total": "الإجمالي",
+            "amount": "{{value}} ر.س",
+            "customers": {
+                "abdullah": "عبدالله القحطاني",
+                "noura": "نورة الحربي",
+                "saad": "سعد العتيبي"
+            }
+        },
+        "states": {
+            "emptyTitle": "لا توجد طلبات بعد",
+            "emptyDescription": "ستظهر هنا الطلبات المطابقة لعامل التصفية.",
+            "emptyAction": "إنشاء طلب"
+        },
+        "chart": {
+            "title": "الإيرادات هذا العام",
+            "description": "الإيرادات الشهرية بالريال السعودي.",
+            "revenue": "الإيرادات",
+            "months": {
+                "jan": "يناير",
+                "feb": "فبراير",
+                "mar": "مارس",
+                "apr": "أبريل",
+                "may": "مايو",
+                "jun": "يونيو"
+            }
+        },
+        "dialog": {
+            "title": "تفاصيل الطلب",
+            "description": "يتم تمرير محتوى النافذة داخل اللوحة وتبقى الصفحة خلفها ثابتة."
+        },
+        "confirm": {
+            "title": "إلغاء هذا الطلب؟",
+            "description": "سيتم إشعار العميل ولا يمكن استعادة الطلب.",
+            "confirm": "إلغاء الطلب"
+        },
+        "toast": {
+            "title": "تم تحديث الطلب",
+            "description": "تم نقل موعد التوصيل إلى 24 نوفمبر."
+        }
     }
 }

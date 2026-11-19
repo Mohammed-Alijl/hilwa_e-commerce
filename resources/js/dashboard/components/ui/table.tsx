@@ -79,7 +79,11 @@ TableHead.displayName = 'TableHead';
 
 export const TableCell = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLTableCellElement>>(
     ({ className, ...props }, ref) => (
-        <td ref={ref} className={cn('px-3 py-3 text-start align-middle', className)} {...props} />
+        <td
+            ref={ref}
+            className={cn('whitespace-nowrap px-3 py-3 text-start align-middle', className)}
+            {...props}
+        />
     ),
 );
 

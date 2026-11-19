@@ -22,5 +22,113 @@
         "label": "Pagination",
         "previous": "Previous",
         "next": "Next"
+    },
+    "common": {
+        "close": "Close",
+        "cancel": "Cancel"
+    },
+    "preview": {
+        "title": "Dashboard component preview",
+        "description": "Local-only gallery for reviewing the design-system primitives.",
+        "sections": {
+            "buttons": "Buttons",
+            "forms": "Form controls",
+            "badges": "Badges and status pills",
+            "overlays": "Overlays",
+            "table": "Table and filters",
+            "states": "Empty and loading states",
+            "chart": "Charts"
+        },
+        "buttons": {
+            "primary": "Primary",
+            "secondary": "Secondary",
+            "outline": "Outline",
+            "ghost": "Ghost",
+            "danger": "Danger",
+            "small": "Small",
+            "large": "Large",
+            "disabled": "Disabled",
+            "icon": "Add item"
+        },
+        "forms": {
+            "name": "Customer name",
+            "namePlaceholder": "Abdullah Al-Qahtani",
+            "email": "Email",
+            "invalidEmail": "abdullah@",
+            "emailError": "Enter a valid email address.",
+            "notes": "Notes",
+            "notesPlaceholder": "Delivery instructions",
+            "status": "Order status",
+            "statusPlaceholder": "Choose a status",
+            "checkbox": "Send a receipt",
+            "switch": "Accept new orders"
+        },
+        "badges": {
+            "neutral": "Neutral",
+            "info": "Info",
+            "success": "Success",
+            "warning": "Warning",
+            "danger": "Danger"
+        },
+        "overlays": {
+            "openDialog": "Open dialog",
+            "openConfirm": "Open confirm",
+            "openMenu": "Open menu",
+            "menuLabel": "Account",
+            "menuProfile": "Profile",
+            "menuSettings": "Settings",
+            "menuSignOut": "Sign out",
+            "showToast": "Show toast",
+            "tooltip": "Create a new record"
+        },
+        "table": {
+            "tabAll": "All orders",
+            "tabPending": "Pending",
+            "rangeLabel": "Date range",
+            "rangeMonth": "This month",
+            "rangeQuarter": "This quarter",
+            "rangeYear": "This year",
+            "order": "Order",
+            "customer": "Customer",
+            "status": "Status",
+            "total": "Total",
+            "amount": "{{value}} SAR",
+            "customers": {
+                "abdullah": "Abdullah Al-Qahtani",
+                "noura": "Noura Al-Harbi",
+                "saad": "Saad Al-Otaibi"
+            }
+        },
+        "states": {
+            "emptyTitle": "No orders yet",
+            "emptyDescription": "Orders that match this filter will appear here.",
+            "emptyAction": "Create order"
+        },
+        "chart": {
+            "title": "Revenue this year",
+            "description": "Monthly revenue in SAR.",
+            "revenue": "Revenue",
+            "months": {
+                "jan": "Jan",
+                "feb": "Feb",
+                "mar": "Mar",
+                "apr": "Apr",
+                "may": "May",
+                "jun": "Jun"
+            }
+        },
+        "dialog": {
+            "title": "Order details",
+            "description": "Dialog content scrolls inside the panel while the page behind it stays put."
+        },
+        "confirm": {
+            "title": "Cancel this order?",
+            "description": "The customer will be notified and the order cannot be restored.",
+            "confirm": "Cancel order"
+        },
+        "toast": {
+            "title": "Order updated",
+            "description": "The delivery date moved to 24 November."
+        }
     }
 }
