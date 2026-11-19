@@ -14,16 +14,16 @@
   "commands": {
     "install": null,
     "test": "php artisan test --env=testing",
-    "lint": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r vendor/bin/pint --test",
-    "typecheck": null,
+    "lint": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r vendor/bin/pint --test && npm run lint",
+    "typecheck": "npm run typecheck",
     "build": "npm run build -- --outDir /tmp/opencode/hilwa-refactor-build --emptyOutDir=false",
     "smoke": "php artisan route:list --json && php artisan migrate:status"
   },
   "notes": [
     "Dependency versions are frozen; do not run install or update commands.",
     "Tests use the gitignored .env.testing MySQL hilwa_test database.",
-    "Lint covers PHP files changed since the refactor branch base, excluding Blade templates.",
+    "Lint covers PHP files changed since the refactor branch base, excluding Blade templates, plus ESLint over resources/js/dashboard.",
     "Frontend build output is isolated outside the repository; compiled assets must remain unchanged.",
-    "No static type checker is installed; typecheck remains unavailable, not passing."
+    "Frontend gates run through npm: typecheck (tsc), lint (ESLint), format:check (Prettier), test (Vitest 0.34). PHP has no static type checker."
   ]
 }
