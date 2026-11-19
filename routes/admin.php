@@ -17,6 +17,7 @@ use App\Http\Controllers\Dashboard\TimeslotController;
 use App\Http\Controllers\Dashboard\UnitController;
 use App\Http\Controllers\Dashboard\ZoneController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,6 +51,10 @@ Route::prefix('admin')->group(function () {
         ]);
 
         Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'create'])->name('dashboard');
+
+        if (app()->environment(['local', 'testing'])) {
+            Route::get('preview', fn () => Inertia::render('Dashboard/Preview', ['message' => 'Inertia is wired up.']))->name('dashboard.preview');
+        }
 
         //==========================================
         //==AJAX====================================
