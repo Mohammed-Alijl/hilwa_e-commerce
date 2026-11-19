@@ -173,7 +173,7 @@ Exit criteria: `npm run build` passes, a local-only Inertia page renders under t
 **Interfaces:** none
 
 - [ ] **Test:** `composer validate --strict` passes and `npm ls --depth=0` reports no invalid peers.
-- [ ] **Install PHP:** `composer require inertiajs/inertia-laravel:^2.0 tighten/ziggy:^2.0` — stop if Composer tries to upgrade Laravel or PHP; the lock may add only these packages and their dependencies.
+- [ ] **Install PHP:** `composer require inertiajs/inertia-laravel:^2.0 tightenco/ziggy:^2.0` — stop if Composer tries to upgrade Laravel or PHP; the lock may add only these packages and their dependencies.
 - [ ] **Install JS:** `npm install @inertiajs/react@^2.0 react@^18.3.1 react-dom@^18.3.1`; `npm install -D typescript@^5.4 @types/react@^18 @types/react-dom@^18 @vitejs/plugin-react@^4.7`.
 - [ ] **Verify:** `composer validate --strict`, `npm ls --depth=0`, `npm run build`.
 - [ ] **Commit:** `build: add Inertia, React and TypeScript to the dashboard stack`.
