@@ -27,6 +27,7 @@
 - **Blade until parity:** a Blade page is deleted only after its React replacement passes feature tests and a manual visual check.
 - **Figma is the visual source of truth.** Missing screens reuse established components and tokens; never invent new colors or a second visual language.
 - **No new dependency outside this plan.** Add the specific Radix package in the task that uses it; no second router, state manager, data-fetching library, or component kit.
+- **Harness note:** `.harness/project.json` still records “dependency versions are frozen; do not run install” — that note was written for the PHP refactor. Task 0.1 is the approved exception: add only the packages listed in Phase 0, keep every existing pinned version unchanged, and let Task 0.5 update the harness commands and notes.
 
 ---
 
