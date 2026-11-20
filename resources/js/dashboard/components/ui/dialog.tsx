@@ -13,7 +13,14 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
+/** `drawer` pins the panel to the inline start edge, for a mobile navigation panel. */
+const contentVariants = {
+    center: 'left-1/2 top-1/2 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border p-6',
+    drawer: 'inset-y-0 start-0 h-full w-[280px] max-w-[85vw] border-e p-0',
+};
+
 type DialogContentProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+    variant?: keyof typeof contentVariants;
     /** Screen-reader label for the corner close button; pass a translated string. */
     closeLabel?: string;
 };
@@ -22,14 +29,15 @@ type DialogContentProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Conten
 export const DialogContent = forwardRef<
     ElementRef<typeof DialogPrimitive.Content>,
     DialogContentProps
->(({ className, children, closeLabel = 'Close', ...props }, ref) => (
+>(({ className, children, variant = 'center', closeLabel = 'Close', ...props }, ref) => (
     <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-foreground/40" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-foreground opacity-40" />
         <DialogPrimitive.Content
             ref={ref}
             aria-modal="true"
             className={cn(
-                'fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-subtle bg-surface p-6 focus:outline-none',
+                'fixed z-50 border-subtle bg-surface focus:outline-none',
+                contentVariants[variant],
                 className,
             )}
             {...props}

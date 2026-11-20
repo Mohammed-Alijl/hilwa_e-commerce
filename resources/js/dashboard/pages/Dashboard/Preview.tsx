@@ -60,6 +60,7 @@ import {
     ToastViewport,
 } from '@/components/ui/toast';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { OrderStatus } from '@/types/models';
 
 const CHART_DATA = [
@@ -97,7 +98,7 @@ function Section({
 }
 
 /** Local-only gallery where every primitive can be reviewed side by side. */
-export default function Preview(): ReactElement {
+function Preview(): ReactElement {
     const { t } = useTranslation();
     const [dialogOpen, setDialogOpen] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -118,7 +119,7 @@ export default function Preview(): ReactElement {
     return (
         <TooltipProvider>
             <ToastProvider swipeDirection="right">
-                <main className="min-h-screen bg-background p-6 text-foreground lg:p-8">
+                <div className="text-foreground">
                     <div className="mx-auto flex max-w-6xl flex-col gap-6">
                         <header className="flex flex-col gap-1">
                             <h1 className="text-2xl font-semibold">{t('preview.title')}</h1>
@@ -379,7 +380,7 @@ export default function Preview(): ReactElement {
                             <ChartLegend items={[{ label: t('preview.chart.revenue') }]} />
                         </Section>
                     </div>
-                </main>
+                </div>
 
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                     <DialogContent closeLabel={t('common.close')}>
@@ -418,3 +419,7 @@ export default function Preview(): ReactElement {
         </TooltipProvider>
     );
 }
+
+export default Object.assign(Preview, {
+    layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout>,
+});

@@ -9,10 +9,12 @@ persistence; React renders pages from typed props.
 resources/js/dashboard/
 ├── app.tsx          createInertiaApp, page resolver, i18n and Tailwind entry
 ├── pages/           one file per Inertia component name (Dashboard/Preview.tsx)
+├── layouts/         persistent shell (DashboardLayout) and its parts
 ├── components/ui/   presentational primitives; no Inertia, no domain data
 │   └── chart/       ChartContainer, ChartTooltip, ChartLegend
 ├── hooks/           reusable behaviour (useTableQuery)
 ├── lib/             pure helpers (cn, i18n)
+├── assets/          brand mark imported by the shell
 ├── types/           shared models and paginator shapes
 └── lang/            en.json and ar.json
 ```
@@ -26,9 +28,11 @@ class.
 **Add a page**
 
 1. Create the default-exported component at `pages/<Name>.tsx`; file name = Inertia name.
-2. Render it from the controller: `Inertia::render('<Name>', $props)`, passing plain arrays or a
+2. Give it the shell with `Page.layout = (page) => <DashboardLayout>{page}</DashboardLayout>`; every
+   dashboard page uses that one layout so the sidebar and header keep their state between visits.
+3. Render it from the controller: `Inertia::render('<Name>', $props)`, passing plain arrays or a
    `JsonResource` — never an Eloquent model.
-3. Declare a `Props` type and destructure it; strings go through `t()` and exist in both lang files.
+4. Declare a `Props` type and destructure it; strings go through `t()` and exist in both lang files.
 
 **Add a form**
 

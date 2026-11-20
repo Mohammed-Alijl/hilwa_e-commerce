@@ -130,5 +130,14 @@
             "title": "Order updated",
             "description": "The delivery date moved to 24 November."
         }
+    },
+    "shell": {
+        "tagline": "WATER · مياه",
+        "sidebar": "Sidebar",
+        "navigation": "Navigation",
+        "openNavigation": "Open navigation",
+        "collapseSidebar": "Collapse sidebar",
+        "expandSidebar": "Expand sidebar",
+        "backOffice": "HILWA BACK OFFICE"
     }
 }

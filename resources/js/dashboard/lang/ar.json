@@ -130,5 +130,14 @@
             "title": "تم تحديث الطلب",
             "description": "تم نقل موعد التوصيل إلى 24 نوفمبر."
         }
+    },
+    "shell": {
+        "tagline": "مياه · WATER",
+        "sidebar": "الشريط الجانبي",
+        "navigation": "التنقل",
+        "openNavigation": "فتح القائمة",
+        "collapseSidebar": "طي الشريط الجانبي",
+        "expandSidebar": "توسيع الشريط الجانبي",
+        "backOffice": "لوحة تحكم hilwa"
     }
 }

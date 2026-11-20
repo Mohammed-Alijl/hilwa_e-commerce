@@ -49,10 +49,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTable
     ({ className, ...props }, ref) => (
         <tr
             ref={ref}
-            className={cn(
-                'border-b border-subtle last:border-0 hover:bg-surface-muted/60',
-                className,
-            )}
+            className={cn('border-b border-subtle last:border-0 hover:bg-surface-muted', className)}
             {...props}
         />
     ),
