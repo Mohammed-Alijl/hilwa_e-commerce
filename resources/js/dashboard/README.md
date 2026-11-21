@@ -63,6 +63,15 @@ header and sidebar; `auth.admin.image` is an absolute asset URL and missing phot
 initials. Locale links are normal full-page visits; sign out uses the named POST route. Messages
 and store-live status remain unavailable until a server source exists—never add sample counts.
 
+**Locale and RTL**
+
+App setup awaits i18next's language change from `initialPage.props.locale` before the first render.
+Blade owns the root `lang`/`dir`; shell spacing and drawer placement use logical directions. Locale
+URLs preserve the current path and query and force the selected prefix, matching the Blade menu.
+Selecting English visits `/en` to reset the session, then Laravel redirects to the canonical
+unprefixed URL. Navigation labels wrap instead of truncating; verify both languages at
+360/768/1280/1440 and check menu/drawer Escape focus return when changing the shell.
+
 **Flash and error handling**
 
 `DashboardLayout` mounts `FlashToasts` once. `useFlash(onFlash)` requires a stable callback and

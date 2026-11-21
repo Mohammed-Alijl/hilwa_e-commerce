@@ -50,7 +50,7 @@ export function SidebarItem({
                     )}
                 />
             ) : null}
-            {collapsed ? null : <span className="truncate">{label}</span>}
+            {collapsed ? null : <span className="min-w-0 whitespace-normal">{label}</span>}
         </>
     );
 

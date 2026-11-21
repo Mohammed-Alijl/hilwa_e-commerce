@@ -2,7 +2,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
 import { AppErrorBoundary } from '@/layouts/parts/AppErrorBoundary';
-import '@/lib/i18n';
+import i18n from '@/lib/i18n';
 import '../../css/dashboard.css';
 
 const pages = import.meta.glob<{ default: ComponentType }>('./pages/**/*.tsx');
@@ -19,7 +19,8 @@ createInertiaApp({
 
         return module.default;
     },
-    setup({ el, App, props }) {
+    async setup({ el, App, props }) {
+        await i18n.changeLanguage(props.initialPage.props.locale);
         createRoot(el).render(
             <AppErrorBoundary>
                 <App {...props} />

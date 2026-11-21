@@ -5,7 +5,7 @@
 - Worktree: `feat/dashboard-foundation`.
 - Plan: `docs/superpowers/plans/2026-11-19-react-dashboard.md`.
 - Detailed execution ledger: `.superpowers/sdd/2026-11-19-react-dashboard/progress.md`.
-- Phases 0–1 and Tasks 2.1–2.4 are verified; next is Task 2.5.
+- Phases 0–2 are verified; next is Phase 3 (Orders).
 - [x] Permission filtering, hidden unbuilt routes, typed shared props and Ziggy global.
 - [x] Persistent active-group and URL-boundary regressions verified RED→GREEN.
 - [x] Blade navigation bridge verified RED→GREEN; admin guard and permission denial preserved.
@@ -13,7 +13,8 @@
 - Navigation QA: 360/768/1280/1440, labelled 72px rail, visible keyboard focus, Escape focus return, Blade full visits. Legacy avatar/light.css 404s remain outside this feature.
 - [x] Task 2.3 Header, language and user menus (six behavior tests, image URL regression, full harness gates and keyboard/visual QA passed).
 - [x] Task 2.4 Flash toasts and error handling (195 PHP tests / 1017 assertions, 36 frontend tests, all five gates, 1440/360 browser and keyboard QA).
-- [ ] Task 2.5 RTL/locale QA.
+- [x] Task 2.5 RTL/locale QA (197 PHP tests / 1051 assertions, 38 frontend tests, all five gates; en/ar at 360/768/1280/1440, no clipped nav labels or overflow, keyboard menus/drawer and locale round-trip).
+- Phase 2 handoff: i18next initializes before render; Blade owns root language/direction; forced locale URLs preserve path/query and reset English sessions. Shell keeps established tokens, guard/permission filtering and Figma desktop geometry. Messages/store status remain unavailable without backend data; legacy Blade asset 404s are unchanged. Task 3.1 has not started.
 
 ## Previous service-refactor status
 
@@ -73,6 +74,12 @@
 - Outstanding for owner at merge: driver `mobile_number` is validated but not written (pre-existing legacy gap, deliberately preserved by T16); `.env.testing` is gitignored so the suite needs local DB setup; frontend build cannot run here (no node_modules, installs frozen, zero frontend files changed).
 
 ## Handoff 2026-11-18T08:44:41.155871+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Handoff 2026-11-21T10:53:02.194862+00:00
 
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.

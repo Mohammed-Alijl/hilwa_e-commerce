@@ -49,7 +49,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'locale' => app()->getLocale(),
             'locales' => fn () => collect(LaravelLocalization::getSupportedLocales())
-                ->map(fn (array $properties, string $code) => LaravelLocalization::getLocalizedURL($code))
+                ->map(fn (array $properties, string $code) => LaravelLocalization::getLocalizedURL($code, $request->fullUrl(), [], true))
                 ->all(),
             'flash' => [
                 'success' => fn () => $request->hasSession() ? ($request->session()->get('add-success')
