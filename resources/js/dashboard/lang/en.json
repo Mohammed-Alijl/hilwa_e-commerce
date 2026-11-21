@@ -138,7 +138,16 @@
         "openNavigation": "Open navigation",
         "collapseSidebar": "Collapse sidebar",
         "expandSidebar": "Expand sidebar",
-        "backOffice": "HILWA BACK OFFICE"
+        "backOffice": "HILWA BACK OFFICE",
+        "workspace": "Workspace",
+        "storeStatusUnavailable": "Store status unavailable",
+        "messagesUnavailable": "Messages unavailable",
+        "fullscreen": "Fullscreen",
+        "language": "Language",
+        "languageCode": { "en": "EN", "ar": "AR" },
+        "languages": { "en": "English", "ar": "العربية" },
+        "accountMenu": "Account menu",
+        "signOut": "Sign out"
     },
     "nav": {
         "dashboard": "Dashboard",

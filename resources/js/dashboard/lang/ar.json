@@ -138,7 +138,16 @@
         "openNavigation": "فتح القائمة",
         "collapseSidebar": "طي الشريط الجانبي",
         "expandSidebar": "توسيع الشريط الجانبي",
-        "backOffice": "لوحة تحكم hilwa"
+        "backOffice": "لوحة تحكم hilwa",
+        "workspace": "مساحة العمل",
+        "storeStatusUnavailable": "حالة المتجر غير متاحة",
+        "messagesUnavailable": "الرسائل غير متاحة",
+        "fullscreen": "ملء الشاشة",
+        "language": "اللغة",
+        "languageCode": { "en": "EN", "ar": "AR" },
+        "languages": { "en": "English", "ar": "العربية" },
+        "accountMenu": "قائمة الحساب",
+        "signOut": "تسجيل الخروج"
     },
     "nav": {
         "dashboard": "لوحة التحكم",

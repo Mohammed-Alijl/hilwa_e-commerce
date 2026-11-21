@@ -25,6 +25,7 @@ class InertiaSharedPropsTest extends TestCase
                 ->where('auth.admin.first_name', $admin->first_name)
                 ->where('auth.admin.last_name', $admin->last_name)
                 ->where('auth.admin.email', $admin->email)
+                ->where('auth.admin.image', asset('img/admins/'.$admin->image))
                 ->where('auth.admin.role', $roleName)
                 ->missing('auth.admin.password')
                 ->missing('auth.admin.remember_token')

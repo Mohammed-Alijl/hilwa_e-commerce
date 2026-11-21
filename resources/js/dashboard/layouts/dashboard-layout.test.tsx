@@ -8,6 +8,8 @@ vi.mock('@inertiajs/react', async (importOriginal) => ({
         url: '/admin',
         props: {
             auth: { admin: null, permissions: ['view_dashboard', 'view_customer'] },
+            locale: 'en',
+            locales: { en: '/en/admin', ar: '/ar/admin' },
         },
     }),
 }));

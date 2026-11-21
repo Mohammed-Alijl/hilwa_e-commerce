@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
                     'first_name' => $admin->first_name,
                     'last_name' => $admin->last_name,
                     'email' => $admin->email,
-                    'image' => $admin->image,
+                    'image' => $admin->image ? asset('img/admins/'.$admin->image) : null,
                     'role' => $admin->roles->pluck('name')->first(),
                 ] : null,
                 'permissions' => $admin ? fn () => $admin->getAllPermissions()->pluck('name') : [],

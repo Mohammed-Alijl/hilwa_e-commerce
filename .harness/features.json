@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "D22",
+  "active": "D23",
   "features": [
     {"id": "T01", "name": "Test infrastructure", "status": "passing"},
     {"id": "T02", "name": "Image service", "status": "passing"},
@@ -23,7 +23,8 @@
     {"id": "T19", "name": "Product", "status": "passing"},
     {"id": "T20", "name": "Remove deprecated plumbing", "status": "passing"},
     {"id": "T21", "name": "Documentation and verification", "status": "passing"},
-    {"id": "D22", "name": "Permission-aware dashboard navigation", "status": "passing"}
+    {"id": "D22", "name": "Permission-aware dashboard navigation", "status": "passing"},
+    {"id": "D23", "name": "Dashboard header and account menus", "status": "passing"}
   ],
   "statusValues": [
     "not_started",

@@ -3,6 +3,7 @@ export type AdminUser = {
     first_name: string;
     last_name: string;
     email: string;
+    /** Absolute URL to the admin photo, or null when none is stored. */
     image: string | null;
     role: string | null;
 };

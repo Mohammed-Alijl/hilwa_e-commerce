@@ -1,11 +1,12 @@
-import { Menu } from 'lucide-react';
+import { usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { IconButton } from '@/components/ui/icon-button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/cn';
 import { Brand } from './parts/Brand';
 import { Sidebar } from './parts/Sidebar';
+import { Header } from './parts/Header';
+import { UserMenu } from './parts/UserMenu';
 
 const STORAGE_KEY = 'hilwa.dashboard.sidebar';
 
@@ -20,6 +21,7 @@ function readCollapsed(): boolean {
 /** Brand row, navigation and footer; shared by the rail and the mobile drawer. */
 function SidebarPanel({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
     const { t } = useTranslation();
+    const { auth } = usePage().props;
 
     return (
         <>
@@ -30,6 +32,9 @@ function SidebarPanel({ collapsed, onNavigate }: { collapsed: boolean; onNavigat
                 )}
             >
                 <Brand collapsed={collapsed} />
+            </div>
+            <div className={cn('shrink-0 pb-4', collapsed ? 'flex justify-center' : 'px-3 pt-5')}>
+                <UserMenu admin={auth.admin} showDetails={!collapsed} />
             </div>
             <div className="flex-1 overflow-y-auto py-2">
                 <Sidebar collapsed={collapsed} onNavigate={onNavigate} />
@@ -72,28 +77,10 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 </aside>
 
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-1 border-b border-subtle bg-surface px-3 lg:px-5">
-                        <IconButton
-                            variant="ghost"
-                            aria-label={
-                                collapsed ? t('shell.expandSidebar') : t('shell.collapseSidebar')
-                            }
-                            onClick={() => setCollapsed((value) => !value)}
-                            className="hidden text-muted lg:inline-flex"
-                        >
-                            <Menu className="h-5 w-5" aria-hidden="true" />
-                        </IconButton>
-                        <DialogTrigger asChild>
-                            <IconButton
-                                variant="ghost"
-                                aria-label={t('shell.openNavigation')}
-                                className="text-muted lg:hidden"
-                            >
-                                <Menu className="h-5 w-5" aria-hidden="true" />
-                            </IconButton>
-                        </DialogTrigger>
-                        <div className="min-w-0 flex-1" />
-                    </header>
+                    <Header
+                        collapsed={collapsed}
+                        onToggleSidebar={() => setCollapsed((value) => !value)}
+                    />
 
                     <main className="flex-1 p-6 lg:p-8">{children}</main>
                 </div>

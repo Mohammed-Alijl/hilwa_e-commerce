@@ -58,6 +58,11 @@ directive. Successful HTML responses from unmigrated admin routes become `Inerti
 full-page visits in `HandleInertiaRequests`; React responses and authorization errors stay intact.
 Once a route returns an Inertia page, navigation is automatically an Inertia visit.
 
+`Header` consumes shared locale URLs and the authenticated admin. `UserMenu` is reused in the
+header and sidebar; `auth.admin.image` is an absolute asset URL and missing photos fall back to
+initials. Locale links are normal full-page visits; sign out uses the named POST route. Messages
+and store-live status remain unavailable until a server source exists—never add sample counts.
+
 **Add a primitive**
 
 Put it in `components/ui`, forward the ref, type its props, style it with semantic utilities and add
