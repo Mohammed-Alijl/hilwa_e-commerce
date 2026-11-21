@@ -1,6 +1,21 @@
 # Harness Progress
 
-## Current status
+## Current dashboard status
+
+- Worktree: `feat/dashboard-foundation`.
+- Plan: `docs/superpowers/plans/2026-11-19-react-dashboard.md`.
+- Detailed execution ledger: `.superpowers/sdd/2026-11-19-react-dashboard/progress.md`.
+- Phases 0–1 and Tasks 2.1–2.2 are verified; next is Task 2.3.
+- [x] Permission filtering, hidden unbuilt routes, typed shared props and Ziggy global.
+- [x] Persistent active-group and URL-boundary regressions verified RED→GREEN.
+- [x] Blade navigation bridge verified RED→GREEN; admin guard and permission denial preserved.
+- [x] Full frontend/backend/harness gates and final navigation screenshots (191 PHP tests / 994 assertions, 26 Vitest tests; all five harness gates passed).
+- Navigation QA: 360/768/1280/1440, labelled 72px rail, visible keyboard focus, Escape focus return, Blade full visits. Legacy avatar/light.css 404s remain outside this feature.
+- [ ] Task 2.3 Header, language and user menus.
+- [ ] Task 2.4 Flash toasts and error handling.
+- [ ] Task 2.5 RTL/locale QA.
+
+## Previous service-refactor status
 
 - Initialized: 2026-11-17T18:48:41.975916+00:00
 - Active feature: none — all 21 tasks are complete; only the human merge gate remains.

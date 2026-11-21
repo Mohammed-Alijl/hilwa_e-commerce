@@ -13,6 +13,10 @@ module.exports = {
     settings: {
         react: { version: 'detect' },
     },
+    globals: {
+        // Defined at runtime by Ziggy's `@routes` Blade directive.
+        route: 'readonly',
+    },
     extends: [
         'eslint:recommended',
         'plugin:@typescript-eslint/recommended',

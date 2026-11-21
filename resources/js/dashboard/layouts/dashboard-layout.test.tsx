@@ -1,6 +1,26 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DashboardLayout } from './DashboardLayout';
+
+vi.mock('@inertiajs/react', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@inertiajs/react')>()),
+    usePage: () => ({
+        url: '/admin',
+        props: {
+            auth: { admin: null, permissions: ['view_dashboard', 'view_customer'] },
+        },
+    }),
+}));
+
+beforeAll(() => {
+    vi.stubGlobal('route', (name: string) =>
+        name === 'dashboard' ? '/admin' : `/admin/${name.replace('.index', '')}`,
+    );
+});
+
+afterAll(() => {
+    vi.unstubAllGlobals();
+});
 
 const STORAGE_KEY = 'hilwa.dashboard.sidebar';
 
@@ -50,5 +70,21 @@ describe('DashboardLayout', () => {
             'true',
         );
         expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeInTheDocument();
+    });
+
+    it('returns keyboard focus to the navigation trigger after Escape', async () => {
+        render(
+            <DashboardLayout>
+                <p>Page content</p>
+            </DashboardLayout>,
+        );
+        const trigger = screen.getByRole('button', { name: 'Open navigation' });
+        trigger.focus();
+        fireEvent.click(trigger);
+        const dialog = screen.getByRole('dialog');
+        fireEvent.keyDown(dialog, { key: 'Escape' });
+
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        await waitFor(() => expect(trigger).toHaveFocus());
     });
 });

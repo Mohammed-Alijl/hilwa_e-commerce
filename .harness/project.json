@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "detectedAt": "2026-11-17T20:30:53.671272+00:00",
+  "detectedAt": "2026-11-21T08:56:21.117488+00:00",
   "stacks": [
     "node",
     "php",
@@ -13,17 +13,18 @@
   ],
   "commands": {
     "install": null,
-    "test": "php artisan test --env=testing",
-    "lint": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r vendor/bin/pint --test && npm run lint",
+    "test": "php8.1 artisan test --env=testing && npm run test",
+    "lint": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r php8.1 vendor/bin/pint --test && npm run lint && npm run format:check",
     "typecheck": "npm run typecheck",
-    "build": "npm run build -- --outDir /tmp/opencode/hilwa-refactor-build --emptyOutDir=false",
-    "smoke": "php artisan route:list --json && php artisan migrate:status"
+    "build": "npm run build -- --outDir /tmp/opencode/hilwa-dashboard-build --emptyOutDir=false",
+    "smoke": "php8.1 artisan route:list --json && php8.1 artisan migrate:status"
   },
   "notes": [
     "Dependency versions are frozen; do not run install or update commands.",
     "Tests use the gitignored .env.testing MySQL hilwa_test database.",
-    "Lint covers PHP files changed since the refactor branch base, excluding Blade templates, plus ESLint over resources/js/dashboard.",
+    "Use PHP 8.1 explicitly; the default PHP on this workstation is newer.",
+    "Lint covers PHP files changed since the refactor branch base, excluding Blade templates, plus dashboard ESLint and Prettier.",
     "Frontend build output is isolated outside the repository; compiled assets must remain unchanged.",
-    "Frontend gates run through npm: typecheck (tsc), lint (ESLint), format:check (Prettier), test (Vitest 0.34). PHP has no static type checker."
+    "The test gate runs both the PHP and Vitest suites."
   ]
 }

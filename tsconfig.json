@@ -14,7 +14,8 @@
         "resolveJsonModule": true,
         "baseUrl": ".",
         "paths": {
-            "@/*": ["./resources/js/dashboard/*"]
+            "@/*": ["./resources/js/dashboard/*"],
+            "ziggy-js": ["./vendor/tightenco/ziggy"]
         }
     },
     "include": ["resources/js/dashboard", "tests/js"]

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Symfony\Component\HttpFoundation\Response;
@@ -69,6 +70,20 @@ class HandleInertiaRequests extends Middleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        return parent::handle($request, $next);
+        $response = parent::handle($request, $next);
+
+        // Unmigrated dashboard routes need a full visit, not Inertia's HTML error modal.
+        if ($request->isMethod('GET')
+            && $request->header('X-Inertia')
+            && $request->is('admin', 'admin/*', '*/admin', '*/admin/*')
+            && $response->isOk()
+            && ! $response->headers->has('X-Inertia')
+            && str_starts_with($response->headers->get('Content-Type', ''), 'text/html')) {
+            $request->session()->reflash();
+
+            return Inertia::location($request->fullUrl());
+        }
+
+        return $response;
     }
 }

@@ -12,7 +12,7 @@ resources/js/dashboard/
 ├── layouts/         persistent shell (DashboardLayout) and its parts
 ├── components/ui/   presentational primitives; no Inertia, no domain data
 │   └── chart/       ChartContainer, ChartTooltip, ChartLegend
-├── hooks/           reusable behaviour (useTableQuery)
+├── hooks/           reusable behaviour (useTableQuery, usePermissions)
 ├── lib/             pure helpers (cn, i18n)
 ├── assets/          brand mark imported by the shell
 ├── types/           shared models and paginator shapes
@@ -45,6 +45,18 @@ The FormRequest is the only validation source; bind `errors.field` to `aria-inva
 
 Use `useTableQuery()`: `setParam`/`setParams` write to the query string, reset `page` to 1 and
 visit with `preserveState`, `preserveScroll` and `replace`. Do not copy filters into React state.
+
+**Add a permission-gated nav item**
+
+Add the route name, Lucide icon, `labelKey`, exact seeded permission and `enabled` flag to
+`layouts/nav.ts`, then add the label in both language files. Unbuilt routes stay disabled;
+`Sidebar` also removes groups with no permitted children. `usePermissions().can()` is a UX check,
+not a replacement for server authorization.
+
+All internal links use Inertia `Link` and Ziggy's global `route()` from the Blade `@routes`
+directive. Successful HTML responses from unmigrated admin routes become `Inertia::location()`
+full-page visits in `HandleInertiaRequests`; React responses and authorization errors stay intact.
+Once a route returns an Inertia page, navigation is automatically an Inertia visit.
 
 **Add a primitive**
 
