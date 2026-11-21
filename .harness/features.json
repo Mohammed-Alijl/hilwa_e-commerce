@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "D27",
+  "active": "D28",
   "features": [
     {"id": "T01", "name": "Test infrastructure", "status": "passing"},
     {"id": "T02", "name": "Image service", "status": "passing"},
@@ -28,7 +28,8 @@
     {"id": "D24", "name": "Dashboard flash and error handling", "status": "passing"},
     {"id": "D25", "name": "Dashboard Arabic RTL and locale QA", "status": "passing"},
     {"id": "D26", "name": "Orders enums and schema", "status": "passing"},
-    {"id": "D27", "name": "Order models and factories", "status": "passing"}
+    {"id": "D27", "name": "Order models and factories", "status": "passing"},
+    {"id": "D28", "name": "Order repository and bindings", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
