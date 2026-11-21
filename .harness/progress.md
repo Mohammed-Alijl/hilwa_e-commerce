@@ -16,6 +16,7 @@
 - [x] Task 2.5 RTL/locale QA (197 PHP tests / 1051 assertions, 38 frontend tests, all five gates; en/ar at 360/768/1280/1440, no clipped nav labels or overflow, keyboard menus/drawer and locale round-trip).
 - Phase 2 handoff: i18next initializes before render; Blade owns root language/direction; forced locale URLs preserve path/query and reset English sessions. Shell keeps established tokens, guard/permission filtering and Figma desktop geometry. Messages/store status remain unavailable without backend data; legacy Blade asset 404s are unchanged. Task 3.1 has not started.
 - [x] Task 3.1 Orders enums and schema (migrations reversible; 7 order / 4 payment / 4 return values; full PHP suite 199 tests / 1089 assertions).
+- [x] Task 3.2 Order models and factories (relations, enum/money/date casts, `items_total`, factory states; full suite 204 tests / 1119 assertions).
 - Phase 3 order statuses follow the approved defaults; revenue excludes cancelled/returned, cash on hand is delivered COD without `cash_collected_at`, driver presence is driver-app-owned, and orders are never hard-deleted.
 
 ## Previous service-refactor status
