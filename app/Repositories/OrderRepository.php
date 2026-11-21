@@ -30,6 +30,11 @@ class OrderRepository implements OrderRepositoryInterface
         return Order::create($data);
     }
 
+    public function findForUpdate(int $id): Order
+    {
+        return Order::lockForUpdate()->findOrFail($id);
+    }
+
     public function update(int $id, array $data): Order
     {
         $order = Order::findOrFail($id);

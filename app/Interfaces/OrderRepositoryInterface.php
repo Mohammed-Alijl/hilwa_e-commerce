@@ -19,6 +19,9 @@ interface OrderRepositoryInterface
     /** Find an order with its customer, driver and items, or fail. */
     public function find(int $id): Order;
 
+    /** Lock an order for a write inside a caller-owned transaction, or fail. */
+    public function findForUpdate(int $id): Order;
+
     /** Persist a prepared order. */
     public function create(array $data): Order;
 

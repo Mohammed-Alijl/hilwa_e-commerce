@@ -5,7 +5,7 @@
 - Worktree: `feat/dashboard-foundation`.
 - Plan: `docs/superpowers/plans/2026-11-19-react-dashboard.md`.
 - Detailed execution ledger: `.superpowers/sdd/2026-11-19-react-dashboard/progress.md`.
-- Phases 0–2 are verified; next is Phase 3 (Orders).
+- Phases 0–2 are verified; Phase 3 (Orders) is in progress.
 - [x] Permission filtering, hidden unbuilt routes, typed shared props and Ziggy global.
 - [x] Persistent active-group and URL-boundary regressions verified RED→GREEN.
 - [x] Blade navigation bridge verified RED→GREEN; admin guard and permission denial preserved.
@@ -14,10 +14,12 @@
 - [x] Task 2.3 Header, language and user menus (six behavior tests, image URL regression, full harness gates and keyboard/visual QA passed).
 - [x] Task 2.4 Flash toasts and error handling (195 PHP tests / 1017 assertions, 36 frontend tests, all five gates, 1440/360 browser and keyboard QA).
 - [x] Task 2.5 RTL/locale QA (197 PHP tests / 1051 assertions, 38 frontend tests, all five gates; en/ar at 360/768/1280/1440, no clipped nav labels or overflow, keyboard menus/drawer and locale round-trip).
-- Phase 2 handoff: i18next initializes before render; Blade owns root language/direction; forced locale URLs preserve path/query and reset English sessions. Shell keeps established tokens, guard/permission filtering and Figma desktop geometry. Messages/store status remain unavailable without backend data; legacy Blade asset 404s are unchanged. Task 3.1 has not started.
+- Phase 2 handoff: i18next initializes before render; Blade owns root language/direction; forced locale URLs preserve path/query and reset English sessions. Shell keeps established tokens, guard/permission filtering and Figma desktop geometry. Messages/store status remain unavailable without backend data; legacy Blade asset 404s are unchanged.
 - [x] Task 3.1 Orders enums and schema (migrations reversible; 7 order / 4 payment / 4 return values; full PHP suite 199 tests / 1089 assertions).
 - [x] Task 3.2 Order models and factories (relations, enum/money/date casts, `items_total`, factory states; full suite 204 tests / 1119 assertions).
 - [x] Task 3.3 Order repository and bindings (status/payment/driver/date/search filters, eager loading, range aggregates; full suite 215 tests / 1157 assertions).
+- [x] Task 3.4 Order lifecycle service (cent-based totals, server-owned number/snapshots, locked transitions, transactional item replacement, whitelisted lookups; 39 service tests / 121 assertions).
+- Task 3.4 verification: full harness `/tmp/opencode/t34-harness.log` passed all five gates (254 PHP tests / 1278 assertions, 38 Vitest tests, Pint/lint/format, types, isolated build and read-only smoke). Testing migrations are applied; the ordinary local database still has the four Orders migrations pending. No UI or routes changed. Existing build chunk-size warning remains.
 - Phase 3 order statuses follow the approved defaults; revenue excludes cancelled/returned, cash on hand is delivered COD without `cash_collected_at`, driver presence is driver-app-owned, and orders are never hard-deleted.
 
 ## Previous service-refactor status
@@ -84,6 +86,12 @@
 - Next agent: read `AGENTS.md`, then continue only the active feature.
 
 ## Handoff 2026-11-21T10:53:02.194862+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Handoff 2026-11-21T18:09:18.581015+00:00
 
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.
