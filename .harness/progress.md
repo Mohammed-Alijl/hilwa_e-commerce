@@ -19,6 +19,8 @@
 - [x] Task 3.2 Order models and factories (relations, enum/money/date casts, `items_total`, factory states; full suite 204 tests / 1119 assertions).
 - [x] Task 3.3 Order repository and bindings (status/payment/driver/date/search filters, eager loading, range aggregates; full suite 215 tests / 1157 assertions).
 - [x] Task 3.4 Order lifecycle service (cent-based totals, server-owned number/snapshots, locked transitions, transactional item replacement, whitelisted lookups; 39 service tests / 121 assertions).
+- [x] Task 3.5 Order endpoints and validation (six named actions, admin guard/permissions, whitelisted Inertia contracts and matching TS types, item/money validation, flash translations and filtered pagination links).
+- Task 3.5 verification: full harness `/tmp/opencode/t35-harness.log` passed all five gates (279 PHP tests / 1465 assertions, 38 Vitest tests, Pint/lint/format, types, isolated build and read-only smoke). `route:list --path=admin/orders` confirms auth/locale/permission middleware and no destroy route. Orders page files are intentionally pending Tasks 3.8–3.10; backend assertions temporarily skip component file existence, and navigation stays hidden. Do not ship this branch until real pages and Phase 3 exit QA are complete. Local Orders migrations remain pending.
 - Task 3.4 verification: full harness `/tmp/opencode/t34-harness.log` passed all five gates (254 PHP tests / 1278 assertions, 38 Vitest tests, Pint/lint/format, types, isolated build and read-only smoke). Testing migrations are applied; the ordinary local database still has the four Orders migrations pending. No UI or routes changed. Existing build chunk-size warning remains.
 - Phase 3 order statuses follow the approved defaults; revenue excludes cancelled/returned, cash on hand is delivered COD without `cash_collected_at`, driver presence is driver-app-owned, and orders are never hard-deleted.
 
@@ -92,6 +94,12 @@
 - Next agent: read `AGENTS.md`, then continue only the active feature.
 
 ## Handoff 2026-11-21T18:09:18.581015+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Handoff 2026-11-21T19:53:26.765994+00:00
 
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.

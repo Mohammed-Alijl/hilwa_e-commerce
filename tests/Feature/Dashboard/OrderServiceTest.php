@@ -370,6 +370,9 @@ class OrderServiceTest extends TestCase
             'find' => [OrderRepositoryInterface::class, 'find', 'find'],
             'customers' => [CustomerRepositoryInterface::class, 'list', 'customers'],
             'drivers' => [DriverRepositoryInterface::class, 'list', 'drivers'],
+            'index data' => [OrderRepositoryInterface::class, 'paginate', 'indexData'],
+            'form data' => [CustomerRepositoryInterface::class, 'list', 'formData'],
+            'detail data' => [OrderRepositoryInterface::class, 'find', 'showData'],
         ];
     }
 
@@ -389,8 +392,8 @@ class OrderServiceTest extends TestCase
             'update' => [1, $this->payload()],
             'assignDriver' => [1, null],
             'changeStatus' => [1, OrderStatus::Confirmed],
-            'cancel', 'find' => [1],
-            'paginate' => [[]],
+            'cancel', 'find', 'showData' => [1],
+            'paginate', 'indexData' => [[]],
             default => [],
         };
 

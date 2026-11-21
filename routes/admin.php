@@ -8,6 +8,7 @@ use App\Http\Controllers\Dashboard\CityController;
 use App\Http\Controllers\Dashboard\CustomerAddressController;
 use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DriverController;
+use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\SettingController;
@@ -49,6 +50,8 @@ Route::prefix('admin')->group(function () {
             'categories' => CategoryController::class,
             'products' => ProductController::class,
         ]);
+
+        Route::resource('orders', OrderController::class)->except(['destroy']);
 
         Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'create'])->name('dashboard');
 

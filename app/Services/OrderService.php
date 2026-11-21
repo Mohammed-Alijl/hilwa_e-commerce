@@ -3,12 +3,15 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Interfaces\CustomerRepositoryInterface;
 use App\Interfaces\DriverRepositoryInterface;
 use App\Interfaces\OrderItemRepositoryInterface;
 use App\Interfaces\OrderRepositoryInterface;
 use App\Interfaces\ProductRepositoryInterface;
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -182,6 +185,98 @@ class OrderService
         $this->orders->update($order->id, $fields);
 
         return $this->orders->find($order->id);
+    }
+
+    public function indexData(array $filters): array
+    {
+        try {
+            $page = $this->orders->paginate($filters);
+
+            return [
+                'orders' => $page->appends($filters)->through(fn (Order $order): array => $this->orderSummary($order))->toArray(),
+                'filters' => [
+                    'status' => $filters['status'] ?? '',
+                    'payment_status' => $filters['payment_status'] ?? '',
+                    'driver_id' => isset($filters['driver_id']) ? (int) $filters['driver_id'] : null,
+                    'from' => $filters['from'] ?? '', 'to' => $filters['to'] ?? '', 'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(), 'page' => $page->currentPage(),
+                ],
+                'statuses' => array_map(fn (OrderStatus $status): string => $status->value, OrderStatus::cases()),
+                'payments' => array_map(fn (PaymentStatus $status): string => $status->value, PaymentStatus::cases()),
+                'drivers' => $this->drivers->list()->map(fn (User $user): array => ['id' => $user->id, 'name' => $user->name])->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Order index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'customers' => $this->customers->list()->map(fn (User $user): array => ['id' => $user->id, 'name' => $user->name])->all(),
+                'drivers' => $this->drivers->list()->map(fn (User $user): array => ['id' => $user->id, 'name' => $user->name])->all(),
+                'products' => $this->products->listActive()->map(fn (Product $product): array => [
+                    'id' => $product->id, 'name' => $product->getTranslation('name', app()->getLocale()),
+                    'sku' => $product->sku, 'price' => number_format((float) $product->price, 2, '.', ''),
+                ])->all(),
+                'payments' => array_map(fn (PaymentStatus $status): string => $status->value, PaymentStatus::cases()),
+            ];
+            if ($id !== null) {
+                $order = $this->orders->find($id);
+                $this->ensureEditable($order, 'status', 'not_editable');
+                $data['order'] = $this->orderDetail($order);
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Order form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            return ['order' => $this->orderDetail($this->orders->find($id))];
+        } catch (Throwable $e) {
+            Log::error('Order detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function orderSummary(Order $order): array
+    {
+        return [
+            'id' => $order->id,
+            'order_number' => $order->order_number,
+            'customer' => ['id' => $order->customer->id, 'name' => $order->customer->name],
+            'driver' => $order->driver === null ? null : ['id' => $order->driver->id, 'name' => $order->driver->name],
+            'status' => $order->status->value,
+            'payment_status' => $order->payment_status->value,
+            'total' => $order->total,
+            'placed_at' => $order->placed_at->toIso8601String(),
+        ];
+    }
+
+    private function orderDetail(Order $order): array
+    {
+        return array_merge($this->orderSummary($order), [
+            'customer_id' => $order->customer_id,
+            'driver_id' => $order->driver_id,
+            'subtotal' => $order->subtotal,
+            'delivery_fee' => $order->delivery_fee,
+            'discount_total' => $order->discount_total,
+            'delivered_at' => $order->delivered_at?->toIso8601String(),
+            'cash_collected_at' => $order->cash_collected_at?->toIso8601String(),
+            'notes' => $order->notes,
+            'items' => $order->items->map(fn (OrderItem $item): array => [
+                'id' => $item->id, 'product_id' => $item->product_id,
+                'product_name' => $item->product_name, 'sku' => $item->sku,
+                'unit_price' => $item->unit_price, 'quantity' => $item->quantity, 'line_total' => $item->line_total,
+            ])->all(),
+        ]);
     }
 
     private function ensureEditable(Order $order, string $field, string $error): void

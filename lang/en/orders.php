@@ -9,5 +9,7 @@ return [
         'driver_required' => 'An assigned order must have a driver.',
         'driver_locked' => 'The driver cannot be changed after dispatch or closure.',
         'negative_total' => 'The discount cannot exceed the subtotal and delivery fee.',
+        'money_precision' => 'Amounts must have at most two decimal places.',
+        'money_overflow' => 'The order amount exceeds the supported limit.',
     ],
 ];
