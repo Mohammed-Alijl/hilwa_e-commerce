@@ -147,7 +147,27 @@
         "languageCode": { "en": "EN", "ar": "AR" },
         "languages": { "en": "English", "ar": "العربية" },
         "accountMenu": "Account menu",
-        "signOut": "Sign out"
+        "signOut": "Sign out",
+        "notification": "Notification",
+        "notifications": "Notifications"
+    },
+    "errors": {
+        "code": "Error {{status}}",
+        "backToDashboard": "Back to dashboard",
+        "reload": "Reload page",
+        "clientDescription": "This page could not be displayed. Reload the page to try again.",
+        "403": {
+            "title": "Access denied",
+            "description": "You do not have permission to view this page."
+        },
+        "404": {
+            "title": "Page not found",
+            "description": "This page is missing or has moved. Return to the dashboard to continue."
+        },
+        "500": {
+            "title": "Something went wrong",
+            "description": "We could not complete this request. Return to the dashboard and try again."
+        }
     },
     "nav": {
         "dashboard": "Dashboard",

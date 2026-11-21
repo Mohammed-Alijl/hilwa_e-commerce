@@ -5,14 +5,14 @@
 - Worktree: `feat/dashboard-foundation`.
 - Plan: `docs/superpowers/plans/2026-11-19-react-dashboard.md`.
 - Detailed execution ledger: `.superpowers/sdd/2026-11-19-react-dashboard/progress.md`.
-- Phases 0–1 and Tasks 2.1–2.3 are verified; next is Task 2.4.
+- Phases 0–1 and Tasks 2.1–2.4 are verified; next is Task 2.5.
 - [x] Permission filtering, hidden unbuilt routes, typed shared props and Ziggy global.
 - [x] Persistent active-group and URL-boundary regressions verified RED→GREEN.
 - [x] Blade navigation bridge verified RED→GREEN; admin guard and permission denial preserved.
 - [x] Full frontend/backend/harness gates and final navigation screenshots (191 PHP tests / 994 assertions, 26 Vitest tests; all five harness gates passed).
 - Navigation QA: 360/768/1280/1440, labelled 72px rail, visible keyboard focus, Escape focus return, Blade full visits. Legacy avatar/light.css 404s remain outside this feature.
 - [x] Task 2.3 Header, language and user menus (six behavior tests, image URL regression, full harness gates and keyboard/visual QA passed).
-- [ ] Task 2.4 Flash toasts and error handling.
+- [x] Task 2.4 Flash toasts and error handling (195 PHP tests / 1017 assertions, 36 frontend tests, all five gates, 1440/360 browser and keyboard QA).
 - [ ] Task 2.5 RTL/locale QA.
 
 ## Previous service-refactor status

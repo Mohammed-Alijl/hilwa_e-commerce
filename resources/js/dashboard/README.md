@@ -8,11 +8,11 @@ persistence; React renders pages from typed props.
 ```
 resources/js/dashboard/
 ├── app.tsx          createInertiaApp, page resolver, i18n and Tailwind entry
-├── pages/           one file per Inertia component name (Dashboard/Preview.tsx)
+├── pages/           one file per Inertia component name (Dashboard/Preview.tsx, Errors/403.tsx)
 ├── layouts/         persistent shell (DashboardLayout) and its parts
 ├── components/ui/   presentational primitives; no Inertia, no domain data
 │   └── chart/       ChartContainer, ChartTooltip, ChartLegend
-├── hooks/           reusable behaviour (useTableQuery, usePermissions)
+├── hooks/           reusable behaviour (useTableQuery, usePermissions, useFlash)
 ├── lib/             pure helpers (cn, i18n)
 ├── assets/          brand mark imported by the shell
 ├── types/           shared models and paginator shapes
@@ -62,6 +62,14 @@ Once a route returns an Inertia page, navigation is automatically an Inertia vis
 header and sidebar; `auth.admin.image` is an absolute asset URL and missing photos fall back to
 initials. Locale links are normal full-page visits; sign out uses the named POST route. Messages
 and store-live status remain unavailable until a server source exists—never add sample counts.
+
+**Flash and error handling**
+
+`DashboardLayout` mounts `FlashToasts` once. `useFlash(onFlash)` requires a stable callback and
+emits once per Inertia page visit; server messages are shown unchanged, errors assertively and
+successes politely. Admin Inertia 403/404/500 responses use safe `Errors/<status>` pages, keeping
+their HTTP status. Ordinary Blade/API responses are unchanged. `AppErrorBoundary` catches React
+render failures outside Inertia and offers a full reload without exposing exception details.
 
 **Add a primitive**
 

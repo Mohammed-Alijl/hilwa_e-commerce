@@ -52,10 +52,10 @@ class HandleInertiaRequests extends Middleware
                 ->map(fn (array $properties, string $code) => LaravelLocalization::getLocalizedURL($code))
                 ->all(),
             'flash' => [
-                'success' => fn () => $request->session()->get('add-success')
+                'success' => fn () => $request->hasSession() ? ($request->session()->get('add-success')
                     ?? $request->session()->get('edit-success')
-                    ?? $request->session()->get('delete-success'),
-                'error' => fn () => $request->session()->get('error'),
+                    ?? $request->session()->get('delete-success')) : null,
+                'error' => fn () => $request->hasSession() ? $request->session()->get('error') : null,
             ],
             'appName' => config('app.name'),
             'currency' => 'SAR',

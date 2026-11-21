@@ -7,6 +7,7 @@ import { Brand } from './parts/Brand';
 import { Sidebar } from './parts/Sidebar';
 import { Header } from './parts/Header';
 import { UserMenu } from './parts/UserMenu';
+import { FlashToasts } from './parts/FlashToasts';
 
 const STORAGE_KEY = 'hilwa.dashboard.sidebar';
 
@@ -83,6 +84,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                     />
 
                     <main className="flex-1 p-6 lg:p-8">{children}</main>
+                    <FlashToasts />
                 </div>
 
                 <DialogContent

@@ -20,7 +20,7 @@
     "smoke": "php8.1 artisan route:list --json && php8.1 artisan migrate:status"
   },
   "notes": [
-    "Dependency versions are frozen; do not run install or update commands.",
+    "Existing dependency versions are frozen; additions require approval and must not change existing locked versions.",
     "Tests use the gitignored .env.testing MySQL hilwa_test database.",
     "Use PHP 8.1 explicitly; the default PHP on this workstation is newer.",
     "Lint covers PHP files changed since the refactor branch base, excluding Blade templates, plus dashboard ESLint and Prettier.",
