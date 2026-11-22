@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "D36",
+  "active": "D37",
   "features": [
     {
       "id": "T01",
@@ -185,6 +185,11 @@
     {
       "id": "D36",
       "name": "Orders phase end-to-end exit verification",
+      "status": "passing"
+    },
+    {
+      "id": "D37",
+      "name": "Dashboard filter and summary service contract",
       "status": "active"
     }
   ],

@@ -201,6 +201,23 @@ class OrderHttpTest extends TestCase
         $this->assertDatabaseHas('orders', ['id' => $cancellable->id, 'status' => 'cancelled']);
     }
 
+    public function test_order_completes_create_assign_deliver_flow_and_updates_cash_data(): void
+    {
+        $data = $this->payload();
+        $admin = $this->actingAs($this->actingAsAdmin(['add_order', 'edit_order', 'view_order']), 'admin');
+        $admin->post(route('orders.store'), $data)->assertRedirect();
+        $order = Order::sole();
+
+        $admin->post(route('orders.status.update', $order->id), ['status' => 'confirmed'])->assertRedirect();
+        $admin->put(route('orders.driver.update', $order->id), ['driver_id' => $data['driver_id']])->assertRedirect();
+        $admin->post(route('orders.status.update', $order->id), ['status' => 'out_for_delivery'])->assertRedirect();
+        $admin->post(route('orders.status.update', $order->id), ['status' => 'delivered'])->assertRedirect();
+
+        $this->assertDatabaseHas('orders', ['id' => $order->id, 'status' => 'delivered']);
+        $this->assertNotNull($order->fresh()->delivered_at);
+        $this->assertSame(['amount' => 30.0, 'currency' => 'SAR'], app(\App\Services\OrderService::class)->cashOnHand());
+    }
+
     public function test_invalid_order_transition_and_driver_assignment_return_field_errors(): void
     {
         $order = Order::factory()->delivered()->create();

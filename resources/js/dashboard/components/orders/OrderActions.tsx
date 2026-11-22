@@ -25,6 +25,7 @@ export function OrderActions({
         status: availableStatuses[0] ?? order.status,
     });
     const driverForm = useForm<{ driver_id: number | null }>({ driver_id: order.driver_id });
+    const cancelForm = useForm<Record<string, never>>({});
     const editableStatuses: OrderStatus[] = ['pending', 'confirmed', 'assigned'];
     const canEdit = can('edit_order');
     const canAssign = canEdit && editableStatuses.includes(order.status);
@@ -47,7 +48,7 @@ export function OrderActions({
     }
 
     function submitCancel(): void {
-        statusForm.post(route('orders.cancel', order.id), {
+        cancelForm.post(route('orders.cancel', order.id), {
             onSuccess: () => setCancelOpen(false),
         });
     }
@@ -150,7 +151,7 @@ export function OrderActions({
                 confirmLabel={t('orders.show.confirmCancel')}
                 cancelLabel={t('common.cancel')}
                 destructive
-                error={statusForm.errors.status}
+                error={cancelForm.errors.status}
                 onConfirm={submitCancel}
                 onOpenChange={setCancelOpen}
             />
