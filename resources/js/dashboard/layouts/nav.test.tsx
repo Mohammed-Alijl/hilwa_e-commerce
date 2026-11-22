@@ -19,6 +19,7 @@ vi.mock('@inertiajs/react', async (importOriginal) => ({
 
 const routeMap: Record<string, string> = {
     dashboard: '/admin',
+    'orders.index': '/admin/orders',
     'customers.index': '/admin/customers',
     'products.index': '/admin/products',
     'attributes.index': '/admin/attributes',
@@ -67,6 +68,7 @@ describe('visibleNavItems', () => {
 describe('activeNavRoute', () => {
     it('picks the longest matching route so the dashboard does not shadow child pages', () => {
         expect(activeNavRoute(navItems, '/admin')).toBe('dashboard');
+        expect(activeNavRoute(navItems, '/admin/orders?page=2')).toBe('orders.index');
         expect(activeNavRoute(navItems, '/admin/customers?page=2')).toBe('customers.index');
         expect(activeNavRoute(navItems, '/admin/products/5/edit')).toBe('products.index');
     });

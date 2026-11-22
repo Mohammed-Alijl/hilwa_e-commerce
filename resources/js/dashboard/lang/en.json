@@ -8,6 +8,44 @@
             "delivered": "Delivered",
             "cancelled": "Cancelled",
             "returned": "Returned"
+        },
+        "index": {
+            "title": "Orders",
+            "description": "Review and manage customer orders.",
+            "tableLabel": "Orders",
+            "create": "Create order",
+            "view": "View",
+            "noDriver": "Unassigned",
+            "results": "Showing {{from}}–{{to}} of {{total}} orders",
+            "columns": {
+                "number": "Order #",
+                "customer": "Customer",
+                "total": "Total",
+                "payment": "Payment",
+                "status": "Status",
+                "driver": "Driver",
+                "placedAt": "Placed at",
+                "action": "Action"
+            },
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Order number or customer",
+                "apply": "Apply",
+                "status": "Order status",
+                "payment": "Payment status",
+                "driver": "Driver",
+                "from": "From",
+                "to": "To",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows",
+                "allStatuses": "All statuses",
+                "allPayments": "All payment statuses",
+                "allDrivers": "All drivers"
+            },
+            "empty": {
+                "title": "No orders found",
+                "description": "No orders match these filters."
+            }
         }
     },
     "payments": {

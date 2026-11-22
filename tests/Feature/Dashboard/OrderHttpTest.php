@@ -55,7 +55,7 @@ class OrderHttpTest extends TestCase
             ->get(route('orders.index', ['status' => 'confirmed', 'per_page' => 1]))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Orders/Index', false)
+                ->component('Dashboard/Orders/Index')
                 ->has('orders.data', 1)
                 ->where('orders.total', 1)
                 ->where('orders.per_page', 1)
@@ -104,7 +104,7 @@ class OrderHttpTest extends TestCase
             ->get(route('orders.index', $filters))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Orders/Index', false)
+                ->component('Dashboard/Orders/Index')
                 ->where('orders.total', 2)
                 ->where('orders.links.2.url', route('orders.index', array_merge($filters, ['page' => 2]))));
     }

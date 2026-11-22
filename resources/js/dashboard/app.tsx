@@ -5,7 +5,10 @@ import { AppErrorBoundary } from '@/layouts/parts/AppErrorBoundary';
 import i18n from '@/lib/i18n';
 import '../../css/dashboard.css';
 
-const pages = import.meta.glob<{ default: ComponentType }>('./pages/**/*.tsx');
+const pages = import.meta.glob<{ default: ComponentType }>([
+    './pages/**/*.tsx',
+    '!./pages/**/*.test.tsx',
+]);
 
 createInertiaApp({
     resolve: async (name) => {

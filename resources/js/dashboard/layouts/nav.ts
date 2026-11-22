@@ -38,8 +38,9 @@ export const navItems: NavItem[] = [
     {
         labelKey: 'nav.orders',
         icon: ShoppingBag,
+        route: 'orders.index',
         permission: 'view_order',
-        enabled: false,
+        enabled: true,
     },
     {
         labelKey: 'nav.customers',

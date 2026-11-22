@@ -8,9 +8,10 @@ persistence; React renders pages from typed props.
 ```
 resources/js/dashboard/
 ├── app.tsx          createInertiaApp, page resolver, i18n and Tailwind entry
-├── pages/           one file per Inertia component name (Dashboard/Preview.tsx, Errors/403.tsx)
+├── pages/           one file per Inertia component name (Dashboard/Preview.tsx, Dashboard/Orders/Index.tsx, Errors/403.tsx)
 ├── layouts/         persistent shell (DashboardLayout) and its parts
 ├── components/ui/   presentational primitives; no Inertia, no domain data
+├── components/orders/ order filters and status/table presentation
 │   └── chart/       ChartContainer, ChartTooltip, ChartLegend
 ├── hooks/           reusable behaviour (useTableQuery, usePermissions, useFlash)
 ├── lib/             pure helpers (cn, i18n)

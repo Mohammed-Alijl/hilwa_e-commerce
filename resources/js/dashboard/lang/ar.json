@@ -8,6 +8,44 @@
             "delivered": "تم التوصيل",
             "cancelled": "ملغي",
             "returned": "مرتجع"
+        },
+        "index": {
+            "title": "الطلبات",
+            "description": "مراجعة طلبات العملاء وإدارتها.",
+            "tableLabel": "الطلبات",
+            "create": "إنشاء طلب",
+            "view": "عرض",
+            "noDriver": "غير معيّن",
+            "results": "عرض {{from}}–{{to}} من {{total}} طلب",
+            "columns": {
+                "number": "رقم الطلب",
+                "customer": "العميل",
+                "total": "الإجمالي",
+                "payment": "الدفع",
+                "status": "الحالة",
+                "driver": "السائق",
+                "placedAt": "تاريخ الطلب",
+                "action": "الإجراء"
+            },
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "رقم الطلب أو اسم العميل",
+                "apply": "تطبيق",
+                "status": "حالة الطلب",
+                "payment": "حالة الدفع",
+                "driver": "السائق",
+                "from": "من",
+                "to": "إلى",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف",
+                "allStatuses": "كل الحالات",
+                "allPayments": "كل حالات الدفع",
+                "allDrivers": "كل السائقين"
+            },
+            "empty": {
+                "title": "لم يتم العثور على طلبات",
+                "description": "لا توجد طلبات تطابق عوامل التصفية هذه."
+            }
         }
     },
     "payments": {
