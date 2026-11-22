@@ -207,13 +207,7 @@ class OrderService
             return $this->orders->find($order->id);
         }
 
-        $allowed = match ($order->status) {
-            OrderStatus::Pending => [OrderStatus::Confirmed, OrderStatus::Cancelled],
-            OrderStatus::Confirmed => [OrderStatus::Assigned, OrderStatus::Cancelled],
-            OrderStatus::Assigned => [OrderStatus::OutForDelivery, OrderStatus::Cancelled],
-            OrderStatus::OutForDelivery => [OrderStatus::Delivered, OrderStatus::Returned],
-            default => [],
-        };
+        $allowed = $this->availableTransitions($order->status);
         if (! in_array($status, $allowed, true)) {
             throw ValidationException::withMessages(['status' => __('orders.errors.invalid_transition')]);
         }
@@ -225,6 +219,18 @@ class OrderService
         $this->orders->update($order->id, $fields);
 
         return $this->orders->find($order->id);
+    }
+
+    /** @return array<int, OrderStatus> */
+    private function availableTransitions(OrderStatus $status): array
+    {
+        return match ($status) {
+            OrderStatus::Pending => [OrderStatus::Confirmed, OrderStatus::Cancelled],
+            OrderStatus::Confirmed => [OrderStatus::Assigned, OrderStatus::Cancelled],
+            OrderStatus::Assigned => [OrderStatus::OutForDelivery, OrderStatus::Cancelled],
+            OrderStatus::OutForDelivery => [OrderStatus::Delivered, OrderStatus::Returned],
+            default => [],
+        };
     }
 
     public function indexData(array $filters): array
@@ -279,7 +285,23 @@ class OrderService
     public function showData(int $id): array
     {
         try {
-            return ['order' => $this->orderDetail($this->orders->find($id))];
+            $order = $this->orders->find($id);
+            $available = $this->availableTransitions($order->status);
+            if ($order->driver_id === null) {
+                $available = array_values(array_filter(
+                    $available,
+                    fn (OrderStatus $status): bool => $status !== OrderStatus::Assigned,
+                ));
+            }
+
+            return [
+                'order' => $this->orderDetail($order),
+                'drivers' => $this->drivers(),
+                'available_statuses' => array_map(
+                    fn (OrderStatus $status): string => $status->value,
+                    $available,
+                ),
+            ];
         } catch (Throwable $e) {
             Log::error('Order detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;

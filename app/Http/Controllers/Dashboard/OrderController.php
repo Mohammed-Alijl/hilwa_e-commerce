@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\OrderStatus;
+use App\Http\Requests\Order\CancelRequest;
+use App\Http\Requests\Order\DriverAssignmentRequest;
 use App\Http\Requests\Order\IndexRequest;
+use App\Http\Requests\Order\StatusRequest;
 use App\Http\Requests\Order\StoreRequest;
 use App\Http\Requests\Order\UpdateRequest;
 use App\Services\OrderService;
@@ -16,7 +20,7 @@ class OrderController extends Controller
     {
         $this->middleware('permission:view_order', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_order', ['only' => ['create', 'store']]);
-        $this->middleware('permission:edit_order', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:edit_order', ['only' => ['edit', 'update', 'updateStatus', 'updateDriver', 'cancel']]);
     }
 
     public function index(IndexRequest $request): Response
@@ -49,6 +53,28 @@ class OrderController extends Controller
     public function update(UpdateRequest $request, string $order): RedirectResponse
     {
         $updated = $this->orders->update((int) $order, $request->validated());
+
+        return redirect()->route('orders.show', $updated->id)->with('edit-success', __('success_messages.order.edit.success'));
+    }
+
+    public function updateStatus(StatusRequest $request, string $order): RedirectResponse
+    {
+        $updated = $this->orders->changeStatus((int) $order, OrderStatus::from($request->validated()['status']));
+
+        return redirect()->route('orders.show', $updated->id)->with('edit-success', __('success_messages.order.edit.success'));
+    }
+
+    public function updateDriver(DriverAssignmentRequest $request, string $order): RedirectResponse
+    {
+        $driverId = $request->validated()['driver_id'] ?? null;
+        $updated = $this->orders->assignDriver((int) $order, $driverId === null ? null : (int) $driverId);
+
+        return redirect()->route('orders.show', $updated->id)->with('edit-success', __('success_messages.order.edit.success'));
+    }
+
+    public function cancel(CancelRequest $request, string $order): RedirectResponse
+    {
+        $updated = $this->orders->cancel((int) $order);
 
         return redirect()->route('orders.show', $updated->id)->with('edit-success', __('success_messages.order.edit.success'));
     }

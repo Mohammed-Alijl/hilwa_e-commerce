@@ -52,6 +52,9 @@ Route::prefix('admin')->group(function () {
         ]);
 
         Route::resource('orders', OrderController::class)->except(['destroy']);
+        Route::put('orders/{order}/driver', [OrderController::class, 'updateDriver'])->name('orders.driver.update');
+        Route::post('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
+        Route::post('orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 
         Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'create'])->name('dashboard');
 

@@ -111,18 +111,20 @@ class OrderHttpTest extends TestCase
 
     public function test_show_returns_snapshots_without_exposing_user_credentials(): void
     {
-        $order = Order::factory()->create(['notes' => 'Handle carefully']);
+        $order = Order::factory()->confirmed()->create(['notes' => 'Handle carefully']);
         OrderItem::factory()->for($order)->create(['product_name' => 'Historic product']);
 
         $this->actingAs($this->actingAsAdmin(['view_order']), 'admin')
             ->get(route('orders.show', $order->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Orders/Show', false)
+                ->component('Dashboard/Orders/Show')
                 ->where('order.id', $order->id)
                 ->where('order.notes', 'Handle carefully')
                 ->where('order.items.0.product_name', 'Historic product')
                 ->has('order.items', 1)
+                ->has('drivers')
+                ->where('available_statuses.0', 'assigned')
                 ->missing('order.customer.email')
                 ->missing('order.driver.password'));
     }
@@ -178,6 +180,40 @@ class OrderHttpTest extends TestCase
         $this->assertDatabaseCount('order_items', 2);
     }
 
+    public function test_status_assignment_and_cancellation_use_the_existing_service_rules(): void
+    {
+        $order = Order::factory()->pending()->create();
+        $admin = $this->actingAs($this->actingAsAdmin(['edit_order']), 'admin');
+
+        $admin->post(route('orders.status.update', $order->id), ['status' => 'confirmed'])
+            ->assertRedirect(route('orders.show', $order->id))
+            ->assertSessionHas('edit-success', 'Order was updated successfully');
+        $driver = User::factory()->driver()->create();
+        $admin->put(route('orders.driver.update', $order->id), ['driver_id' => $driver->id])
+            ->assertRedirect(route('orders.show', $order->id));
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id, 'status' => 'assigned', 'driver_id' => $driver->id,
+        ]);
+
+        $cancellable = Order::factory()->pending()->create();
+        $admin->post(route('orders.cancel', $cancellable->id))
+            ->assertRedirect(route('orders.show', $cancellable->id));
+        $this->assertDatabaseHas('orders', ['id' => $cancellable->id, 'status' => 'cancelled']);
+    }
+
+    public function test_invalid_order_transition_and_driver_assignment_return_field_errors(): void
+    {
+        $order = Order::factory()->delivered()->create();
+        $admin = $this->actingAs($this->actingAsAdmin(['edit_order']), 'admin');
+
+        $admin->post(route('orders.status.update', $order->id), ['status' => 'confirmed'])
+            ->assertRedirect()->assertSessionHasErrors('status');
+        $customer = User::factory()->customer()->create();
+        $admin->put(route('orders.driver.update', $order->id), ['driver_id' => $customer->id])
+            ->assertRedirect()->assertSessionHasErrors('driver_id');
+        $this->assertDatabaseHas('orders', ['id' => $order->id, 'status' => 'delivered']);
+    }
+
     public function test_guest_and_default_guard_customer_cannot_access_order_pages(): void
     {
         $this->get(route('orders.index'))->assertRedirect();
@@ -195,6 +231,9 @@ class OrderHttpTest extends TestCase
             ['get', 'orders.edit'],
             ['post', 'orders.store'],
             ['put', 'orders.update'],
+            ['post', 'orders.status.update'],
+            ['put', 'orders.driver.update'],
+            ['post', 'orders.cancel'],
         ];
     }
 
@@ -203,7 +242,7 @@ class OrderHttpTest extends TestCase
     {
         $order = Order::factory()->create();
         $this->actingAs($this->actingAsAdmin(), 'admin')
-            ->{$verb}(route($name, in_array($name, ['orders.show', 'orders.edit', 'orders.update'], true) ? $order->id : []))
+            ->{$verb}(route($name, in_array($name, ['orders.show', 'orders.edit', 'orders.update', 'orders.status.update', 'orders.driver.update', 'orders.cancel'], true) ? $order->id : []))
             ->assertForbidden();
     }
 

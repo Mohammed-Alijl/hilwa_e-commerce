@@ -55,3 +55,10 @@ export type OrderFormData = {
     notes: string;
     items: { product_id: number | null; quantity: number; unit_price: string }[];
 };
+
+/** Whitelisted order detail data and server-approved lifecycle actions. */
+export type OrderShowProps = {
+    order: OrderDetail;
+    drivers: OrderPerson[];
+    available_statuses: OrderStatus[];
+};

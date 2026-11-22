@@ -1,4 +1,5 @@
 import { type ReactElement } from 'react';
+import { FieldError } from './field-error';
 import { Button } from './button';
 import {
     Dialog,
@@ -17,6 +18,8 @@ export type ConfirmDialogProps = {
     cancelLabel: string;
     /** Styles the confirm action as destructive and sets no extra behaviour. */
     destructive?: boolean;
+    /** Optional server validation message shown inside the open dialog. */
+    error?: string;
     onConfirm: () => void;
     onOpenChange: (open: boolean) => void;
 };
@@ -29,6 +32,7 @@ export function ConfirmDialog({
     confirmLabel,
     cancelLabel,
     destructive = false,
+    error,
     onConfirm,
     onOpenChange,
 }: ConfirmDialogProps): ReactElement {
@@ -39,6 +43,7 @@ export function ConfirmDialog({
                     <DialogTitle>{title}</DialogTitle>
                     <DialogDescription>{description}</DialogDescription>
                 </DialogHeader>
+                <FieldError>{error}</FieldError>
                 <DialogFooter>
                     <Button variant="outline" onClick={() => onOpenChange(false)}>
                         {cancelLabel}
