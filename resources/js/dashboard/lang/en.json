@@ -46,6 +46,36 @@
                 "title": "No orders found",
                 "description": "No orders match these filters."
             }
+        },
+        "form": {
+            "createTitle": "Create order",
+            "editTitle": "Edit order",
+            "description": "Add customer, delivery and item details for this order.",
+            "details": "Order details",
+            "customer": "Customer",
+            "selectCustomer": "Select a customer",
+            "driver": "Driver",
+            "noDriver": "Unassigned",
+            "payment": "Payment status",
+            "selectPayment": "Select payment status",
+            "notes": "Notes",
+            "items": "Order items",
+            "addItem": "Add item",
+            "removeItem": "Remove item",
+            "searchProducts": "Search products",
+            "searchProductsPlaceholder": "Search by product name or SKU",
+            "product": "Product",
+            "selectProduct": "Select a product",
+            "unavailableProduct": "Unavailable product",
+            "quantity": "Quantity",
+            "unitPrice": "Unit price",
+            "totals": "Order totals",
+            "subtotal": "Subtotal",
+            "deliveryFee": "Delivery fee",
+            "discount": "Discount",
+            "total": "Total",
+            "save": "Save order",
+            "saving": "Saving order…"
         }
     },
     "payments": {
@@ -182,8 +212,14 @@
         "messagesUnavailable": "Messages unavailable",
         "fullscreen": "Fullscreen",
         "language": "Language",
-        "languageCode": { "en": "EN", "ar": "AR" },
-        "languages": { "en": "English", "ar": "العربية" },
+        "languageCode": {
+            "en": "EN",
+            "ar": "AR"
+        },
+        "languages": {
+            "en": "English",
+            "ar": "العربية"
+        },
         "accountMenu": "Account menu",
         "signOut": "Sign out",
         "notification": "Notification",

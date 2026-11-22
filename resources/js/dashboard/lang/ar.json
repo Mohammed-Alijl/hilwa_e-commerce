@@ -46,6 +46,36 @@
                 "title": "لم يتم العثور على طلبات",
                 "description": "لا توجد طلبات تطابق عوامل التصفية هذه."
             }
+        },
+        "form": {
+            "createTitle": "إنشاء طلب",
+            "editTitle": "تعديل الطلب",
+            "description": "أضف العميل وتفاصيل التوصيل والعناصر لهذا الطلب.",
+            "details": "تفاصيل الطلب",
+            "customer": "العميل",
+            "selectCustomer": "اختر عميلاً",
+            "driver": "السائق",
+            "noDriver": "غير معيّن",
+            "payment": "حالة الدفع",
+            "selectPayment": "اختر حالة الدفع",
+            "notes": "ملاحظات",
+            "items": "عناصر الطلب",
+            "addItem": "إضافة عنصر",
+            "removeItem": "إزالة العنصر",
+            "searchProducts": "البحث عن المنتجات",
+            "searchProductsPlaceholder": "ابحث باسم المنتج أو رمزه",
+            "product": "المنتج",
+            "selectProduct": "اختر منتجاً",
+            "unavailableProduct": "منتج غير متاح",
+            "quantity": "الكمية",
+            "unitPrice": "سعر الوحدة",
+            "totals": "إجمالي الطلب",
+            "subtotal": "المجموع الفرعي",
+            "deliveryFee": "رسوم التوصيل",
+            "discount": "الخصم",
+            "total": "الإجمالي",
+            "save": "حفظ الطلب",
+            "saving": "جارٍ حفظ الطلب…"
         }
     },
     "payments": {
@@ -182,8 +212,14 @@
         "messagesUnavailable": "الرسائل غير متاحة",
         "fullscreen": "ملء الشاشة",
         "language": "اللغة",
-        "languageCode": { "en": "EN", "ar": "AR" },
-        "languages": { "en": "English", "ar": "العربية" },
+        "languageCode": {
+            "en": "EN",
+            "ar": "AR"
+        },
+        "languages": {
+            "en": "English",
+            "ar": "العربية"
+        },
         "accountMenu": "قائمة الحساب",
         "signOut": "تسجيل الخروج",
         "notification": "إشعار",
@@ -194,7 +230,10 @@
         "backToDashboard": "العودة إلى لوحة التحكم",
         "reload": "إعادة تحميل الصفحة",
         "clientDescription": "تعذر عرض هذه الصفحة. أعد تحميل الصفحة للمحاولة مجددًا.",
-        "403": { "title": "الوصول غير مسموح", "description": "ليس لديك إذن لعرض هذه الصفحة." },
+        "403": {
+            "title": "الوصول غير مسموح",
+            "description": "ليس لديك إذن لعرض هذه الصفحة."
+        },
         "404": {
             "title": "الصفحة غير موجودة",
             "description": "هذه الصفحة غير موجودة أو تم نقلها. عد إلى لوحة التحكم للمتابعة."

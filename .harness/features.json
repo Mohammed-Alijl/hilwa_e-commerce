@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "D34",
+  "active": "D35",
   "features": [
     {
       "id": "T01",
@@ -175,6 +175,11 @@
     {
       "id": "D34",
       "name": "Order create and edit form",
+      "status": "passing"
+    },
+    {
+      "id": "D35",
+      "name": "Order detail and status actions",
       "status": "active"
     }
   ],

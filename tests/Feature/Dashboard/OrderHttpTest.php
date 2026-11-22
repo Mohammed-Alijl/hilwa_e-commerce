@@ -83,7 +83,7 @@ class OrderHttpTest extends TestCase
             ->get(route('orders.create'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Orders/Create', false)
+                ->component('Dashboard/Orders/Create')
                 ->where('customers.0.id', $data['customer_id'])
                 ->where('drivers.0.id', $data['driver_id'])
                 ->where('products.0.id', $data['items'][0]['product_id'])
@@ -135,7 +135,7 @@ class OrderHttpTest extends TestCase
             ->get(route('orders.edit', $order->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Orders/Edit', false)
+                ->component('Dashboard/Orders/Edit')
                 ->where('order.id', $order->id)
                 ->where('order.customer_id', $order->customer_id)
                 ->has('customers')
