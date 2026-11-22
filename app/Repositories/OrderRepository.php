@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Interfaces\OrderRepositoryInterface;
 use App\Models\Order;
 use Carbon\CarbonImmutable;
@@ -33,6 +34,14 @@ class OrderRepository implements OrderRepositoryInterface
     public function findForUpdate(int $id): Order
     {
         return Order::lockForUpdate()->findOrFail($id);
+    }
+
+    public function cashOnHand(): string
+    {
+        return (string) Order::where('status', OrderStatus::Delivered->value)
+            ->where('payment_status', PaymentStatus::CashOnDelivery->value)
+            ->whereNull('cash_collected_at')
+            ->sum('total');
     }
 
     public function update(int $id, array $data): Order

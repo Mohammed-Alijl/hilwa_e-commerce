@@ -2,7 +2,9 @@
 
 namespace App\Repositories;
 
+use App\Enums\OrderStatus;
 use App\Interfaces\DriverRepositoryInterface;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -38,5 +40,19 @@ class DriverRepository implements DriverRepositoryInterface
     public function delete(int $id): bool
     {
         return (bool) $this->find($id)->delete();
+    }
+
+    public function presenceCounts(): array
+    {
+        $delivering = Order::where('status', OrderStatus::OutForDelivery->value)->whereNotNull('driver_id');
+
+        return [
+            'online' => User::where('type', 'driver')
+                ->where('is_online', true)
+                ->whereNotIn('id', (clone $delivering)->select('driver_id'))
+                ->count(),
+            'on_delivery' => (clone $delivering)->distinct()->count('driver_id'),
+            'total' => User::where('type', 'driver')->count(),
+        ];
     }
 }

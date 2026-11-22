@@ -7,6 +7,7 @@ use App\Enums\PaymentStatus;
 use App\Interfaces\CustomerRepositoryInterface;
 use App\Interfaces\DriverRepositoryInterface;
 use App\Interfaces\OrderRepositoryInterface;
+use App\Interfaces\ReturnRequestRepositoryInterface;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -373,6 +374,9 @@ class OrderServiceTest extends TestCase
             'index data' => [OrderRepositoryInterface::class, 'paginate', 'indexData'],
             'form data' => [CustomerRepositoryInterface::class, 'list', 'formData'],
             'detail data' => [OrderRepositoryInterface::class, 'find', 'showData'],
+            'pending returns' => [ReturnRequestRepositoryInterface::class, 'pendingCount', 'pendingReturnsCount'],
+            'snapshot' => [DriverRepositoryInterface::class, 'presenceCounts', 'snapshot'],
+            'cash on hand' => [OrderRepositoryInterface::class, 'cashOnHand', 'cashOnHand'],
         ];
     }
 

@@ -21,4 +21,7 @@ interface DriverRepositoryInterface
 
     /** Delete a driver or fail. */
     public function delete(int $id): bool;
+
+    /** Driver presence split, counted once per driver: delivering drivers are not also online. */
+    public function presenceCounts(): array;
 }

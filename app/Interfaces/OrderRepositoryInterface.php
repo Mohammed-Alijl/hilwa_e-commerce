@@ -22,6 +22,9 @@ interface OrderRepositoryInterface
     /** Lock an order for a write inside a caller-owned transaction, or fail. */
     public function findForUpdate(int $id): Order;
 
+    /** Uncollected cash-on-delivery revenue for delivered orders, as a decimal string. */
+    public function cashOnHand(): string;
+
     /** Persist a prepared order. */
     public function create(array $data): Order;
 

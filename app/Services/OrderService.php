@@ -9,6 +9,7 @@ use App\Interfaces\DriverRepositoryInterface;
 use App\Interfaces\OrderItemRepositoryInterface;
 use App\Interfaces\OrderRepositoryInterface;
 use App\Interfaces\ProductRepositoryInterface;
+use App\Interfaces\ReturnRequestRepositoryInterface;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -28,6 +29,7 @@ class OrderService
         private CustomerRepositoryInterface $customers,
         private DriverRepositoryInterface $drivers,
         private ProductRepositoryInterface $products,
+        private ReturnRequestRepositoryInterface $returns,
     ) {
     }
 
@@ -157,6 +159,44 @@ class OrderService
             ])->all();
         } catch (Throwable $e) {
             Log::error('Order driver lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function pendingReturnsCount(): int
+    {
+        try {
+            return $this->returns->pendingCount();
+        } catch (Throwable $e) {
+            Log::error('Pending return count failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    /** Driver presence split; delivering drivers are not counted as online too. */
+    public function snapshot(): array
+    {
+        try {
+            $counts = $this->drivers->presenceCounts();
+
+            return [
+                'online' => $counts['online'],
+                'on_delivery' => $counts['on_delivery'],
+                'offline' => max(0, $counts['total'] - $counts['online'] - $counts['on_delivery']),
+                'total' => $counts['total'],
+            ];
+        } catch (Throwable $e) {
+            Log::error('Driver snapshot failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function cashOnHand(): array
+    {
+        try {
+            return ['amount' => (float) $this->orders->cashOnHand(), 'currency' => 'SAR'];
+        } catch (Throwable $e) {
+            Log::error('Cash on hand failed', ['error' => $e->getMessage()]);
             throw $e;
         }
     }
