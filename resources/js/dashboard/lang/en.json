@@ -276,6 +276,73 @@
             "description": "We could not complete this request. Return to the dashboard and try again."
         }
     },
+    "dashboard": {
+        "title": "Dashboard",
+        "description": "Monitor sales, orders and store activity.",
+        "kpis": {
+            "revenue": "Revenue today",
+            "orders": "Orders today",
+            "activeDeliveries": "Active deliveries",
+            "customers": "Customers",
+            "drivers": "Drivers online",
+            "lowStock": "Low stock"
+        },
+        "range": {
+            "label": "Date range",
+            "today": "Today",
+            "7d": "Last 7 days",
+            "30d": "Last 30 days"
+        },
+        "tables": {
+            "latestOrders": "Latest orders",
+            "viewAll": "View all",
+            "lowStock": "Low stock products",
+            "topSelling": "Top-selling products",
+            "emptyOrders": "No orders in this range",
+            "emptyStock": "No low-stock products",
+            "emptySales": "No sales in this range",
+            "product": "Product",
+            "sku": "SKU",
+            "quantity": "Quantity",
+            "units": "Units sold",
+            "revenue": "Revenue"
+        },
+        "actions": {
+            "title": "Quick actions",
+            "addOrder": "Add order",
+            "addProduct": "Add product",
+            "addCategory": "Add category",
+            "addCustomer": "Add customer",
+            "addDriver": "Add driver"
+        },
+        "alerts": {
+            "title": "Alerts",
+            "unassignedOrders": "Unassigned orders",
+            "lowStock": "Low-stock products",
+            "pendingReturns": "Pending returns",
+            "expiringDiscounts": "Expiring discounts"
+        },
+        "driver": {
+            "title": "Drivers",
+            "online": "Online",
+            "onDelivery": "On delivery",
+            "offline": "Offline"
+        },
+        "cash": {
+            "title": "Cash on hand",
+            "description": "Uncollected delivered COD orders"
+        },
+        "charts": {
+            "revenueAndOrders": "Revenue and orders",
+            "ordersByStatus": "Orders by status",
+            "revenue": "Revenue",
+            "orders": "Orders",
+            "delivered": "delivered",
+            "emptyTitle": "No chart data",
+            "emptyDescription": "No data is available for this date range.",
+            "pointCount": "{{count}} chart points"
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

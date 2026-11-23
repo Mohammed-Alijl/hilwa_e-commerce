@@ -39,6 +39,13 @@
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
 
+## Phase 4 analytics dashboard handoff — 2026-11-22
+
+- D37–D45 passing: dashboard summary contract, aggregate repository, `/admin` Inertia route, permission gate, KPI cards, revenue/orders chart, status donut, latest orders, low-stock/top-selling tables, operational cards, date range and 60-second poll.
+- Legacy `resources/views/dashboard/dashboard.blade.php` removed after React route and feature coverage passed.
+- Browser QA completed at 1440 px and 360 px with deterministic demo data. 1440 px uses the six-column KPI row and desktop chart/table layout; 360 px uses mobile stacking and full-width date range.
+- Full harness verify passed; deterministic demo data was seeded only in the ordinary local database for visual QA and is non-production.
+
 ## Task checklist
 
 - [x] T01 Test infrastructure
@@ -137,6 +144,12 @@
 - Next agent: read `AGENTS.md`, then continue only the active feature.
 
 ## Handoff 2026-11-22T13:20:56.794581+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Handoff 2026-11-23T07:56:37.731449+00:00
 
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.

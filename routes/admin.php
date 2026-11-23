@@ -56,7 +56,9 @@ Route::prefix('admin')->group(function () {
         Route::post('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
         Route::post('orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 
-        Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'create'])->name('dashboard');
+        Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'index'])
+            ->middleware('permission:view_dashboard')
+            ->name('dashboard');
 
         if (app()->environment(['local', 'testing'])) {
             Route::get('preview', fn () => Inertia::render('Dashboard/Preview', ['message' => 'Inertia is wired up.']))->name('dashboard.preview');

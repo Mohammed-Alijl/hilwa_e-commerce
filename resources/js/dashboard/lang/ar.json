@@ -276,6 +276,73 @@
             "description": "تعذر إكمال هذا الطلب. عد إلى لوحة التحكم وحاول مجددًا."
         }
     },
+    "dashboard": {
+        "title": "لوحة التحكم",
+        "description": "راقب المبيعات والطلبات ونشاط المتجر.",
+        "kpis": {
+            "revenue": "إيرادات اليوم",
+            "orders": "طلبات اليوم",
+            "activeDeliveries": "التوصيلات النشطة",
+            "customers": "العملاء",
+            "drivers": "السائقون المتصلون",
+            "lowStock": "مخزون منخفض"
+        },
+        "range": {
+            "label": "النطاق الزمني",
+            "today": "اليوم",
+            "7d": "آخر 7 أيام",
+            "30d": "آخر 30 يومًا"
+        },
+        "tables": {
+            "latestOrders": "أحدث الطلبات",
+            "viewAll": "عرض الكل",
+            "lowStock": "منتجات مخزونها منخفض",
+            "topSelling": "الأكثر مبيعًا",
+            "emptyOrders": "لا توجد طلبات في هذا النطاق",
+            "emptyStock": "لا توجد منتجات منخفضة المخزون",
+            "emptySales": "لا توجد مبيعات في هذا النطاق",
+            "product": "المنتج",
+            "sku": "رمز المنتج",
+            "quantity": "الكمية",
+            "units": "الوحدات المباعة",
+            "revenue": "الإيرادات"
+        },
+        "actions": {
+            "title": "إجراءات سريعة",
+            "addOrder": "إضافة طلب",
+            "addProduct": "إضافة منتج",
+            "addCategory": "إضافة تصنيف",
+            "addCustomer": "إضافة عميل",
+            "addDriver": "إضافة سائق"
+        },
+        "alerts": {
+            "title": "تنبيهات",
+            "unassignedOrders": "طلبات غير مسندة",
+            "lowStock": "منتجات منخفضة المخزون",
+            "pendingReturns": "مرتجعات معلقة",
+            "expiringDiscounts": "خصومات على وشك الانتهاء"
+        },
+        "driver": {
+            "title": "السائقون",
+            "online": "متصل",
+            "onDelivery": "قيد التوصيل",
+            "offline": "غير متصل"
+        },
+        "cash": {
+            "title": "النقد في الصندوق",
+            "description": "طلبات الدفع عند الاستلام غير المحصلة"
+        },
+        "charts": {
+            "revenueAndOrders": "الإيرادات والطلبات",
+            "ordersByStatus": "الطلبات حسب الحالة",
+            "revenue": "الإيرادات",
+            "orders": "الطلبات",
+            "delivered": "تم التسليم",
+            "emptyTitle": "لا توجد بيانات للرسم البياني",
+            "emptyDescription": "لا توجد بيانات متاحة للنطاق الزمني المحدد.",
+            "pointCount": "{{count}} نقطة للرسم البياني"
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

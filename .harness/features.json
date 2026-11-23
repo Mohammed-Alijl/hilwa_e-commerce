@@ -190,8 +190,16 @@
     {
       "id": "D37",
       "name": "Dashboard filter and summary service contract",
-      "status": "active"
-    }
+      "status": "passing"
+    },
+    {"id": "D38", "name": "Dashboard controller and route flip", "status": "passing"},
+    {"id": "D39", "name": "Dashboard KPI row", "status": "passing"},
+    {"id": "D40", "name": "Revenue and orders chart", "status": "passing"},
+    {"id": "D41", "name": "Orders by status donut", "status": "passing"},
+    {"id": "D42", "name": "Dashboard stock and latest-order tables", "status": "passing"},
+    {"id": "D43", "name": "Quick actions, alerts, drivers and cash", "status": "passing"},
+    {"id": "D44", "name": "Dashboard page assembly and date range", "status": "passing"},
+    {"id": "D45", "name": "Dashboard QA and visual parity", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
