@@ -343,6 +343,184 @@
             "pointCount": "{{count}} نقطة للرسم البياني"
         }
     },
+    "products": {
+        "index": {
+            "title": "المنتجات",
+            "description": "استعرض وأدر كتالوج المنتجات.",
+            "create": "إضافة منتج",
+            "delete": {
+                "title": "حذف المنتج؟",
+                "description": "سيتم حذف {{name}} وصوره وخصوماته ومتغيراته نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إضافة منتج",
+            "description": "إعداد تفاصيل المنتج وربطه ببيانات الكتالوج."
+        },
+        "edit": {
+            "title": "تعديل المنتج",
+            "missing": "المنتج غير موجود"
+        },
+        "show": {
+            "title": "تفاصيل المنتج",
+            "summary": "الملخص",
+            "type": "النوع",
+            "simple": "بسيط",
+            "complex": "مركب",
+            "edit": "تعديل المنتج",
+            "details": "بيانات الكتالوج",
+            "descriptions": "الأوصاف",
+            "descriptionEn": "الوصف بالإنجليزية",
+            "descriptionAr": "الوصف بالعربية",
+            "images": "الصور",
+            "imageCount": "{{count}} صورة",
+            "noImages": "لا توجد صور.",
+            "discounts": "الخصومات",
+            "noDiscounts": "لا توجد خصومات مجدولة.",
+            "featured": "التمييز",
+            "noFeatured": "هذا المنتج غير مميز.",
+            "cities": "المدن المتاحة",
+            "noCities": "غير مقيد بمدن معينة.",
+            "related": "منتجات ذات صلة",
+            "noRelated": "لم يتم اختيار منتجات ذات صلة.",
+            "attributes": "الخصائص",
+            "variants": "المتغيرات",
+            "noVariants": "لم يتم إنشاء متغيرات بعد.",
+            "values": "القيم",
+            "image": "الصورة",
+            "price": "السعر",
+            "effectivePrice": "السعر الفعلي",
+            "specialPrice": "السعر الخاص",
+            "stockQuantity": "الكمية في المخزون",
+            "stockStatus": "حالة المخزون",
+            "weight": "الوزن بالنقاط",
+            "category": "الفئة",
+            "unit": "الوحدة",
+            "minQuantity": "الحد الأدنى للكمية",
+            "maxQuantity": "الحد الأعلى للكمية",
+            "showInApp": "ظاهر في تطبيق العملاء",
+            "dateRange": "الفترة",
+            "displayOrder": "ترتيب العرض",
+            "status": "الحالة"
+        },
+        "table": {
+            "image": "الصورة",
+            "name": "الاسم",
+            "sku": "رمز المنتج",
+            "category": "الفئة",
+            "unit": "الوحدة",
+            "price": "السعر",
+            "stock": "المخزون",
+            "stockStatus": "حالة المخزون",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "stock": {
+            "inStock": "متوفر",
+            "outOfStock": "غير متوفر",
+            "twoToThreeDays": "التوصيل خلال 2–3 أيام",
+            "fourToSevenDays": "التوصيل خلال 4–7 أيام"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToProducts": "العودة إلى المنتجات",
+            "backToProduct": "العودة إلى المنتج"
+        },
+        "form": {
+            "progress": "جارٍ رفع الملفات… {{value}}%",
+            "currentImages": "الصور الحالية",
+            "dateRangeHint": "استخدم الصيغة YYYY-MM-DD to YYYY-MM-DD.",
+            "dateRangePlaceholder": "2026-01-01 to 2026-01-31",
+            "remove": "إزالة",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء المنتج",
+            "saving": "جارٍ الحفظ…",
+            "tabs": {
+                "details": "التفاصيل",
+                "images": "الصور",
+                "discounts": "الخصومات",
+                "related": "منتجات ذات صلة",
+                "cities": "المدن",
+                "featured": "التمييز",
+                "variants": "الخصائص والمتغيرات"
+            },
+            "details": {
+                "title": "بيانات المنتج",
+                "type": "نوع المنتج",
+                "simple": "بسيط",
+                "complex": "مركب",
+                "sku": "رمز المنتج",
+                "nameEn": "الاسم بالإنجليزية",
+                "nameAr": "الاسم بالعربية",
+                "descriptionEn": "الوصف بالإنجليزية",
+                "descriptionAr": "الوصف بالعربية",
+                "category": "الفئة",
+                "selectCategory": "اختر الفئة",
+                "unit": "الوحدة",
+                "selectUnit": "اختر الوحدة",
+                "price": "السعر",
+                "specialPrice": "السعر الخاص",
+                "weight": "الوزن بالنقاط",
+                "stockQuantity": "الكمية في المخزون",
+                "minQuantity": "الحد الأدنى للكمية",
+                "maxQuantity": "الحد الأعلى للكمية",
+                "stockStatus": "حالة المخزون",
+                "status": "الحالة",
+                "showInApp": "ظاهر في تطبيق العملاء"
+            },
+            "images": {
+                "title": "صور المنتج",
+                "label": "صور المنتج"
+            },
+            "discounts": {
+                "title": "الخصومات",
+                "type": "نوع الخصم",
+                "fixed": "مبلغ ثابت",
+                "percent": "نسبة مئوية",
+                "value": "قيمة الخصم",
+                "date": "فترة الخصم",
+                "add": "إضافة خصم"
+            },
+            "related": {
+                "title": "منتجات ذات صلة"
+            },
+            "cities": {
+                "title": "التوفر",
+                "states": "المناطق",
+                "cities": "المدن"
+            },
+            "featured": {
+                "title": "التمييز",
+                "enabled": "تمييز هذا المنتج",
+                "date": "فترة التمييز",
+                "displayOrder": "ترتيب العرض",
+                "status": "حالة التمييز"
+            },
+            "attributes": {
+                "title": "الخصائص",
+                "empty": "لا توجد خصائص نشطة متاحة."
+            },
+            "variants": {
+                "title": "المتغيرات",
+                "price": "سعر المتغير",
+                "quantity": "كمية المتغير",
+                "replaceImage": "استبدال الصورة",
+                "image": "صورة المتغير",
+                "empty": "اختر قيم الخصائص لإنشاء المتغيرات."
+            }
+        },
+        "empty": {
+            "title": "لا توجد منتجات بعد",
+            "description": "أضف أول منتج لبدء البيع."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

@@ -39,6 +39,13 @@
 - T01–T06 already committed on `refactor/service-architecture`; do not repeat them.
 - Continue in this checkout as previously agreed; no new worktree or dependency installation.
 
+## Phase 5.1 shared infrastructure handoff — 2026-11-23
+
+- D46 passing: added generic typed `DataTable`, shared `FormField`, locale-aware date/money/number formatters, and shared paginator types.
+- Added empty/loading table behavior and query-string unknown-param coverage.
+- Targeted tests: 7 passed; typecheck, ESLint and Prettier passed.
+- D47 Products React migration passing: added Index/Create/Edit/Show Inertia pages, ProductTable/ProductForm/ProductTable components, ImageUploader/DiscountEditor/VariantEditor, format and product-variants formatters/lib, products types and lang keys; wired `ProductController` to Inertia with `view_product`/`add_product`/`edit_product` permission middleware; `ProductTest` covers Inertia component/prop/guard assertions plus seven 403 denial cases. Full suite 20 ProductTest tests (287 assertions), 11 product Vitest tests, typecheck, ESLint, Prettier all pass.
+
 ## Phase 4 analytics dashboard handoff — 2026-11-22
 
 - D37–D45 passing: dashboard summary contract, aggregate repository, `/admin` Inertia route, permission gate, KPI cards, revenue/orders chart, status donut, latest orders, low-stock/top-selling tables, operational cards, date range and 60-second poll.

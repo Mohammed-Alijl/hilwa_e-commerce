@@ -25,4 +25,8 @@ class Variant extends Model
     public function attributes(){
         return $this->belongsToMany(Attribute::class)->withPivot('attribute_value_id')->as('attribute_value_id');
     }
+
+    public function values(){
+        return $this->belongsToMany(AttributeValue::class, 'attribute_variant', 'variant_id', 'attribute_value_id');
+    }
 }

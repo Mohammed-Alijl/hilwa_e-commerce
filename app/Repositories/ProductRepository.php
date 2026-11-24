@@ -16,7 +16,23 @@ class ProductRepository implements ProductRepositoryInterface
 {
     public function list(): Collection
     {
-        return Product::get();
+        return Product::with(['images', 'category', 'unit'])->get();
+    }
+
+    public function detail(int $id): Product
+    {
+        return Product::with([
+            'images',
+            'category',
+            'unit',
+            'discounts',
+            'featured',
+            'cities',
+            'relatedProducts',
+            'attributes',
+            'options',
+            'variants.values',
+        ])->findOrFail($id);
     }
 
     public function listActive(): Collection

@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import type { ReactElement } from 'react';
 import { cn } from '@/lib/cn';
-import type { PaginatedLink } from '@/types/models';
+import type { PaginatedLink } from '@/types/pagination';
 
 export type PaginationProps = {
     /** Laravel paginator links; null URLs render as disabled steps. */

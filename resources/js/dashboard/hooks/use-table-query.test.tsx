@@ -13,7 +13,7 @@ describe('useTableQuery', () => {
         vi.mocked(router.get).mockClear();
     });
 
-    it('resets the page to 1 and keeps the other params when a filter changes', () => {
+    it('resets the page to 1 and keeps unknown params when a filter changes', () => {
         const { result } = renderHook(() => useTableQuery());
 
         expect(result.current.params).toEqual({ page: '2', status: 'pending', sort: 'total' });

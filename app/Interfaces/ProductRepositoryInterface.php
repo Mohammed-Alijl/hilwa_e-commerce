@@ -17,6 +17,9 @@ interface ProductRepositoryInterface
     /** Find a product or fail. */
     public function find(int $id): Product;
 
+    /** Find a product with every relation the detail and edit screens read. */
+    public function detail(int $id): Product;
+
     /** Persist a prepared product (translations included). */
     public function create(array $data): Product;
 

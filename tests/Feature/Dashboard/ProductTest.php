@@ -16,7 +16,9 @@ use App\Repositories\ProductRepository;
 use App\Services\ProductService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Inertia\Testing\AssertableInertia as Assert;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\Concerns\IsolatesImageUploads;
@@ -89,21 +91,120 @@ class ProductTest extends TestCase
     {
         $product = $this->product();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->get(route('products.index'))
-            ->assertOk()->assertViewHas('products', fn ($rows) => $rows->contains($product));
+        $this->actingAs($this->actingAsAdmin(['view_product']), 'admin')->get(route('products.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Index')
+                ->has('products', 1)
+                ->where('products.0.id', $product->id)
+                ->where('products.0.sku', $product->sku)
+                ->where('products.0.stock_quantity', $product->stock_quantity)
+                ->where('products.0.status', true));
+    }
+
+    public function test_index_exposes_catalog_summary_for_the_react_table(): void
+    {
+        $product = $this->product();
+
+        $this->actingAs($this->actingAsAdmin(['view_product']), 'admin')->get(route('products.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Index')
+                ->where('products.0.name', 'Existing Product')
+                ->where('products.0.category', $product->category->name)
+                ->where('products.0.unit', $product->unit->name)
+                ->where('products.0.effective_price', fn ($price) => (float) $price === 80.0)
+                ->where('products.0.weight_in_points', fn ($weight) => (float) $weight === 1.0)
+                ->where('products.0.image_url', asset('img/products/existing.png')))
+            ->assertInertia(fn (Assert $page) => $page->has('products.0', fn (Assert $product) => $product
+                ->hasAll(['id', 'name', 'sku', 'price', 'special_price', 'effective_price', 'stock_quantity', 'stock_status', 'status', 'weight_in_points', 'category', 'unit', 'image_url'])
+                ->etc()));
+    }
+
+    public function test_show_and_edit_expose_full_product_relations(): void
+    {
+        $product = $this->product();
+        $related = $this->product(['sku' => 'RELATED-2']);
+        $city = \App\Models\City::firstOrFail();
+        $attribute = Attribute::create(['name' => ['en' => 'Color'], 'status' => 1, 'display_order' => 1]);
+        $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Red']);
+        $product->attributes()->attach($attribute->id);
+        $product->options()->attach($value->id);
+        $product->cities()->attach($city->id);
+        DB::table('related_products')->insert([
+            'product_id' => $product->id,
+            'related_product_id' => $related->id,
+        ]);
+        ProductDiscount::create([
+            'product_id' => $product->id, 'discount_type' => 'fixed', 'discount_value' => 5,
+            'start_date' => '2026-01-01', 'end_date' => '2026-01-31',
+        ]);
+        ProductFeatured::create([
+            'product_id' => $product->id, 'start_at' => '2026-02-01', 'end_at' => '2026-02-28',
+            'display_order' => 3, 'status' => 1,
+        ]);
+        $variant = Variant::create([
+            'product_id' => $product->id, 'price' => 55, 'quantity' => 7, 'image' => 'variant.png',
+        ]);
+        DB::table('attribute_variant')->insert([
+            'attribute_id' => $attribute->id,
+            'variant_id' => $variant->id,
+            'attribute_value_id' => $value->id,
+        ]);
+
+        $admin = $this->actingAs($this->actingAsAdmin(['view_product', 'edit_product']), 'admin');
+
+        $admin->get(route('products.show', $product->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Show')
+                ->where('product.name_en', 'Existing Product')
+                ->where('product.name_ar', 'منتج قديم')
+                ->where('product.description_en', 'Old description')
+                ->where('product.description_ar', 'وصف قديم')
+                ->where('product.category_id', $product->category_id)
+                ->where('product.unit_id', $product->unit_id)
+                ->where('product.min_quantity', 1)
+                ->where('product.max_quantity', 10)
+                ->where('product.show_customer_app', true)
+                ->where('product.images.0.url', asset('img/products/existing.png'))
+                ->where('product.discounts.0.discount_type', 'fixed')
+                ->where('product.discounts.0.start_date', '2026-01-01')
+                ->where('product.featured.display_order', 3)
+                ->where('product.cities.0.id', $city->id)
+                ->where('product.related_products.0.id', $related->id)
+                ->where('product.attributes.0.id', $attribute->id)
+                ->where('product.options.0', $value->id)
+                ->where('product.variants.0.values.0.name', 'Red')
+                ->where('isComplex', true));
+
+        $admin->get(route('products.edit', $product->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Edit')
+                ->where('product.id', $product->id)
+                ->where('product.images.0.name', 'existing.png')
+                ->where('attributes.0.values.0.name', 'Red')
+                ->where('cities.0.state_id', $city->state_id));
     }
 
     public function test_create_shows_all_lookups(): void
     {
-        $this->actingAs($this->actingAsAdmin(), 'admin')->get(route('products.create'))
-            ->assertOk()->assertViewHas('categories')->assertViewHas('units')
-            ->assertViewHas('products')->assertViewHas('states')->assertViewHas('cities')
-            ->assertViewHas('attributes');
+        $this->actingAs($this->actingAsAdmin(['add_product']), 'admin')->get(route('products.create'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Create')
+                ->has('categories')
+                ->has('units')
+                ->has('products')
+                ->has('states')
+                ->has('cities')
+                ->has('attributes'));
     }
 
     public function test_store_creates_translations_and_maps_spacial_price_typo(): void
     {
-        $this->actingAs($this->actingAsAdmin(), 'admin')->post(route('products.store'),
+        $this->actingAs($this->actingAsAdmin(['add_product']), 'admin')->post(route('products.store'),
             $this->payload(['images' => [$this->pngUpload('product.png')]])
         )->assertRedirect(route('products.index'))->assertSessionHas('add-success');
 
@@ -118,7 +219,7 @@ class ProductTest extends TestCase
 
     public function test_store_uploads_images_into_img_products(): void
     {
-        $this->actingAs($this->actingAsAdmin(), 'admin')->post(route('products.store'),
+        $this->actingAs($this->actingAsAdmin(['add_product']), 'admin')->post(route('products.store'),
             $this->payload(['images' => [$this->pngUpload('first.png'), $this->pngUpload('second.png')]])
         )->assertRedirect(route('products.index'))->assertSessionHas('add-success');
 
@@ -134,7 +235,7 @@ class ProductTest extends TestCase
         $related = $this->product(['sku' => 'RELATED-1']);
         $city = \App\Models\City::firstOrFail();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->post(route('products.store'),
+        $this->actingAs($this->actingAsAdmin(['add_product']), 'admin')->post(route('products.store'),
             $this->payload([
                 'images' => [$this->pngUpload()],
                 'discount_type' => ['fixed'],
@@ -168,18 +269,30 @@ class ProductTest extends TestCase
     {
         $product = $this->product();
         $product->attributes()->attach(Attribute::create(['name' => ['en' => 'Color'], 'status' => 1, 'display_order' => 1])->id);
-        $admin = $this->actingAs($this->actingAsAdmin(), 'admin');
+        $admin = $this->actingAs($this->actingAsAdmin(['view_product', 'edit_product']), 'admin');
 
-        $admin->get(route('products.show', $product->id))->assertOk()->assertViewHas('isComplex', true);
-        $admin->get(route('products.edit', $product->id))->assertOk()->assertViewHas('isComplex', true)
-            ->assertViewHas('categories')->assertViewHas('attributes');
+        $admin->get(route('products.show', $product->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Show')
+                ->where('product.id', $product->id)
+                ->where('isComplex', true));
+
+        $admin->get(route('products.edit', $product->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Edit')
+                ->where('product.id', $product->id)
+                ->where('isComplex', true)
+                ->has('categories')
+                ->has('attributes'));
     }
 
     public function test_update_changes_translations_and_fields(): void
     {
         $product = $this->product();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->put(route('products.update', $product->id),
+        $this->actingAs($this->actingAsAdmin(['edit_product']), 'admin')->put(route('products.update', $product->id),
             $this->payload([
                 'name_en' => 'Renamed', 'name_ar' => 'معدل', 'sku' => 'NEW-SKU',
                 'price' => 150, 'spacial_price' => 90,
@@ -204,7 +317,7 @@ class ProductTest extends TestCase
             'start_date' => '2025-01-01', 'end_date' => '2025-01-31',
         ]);
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->put(route('products.update', $product->id),
+        $this->actingAs($this->actingAsAdmin(['edit_product']), 'admin')->put(route('products.update', $product->id),
             $this->payload([
                 'images' => [$this->pngUpload('new.png')],
                 'discount_type' => ['percent'], 'discount_value' => ['15'],
@@ -247,7 +360,7 @@ class ProductTest extends TestCase
         $attribute = Attribute::create(['name' => ['en' => 'Color'], 'status' => 1, 'display_order' => 1]);
         $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Red']);
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->post(route('products.store'),
+        $this->actingAs($this->actingAsAdmin(['add_product']), 'admin')->post(route('products.store'),
             $this->payload([
                 'product_type' => 'complex',
                 'images' => [$this->pngUpload()],
@@ -283,7 +396,7 @@ class ProductTest extends TestCase
             'display_order' => 1, 'status' => 1,
         ]);
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->delete(route('products.destroy', $product->id))
+        $this->actingAs($this->actingAsAdmin(['edit_product']), 'admin')->delete(route('products.destroy', $product->id))
             ->assertRedirect()->assertSessionHas('delete-success');
 
         $this->assertModelMissing($product);
@@ -295,5 +408,27 @@ class ProductTest extends TestCase
     public function test_service_resolves_from_the_container(): void
     {
         $this->assertInstanceOf(ProductService::class, app(ProductService::class));
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'products.index'],
+            ['get', 'products.create'],
+            ['get', 'products.show'],
+            ['get', 'products.edit'],
+            ['post', 'products.store'],
+            ['put', 'products.update'],
+            ['delete', 'products.destroy'],
+        ];
+    }
+
+    #[DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $product = $this->product();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['products.show', 'products.edit', 'products.update', 'products.destroy'], true) ? $product->id : []))
+            ->assertForbidden();
     }
 }

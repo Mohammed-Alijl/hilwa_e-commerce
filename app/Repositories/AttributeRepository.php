@@ -53,6 +53,6 @@ class AttributeRepository implements AttributeRepositoryInterface
 
     public function getActiveAttributes(): Collection
     {
-        return Attribute::where('status', 1)->get();
+        return Attribute::with('values')->where('status', 1)->get();
     }
 }

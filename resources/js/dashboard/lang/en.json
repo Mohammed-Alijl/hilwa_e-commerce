@@ -343,6 +343,184 @@
             "pointCount": "{{count}} chart points"
         }
     },
+    "products": {
+        "index": {
+            "title": "Products",
+            "description": "Review and manage your product catalog.",
+            "create": "Create product",
+            "delete": {
+                "title": "Delete product?",
+                "description": "This permanently deletes {{name}} and its images, discounts and variants."
+            }
+        },
+        "create": {
+            "title": "Create product",
+            "description": "Configure product details and linked catalog data."
+        },
+        "edit": {
+            "title": "Edit product",
+            "missing": "Product not found"
+        },
+        "show": {
+            "title": "Product details",
+            "summary": "Summary",
+            "type": "Type",
+            "simple": "Simple",
+            "complex": "Complex",
+            "edit": "Edit product",
+            "details": "Catalog details",
+            "descriptions": "Descriptions",
+            "descriptionEn": "Description (English)",
+            "descriptionAr": "Description (Arabic)",
+            "images": "Images",
+            "imageCount": "{{count}} image(s)",
+            "noImages": "No images uploaded.",
+            "discounts": "Discounts",
+            "noDiscounts": "No discounts scheduled.",
+            "featured": "Featured placement",
+            "noFeatured": "This product is not featured.",
+            "cities": "Available cities",
+            "noCities": "Not limited to specific cities.",
+            "related": "Related products",
+            "noRelated": "No related products selected.",
+            "attributes": "Attributes",
+            "variants": "Variants",
+            "noVariants": "No variants generated yet.",
+            "values": "Values",
+            "image": "Image",
+            "price": "Price",
+            "effectivePrice": "Effective price",
+            "specialPrice": "Special price",
+            "stockQuantity": "Stock quantity",
+            "stockStatus": "Stock status",
+            "weight": "Weight in points",
+            "category": "Category",
+            "unit": "Unit",
+            "minQuantity": "Minimum quantity",
+            "maxQuantity": "Maximum quantity",
+            "showInApp": "Visible in customer app",
+            "dateRange": "Period",
+            "displayOrder": "Display order",
+            "status": "Status"
+        },
+        "table": {
+            "image": "Image",
+            "name": "Name",
+            "sku": "SKU",
+            "category": "Category",
+            "unit": "Unit",
+            "price": "Price",
+            "stock": "Stock",
+            "stockStatus": "Stock status",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "stock": {
+            "inStock": "In stock",
+            "outOfStock": "Out of stock",
+            "twoToThreeDays": "Delivered in 2–3 days",
+            "fourToSevenDays": "Delivered in 4–7 days"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToProducts": "Back to products",
+            "backToProduct": "Back to product"
+        },
+        "form": {
+            "progress": "Uploading files… {{value}}%",
+            "currentImages": "Current images",
+            "dateRangeHint": "Use the format YYYY-MM-DD to YYYY-MM-DD.",
+            "dateRangePlaceholder": "2026-01-01 to 2026-01-31",
+            "remove": "Remove",
+            "save": "Save changes",
+            "create": "Create product",
+            "saving": "Saving…",
+            "tabs": {
+                "details": "Details",
+                "images": "Images",
+                "discounts": "Discounts",
+                "related": "Related products",
+                "cities": "Cities",
+                "featured": "Featured",
+                "variants": "Attributes and variants"
+            },
+            "details": {
+                "title": "Product details",
+                "type": "Product type",
+                "simple": "Simple",
+                "complex": "Complex",
+                "sku": "SKU",
+                "nameEn": "Name (English)",
+                "nameAr": "Name (Arabic)",
+                "descriptionEn": "Description (English)",
+                "descriptionAr": "Description (Arabic)",
+                "category": "Category",
+                "selectCategory": "Select a category",
+                "unit": "Unit",
+                "selectUnit": "Select a unit",
+                "price": "Price",
+                "specialPrice": "Special price",
+                "weight": "Weight in points",
+                "stockQuantity": "Stock quantity",
+                "minQuantity": "Minimum quantity",
+                "maxQuantity": "Maximum quantity",
+                "stockStatus": "Stock status",
+                "status": "Status",
+                "showInApp": "Visible in customer app"
+            },
+            "images": {
+                "title": "Product images",
+                "label": "Product images"
+            },
+            "discounts": {
+                "title": "Discounts",
+                "type": "Discount type",
+                "fixed": "Fixed amount",
+                "percent": "Percentage",
+                "value": "Discount value",
+                "date": "Discount period",
+                "add": "Add discount"
+            },
+            "related": {
+                "title": "Related products"
+            },
+            "cities": {
+                "title": "Availability",
+                "states": "States",
+                "cities": "Cities"
+            },
+            "featured": {
+                "title": "Featured placement",
+                "enabled": "Feature this product",
+                "date": "Featured period",
+                "displayOrder": "Display order",
+                "status": "Featured status"
+            },
+            "attributes": {
+                "title": "Attributes",
+                "empty": "No active attributes are available."
+            },
+            "variants": {
+                "title": "Variants",
+                "price": "Variant price",
+                "quantity": "Variant quantity",
+                "replaceImage": "Replace image",
+                "image": "Variant image",
+                "empty": "Select attribute values to generate variants."
+            }
+        },
+        "empty": {
+            "title": "No products yet",
+            "description": "Create your first product to start selling."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

@@ -103,7 +103,7 @@ class ProductService
                 'attributes' => $this->attributes->getActiveAttributes(),
             ];
             if ($id !== null) {
-                $data['product'] = $this->products->find($id);
+                $data['product'] = $this->products->detail($id);
                 $data['isComplex'] = $this->products->isComplex($id);
             }
 
@@ -118,7 +118,7 @@ class ProductService
     {
         try {
             return [
-                'product' => $this->products->find($id),
+                'product' => $this->products->detail($id),
                 'isComplex' => $this->products->isComplex($id),
             ];
         } catch (Throwable $e) {
