@@ -599,6 +599,82 @@
             "description": "أنشئ أول تصنيف لتنظيم المنتجات."
         }
     },
+    "attributes": {
+        "index": {
+            "title": "الخصائص",
+            "description": "استعراض وإدارة خصائص المنتجات.",
+            "create": "إنشاء خاصية",
+            "delete": {
+                "title": "حذف الخاصية؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إنشاء خاصية",
+            "description": "أضف خاصية منتج جديدة إلى الكتالوج."
+        },
+        "edit": {
+            "title": "تعديل الخاصية",
+            "missing": "الخاصية غير موجودة"
+        },
+        "show": {
+            "title": "تفاصيل الخاصية",
+            "summary": "الملخص",
+            "translations": "الترجمات",
+            "values": "قيم الخاصية",
+            "valueCount": "{{count}} قيمة خاصة",
+            "edit": "تعديل الخاصية",
+            "frontendType": "نوع الواجهة الأمامية",
+            "status": "الحالة",
+            "noValues": "لا توجد قيم للخاصية بعد."
+        },
+        "table": {
+            "name": "الاسم",
+            "displayOrder": "ترتيب العرض",
+            "frontendType": "نوع الواجهة الأمامية",
+            "frontendTypeValue": "قيمة نوع الواجهة الأمامية",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToAttributes": "العودة إلى الخصائص",
+            "backToAttribute": "العودة إلى الخاصية",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء الخاصية",
+            "details": {
+                "title": "تفاصيل الخاصية",
+                "name": "الاسم",
+                "selectLanguage": "اختر لغة",
+                "language": "اللغة",
+                "displayOrder": "ترتيب العرض",
+                "frontendType": "نوع الواجهة الأمامية",
+                "selectFrontendType": "اختر نوع واجهة أمامية",
+                "status": "الحالة"
+            },
+            "frontendTypes": {
+                "menu": "قائمة",
+                "list": "قائمة",
+                "color": "لون",
+                "image": "صورة"
+            }
+        },
+        "empty": {
+            "title": "لا توجد خصائص بعد",
+            "description": "أنشئ أول خاصية لتنظيم المنتجات."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

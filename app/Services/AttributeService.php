@@ -30,9 +30,18 @@ class AttributeService
     public function showData(int $id): array
     {
         try {
-            return ['attribute' => $this->attributes->find($id), 'values' => $this->attributes->values($id)];
+            $attribute = $this->attributes->find($id);
+
+            return [
+                'attribute' => $this->attributeDetail($attribute),
+                'values' => $this->attributes->values($id)->map(fn ($value): array => [
+                    'id' => $value->id,
+                    'name' => (string) $value->name,
+                    'frontend_type_value' => (string) $value->frontend_type_value,
+                ])->all(),
+            ];
         } catch (Throwable $e) {
-            Log::error('Attribute lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            Log::error('Attribute detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
         }
     }
@@ -116,5 +125,56 @@ class AttributeService
             Log::error('Attribute translation lookup failed', ['error' => $e->getMessage(), 'attribute_id' => $attributeId, 'language_id' => $languageId]);
             throw $e;
         }
+    }
+
+    public function indexData(): array
+    {
+        try {
+            return [
+                'attributes' => $this->attributes->list()->map(fn (Attribute $attribute): array => $this->attributeSummary($attribute))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Attribute index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'languages' => $this->languages->getAll()->map(fn ($language): array => [
+                    'id' => $language->id,
+                    'code' => $language->code,
+                    'name' => $language->name,
+                ])->all(),
+            ];
+            if ($id !== null) {
+                $data['attribute'] = $this->attributeDetail($this->attributes->find($id));
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Attribute form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function attributeSummary(Attribute $attribute): array
+    {
+        return [
+            'id' => $attribute->id,
+            'name' => (string) $attribute->getTranslation('name', app()->getLocale()),
+            'display_order' => (int) $attribute->display_order,
+            'frontend_type' => (string) $attribute->frontend_type,
+            'status' => (bool) $attribute->status,
+        ];
+    }
+
+    private function attributeDetail(Attribute $attribute): array
+    {
+        return array_merge($this->attributeSummary($attribute), [
+            'name_translations' => $attribute->getTranslations('name'),
+        ]);
     }
 }

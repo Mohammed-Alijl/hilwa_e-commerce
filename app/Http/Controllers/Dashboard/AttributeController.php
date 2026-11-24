@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\AttributeRequest;
 use App\Services\AttributeService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AttributeController extends Controller
 {
@@ -15,65 +18,41 @@ class AttributeController extends Controller
         $this->middleware('permission:delete_attribute', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $attributes = $this->attributeService->list();
-        $rowNumber = 1;
-
-        return view('dashboard.attributes.index', compact('attributes', 'rowNumber'));
+        return Inertia::render('Dashboard/Attributes/Index', $this->attributeService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard.attributes.create');
+        return Inertia::render('Dashboard/Attributes/Create', $this->attributeService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(AttributeRequest $request)
+    public function store(AttributeRequest $request): RedirectResponse
     {
         $this->attributeService->create($request->validated());
 
         return redirect()->route('attributes.index')->with('add-success', __('success_messages.attribute.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        return view('dashboard.attributes.show', $this->attributeService->showData((int) $id));
+        return Inertia::render('Dashboard/Attributes/Show', $this->attributeService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        return view('dashboard.attributes.edit', $this->attributeService->editData((int) $id));
+        return Inertia::render('Dashboard/Attributes/Edit', $this->attributeService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(AttributeRequest $request, string $id)
+    public function update(AttributeRequest $request, string $id): RedirectResponse
     {
         $this->attributeService->update((int) $id, $request->validated());
 
         return redirect()->route('attributes.index')->with('edit-success', __('success_messages.attribute.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         if (! $this->attributeService->delete((int) $id)) {
             return redirect()->route('attributes.index')->with('delete-failed', __('failed_messages.attribute.delete.failed'));

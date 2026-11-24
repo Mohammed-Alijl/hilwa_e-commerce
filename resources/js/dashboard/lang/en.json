@@ -599,6 +599,82 @@
             "description": "Create your first category to start organizing products."
         }
     },
+    "attributes": {
+        "index": {
+            "title": "Attributes",
+            "description": "Review and manage product attributes.",
+            "create": "Create attribute",
+            "delete": {
+                "title": "Delete attribute?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create attribute",
+            "description": "Add a new product attribute to the catalog."
+        },
+        "edit": {
+            "title": "Edit attribute",
+            "missing": "Attribute not found"
+        },
+        "show": {
+            "title": "Attribute details",
+            "summary": "Summary",
+            "translations": "Translations",
+            "values": "Attribute values",
+            "valueCount": "{{count}} attribute value/categories",
+            "edit": "Edit attribute",
+            "frontendType": "Frontend type",
+            "status": "Status",
+            "noValues": "No attribute values yet."
+        },
+        "table": {
+            "name": "Name",
+            "displayOrder": "Display order",
+            "frontendType": "Frontend type",
+            "frontendTypeValue": "Frontend type value",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToAttributes": "Back to attributes",
+            "backToAttribute": "Back to attribute",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create attribute",
+            "details": {
+                "title": "Attribute details",
+                "name": "Name",
+                "selectLanguage": "Select a language",
+                "language": "Language",
+                "displayOrder": "Display order",
+                "frontendType": "Frontend type",
+                "selectFrontendType": "Select a frontend type",
+                "status": "Status"
+            },
+            "frontendTypes": {
+                "menu": "Menu",
+                "list": "List",
+                "color": "Color",
+                "image": "Image"
+            }
+        },
+        "empty": {
+            "title": "No attributes yet",
+            "description": "Create your first attribute to start organizing products."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

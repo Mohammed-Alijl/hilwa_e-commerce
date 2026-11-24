@@ -9,6 +9,8 @@ use App\Models\Language;
 use App\Models\Product;
 use App\Models\Unit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\TestCase;
 
@@ -26,7 +28,7 @@ class AttributeTest extends TestCase
     private function updateData(string $type = 'menu'): array
     {
         return [
-            'name' => 'الحجم', 'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
+            'name' => '\u0627\u0644\u062d\u062c\u0645', 'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
             'display_order' => 2, 'frontend_type' => $type, 'status' => 0,
         ];
     }
@@ -34,9 +36,13 @@ class AttributeTest extends TestCase
     public function test_index_lists_attributes_and_requires_permission(): void
     {
         $attribute = $this->attribute();
-        $admin = $this->actingAsAdmin(['view_attribute']);
-        $this->actingAs($admin, 'admin')->get(route('attributes.index'))
-            ->assertOk()->assertViewHas('attributes', fn ($rows) => $rows->contains($attribute));
+        $this->actingAs($this->actingAsAdmin(['view_attribute']), 'admin')->get(route('attributes.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Attributes/Index')
+                ->has('attributes', 1)
+                ->where('attributes.0.id', $attribute->id)
+                ->where('attributes.0.name', 'Size'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('attributes.index'))->assertForbidden();
     }
@@ -56,15 +62,22 @@ class AttributeTest extends TestCase
         $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Large', 'frontend_type_value' => 'Large']);
         $this->actingAs($this->actingAsAdmin(['view_attribute']), 'admin')
             ->get(route('attributes.show', $attribute->id))->assertOk()
-            ->assertViewHas('attribute', fn ($row) => $row->id === $attribute->id)
-            ->assertViewHas('values', fn ($rows) => $rows->contains($value));
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Attributes/Show')
+                ->where('attribute.id', $attribute->id)
+                ->has('values', 1)
+                ->where('values.0.id', $value->id));
     }
 
     public function test_edit_lists_languages(): void
     {
         $attribute = $this->attribute();
         $this->actingAs($this->actingAsAdmin(['edit_attribute']), 'admin')
-            ->get(route('attributes.edit', $attribute->id))->assertOk()->assertViewHas('languages');
+            ->get(route('attributes.edit', $attribute->id))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Attributes/Edit')
+                ->has('languages')
+                ->where('attribute.id', $attribute->id));
     }
 
     public function test_update_preserves_english_and_adds_arabic(): void
@@ -76,7 +89,7 @@ class AttributeTest extends TestCase
 
         $attribute->refresh();
         $this->assertSame('Size', $attribute->getTranslation('name', 'en'));
-        $this->assertSame('الحجم', $attribute->getTranslation('name', 'ar'));
+        $this->assertSame('\u0627\u0644\u062d\u062c\u0645', $attribute->getTranslation('name', 'ar'));
         $this->assertSame(2, $attribute->display_order);
     }
 
@@ -128,13 +141,13 @@ class AttributeTest extends TestCase
 
     public function test_ajax_preserves_values_map_and_translation_keys(): void
     {
-        $attribute = $this->attribute(['name' => ['en' => 'Size', 'ar' => 'الحجم']]);
+        $attribute = $this->attribute(['name' => ['en' => 'Size', 'ar' => '\u0627\u0644\u062d\u062c\u0645']]);
         $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Large', 'frontend_type_value' => 'Large']);
         $arabic = Language::where('code', 'ar')->firstOrFail();
         $this->actingAs($this->actingAsAdmin(['view_attribute']), 'admin')
             ->get("admin/attribute-values/{$attribute->id}")->assertOk()->assertExactJson([$value->id => 'Large']);
         $this->get("admin/attribute-languages/{$arabic->id}/{$attribute->id}")
-            ->assertOk()->assertExactJson(['attribute_name' => 'الحجم']);
+            ->assertOk()->assertExactJson(['attribute_name' => '\u0627\u0644\u062d\u062c\u0645']);
     }
 
     public function test_update_requires_a_valid_language_before_writing(): void
@@ -147,5 +160,27 @@ class AttributeTest extends TestCase
             ->assertUnprocessable()->assertJsonValidationErrors('language_id');
 
         $this->assertSame('Size', $attribute->refresh()->getTranslation('name', 'en'));
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'attributes.index'],
+            ['get', 'attributes.create'],
+            ['get', 'attributes.show'],
+            ['get', 'attributes.edit'],
+            ['post', 'attributes.store'],
+            ['put', 'attributes.update'],
+            ['delete', 'attributes.destroy'],
+        ];
+    }
+
+    #[DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $attribute = $this->attribute();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['attributes.show', 'attributes.edit', 'attributes.update', 'attributes.destroy'], true) ? $attribute->id : []))
+            ->assertForbidden();
     }
 }
