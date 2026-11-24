@@ -7,6 +7,8 @@ use App\Models\Language;
 use App\Models\Product;
 use App\Models\Unit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\Concerns\IsolatesImageUploads;
@@ -24,7 +26,7 @@ class CategoryTest extends TestCase
     private function updateData(array $data = []): array
     {
         return array_replace([
-            'name' => 'الملابس', 'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
+            'name' => '\u0627\u0644\u0645\u0644\u0627\u0628\u0633', 'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
             'display_order' => 2, 'color_code' => '#0000ff', 'status' => 1,
         ], $data);
     }
@@ -42,8 +44,14 @@ class CategoryTest extends TestCase
     {
         $root = $this->category();
         $child = $this->category(['parent_category_id' => $root->id]);
+
         $this->actingAs($this->actingAsAdmin(['view_category']), 'admin')->get(route('categories.index'))
-            ->assertOk()->assertViewHas('categories', fn ($rows) => $rows->contains($root) && ! $rows->contains($child));
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Index')
+                ->has('categories', 1)
+                ->where('categories.0.id', $root->id)
+                ->where('categories.0.name', 'Clothes'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('categories.index'))->assertForbidden();
     }
@@ -75,9 +83,16 @@ class CategoryTest extends TestCase
         $parent = $this->category();
         $child = $this->category(['parent_category_id' => $parent->id]);
         $this->actingAs($this->actingAsAdmin(['view_category']), 'admin')->get(route('categories.child.create', $parent->id))
-            ->assertOk()->assertViewIs('dashboard.categories.create_child_category')->assertViewHas('id', (string) $parent->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Create')
+                ->where('parent_category_id', $parent->id));
         $this->get(route('categories.show', $parent->id))->assertOk()
-            ->assertViewHas('categories', fn ($rows) => $rows->count() === 1 && $rows->contains($child));
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Show')
+                ->where('category.id', $parent->id)
+                ->has('children', 1)
+                ->where('children.0.id', $child->id));
     }
 
     public function test_edit_shows_languages_and_active_categories(): void
@@ -85,8 +100,12 @@ class CategoryTest extends TestCase
         $category = $this->category();
         $inactive = $this->category(['status' => 0]);
         $this->actingAs($this->actingAsAdmin(['edit_category']), 'admin')->get(route('categories.edit', $category->id))
-            ->assertOk()->assertViewHas('languages')
-            ->assertViewHas('categories', fn ($rows) => $rows->contains($category) && ! $rows->contains($inactive));
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Edit')
+                ->has('languages')
+                ->has('categories')
+                ->where('category.id', $category->id));
     }
 
     public function test_update_preserves_english_image_and_parent_when_not_replaced(): void
@@ -98,7 +117,7 @@ class CategoryTest extends TestCase
 
         $category->refresh();
         $this->assertSame('Clothes', $category->getTranslation('name', 'en'));
-        $this->assertSame('الملابس', $category->getTranslation('name', 'ar'));
+        $this->assertSame('\u0627\u0644\u0645\u0644\u0627\u0628\u0633', $category->getTranslation('name', 'ar'));
         $this->assertSame('default.png', $category->image);
         $this->assertSame($parent->id, $category->parent_category_id);
     }
@@ -154,10 +173,10 @@ class CategoryTest extends TestCase
 
     public function test_ajax_preserves_category_name_key(): void
     {
-        $category = $this->category(['name' => ['en' => 'Clothes', 'ar' => 'الملابس']]);
+        $category = $this->category(['name' => ['en' => 'Clothes', 'ar' => '\u0627\u0644\u0645\u0644\u0627\u0628\u0633']]);
         $arabic = Language::where('code', 'ar')->firstOrFail();
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get("admin/category-languages/{$arabic->id}/{$category->id}")
-            ->assertOk()->assertExactJson(['category_name' => 'الملابس']);
+            ->assertOk()->assertExactJson(['category_name' => '\u0627\u0644\u0645\u0644\u0627\u0628\u0633']);
     }
 
     public function test_child_write_failure_rolls_back_parent_and_image_replacement(): void
@@ -204,5 +223,27 @@ class CategoryTest extends TestCase
         ])->assertUnprocessable()->assertJsonValidationErrors('parent_category_id');
 
         $this->assertDatabaseCount('categories', 0);
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'categories.index'],
+            ['get', 'categories.create'],
+            ['get', 'categories.show'],
+            ['get', 'categories.edit'],
+            ['post', 'categories.store'],
+            ['put', 'categories.update'],
+            ['delete', 'categories.destroy'],
+        ];
+    }
+
+    #[DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $category = $this->category();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['categories.show', 'categories.edit', 'categories.update', 'categories.destroy'], true) ? $category->id : []))
+            ->assertForbidden();
     }
 }

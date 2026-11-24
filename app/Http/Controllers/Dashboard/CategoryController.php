@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\CategoryRequest;
 use App\Services\CategoryService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CategoryController extends Controller
 {
@@ -18,27 +21,23 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Response
     {
-        $categories = $this->categoryService->list();
-
-        return view('dashboard.categories.index', compact('categories'));
+        return Inertia::render('Dashboard/Categories/Index', $this->categoryService->indexData());
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): Response
     {
-        $categories = $this->categoryService->active();
-
-        return view('dashboard.categories.create', compact('categories'));
+        return Inertia::render('Dashboard/Categories/Create', $this->categoryService->formData());
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CategoryRequest $request)
+    public function store(CategoryRequest $request): RedirectResponse
     {
         $category = $this->categoryService->create($request->validated());
 
@@ -49,25 +48,23 @@ class CategoryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        $categories = $this->categoryService->children((int) $id);
-
-        return view('dashboard.categories.show', compact('categories', 'id'));
+        return Inertia::render('Dashboard/Categories/Show', $this->categoryService->showData((int) $id));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        return view('dashboard.categories.edit', $this->categoryService->editData((int) $id));
+        return Inertia::render('Dashboard/Categories/Edit', $this->categoryService->formData((int) $id));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(CategoryRequest $request, string $id)
+    public function update(CategoryRequest $request, string $id): RedirectResponse
     {
         $this->categoryService->update((int) $id, $request->validated());
 
@@ -77,7 +74,7 @@ class CategoryController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         if (! $this->categoryService->delete((int) $id)) {
             return redirect()->route('categories.index')->with('delete-failed', __('failed_messages.category.delete.failed'));
@@ -86,11 +83,14 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('delete-success', __('success_messages.category.delete.success'));
     }
 
-    public function createChild($id)
+    public function createChild($id): Response
     {
         $this->categoryService->find((int) $id);
 
-        return view('dashboard.categories.create_child_category', compact('id'));
+        return Inertia::render('Dashboard/Categories/Create', [
+            ...$this->categoryService->formData(),
+            'parent_category_id' => (int) $id,
+        ]);
     }
 
     public function getCategoryLanguages($langId, $categoryId)

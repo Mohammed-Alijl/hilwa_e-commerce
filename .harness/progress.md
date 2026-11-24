@@ -45,6 +45,7 @@
 - Added empty/loading table behavior and query-string unknown-param coverage.
 - Targeted tests: 7 passed; typecheck, ESLint and Prettier passed.
 - D47 Products React migration passing: added Index/Create/Edit/Show Inertia pages, ProductTable/ProductForm/ProductTable components, ImageUploader/DiscountEditor/VariantEditor, format and product-variants formatters/lib, products types and lang keys; wired `ProductController` to Inertia with `view_product`/`add_product`/`edit_product` permission middleware; `ProductTest` covers Inertia component/prop/guard assertions plus seven 403 denial cases. Full suite 20 ProductTest tests (287 assertions), 11 product Vitest tests, typecheck, ESLint, Prettier all pass.
+- D48 Categories React migration passing: added Index/Create/Edit/Show Inertia pages, CategoryTable/CategoryForm components, categories types and en/ar lang keys; wired `CategoryController` to Inertia with `view_category`/`add_category`/`edit_category`/`delete_category` permission middleware; added `indexData`/`formData`/`showData` to `CategoryService`; `CategoryTest` covers Inertia component/prop/guard assertions plus seven 403 denial cases. Full suite 21 CategoryTest tests (167 assertions), 2 category Vitest tests, typecheck, ESLint, Prettier all pass.
 
 ## Phase 4 analytics dashboard handoff — 2026-11-22
 

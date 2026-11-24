@@ -521,6 +521,84 @@
             "description": "أضف أول منتج لبدء البيع."
         }
     },
+    "categories": {
+        "index": {
+            "title": "الفئات",
+            "description": "استعراض وإدارة تصنيفات المنتجات.",
+            "create": "إنشاء تصنيف",
+            "delete": {
+                "title": "حذف التصنيف؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إنشاء تصنيف",
+            "description": "أضف تصنيف منتج جديد إلى الكتالوج."
+        },
+        "edit": {
+            "title": "تعديل التصنيف",
+            "missing": "التصنيف غير موجود"
+        },
+        "show": {
+            "title": "تفاصيل التصنيف",
+            "summary": "الملخص",
+            "translations": "الترجمات",
+            "children": "التصنيفات الفرعية",
+            "childCount": "{{count}} تصنيف فرعي",
+            "edit": "تعديل التصنيف",
+            "colorCode": "رمز اللون",
+            "status": "الحالة",
+            "parentCategory": "التصنيف الأصل",
+            "noParent": "لا يوجد أصل",
+            "noChildren": "لا توجد تصنيفات فرعية."
+        },
+        "table": {
+            "image": "الصورة",
+            "name": "الاسم",
+            "displayOrder": "ترتيب العرض",
+            "color": "اللون",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToCategories": "العودة إلى التصنيفات",
+            "backToCategory": "العودة إلى التصنيف",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء التصنيف",
+            "details": {
+                "title": "تفاصيل التصنيف",
+                "name": "الاسم",
+                "selectLanguage": "اختر لغة",
+                "language": "اللغة",
+                "displayOrder": "ترتيب العرض",
+                "colorCode": "رمز اللون",
+                "status": "الحالة",
+                "parentCategory": "التصنيف الأصل",
+                "selectParentCategory": "اختر تصنيفًا أصليًا",
+                "noParent": "لا يوجد أصل",
+                "image": "صورة"
+            },
+            "appearance": {
+                "title": "المظهر"
+            }
+        },
+        "empty": {
+            "title": "لا توجد تصنيفات بعد",
+            "description": "أنشئ أول تصنيف لتنظيم المنتجات."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

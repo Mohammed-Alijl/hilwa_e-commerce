@@ -521,6 +521,84 @@
             "description": "Create your first product to start selling."
         }
     },
+    "categories": {
+        "index": {
+            "title": "Categories",
+            "description": "Review and manage your product categories.",
+            "create": "Create category",
+            "delete": {
+                "title": "Delete category?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create category",
+            "description": "Add a new product category to the catalog."
+        },
+        "edit": {
+            "title": "Edit category",
+            "missing": "Category not found"
+        },
+        "show": {
+            "title": "Category details",
+            "summary": "Summary",
+            "translations": "Translations",
+            "children": "Child categories",
+            "childCount": "{{count}} child category/categories",
+            "edit": "Edit category",
+            "colorCode": "Color code",
+            "status": "Status",
+            "parentCategory": "Parent category",
+            "noParent": "No parent",
+            "noChildren": "No child categories."
+        },
+        "table": {
+            "image": "Image",
+            "name": "Name",
+            "displayOrder": "Display order",
+            "color": "Color",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToCategories": "Back to categories",
+            "backToCategory": "Back to category",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create category",
+            "details": {
+                "title": "Category details",
+                "name": "Name",
+                "selectLanguage": "Select a language",
+                "language": "Language",
+                "displayOrder": "Display order",
+                "colorCode": "Color code",
+                "status": "Status",
+                "parentCategory": "Parent category",
+                "selectParentCategory": "Select a parent category",
+                "noParent": "No parent",
+                "image": "Image"
+            },
+            "appearance": {
+                "title": "Appearance"
+            }
+        },
+        "empty": {
+            "title": "No categories yet",
+            "description": "Create your first category to start organizing products."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

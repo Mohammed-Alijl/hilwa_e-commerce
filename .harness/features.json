@@ -201,7 +201,8 @@
     {"id": "D44", "name": "Dashboard page assembly and date range", "status": "passing"},
     {"id": "D45", "name": "Dashboard QA and visual parity", "status": "passing"},
     {"id": "D46", "name": "Shared list and form infrastructure", "status": "passing"},
-    {"id": "D47", "name": "Products React migration", "status": "passing"}
+    {"id": "D47", "name": "Products React migration", "status": "passing"},
+    {"id": "D48", "name": "Categories React migration", "status": "passing"}
   ],
   "statusValues": [
     "not_started",

@@ -137,6 +137,55 @@ class CategoryService
         }
     }
 
+    public function indexData(): array
+    {
+        try {
+            return [
+                'categories' => $this->categories->getParentsCategories()->map(fn (Category $category): array => $this->categorySummary($category))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Category index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'categories' => $this->categories->getActiveCategories()->map(fn (Category $category): array => $this->categorySummary($category))->all(),
+                'languages' => $this->languages->getAll()->map(fn ($language): array => [
+                    'id' => $language->id,
+                    'code' => $language->code,
+                    'name' => $language->name,
+                ])->all(),
+            ];
+            if ($id !== null) {
+                $data['category'] = $this->categoryDetail($this->categories->find($id));
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Category form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $category = $this->categories->find($id);
+
+            return [
+                'category' => $this->categoryDetail($category),
+                'children' => $this->categories->getChildCategories($id)->map(fn (Category $child): array => $this->categorySummary($child))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Category detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
     public function languagesForCategory(int $languageId, int $categoryId): string
     {
         try {
@@ -145,6 +194,26 @@ class CategoryService
             Log::error('Category translation lookup failed', ['error' => $e->getMessage(), 'category_id' => $categoryId, 'language_id' => $languageId]);
             throw $e;
         }
+    }
+
+    private function categorySummary(Category $category): array
+    {
+        return [
+            'id' => $category->id,
+            'name' => (string) $category->getTranslation('name', app()->getLocale()),
+            'display_order' => (int) $category->display_order,
+            'color_code' => (string) $category->color_code,
+            'status' => (bool) $category->status,
+            'image_url' => $category->image ? asset('img/categories/'.$category->image) : null,
+            'parent_category_id' => $category->parent_category_id ?? null,
+        ];
+    }
+
+    private function categoryDetail(Category $category): array
+    {
+        return array_merge($this->categorySummary($category), [
+            'name_translations' => $category->getTranslations('name'),
+        ]);
     }
 
     private function categoryData(array $data, array $translations): array
