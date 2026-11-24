@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Requests\Unit\StoreRequest;
 use App\Http\Requests\Unit\UpdateRequest;
 use App\Services\UnitService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class UnitController extends Controller
 {
@@ -16,66 +19,41 @@ class UnitController extends Controller
         $this->middleware('permission:delete_unit', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $rowNumber = 1;
-        $units = $this->unitService->list();
-        $languages = $this->unitService->listLanguages();
-
-        return view('dashboard.units.index', compact('rowNumber', 'units', 'languages'));
+        return Inertia::render('Dashboard/Units/Index', $this->unitService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        //
+        return Inertia::render('Dashboard/Units/Create', $this->unitService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
         $this->unitService->create($request->validated());
 
         return redirect()->back()->with('add-success', __('success_messages.unit.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Units/Show', $this->unitService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Units/Edit', $this->unitService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateRequest $request, string $id)
+    public function update(UpdateRequest $request, string $id): RedirectResponse
     {
         $this->unitService->update((int) $id, $request->validated());
 
         return redirect()->back()->with('edit-success', __('success_messages.unit.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         if (! $this->unitService->delete((int) $id)) {
             return redirect()->back()->with('delete-failed', __('failed_messages.unit.delete.failed'));

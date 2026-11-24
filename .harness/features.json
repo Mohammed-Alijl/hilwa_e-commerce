@@ -203,7 +203,8 @@
     {"id": "D46", "name": "Shared list and form infrastructure", "status": "passing"},
     {"id": "D47", "name": "Products React migration", "status": "passing"},
     {"id": "D48", "name": "Categories React migration", "status": "passing"},
-    {"id": "D49", "name": "Attributes React migration", "status": "passing"}
+    {"id": "D49", "name": "Attributes React migration", "status": "passing"},
+    {"id": "D50", "name": "Units React migration", "status": "passing"}
   ],
   "statusValues": [
     "not_started",

@@ -675,6 +675,65 @@
             "description": "Create your first attribute to start organizing products."
         }
     },
+    "units": {
+        "index": {
+            "title": "Units",
+            "description": "Review and manage units of measure.",
+            "create": "Create unit",
+            "delete": {
+                "title": "Delete unit?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create unit",
+            "description": "Add a new unit of measure to the catalog."
+        },
+        "edit": {
+            "title": "Edit unit",
+            "missing": "Unit not found"
+        },
+        "show": {
+            "title": "Unit details",
+            "summary": "Summary",
+            "translations": "Translations",
+            "edit": "Edit unit",
+            "name": "Name"
+        },
+        "table": {
+            "name": "Name",
+            "translations": "Translations",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToUnits": "Back to units",
+            "backToUnit": "Back to unit",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create unit",
+            "details": {
+                "title": "Unit details",
+                "name": "Name",
+                "selectLanguage": "Select a language",
+                "language": "Language"
+            }
+        },
+        "empty": {
+            "title": "No units yet",
+            "description": "Create your first unit to start organizing products."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

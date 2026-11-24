@@ -80,4 +80,70 @@ class UnitService
             throw $e;
         }
     }
+
+    public function indexData(): array
+    {
+        try {
+            return [
+                'units' => $this->units->list()->map(fn (Unit $unit): array => $this->unitSummary($unit))->all(),
+                'languages' => $this->units->listLanguages()->map(fn ($language): array => [
+                    'id' => $language->id,
+                    'code' => $language->code,
+                    'name' => $language->name,
+                ])->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Unit index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'languages' => $this->units->listLanguages()->map(fn ($language): array => [
+                    'id' => $language->id,
+                    'code' => $language->code,
+                    'name' => $language->name,
+                ])->all(),
+            ];
+            if ($id !== null) {
+                $data['unit'] = $this->unitDetail($this->units->find($id));
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Unit form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $unit = $this->units->find($id);
+
+            return [
+                'unit' => $this->unitDetail($unit),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Unit detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function unitSummary(Unit $unit): array
+    {
+        return [
+            'id' => $unit->id,
+            'name' => (string) $unit->getTranslation('name', app()->getLocale()),
+            'name_translations' => $unit->getTranslations('name'),
+        ];
+    }
+
+    private function unitDetail(Unit $unit): array
+    {
+        return $this->unitSummary($unit);
+    }
 }

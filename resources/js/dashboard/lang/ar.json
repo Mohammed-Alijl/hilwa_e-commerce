@@ -675,6 +675,65 @@
             "description": "أنشئ أول خاصية لتنظيم المنتجات."
         }
     },
+    "units": {
+        "index": {
+            "title": "الوحدات",
+            "description": "استعراض وإدارة وحدات القياس.",
+            "create": "إنشاء وحدة",
+            "delete": {
+                "title": "حذف الوحدة؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إنشاء وحدة",
+            "description": "أضف وحدة قياس جديدة إلى الكتالوج."
+        },
+        "edit": {
+            "title": "تعديل الوحدة",
+            "missing": "الوحدة غير موجودة"
+        },
+        "show": {
+            "title": "تفاصيل الوحدة",
+            "summary": "الملخص",
+            "translations": "الترجمات",
+            "edit": "تعديل الوحدة",
+            "name": "الاسم"
+        },
+        "table": {
+            "name": "الاسم",
+            "translations": "الترجمات",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToUnits": "العودة إلى الوحدات",
+            "backToUnit": "العودة إلى الوحدة",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء الوحدة",
+            "details": {
+                "title": "تفاصيل الوحدة",
+                "name": "الاسم",
+                "selectLanguage": "اختر لغة",
+                "language": "اللغة"
+            }
+        },
+        "empty": {
+            "title": "لا توجد وحدات بعد",
+            "description": "أنشئ أول وحدة لتنظيم المنتجات."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",
