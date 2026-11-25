@@ -11,6 +11,7 @@ use App\Services\CustomerAddressService;
 use App\Services\CustomerService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Inertia\Testing\AssertableInertia as Assert;
 use Mockery;
 use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
@@ -102,11 +103,15 @@ class CustomerTest extends TestCase
     public function test_index_lists_customers_and_requires_permission(): void
     {
         $customer = $this->customer();
-        $this->address($customer); // the index view dereferences the first address
+        $this->address($customer);
 
         $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')->get(route('customers.index'))
-            ->assertOk()->assertViewHas('customers', fn ($rows) => $rows->contains($customer))
-            ->assertViewHas('rowNumber', 1);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Customers/Index')
+                ->has('customers', 1)
+                ->where('customers.0.id', $customer->id)
+                ->where('customers.0.name', 'Existing Customer'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('customers.index'))->assertForbidden();
     }
@@ -114,7 +119,11 @@ class CustomerTest extends TestCase
     public function test_create_shows_states_and_address_types(): void
     {
         $this->actingAs($this->actingAsAdmin(['add_customer']), 'admin')->get(route('customers.create'))
-            ->assertOk()->assertViewHas('states')->assertViewHas('address_types');
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Customers/Create')
+                ->has('states')
+                ->has('address_types'));
     }
 
     public function test_store_creates_customer_and_address_from_parallel_arrays(): void
@@ -185,8 +194,7 @@ class CustomerTest extends TestCase
         $this->from(route('customers.create'))
             ->actingAs($this->actingAsAdmin(['add_customer']), 'admin')
             ->post(route('customers.store'), $this->customerPayload() + $this->addressArrays())
-            ->assertRedirect(route('customers.create'))
-            ->assertSessionHasErrors(['latitude' => 'State Is Not Exists']);
+            ->assertRedirect(route('customers.create'))->assertSessionHasErrors(['latitude' => 'State Is Not Exists']);
 
         $this->assertDatabaseMissing('users', ['email' => 'new-customer@example.test']);
         $this->assertDatabaseMissing('cities', ['name' => 'Test City']);
@@ -210,10 +218,18 @@ class CustomerTest extends TestCase
         $admin = $this->actingAs($this->actingAsAdmin(['view_customer', 'edit_customer']), 'admin');
 
         $admin->get(route('customers.show', $customer->id))
-            ->assertOk()->assertViewHas('customer', fn ($row) => $row->id === $customer->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Customers/Show')
+                ->where('customer.id', $customer->id)
+                ->where('customer.name', 'Existing Customer'));
         $admin->get(route('customers.edit', $customer->id))
-            ->assertOk()->assertViewHas('states')->assertViewHas('address_types')
-            ->assertViewHas('customer', fn ($row) => $row->id === $customer->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Customers/Edit')
+                ->has('states')
+                ->has('address_types')
+                ->where('customer.id', $customer->id));
     }
 
     public function test_update_changes_customer_fields_address_and_password(): void
@@ -241,6 +257,7 @@ class CustomerTest extends TestCase
 
         $address->refresh();
         $this->assertSame('Malaz', $address->district);
+        $this->assertSame('King Road', $address->street);
         $this->assertSame('King Road, Riyadh', $address->address_one);
         $this->assertEquals('12345', $address->postal_code);
     }
@@ -315,9 +332,8 @@ class CustomerTest extends TestCase
         mkdir('img/customers', 0777, true);
         $this->pngUpload()->move('img/customers', 'existing.png');
 
-        $this->actingAs($this->actingAsAdmin(['delete_customer']), 'admin')
-            ->delete(route('customers.destroy', $customer->id))
-            ->assertRedirect()->assertSessionHas('delete-success');
+        $this->actingAs($this->actingAsAdmin(['delete_customer']), 'admin')->delete(route('customers.destroy', $customer->id))
+            ->assertRedirect(route('customers.index'))->assertSessionHas('delete-success');
 
         $this->assertModelMissing($customer);
         $this->assertFileDoesNotExist('img/customers/existing.png');
@@ -348,5 +364,27 @@ class CustomerTest extends TestCase
         $this->assertInstanceOf(CustomerService::class, app(CustomerService::class));
         $this->assertInstanceOf(CustomerAddressService::class, app(CustomerAddressService::class));
         $this->assertInstanceOf(GoogleMapServiceInterface::class, app(GoogleMapServiceInterface::class));
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'customers.index'],
+            ['get', 'customers.create'],
+            ['get', 'customers.show'],
+            ['get', 'customers.edit'],
+            ['post', 'customers.store'],
+            ['put', 'customers.update'],
+            ['delete', 'customers.destroy'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $customer = $this->customer();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['customers.show', 'customers.edit', 'customers.update', 'customers.destroy'], true) ? $customer->id : []))
+            ->assertForbidden();
     }
 }

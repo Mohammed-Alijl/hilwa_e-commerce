@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Requests\Customer\StoreRequest;
 use App\Http\Requests\Customer\UpdateRequest;
 use App\Services\CustomerService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CustomerController extends Controller
 {
@@ -17,29 +20,17 @@ class CustomerController extends Controller
         $this->middleware('permission:delete_customer', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        return view('dashboard.customers.index', [
-            'rowNumber' => 1,
-            'customers' => $this->customerService->list(),
-        ]);
+        return Inertia::render('Dashboard/Customers/Index', $this->customerService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard..customers.create', $this->customerService->formData());
+        return Inertia::render('Dashboard/Customers/Create', $this->customerService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
         $this->customerService->createWithAddresses(
             $request->only(['first_name', 'last_name', 'email', 'password', 'mobile_number']),
@@ -50,28 +41,17 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')->with('add-success', __('success_messages.customer.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        return view('dashboard.customers.show', [
-            'customer' => $this->customerService->find((int) $id),
-        ]);
+        return Inertia::render('Dashboard/Customers/Show', $this->customerService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        return view('dashboard.customers.edit', $this->customerService->formData((int) $id));
+        return Inertia::render('Dashboard/Customers/Edit', $this->customerService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateRequest $request, string $id)
+    public function update(UpdateRequest $request, string $id): RedirectResponse
     {
         $this->customerService->updateWithAddresses(
             (int) $id,
@@ -84,14 +64,11 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')->with('edit-success', __('success_messages.customer.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         $this->customerService->delete((int) $id);
 
-        return redirect()->back()->with('delete-success', __('success_messages.customer.delete.success'));
+        return redirect()->route('customers.index')->with('delete-success', __('success_messages.customer.delete.success'));
     }
 
     public function lookupLocation(Request $request)

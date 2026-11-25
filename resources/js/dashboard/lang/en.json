@@ -815,6 +815,78 @@
             "description": "Create your first store to start organizing locations."
         }
     },
+    "customers": {
+        "index": {
+            "title": "Customers",
+            "description": "Review and manage customer accounts.",
+            "create": "Create customer",
+            "delete": {
+                "title": "Delete customer?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create customer",
+            "description": "Add a new customer account to the system."
+        },
+        "edit": {
+            "title": "Edit customer",
+            "missing": "Customer not found"
+        },
+        "show": {
+            "title": "Customer details",
+            "summary": "Summary",
+            "addresses": "Addresses",
+            "addressCount": "{{count}} address/addresses",
+            "edit": "Edit customer",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "status": "Status",
+            "address": "Address",
+            "district": "District",
+            "city": "City",
+            "noAddresses": "No addresses added."
+        },
+        "table": {
+            "image": "Image",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToCustomers": "Back to customers",
+            "backToCustomer": "Back to customer",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create customer",
+            "details": {
+                "title": "Customer details",
+                "firstName": "First Name",
+                "lastName": "Last Name",
+                "email": "Email",
+                "mobileNumber": "Mobile Number",
+                "password": "Password"
+            }
+        },
+        "empty": {
+            "title": "No customers yet",
+            "description": "Create your first customer to start managing accounts."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

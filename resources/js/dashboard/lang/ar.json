@@ -815,6 +815,78 @@
             "description": "أنشئ أول متجر لتنظيم المواقع."
         }
     },
+    "customers": {
+        "index": {
+            "title": "العملاء",
+            "description": "استعراض وإدارة حسابات العملاء.",
+            "create": "إضافة عميل",
+            "delete": {
+                "title": "حذف العميل؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إضافة عميل",
+            "description": "إضافة حساب عميل جديد إلى النظام."
+        },
+        "edit": {
+            "title": "تعديل العميل",
+            "missing": "العميل غير موجود"
+        },
+        "show": {
+            "title": "تفاصيل العميل",
+            "summary": "الملخص",
+            "addresses": "العناوين",
+            "addressCount": "{{count}} عنوان",
+            "edit": "تعديل العميل",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "status": "الحالة",
+            "address": "العنوان",
+            "district": "المنطقة",
+            "city": "المدينة",
+            "noAddresses": "لا توجد عناوين مضافة."
+        },
+        "table": {
+            "image": "الصورة",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToCustomers": "العودة إلى العملاء",
+            "backToCustomer": "العودة إلى العميل",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إضافة عميل",
+            "details": {
+                "title": "تفاصيل العميل",
+                "firstName": "الاسم الأول",
+                "lastName": "الاسم الأخير",
+                "email": "البريد الإلكتروني",
+                "mobileNumber": "رقم الجوال",
+                "password": "كلمة المرور"
+            }
+        },
+        "empty": {
+            "title": "لا توجد عملاء بعد",
+            "description": "أنشئ أول عميل لبدء إدارة الحسابات."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

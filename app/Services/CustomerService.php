@@ -124,6 +124,63 @@ class CustomerService
         }
     }
 
+    public function indexData(): array
+    {
+        try {
+            return [
+                'customers' => $this->customers->list()->map(fn (User $customer): array => $this->customerSummary($customer))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Customer index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $customer = $this->customers->find($id);
+
+            return [
+                'customer' => $this->customerDetail($customer),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Customer detail lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function customerSummary(User $customer): array
+    {
+        return [
+            'id' => $customer->id,
+            'name' => (string) $customer->name,
+            'email' => (string) $customer->email,
+            'mobile_number' => (string) $customer->mobile_number,
+            'status' => (bool) $customer->status,
+            'image_url' => $customer->image ? asset('img/customers/'.$customer->image) : null,
+        ];
+    }
+
+    private function customerDetail(User $customer): array
+    {
+        return array_merge($this->customerSummary($customer), [
+            'addresses' => $customer->addresses->map(fn ($address): array => [
+                'id' => $address->id,
+                'latitude' => (float) $address->latitude,
+                'longitude' => (float) $address->longitude,
+                'district' => (string) $address->district,
+                'street' => (string) $address->street,
+                'address_one' => (string) $address->address_one,
+                'postal_code' => (string) $address->postal_code,
+                'is_default' => (bool) $address->isDefault,
+                'address_type_id' => (int) $address->address_type_id,
+                'use_for' => (string) $address->use_for,
+                'status' => (bool) $address->status,
+            ])->all(),
+        ]);
+    }
+
     public function createWithAddresses(array $customerData, array $addresses, ?UploadedFile $image): User
     {
         try {
