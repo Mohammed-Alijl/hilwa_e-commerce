@@ -115,4 +115,75 @@ class StoreService
             throw $e;
         }
     }
+
+    public function indexData(): array
+    {
+        try {
+            return [
+                'stores' => $this->stores->list()->map(fn (Store $store): array => $this->storeSummary($store))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Store index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'states' => $this->states->list()->map(fn ($state): array => [
+                    'id' => $state->id,
+                    'name' => (string) $state->name,
+                ])->all(),
+            ];
+            if ($id !== null) {
+                $data['store'] = $this->storeDetail($this->stores->find($id));
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Store form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $store = $this->stores->find($id);
+
+            return [
+                'store' => $this->storeDetail($store),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Store detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function storeSummary(Store $store): array
+    {
+        return [
+            'id' => $store->id,
+            'name' => (string) $store->getTranslation('name', app()->getLocale()),
+            'email' => (string) $store->email,
+            'mobile_number' => (string) $store->mobile_number,
+            'open_time' => (string) $store->open_time,
+            'close_time' => (string) $store->close_time,
+            'zip_code' => (string) $store->zip_code,
+            'status' => (bool) $store->status,
+            'city_id' => (int) $store->city_id,
+        ];
+    }
+
+    private function storeDetail(Store $store): array
+    {
+        return array_merge($this->storeSummary($store), [
+            'name_translations' => $store->getTranslations('name'),
+            'latitude' => (float) $store->latitude,
+            'longitude' => (float) $store->longitude,
+            'address' => (string) $store->address,
+        ]);
+    }
 }

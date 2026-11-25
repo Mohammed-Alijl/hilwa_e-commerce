@@ -734,6 +734,87 @@
             "description": "Create your first unit to start organizing products."
         }
     },
+    "stores": {
+        "index": {
+            "title": "Stores",
+            "description": "Review and manage store locations.",
+            "create": "Create store",
+            "delete": {
+                "title": "Delete store?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create store",
+            "description": "Add a new store location to the catalog."
+        },
+        "edit": {
+            "title": "Edit store",
+            "missing": "Store not found"
+        },
+        "show": {
+            "title": "Store details",
+            "summary": "Summary",
+            "translations": "Translations",
+            "location": "Location",
+            "edit": "Edit store",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "hours": "Hours",
+            "zipCode": "Zip Code",
+            "city": "City",
+            "address": "Address",
+            "latitude": "Latitude",
+            "longitude": "Longitude"
+        },
+        "table": {
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "hours": "Hours",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToStores": "Back to stores",
+            "backToStore": "Back to store",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create store",
+            "details": {
+                "title": "Store details",
+                "name": "Name",
+                "selectLanguage": "Select a language",
+                "language": "Language",
+                "email": "Email",
+                "mobileNumber": "Mobile Number",
+                "openTime": "Open Time",
+                "closeTime": "Close Time",
+                "city": "City",
+                "selectCity": "Select a city",
+                "latitude": "Latitude",
+                "longitude": "Longitude",
+                "zipCode": "Zip Code",
+                "status": "Status"
+            }
+        },
+        "empty": {
+            "title": "No stores yet",
+            "description": "Create your first store to start organizing locations."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

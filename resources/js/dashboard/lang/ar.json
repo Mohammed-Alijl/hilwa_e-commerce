@@ -734,6 +734,87 @@
             "description": "أنشئ أول وحدة لتنظيم المنتجات."
         }
     },
+    "stores": {
+        "index": {
+            "title": "المتاجر",
+            "description": "استعراض وإدارة مواقع المتاجر.",
+            "create": "إنشاء متجر",
+            "delete": {
+                "title": "حذف المتجر؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إنشاء متجر",
+            "description": "أضف موقع متجر جديد إلى الكتالوج."
+        },
+        "edit": {
+            "title": "تعديل المتجر",
+            "missing": "المتجر غير موجود"
+        },
+        "show": {
+            "title": "تفاصيل المتجر",
+            "summary": "الملخص",
+            "translations": "الترجمات",
+            "location": "الموقع",
+            "edit": "تعديل المتجر",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "hours": "ساعات العمل",
+            "zipCode": "الرمز البريدي",
+            "city": "المدينة",
+            "address": "العنوان",
+            "latitude": "خط العرض",
+            "longitude": "خط الطول"
+        },
+        "table": {
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "hours": "ساعات العمل",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToStores": "العودة إلى المتاجر",
+            "backToStore": "العودة إلى المتجر",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء المتجر",
+            "details": {
+                "title": "تفاصيل المتجر",
+                "name": "الاسم",
+                "selectLanguage": "اختر لغة",
+                "language": "اللغة",
+                "email": "البريد الإلكتروني",
+                "mobileNumber": "رقم الجوال",
+                "openTime": "وقت الفتح",
+                "closeTime": "وقت الإغلاق",
+                "city": "المدينة",
+                "selectCity": "اختر مدينة",
+                "latitude": "خط العرض",
+                "longitude": "خط الطول",
+                "zipCode": "الرمز البريدي",
+                "status": "الحالة"
+            }
+        },
+        "empty": {
+            "title": "لا توجد متاجر بعد",
+            "description": "أنشئ أول متجر لتنظيم المواقع."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

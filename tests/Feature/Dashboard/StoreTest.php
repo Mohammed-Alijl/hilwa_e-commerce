@@ -7,6 +7,8 @@ use App\Models\Language;
 use App\Models\Store;
 use App\Models\Zone;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\TestCase;
 
@@ -26,8 +28,14 @@ class StoreTest extends TestCase
     public function test_index_lists_stores_and_requires_permission(): void
     {
         $store = Store::create($this->storeData());
+
         $this->actingAs($this->actingAsAdmin(['view_store']), 'admin')->get(route('stores.index'))
-            ->assertOk()->assertViewHas('stores', fn ($rows) => $rows->contains($store));
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Stores/Index')
+                ->has('stores', 1)
+                ->where('stores.0.id', $store->id)
+                ->where('stores.0.name', 'Central Store'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('stores.index'))->assertForbidden();
     }
@@ -35,7 +43,10 @@ class StoreTest extends TestCase
     public function test_create_shows_state_lookups(): void
     {
         $this->actingAs($this->actingAsAdmin(['add_store']), 'admin')->get(route('stores.create'))
-            ->assertOk()->assertViewIs('dashboard.stores.create')->assertViewHas('states');
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Stores/Create')
+                ->has('states'));
     }
 
     public function test_store_creates_english_name_and_location(): void
@@ -53,8 +64,22 @@ class StoreTest extends TestCase
     {
         $store = Store::create($this->storeData());
         $this->actingAs($this->actingAsAdmin(['edit_store']), 'admin')->get(route('stores.edit', $store->id))
-            ->assertOk()->assertViewHas('languages')->assertViewHas('states')
-            ->assertViewHas('store', fn ($row) => $row->id === $store->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Stores/Edit')
+                ->has('states')
+                ->where('store.id', $store->id));
+    }
+
+    public function test_show_shows_store_details(): void
+    {
+        $store = Store::create($this->storeData());
+        $this->actingAs($this->actingAsAdmin(['view_store']), 'admin')->get(route('stores.show', $store->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Stores/Show')
+                ->where('store.id', $store->id)
+                ->where('store.name', 'Central Store'));
     }
 
     public function test_update_preserves_english_and_adds_arabic_name(): void
@@ -62,14 +87,14 @@ class StoreTest extends TestCase
         $store = Store::create($this->storeData());
         $data = array_replace($this->storeData(), [
             'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
-            'name' => 'المتجر المركزي', 'status' => 0, 'latitude' => 25.3,
+            'name' => '\u0627\u0644\u0645\u062a\u062c\u0631\u0627\u0644\u0645\u0643\u064a', 'status' => 0, 'latitude' => 25.3,
         ]);
         $this->actingAs($this->actingAsAdmin(['edit_store']), 'admin')->put(route('stores.update', $store->id), $data)
             ->assertRedirect(route('stores.index'))->assertSessionHas('edit-success');
 
         $store->refresh();
         $this->assertSame('Central Store', $store->getTranslation('name', 'en'));
-        $this->assertSame('المتجر المركزي', $store->getTranslation('name', 'ar'));
+        $this->assertSame('\u0627\u0644\u0645\u062a\u062c\u0631\u0627\u0644\u0645\u0643\u064a', $store->getTranslation('name', 'ar'));
         $this->assertDatabaseHas('stores', ['id' => $store->id, 'status' => 0, 'latitude' => 25.3]);
     }
 
@@ -94,10 +119,10 @@ class StoreTest extends TestCase
 
     public function test_ajax_returns_store_name_translation(): void
     {
-        $store = Store::create(array_replace($this->storeData(), ['name' => ['en' => 'Central Store', 'ar' => 'المتجر المركزي']]));
+        $store = Store::create(array_replace($this->storeData(), ['name' => ['en' => 'Central Store', 'ar' => '\u0627\u0644\u0645\u062a\u062c\u0631\u0627\u0644\u0645\u0643\u064a']]));
         $arabic = Language::where('code', 'ar')->firstOrFail();
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get("admin/store-languages/{$arabic->id}/{$store->id}")
-            ->assertOk()->assertExactJson(['store_name' => 'المتجر المركزي']);
+            ->assertOk()->assertExactJson(['store_name' => '\u0627\u0644\u0645\u062a\u062c\u0631\u0627\u0644\u0645\u0643\u064a']);
     }
 
     public function test_update_requires_language_before_writing(): void
@@ -107,5 +132,27 @@ class StoreTest extends TestCase
             ->assertUnprocessable()->assertJsonValidationErrors('language_id');
 
         $this->assertSame('Central Store', $store->refresh()->getTranslation('name', 'en'));
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'stores.index'],
+            ['get', 'stores.create'],
+            ['get', 'stores.show'],
+            ['get', 'stores.edit'],
+            ['post', 'stores.store'],
+            ['put', 'stores.update'],
+            ['delete', 'stores.destroy'],
+        ];
+    }
+
+    #[DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $store = Store::create($this->storeData());
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['stores.show', 'stores.edit', 'stores.update', 'stores.destroy'], true) ? $store->id : []))
+            ->assertForbidden();
     }
 }

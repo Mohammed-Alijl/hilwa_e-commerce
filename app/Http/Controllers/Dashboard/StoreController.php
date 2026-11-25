@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\StoreRequest;
 use App\Services\StoreService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class StoreController extends Controller
 {
@@ -15,67 +18,41 @@ class StoreController extends Controller
         $this->middleware('permission:delete_store', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $rowNumber = 1;
-        $stores = $this->storeService->list();
-
-        return view('dashboard.stores.index', compact('stores', 'rowNumber'));
+        return Inertia::render('Dashboard/Stores/Index', $this->storeService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        $states = $this->storeService->states();
-
-        return view('dashboard.stores.create', compact('states'));
+        return Inertia::render('Dashboard/Stores/Create', $this->storeService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
         $this->storeService->create($request->validated());
 
         return redirect()->route('stores.index')->with('add-success', __('success_messages.store.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Stores/Show', $this->storeService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        return view('dashboard.stores.edit', $this->storeService->editData((int) $id));
+        return Inertia::render('Dashboard/Stores/Edit', $this->storeService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(StoreRequest $request, string $id)
+    public function update(StoreRequest $request, string $id): RedirectResponse
     {
         $this->storeService->update((int) $id, $request->validated());
 
         return redirect()->route('stores.index')->with('edit-success', __('success_messages.store.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         if (! $this->storeService->delete((int) $id)) {
             return redirect()->route('stores.index')->with('delete-failed', __('failed_messages.store.delete.failed'));
