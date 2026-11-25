@@ -171,7 +171,7 @@ export const navItems: NavItem[] = [
             { labelKey: 'nav.advertisement', permission: 'view_advertisement', enabled: false },
             { labelKey: 'nav.marketingCampaigns', permission: 'view_marketing', enabled: false },
             { labelKey: 'nav.giftVouchers', enabled: false },
-            { labelKey: 'nav.coupons', permission: 'view_coupon', enabled: false },
+            { labelKey: 'nav.coupons', route: 'coupons.index', permission: 'view_coupon', enabled: true },
             { labelKey: 'nav.rewards', permission: 'view_reward', enabled: false },
             { labelKey: 'nav.notifications', enabled: false },
         ],

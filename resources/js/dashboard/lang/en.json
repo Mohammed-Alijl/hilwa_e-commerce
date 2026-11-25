@@ -634,6 +634,70 @@
             "description": "Create your first category to start organizing products."
         }
     },
+    "coupons": {
+        "index": {
+            "title": "Coupons",
+            "description": "Manage product discount coupons.",
+            "createCoupon": "Create coupon",
+            "back": "Back to coupons",
+            "table": {
+                "product": "Product",
+                "startDate": "Start date",
+                "endDate": "End date",
+                "type": "Type",
+                "value": "Value",
+                "actions": "Actions",
+                "edit": "Edit {{name}}",
+                "delete": "Delete {{name}}"
+            },
+            "empty": "No coupons found."
+        },
+        "form": {
+            "create": {
+                "title": "Create coupon",
+                "description": "Create a new product discount coupon."
+            },
+            "edit": {
+                "title": "Edit coupon",
+                "description": "Edit coupon for {{name}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createCoupon": "Create coupon",
+            "saving": "Saving…",
+            "details": {
+                "product": "Product",
+                "selectProduct": "Select a product",
+                "startDate": "Start date",
+                "endDate": "End date",
+                "type": "Type",
+                "selectType": "Select a type",
+                "value": "Value"
+            }
+        },
+        "show": {
+            "title": "Coupon details",
+            "description": "View coupon details.",
+            "editCoupon": "Edit coupon",
+            "product": "Product",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "type": "Type",
+            "value": "Value"
+        },
+        "type": {
+            "fixed": "Fixed",
+            "percent": "Percent"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete coupon?",
+                "description": "This permanently deletes the coupon for {{name}}.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "Attributes",

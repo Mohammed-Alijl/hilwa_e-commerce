@@ -634,6 +634,70 @@
             "description": "أنشئ أول تصنيف لتنظيم المنتجات."
         }
     },
+    "coupons": {
+        "index": {
+            "title": "كوبونات الخصم",
+            "description": "إدارة كوبونات خصم المنتجات.",
+            "createCoupon": "إنشاء كوبون",
+            "back": "العودة إلى الكوبونات",
+            "table": {
+                "product": "المنتج",
+                "startDate": "تاريخ البداية",
+                "endDate": "تاريخ الانتهاء",
+                "type": "النوع",
+                "value": "القيمة",
+                "actions": "إجراءات",
+                "edit": "تعديل {{name}}",
+                "delete": "حذف {{name}}"
+            },
+            "empty": "لا توجد كوبونات."
+        },
+        "form": {
+            "create": {
+                "title": "إنشاء كوبون",
+                "description": "إنشاء كوبون خصم منتج جديد."
+            },
+            "edit": {
+                "title": "تعديل الكوبون",
+                "description": "تعديل الكوبون لـ {{name}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createCoupon": "إنشاء كوبون",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "product": "المنتج",
+                "selectProduct": "اختر منتجًا",
+                "startDate": "تاريخ البداية",
+                "endDate": "تاريخ الانتهاء",
+                "type": "النوع",
+                "selectType": "اختر النوع",
+                "value": "القيمة"
+            }
+        },
+        "show": {
+            "title": "تفاصيل الكوبون",
+            "description": "عرض تفاصيل الكوبون.",
+            "editCoupon": "تعديل الكوبون",
+            "product": "المنتج",
+            "startDate": "تاريخ البداية",
+            "endDate": "تاريخ الانتهاء",
+            "type": "النوع",
+            "value": "القيمة"
+        },
+        "type": {
+            "fixed": "مبلغ ثابت",
+            "percent": "نسبة مئوية"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف الكوبون؟",
+                "description": "هذا يحذف الكوبون لـ {{name}} نهائيًا.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "الخصائص",
