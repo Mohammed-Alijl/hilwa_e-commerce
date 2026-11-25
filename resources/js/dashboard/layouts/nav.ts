@@ -59,6 +59,8 @@ export const navItems: NavItem[] = [
     {
         labelKey: 'nav.reports',
         icon: BarChart3,
+        route: 'reports.index',
+        permission: 'view_report',
         enabled: true,
         children: [
             { labelKey: 'nav.customersLocation', enabled: false },

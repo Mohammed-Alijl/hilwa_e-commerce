@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Interfaces\ProductRepositoryInterface::class, \App\Repositories\ProductRepository::class);
         $this->app->bind(\App\Interfaces\OrderRepositoryInterface::class, \App\Repositories\OrderRepository::class);
         $this->app->bind(\App\Interfaces\DashboardRepositoryInterface::class, \App\Repositories\DashboardRepository::class);
+        $this->app->bind(\App\Interfaces\ReportRepositoryInterface::class, \App\Repositories\ReportRepository::class);
         $this->app->bind(\App\Interfaces\ReturnRequestRepositoryInterface::class, \App\Repositories\ReturnRequestRepository::class);
         $this->app->bind(\App\Interfaces\OrderItemRepositoryInterface::class, \App\Repositories\OrderItemRepository::class);
     }

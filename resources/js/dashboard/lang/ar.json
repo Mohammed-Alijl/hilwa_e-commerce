@@ -343,6 +343,41 @@
             "pointCount": "{{count}} نقطة للرسم البياني"
         }
     },
+    "reports": {
+        "index": {
+            "title": "التقارير",
+            "description": "تقارير المبيعات والإيرادات وأداء السائقين والطلبات.",
+            "orders": "الطلبات",
+            "revenue": "صافي الإيرادات",
+            "averageOrderValue": "متوسط قيمة الطلب",
+            "codPending": "الدفع عند الاستلام قيد التحصيل",
+            "revenueByPeriod": "الإيرادات حسب الفترة",
+            "orderStatus": "الطلبات حسب الحالة",
+            "topProducts": "أكثر المنتجات مبيعًا",
+            "driverPerformance": "أداء السائقين",
+            "recentOrders": "آخر الطلبات",
+            "guest": "زائر",
+            "unassigned": "غير معيّن",
+            "range": {
+                "label": "نطاق التاريخ",
+                "today": "اليوم",
+                "7d": "آخر 7 أيام",
+                "30d": "آخر 30 يومًا",
+                "custom": "نطاق مخصص"
+            },
+            "columns": {
+                "order": "الطلب",
+                "customer": "العميل",
+                "driver": "السائق",
+                "status": "الحالة",
+                "total": "الإجمالي",
+                "placedAt": "تاريخ الطلب",
+                "product": "المنتج",
+                "units": "الوحدات",
+                "revenue": "الإيرادات"
+            }
+        }
+    },
     "products": {
         "index": {
             "title": "المنتجات",

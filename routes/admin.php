@@ -10,6 +10,7 @@ use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DriverController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
+use App\Http\Controllers\Dashboard\ReportsController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\SettingController;
 use App\Http\Controllers\Dashboard\StateController;
@@ -59,6 +60,10 @@ Route::prefix('admin')->group(function () {
         Route::get('/', [\App\Http\Controllers\Dashboard\DashboardController::class, 'index'])
             ->middleware('permission:view_dashboard')
             ->name('dashboard');
+
+        Route::get('reports', [ReportsController::class, 'index'])
+            ->middleware('permission:view_report')
+            ->name('reports.index');
 
         if (app()->environment(['local', 'testing'])) {
             Route::get('preview', fn () => Inertia::render('Dashboard/Preview', ['message' => 'Inertia is wired up.']))->name('dashboard.preview');

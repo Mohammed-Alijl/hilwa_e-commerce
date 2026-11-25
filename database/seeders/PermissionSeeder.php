@@ -22,6 +22,9 @@ class PermissionSeeder extends Seeder
             'add_order',
             'edit_order',
 
+            //Reports
+            'view_report',
+
             //Customers
             'view_customer',
             'add_customer',

@@ -343,6 +343,41 @@
             "pointCount": "{{count}} chart points"
         }
     },
+    "reports": {
+        "index": {
+            "title": "Reports",
+            "description": "Sales, revenue, driver and order performance reports.",
+            "orders": "Orders",
+            "revenue": "Net revenue",
+            "averageOrderValue": "Average order value",
+            "codPending": "COD pending collection",
+            "revenueByPeriod": "Revenue by period",
+            "orderStatus": "Orders by status",
+            "topProducts": "Top-selling products",
+            "driverPerformance": "Driver performance",
+            "recentOrders": "Recent orders",
+            "guest": "Guest",
+            "unassigned": "Unassigned",
+            "range": {
+                "label": "Date range",
+                "today": "Today",
+                "7d": "Last 7 days",
+                "30d": "Last 30 days",
+                "custom": "Custom range"
+            },
+            "columns": {
+                "order": "Order",
+                "customer": "Customer",
+                "driver": "Driver",
+                "status": "Status",
+                "total": "Total",
+                "placedAt": "Placed at",
+                "product": "Product",
+                "units": "Units",
+                "revenue": "Revenue"
+            }
+        }
+    },
     "products": {
         "index": {
             "title": "Products",
