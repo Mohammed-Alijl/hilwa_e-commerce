@@ -207,7 +207,8 @@
     {"id": "D50", "name": "Units React migration", "status": "passing"},
     {"id": "D51", "name": "Stores React migration", "status": "passing"},
     {"id": "D52", "name": "Customers React migration", "status": "passing"},
-    {"id": "D53", "name": "Drivers React migration", "status": "passing"}
+    {"id": "D53", "name": "Drivers React migration", "status": "passing"},
+    {"id": "D54", "name": "Reports React migration", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
