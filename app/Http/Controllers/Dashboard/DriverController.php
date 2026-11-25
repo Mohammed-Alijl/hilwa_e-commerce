@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Requests\Driver\StoreRequest;
 use App\Http\Requests\Driver\UpdateRequest;
 use App\Services\DriverService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class DriverController extends Controller
 {
@@ -16,26 +19,17 @@ class DriverController extends Controller
         $this->middleware('permission:delete_driver', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        return view('dashboard.drivers.index', ['drivers' => $this->driverService->list()]);
+        return Inertia::render('Dashboard/Drivers/Index', $this->driverService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard.drivers.create', ['states' => $this->driverService->states()]);
+        return Inertia::render('Dashboard/Drivers/Create', $this->driverService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
         $this->driverService->create($request->validated(), $request->file('pic'));
 
@@ -43,39 +37,24 @@ class DriverController extends Controller
             ->with('add-success', __('success_messages.driver.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        return view('dashboard.drivers.show', ['driver' => $this->driverService->find((int) $id)]);
+        return Inertia::render('Dashboard/Drivers/Show', $this->driverService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        return view('dashboard.drivers.edit', [
-            'driver' => $this->driverService->find((int) $id),
-            'states' => $this->driverService->states(),
-        ]);
+        return Inertia::render('Dashboard/Drivers/Edit', $this->driverService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateRequest $request, string $id)
+    public function update(UpdateRequest $request, string $id): RedirectResponse
     {
         $this->driverService->update((int) $id, $request->validated(), $request->file('pic'));
 
         return redirect()->route('drivers.index')->with('edit-success', __('success_messages.driver.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
         $this->driverService->delete((int) $id);
 

@@ -887,6 +887,79 @@
             "description": "Create your first customer to start managing accounts."
         }
     },
+    "drivers": {
+        "index": {
+            "title": "Drivers",
+            "description": "Review and manage driver accounts.",
+            "create": "Create driver",
+            "delete": {
+                "title": "Delete driver?",
+                "description": "This permanently deletes {{name}}."
+            }
+        },
+        "create": {
+            "title": "Create driver",
+            "description": "Add a new driver account to the system."
+        },
+        "edit": {
+            "title": "Edit driver",
+            "missing": "Driver not found"
+        },
+        "show": {
+            "title": "Driver details",
+            "summary": "Summary",
+            "edit": "Edit driver",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "address": "Address",
+            "status": "Status",
+            "zone": "Zone"
+        },
+        "table": {
+            "image": "Image",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile Number",
+            "status": "Status",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "backToDrivers": "Back to drivers",
+            "backToDriver": "Back to driver",
+            "edit": "Edit"
+        },
+        "form": {
+            "saving": "Saving…",
+            "save": "Save changes",
+            "create": "Create driver",
+            "details": {
+                "title": "Driver details",
+                "firstName": "First Name",
+                "lastName": "Last Name",
+                "email": "Email",
+                "mobileNumber": "Mobile Number",
+                "password": "Password",
+                "zone": "Zone",
+                "selectZone": "Select a zone",
+                "address": "Address",
+                "status": "Status",
+                "image": "Image"
+            }
+        },
+        "empty": {
+            "title": "No drivers yet",
+            "description": "Create your first driver to start managing deliveries."
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "orders": "Orders",

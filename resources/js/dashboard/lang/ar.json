@@ -887,6 +887,79 @@
             "description": "أنشئ أول عميل لبدء إدارة الحسابات."
         }
     },
+    "drivers": {
+        "index": {
+            "title": "السائقون",
+            "description": "استعراض وإدارة حسابات السائقين.",
+            "create": "إضافة سائق",
+            "delete": {
+                "title": "حذف السائق؟",
+                "description": "سيتم حذف {{name}} نهائيًا."
+            }
+        },
+        "create": {
+            "title": "إضافة سائق",
+            "description": "إضافة حساب سائق جديد إلى النظام."
+        },
+        "edit": {
+            "title": "تعديل السائق",
+            "missing": "السائق غير موجود"
+        },
+        "show": {
+            "title": "تفاصيل السائق",
+            "summary": "الملخص",
+            "edit": "تعديل السائق",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "address": "العنوان",
+            "status": "الحالة",
+            "zone": "المنطقة"
+        },
+        "table": {
+            "image": "الصورة",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "actions": {
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "backToDrivers": "العودة إلى السائقين",
+            "backToDriver": "العودة إلى السائق",
+            "edit": "تعديل"
+        },
+        "form": {
+            "saving": "جارٍ الحفظ…",
+            "save": "حفظ التغييرات",
+            "create": "إضافة سائق",
+            "details": {
+                "title": "تفاصيل السائق",
+                "firstName": "الاسم الأول",
+                "lastName": "الاسم الأخير",
+                "email": "البريد الإلكتروني",
+                "mobileNumber": "رقم الجوال",
+                "password": "كلمة المرور",
+                "zone": "المنطقة",
+                "selectZone": "اختر منطقة",
+                "address": "العنوان",
+                "status": "الحالة",
+                "image": "الصورة"
+            }
+        },
+        "empty": {
+            "title": "لا توجد سائقين بعد",
+            "description": "أنشئ أول سائق لبدء إدارة التوصيلات."
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "orders": "الطلبات",

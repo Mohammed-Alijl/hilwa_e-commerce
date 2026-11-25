@@ -11,6 +11,7 @@ use App\Models\Zone;
 use App\Services\DriverService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Inertia\Testing\AssertableInertia as Assert;
 use Mockery;
 use RuntimeException;
 use Tests\Concerns\ActingAsAdmin;
@@ -69,7 +70,12 @@ class DriverTest extends TestCase
         $driver = $this->driver();
 
         $this->actingAs($this->actingAsAdmin(['view_driver']), 'admin')->get(route('drivers.index'))
-            ->assertOk()->assertViewHas('drivers', fn ($rows) => $rows->contains($driver));
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Drivers/Index')
+                ->has('drivers', 1)
+                ->where('drivers.0.id', $driver->id)
+                ->where('drivers.0.name', 'Existing Driver'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('drivers.index'))->assertForbidden();
     }
@@ -77,7 +83,10 @@ class DriverTest extends TestCase
     public function test_create_shows_state_lookups(): void
     {
         $this->actingAs($this->actingAsAdmin(['add_driver']), 'admin')->get(route('drivers.create'))
-            ->assertOk()->assertViewIs('dashboard.drivers.create')->assertViewHas('states');
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Drivers/Create')
+                ->has('states'));
     }
 
     public function test_store_creates_driver_with_concatenated_name_hash_and_default_image(): void
@@ -113,9 +122,17 @@ class DriverTest extends TestCase
         $admin = $this->actingAs($this->actingAsAdmin(['view_driver', 'edit_driver']), 'admin');
 
         $admin->get(route('drivers.show', $driver->id))
-            ->assertOk()->assertViewHas('driver', fn ($row) => $row->id === $driver->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Drivers/Show')
+                ->where('driver.id', $driver->id)
+                ->where('driver.name', 'Existing Driver'));
         $admin->get(route('drivers.edit', $driver->id))
-            ->assertOk()->assertViewHas('states')->assertViewHas('driver', fn ($row) => $row->id === $driver->id);
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Drivers/Edit')
+                ->has('states')
+                ->where('driver.id', $driver->id));
     }
 
     public function test_update_changes_only_supplied_fields_and_hashes_password(): void
@@ -185,5 +202,27 @@ class DriverTest extends TestCase
         }
 
         $this->assertSame([], glob('img/drivers/*'));
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'drivers.index'],
+            ['get', 'drivers.create'],
+            ['get', 'drivers.show'],
+            ['get', 'drivers.edit'],
+            ['post', 'drivers.store'],
+            ['put', 'drivers.update'],
+            ['delete', 'drivers.destroy'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $driver = $this->driver();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['drivers.show', 'drivers.edit', 'drivers.update', 'drivers.destroy'], true) ? $driver->id : []))
+            ->assertForbidden();
     }
 }

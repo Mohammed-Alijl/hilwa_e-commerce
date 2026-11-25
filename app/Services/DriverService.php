@@ -121,6 +121,72 @@ class DriverService
         }
     }
 
+    public function indexData(): array
+    {
+        try {
+            return [
+                'drivers' => $this->drivers->list()->map(fn (User $driver): array => $this->driverSummary($driver))->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Driver index data lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(?int $id = null): array
+    {
+        try {
+            $data = [
+                'states' => $this->states->list()->map(fn ($state): array => [
+                    'id' => $state->id,
+                    'name' => (string) $state->name,
+                ])->all(),
+            ];
+            if ($id !== null) {
+                $data['driver'] = $this->driverDetail($this->drivers->find($id));
+            }
+
+            return $data;
+        } catch (Throwable $e) {
+            Log::error('Driver form data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $driver = $this->drivers->find($id);
+
+            return [
+                'driver' => $this->driverDetail($driver),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Driver detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    private function driverSummary(User $driver): array
+    {
+        return [
+            'id' => $driver->id,
+            'name' => (string) $driver->name,
+            'email' => (string) $driver->email,
+            'mobile_number' => (string) $driver->mobile_number,
+            'status' => (bool) $driver->status,
+            'image_url' => $driver->image ? asset('img/drivers/'.$driver->image) : null,
+            'zone_id' => $driver->zone_id ?? null,
+        ];
+    }
+
+    private function driverDetail(User $driver): array
+    {
+        return array_merge($this->driverSummary($driver), [
+            'address' => (string) ($driver->address ?? ''),
+        ]);
+    }
+
     private function discardImage(?string $imageName): void
     {
         if ($imageName === null) {
