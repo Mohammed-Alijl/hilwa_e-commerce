@@ -47,4 +47,11 @@ class CityRepository implements CityRepositoryInterface
     {
         return $this->find($id)->zones->where('status', 1)->pluck('name', 'id')->all();
     }
+
+    public function delete(int $id): bool
+    {
+        $city = $this->find($id);
+
+        return (bool) $city->delete();
+    }
 }

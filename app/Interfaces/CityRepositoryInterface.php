@@ -36,4 +36,9 @@ interface CityRepositoryInterface
      * The city's active zones as an id => name map.
      */
     public function activeZonesForCity(int $id): array;
+
+    /**
+     * Delete a city.
+     */
+    public function delete(int $id): bool;
 }
