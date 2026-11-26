@@ -1,0 +1,203 @@
+<?php
+
+namespace Tests\Feature\Dashboard;
+
+use App\Models\Admin;
+use App\Models\City;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Spatie\Permission\Models\Role;
+use Tests\Concerns\ActingAsAdmin;
+use Tests\Concerns\IsolatesImageUploads;
+use Tests\TestCase;
+
+class UserTest extends TestCase
+{
+    use RefreshDatabase, ActingAsAdmin, IsolatesImageUploads;
+
+    private function user(array $overrides = []): Admin
+    {
+        Role::findOrCreate('Editor', 'admin');
+
+        $admin = new Admin();
+        $admin->forceFill(array_merge([
+            'first_name' => 'Existing',
+            'last_name' => 'User',
+            'email' => 'user@example.test',
+            'password' => Hash::make('password'),
+            'mobile_number' => '11112222',
+            'code' => 'CODE1234',
+            'city_id' => City::firstOrFail()->id,
+            'roles_name' => 'Editor',
+            'image' => 'default.png',
+        ], $overrides))->save();
+        $admin->assignRole(Role::findOrCreate('Editor', 'admin'));
+
+        return $admin;
+    }
+
+    private function userPayload(): array
+    {
+        Role::findOrCreate('Editor', 'admin');
+
+        return [
+            'first_name' => 'New',
+            'last_name' => 'User',
+            'email' => 'new-user@example.test',
+            'password' => 'secret-password',
+            'confirm-password' => 'secret-password',
+            'roles_name' => 'Editor',
+            'code' => '87654321',
+            'mobile_number' => '12345678',
+            'city_id' => City::firstOrFail()->id,
+            'address' => 'Doha',
+            'limit_state' => '1',
+        ];
+    }
+
+    public function test_index_lists_users_and_requires_permission(): void
+    {
+        $user = $this->user();
+
+        $this->actingAs($this->actingAsAdmin(['view_user']), 'admin')->get(route('users.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Users/Index')
+                ->has('users'));
+
+        $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('users.index'))->assertForbidden();
+    }
+
+    public function test_create_shows_form_lookups(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_user']), 'admin')->get(route('users.create'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Users/Create')
+                ->has('roles')
+                ->has('states'));
+    }
+
+    public function test_store_creates_user_and_returns_success(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_user']), 'admin')->post(route('users.store'), $this->userPayload())
+            ->assertRedirect(route('users.index'))->assertSessionHas('add-success');
+
+        $user = Admin::where('email', 'new-user@example.test')->firstOrFail();
+        $this->assertSame('New', $user->first_name);
+        $this->assertSame('User', $user->last_name);
+        $this->assertTrue(Hash::check('secret-password', $user->password));
+        $this->assertSame('default.png', $user->image);
+        $this->assertSame('12345678', $user->mobile_number);
+        $this->assertSame('87654321', $user->code);
+        $this->assertSame('Doha', $user->address);
+    }
+
+    public function test_store_uploads_image(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_user']), 'admin')
+            ->post(route('users.store'), array_merge($this->userPayload(), ['pic' => $this->pngUpload()]))
+            ->assertRedirect(route('users.index'))->assertSessionHas('add-success');
+
+        $user = Admin::where('email', 'new-user@example.test')->firstOrFail();
+        $this->assertFileExists('img/admins/'.$user->image);
+    }
+
+    public function test_show_and_edit_display_user_and_lookups(): void
+    {
+        $user = $this->user();
+        $admin = $this->actingAs($this->actingAsAdmin(['view_user', 'edit_user']), 'admin');
+
+        $admin->get(route('users.show', $user->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Users/Show')
+                ->where('user.id', $user->id)
+                ->where('user.name', 'Existing User'));
+        $admin->get(route('users.edit', $user->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Users/Edit')
+                ->has('roles')
+                ->has('states')
+                ->where('user.id', $user->id));
+    }
+
+    public function test_update_changes_user_fields_and_image(): void
+    {
+        $user = $this->user(['image' => 'existing.png']);
+        mkdir('img/admins', 0777, true);
+        $this->pngUpload()->move('img/admins', 'existing.png');
+
+        $this->actingAs($this->actingAsAdmin(['edit_user']), 'admin')
+            ->put(route('users.update', $user->id), [
+                'first_name' => 'Renamed',
+                'last_name' => 'User',
+                'email' => 'renamed@example.test',
+                'roles_name' => 'Editor',
+                'mobile_number' => '99999999',
+                'city_id' => City::firstOrFail()->id,
+                'pic' => $this->pngUpload(),
+            ])
+            ->assertRedirect(route('users.index'))->assertSessionHas('edit-success');
+
+        $user->refresh();
+        $this->assertSame('Renamed', $user->first_name);
+        $this->assertSame('User', $user->last_name);
+        $this->assertSame('renamed@example.test', $user->email);
+        $this->assertSame('99999999', $user->mobile_number);
+        $this->assertFileExists('img/admins/'.$user->image);
+        $this->assertFileDoesNotExist('img/admins/existing.png');
+    }
+
+    public function test_update_keeps_old_image_when_not_replaced(): void
+    {
+        $user = $this->user(['image' => 'existing.png']);
+        mkdir('img/admins', 0777, true);
+        $this->pngUpload()->move('img/admins', 'existing.png');
+
+        $this->actingAs($this->actingAsAdmin(['edit_user']), 'admin')
+            ->put(route('users.update', $user->id), $this->userPayload())
+            ->assertRedirect(route('users.index'))->assertSessionHas('edit-success');
+
+        $user->refresh();
+        $this->assertFileExists('img/admins/existing.png');
+    }
+
+    public function test_destroy_removes_user_and_image(): void
+    {
+        $user = $this->user(['image' => 'existing.png']);
+        mkdir('img/admins', 0777, true);
+        $this->pngUpload()->move('img/admins', 'existing.png');
+
+        $this->actingAs($this->actingAsAdmin(['delete_user']), 'admin')->delete(route('users.destroy', $user->id))
+            ->assertRedirect(route('users.index'))->assertSessionHas('delete-success');
+
+        $this->assertModelMissing($user);
+        $this->assertFileDoesNotExist('img/admins/existing.png');
+    }
+
+    public static function protectedEndpoints(): array
+    {
+        return [
+            ['get', 'users.index'],
+            ['get', 'users.create'],
+            ['get', 'users.show'],
+            ['get', 'users.edit'],
+            ['post', 'users.store'],
+            ['put', 'users.update'],
+            ['delete', 'users.destroy'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
+    {
+        $user = $this->user();
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['users.show', 'users.edit', 'users.update', 'users.destroy'], true) ? $user->id : []))
+            ->assertForbidden();
+    }
+}

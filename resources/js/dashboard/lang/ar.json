@@ -1102,6 +1102,79 @@
             "description": "أنشئ أول متجر لتنظيم المواقع."
         }
     },
+    "users": {
+        "index": {
+            "title": "المستخدمون",
+            "description": "مراجعة وإدارة مستخدمي النظام.",
+            "createUser": "إضافة مستخدم",
+            "back": "العودة إلى المستخدمين",
+            "table": {
+                "image": "الصورة",
+                "name": "الاسم",
+                "email": "البريد الإلكتروني",
+                "mobileNumber": "الجوال",
+                "type": "النوع",
+                "role": "الدور",
+                "status": "الحالة",
+                "actions": "إجراءات",
+                "edit": "تعديل {{name}}",
+                "delete": "حذف {{name}}"
+            },
+            "empty": "لا توجد مستخدمين."
+        },
+        "form": {
+            "create": {
+                "title": "إضافة مستخدم",
+                "description": "إضافة مستخدم نظام جديد."
+            },
+            "edit": {
+                "title": "تعديل المستخدم",
+                "description": "تعديل المستخدم {{name}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createUser": "إضافة مستخدم",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "firstName": "الاسم الأول",
+                "lastName": "الاسم الأخير",
+                "email": "البريد الإلكتروني",
+                "password": "كلمة المرور",
+                "confirmPassword": "تأكيد كلمة المرور",
+                "role": "الدور",
+                "selectRole": "اختر دورًا",
+                "code": "الرمز",
+                "mobileNumber": "رقم الجوال",
+                "city": "المدينة",
+                "selectCity": "اختر مدينة",
+                "address": "العنوان",
+                "limitState": "تحديد الولاية"
+            }
+        },
+        "show": {
+            "title": "تفاصيل المستخدم",
+            "description": "عرض تفاصيل المستخدم.",
+            "editUser": "تعديل المستخدم",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "رقم الجوال",
+            "type": "النوع",
+            "role": "الدور",
+            "status": "الحالة"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف المستخدم؟",
+                "description": "هذا يحذف المستخدم {{name}} نهائيًا.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "customers": {
         "index": {
             "title": "العملاء",

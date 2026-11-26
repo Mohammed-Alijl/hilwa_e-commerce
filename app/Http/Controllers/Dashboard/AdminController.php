@@ -6,6 +6,9 @@ use App\Http\Requests\User\LookupRequest;
 use App\Http\Requests\User\StoreRequest;
 use App\Http\Requests\User\UpdateRequest;
 use App\Services\AdminService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AdminController extends Controller
 {
@@ -17,90 +20,45 @@ class AdminController extends Controller
         $this->middleware('permission:delete_user', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function index(): Response
     {
-        $users = $this->adminService->list();
-        $rowNumber = 1;
-
-        return view('dashboard.users.index', compact('users', 'rowNumber'));
+        return Inertia::render('Dashboard/Users/Index', $this->adminService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard.users.create', $this->adminService->createData());
+        return Inertia::render('Dashboard/Users/Create', $this->adminService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(StoreRequest $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
         $this->adminService->create($request->validated(), $request->file('pic'));
 
         return redirect()->route('users.index')->with('add-success', __('success_messages.user.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+    public function show(int $id): Response
     {
-        return view('dashboard.users.show', $this->adminService->showData((int) $id));
+        return Inertia::render('Dashboard/Users/Show', $this->adminService->showData($id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function edit(int $id): Response
     {
-        return view('dashboard.users.edit', $this->adminService->editData((int) $id));
+        return Inertia::render('Dashboard/Users/Edit', $this->adminService->editData($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(UpdateRequest $request, $id)
+    public function update(UpdateRequest $request, int $id): RedirectResponse
     {
-        $this->adminService->update((int) $id, $request->validated(), $request->file('pic'));
+        $this->adminService->update($id, $request->validated(), $request->file('pic'));
 
-        return redirect()->route('users.index')->with('edit-success', __('success_messages.data.edit'));
+        return redirect()->route('users.index')->with('edit-success', __('success_messages.user.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(UpdateRequest $request)
+    public function destroy(int $id): RedirectResponse
     {
-        $this->adminService->delete((int) $request->validated('id'));
+        $this->adminService->delete($id);
 
-        return redirect()->back()->with('delete-message', __('success_messages.user.destroy'));
-
+        return redirect()->route('users.index')->with('delete-success', __('success_messages.user.delete.success'));
     }
 
     public function checkEmail(LookupRequest $request)

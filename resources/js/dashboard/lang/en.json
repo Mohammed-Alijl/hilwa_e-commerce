@@ -1102,6 +1102,79 @@
             "description": "Create your first store to start organizing locations."
         }
     },
+    "users": {
+        "index": {
+            "title": "Users",
+            "description": "Review and manage system users.",
+            "createUser": "Create user",
+            "back": "Back to users",
+            "table": {
+                "image": "Image",
+                "name": "Name",
+                "email": "Email",
+                "mobileNumber": "Mobile",
+                "type": "Type",
+                "role": "Role",
+                "status": "Status",
+                "actions": "Actions",
+                "edit": "Edit {{name}}",
+                "delete": "Delete {{name}}"
+            },
+            "empty": "No users found."
+        },
+        "form": {
+            "create": {
+                "title": "Create user",
+                "description": "Add a new system user account."
+            },
+            "edit": {
+                "title": "Edit user",
+                "description": "Edit user {{name}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createUser": "Create user",
+            "saving": "Saving…",
+            "details": {
+                "firstName": "First name",
+                "lastName": "Last name",
+                "email": "Email",
+                "password": "Password",
+                "confirmPassword": "Confirm password",
+                "role": "Role",
+                "selectRole": "Select a role",
+                "code": "Code",
+                "mobileNumber": "Mobile number",
+                "city": "City",
+                "selectCity": "Select a city",
+                "address": "Address",
+                "limitState": "Limit state"
+            }
+        },
+        "show": {
+            "title": "User details",
+            "description": "View user details.",
+            "editUser": "Edit user",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile number",
+            "type": "Type",
+            "role": "Role",
+            "status": "Status"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete user?",
+                "description": "This permanently deletes the user {{name}}.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "customers": {
         "index": {
             "title": "Customers",
