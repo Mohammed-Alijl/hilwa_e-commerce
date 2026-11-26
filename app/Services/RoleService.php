@@ -75,6 +75,41 @@ class RoleService
         }
     }
 
+    public function indexData(): array
+    {
+        try {
+            return [
+                'roles' => $this->roles->getAll()->map(fn (Role $role): array => [
+                    'id' => $role->id,
+                    'name' => $role->name,
+                    'guard_name' => $role->guard_name,
+                    'permissions' => $role->permissions->pluck('name')->all(),
+                ])->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Role index failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(): array
+    {
+        try {
+            return [
+                'permissions' => $this->permissions->list()->map(fn (\Spatie\Permission\Models\Permission $p): array => [
+                    'id' => $p->id,
+                    'name' => $p->name,
+                    'guard_name' => $p->guard_name,
+                ])->all(),
+                'methods' => self::METHODS,
+                'models' => self::MODELS,
+            ];
+        } catch (Throwable $e) {
+            Log::error('Role form data failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
     public function showData(int $id): array
     {
         try {
@@ -93,7 +128,11 @@ class RoleService
                 throw new AuthorizationException('The Admin role cannot be edited.');
             }
 
-            return $this->roleData($role) + ['permissions' => $this->permissions->list()];
+            return $this->roleData($role) + ['permissions' => $this->permissions->list()->map(fn (\Spatie\Permission\Models\Permission $p): array => [
+                'id' => $p->id,
+                'name' => $p->name,
+                'guard_name' => $p->guard_name,
+            ])->all()];
         } catch (Throwable $e) {
             Log::error('Role edit lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -141,8 +180,15 @@ class RoleService
     private function roleData(Role $role): array
     {
         return [
-            'role' => $role, 'rolePermissions' => $role->permissions->pluck('name')->all(),
-            'methods' => $this->methods(), 'models' => $this->models(),
+            'role' => [
+                'id' => $role->id,
+                'name' => $role->name,
+                'guard_name' => $role->guard_name,
+                'permissions' => $role->permissions->pluck('name')->all(),
+            ],
+            'rolePermissions' => $role->permissions->pluck('name')->all(),
+            'methods' => $this->methods(),
+            'models' => $this->models(),
         ];
     }
 }

@@ -4,15 +4,13 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\RoleRequest;
 use App\Services\RoleService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class RoleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function __construct(private RoleService $roleService)
+    public function __construct(private RoleService $role)
     {
         $this->middleware('permission:view_role', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_role', ['only' => ['create', 'store']]);
@@ -20,91 +18,44 @@ class RoleController extends Controller
         $this->middleware('permission:delete_role', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function index(): Response
     {
-        $roles = $this->roleService->list();
-        $rowNumber = 1;
-
-        return view('dashboard.roles.index', compact('roles', 'rowNumber'));
+        return Inertia::render('Dashboard/Roles/Index', $this->role->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard.roles.create', $this->roleService->permissionMetadata());
+        return Inertia::render('Dashboard/Roles/Create', $this->role->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(RoleRequest $request)
+    public function store(RoleRequest $request): RedirectResponse
     {
-        $this->roleService->create($request->validated());
+        $this->role->create($request->validated());
 
         return redirect()->route('roles.index')->with('add-success', __('success_messages.role.add'));
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+    public function show(int $id): Response
     {
-        return view('dashboard.roles.show', $this->roleService->showData((int) $id));
+        return Inertia::render('Dashboard/Roles/Show', $this->role->showData($id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function edit(int $id): Response
     {
-        return view('dashboard.roles.edit', $this->roleService->editData((int) $id));
+        return Inertia::render('Dashboard/Roles/Edit', $this->role->editData($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(RoleRequest $request, $id)
+    public function update(RoleRequest $request, int $id): RedirectResponse
     {
-        $this->roleService->update((int) $id, $request->validated());
+        $this->role->update($id, $request->validated());
 
-        return redirect()->route('roles.index')
-            ->with('edit-success', __('success_messages.role.edit'));
-
+        return redirect()->route('roles.index')->with('edit-success', __('success_messages.role.edit'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(RoleRequest $request)
+    public function destroy(int $id): RedirectResponse
     {
-        $this->roleService->delete((int) $request->validated('id'));
+        $this->role->delete($id);
 
-        return redirect()->route('roles.index')
-            ->with('delete-success', __('success_messages.role.destroy'));
+        return redirect()->route('roles.index')->with('delete-success', __('success_messages.role.destroy'));
     }
 }

@@ -828,6 +828,56 @@
             }
         }
     },
+    "roles": {
+        "index": {
+            "title": "الأدوار",
+            "description": "إدارة أدوار النظام وصلاحياته.",
+            "createRole": "إضافة دور",
+            "back": "العودة إلى الأدوار",
+            "table": {
+                "name": "الاسم",
+                "permissions": "الصلاحيات",
+                "actions": "إجراءات",
+                "edit": "تعديل {{name}}",
+                "delete": "حذف {{name}}"
+            },
+            "empty": "لا توجد أدوار."
+        },
+        "form": {
+            "create": {
+                "title": "إضافة دور",
+                "description": "إضافة دور نظام جديد مع صلاحياته."
+            },
+            "edit": {
+                "title": "تعديل الدور",
+                "description": "تعديل الدور {{name}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createRole": "إضافة دور",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "name": "الاسم",
+                "permissions": "الصلاحيات",
+                "selectPermissions": "اختر الصلاحيات"
+            }
+        },
+        "show": {
+            "title": "تفاصيل الدور",
+            "description": "عرض تفاصيل الدور.",
+            "editRole": "تعديل الدور",
+            "name": "الاسم",
+            "permissions": "الصلاحيات"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف الدور؟",
+                "description": "هذا يحذف الدور {{name}} نهائيًا.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "settings": {
         "index": {
             "title": "الإعدادات",

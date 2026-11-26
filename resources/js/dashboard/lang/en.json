@@ -828,6 +828,56 @@
             }
         }
     },
+    "roles": {
+        "index": {
+            "title": "Roles",
+            "description": "Manage system roles and permissions.",
+            "createRole": "Create role",
+            "back": "Back to roles",
+            "table": {
+                "name": "Name",
+                "permissions": "Permissions",
+                "actions": "Actions",
+                "edit": "Edit {{name}}",
+                "delete": "Delete {{name}}"
+            },
+            "empty": "No roles found."
+        },
+        "form": {
+            "create": {
+                "title": "Create role",
+                "description": "Create a new system role with permissions."
+            },
+            "edit": {
+                "title": "Edit role",
+                "description": "Edit role {{name}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createRole": "Create role",
+            "saving": "Saving…",
+            "details": {
+                "name": "Name",
+                "permissions": "Permissions",
+                "selectPermissions": "Select permissions"
+            }
+        },
+        "show": {
+            "title": "Role details",
+            "description": "View role details.",
+            "editRole": "Edit role",
+            "name": "Name",
+            "permissions": "Permissions"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete role?",
+                "description": "This permanently deletes the role {{name}}.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "settings": {
         "index": {
             "title": "Settings",
