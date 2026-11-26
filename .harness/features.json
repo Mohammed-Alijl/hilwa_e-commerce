@@ -211,7 +211,8 @@
     {"id": "D54", "name": "Reports React migration", "status": "passing"},
     {"id": "D55", "name": "Coupons React migration", "status": "passing"},
     {"id": "D56", "name": "Featured Products React migration", "status": "passing"},
-    {"id": "D57", "name": "Return Requests React migration", "status": "passing"}
+    {"id": "D57", "name": "Return Requests React migration", "status": "passing"},
+    {"id": "D58", "name": "Settings React migration", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
