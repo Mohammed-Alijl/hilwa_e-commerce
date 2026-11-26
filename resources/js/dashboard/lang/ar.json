@@ -698,6 +698,70 @@
             }
         }
     },
+    "featuredProducts": {
+        "index": {
+            "title": "المنتجات المميزة",
+            "description": "إدارة المنتجات المعروضة في الواجهة الأمامية.",
+            "createFeatured": "إظهار منتج",
+            "back": "العودة إلى المنتجات المميزة",
+            "table": {
+                "product": "المنتج",
+                "startAt": "تاريخ البداية",
+                "endAt": "تاريخ الانتهاء",
+                "displayOrder": "ترتيب العرض",
+                "status": "الحالة",
+                "actions": "إجراءات",
+                "edit": "تعديل {{name}}",
+                "delete": "حذف {{name}}"
+            },
+            "empty": "لا توجد منتجات مميزة."
+        },
+        "form": {
+            "create": {
+                "title": "إظهار منتج",
+                "description": "إضافة منتج إلى مجموعة المنتجات المميزة."
+            },
+            "edit": {
+                "title": "تعديل المنتج المميز",
+                "description": "تعديل المنتج المميز لـ {{name}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createFeatured": "إظهار منتج",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "product": "المنتج",
+                "selectProduct": "اختر منتجًا",
+                "startAt": "تاريخ البداية",
+                "endAt": "تاريخ الانتهاء",
+                "displayOrder": "ترتيب العرض",
+                "status": "الحالة",
+                "selectStatus": "اختر الحالة"
+            }
+        },
+        "show": {
+            "title": "تفاصيل المنتج المميز",
+            "description": "عرض تفاصيل المنتج المميز.",
+            "editFeatured": "تعديل المنتج المميز",
+            "product": "المنتج",
+            "startAt": "تاريخ البداية",
+            "endAt": "تاريخ الانتهاء",
+            "displayOrder": "ترتيب العرض",
+            "status": "الحالة"
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف المنتج المميز؟",
+                "description": "هذا يزيل {{name}} من مجموعة المنتجات المميزة.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "الخصائص",

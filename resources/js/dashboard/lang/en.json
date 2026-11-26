@@ -698,6 +698,70 @@
             }
         }
     },
+    "featuredProducts": {
+        "index": {
+            "title": "Featured Products",
+            "description": "Manage products featured on the storefront.",
+            "createFeatured": "Feature a product",
+            "back": "Back to featured products",
+            "table": {
+                "product": "Product",
+                "startAt": "Start date",
+                "endAt": "End date",
+                "displayOrder": "Display order",
+                "status": "Status",
+                "actions": "Actions",
+                "edit": "Edit {{name}}",
+                "delete": "Delete {{name}}"
+            },
+            "empty": "No featured products found."
+        },
+        "form": {
+            "create": {
+                "title": "Feature a product",
+                "description": "Add a product to the featured collection."
+            },
+            "edit": {
+                "title": "Edit featured product",
+                "description": "Edit featured product for {{name}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createFeatured": "Feature product",
+            "saving": "Saving…",
+            "details": {
+                "product": "Product",
+                "selectProduct": "Select a product",
+                "startAt": "Start date",
+                "endAt": "End date",
+                "displayOrder": "Display order",
+                "status": "Status",
+                "selectStatus": "Select a status"
+            }
+        },
+        "show": {
+            "title": "Featured product details",
+            "description": "View featured product details.",
+            "editFeatured": "Edit featured product",
+            "product": "Product",
+            "startAt": "Start date",
+            "endAt": "End date",
+            "displayOrder": "Display order",
+            "status": "Status"
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete featured product?",
+                "description": "This removes {{name}} from the featured collection.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "Attributes",

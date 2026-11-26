@@ -86,7 +86,7 @@ export const navItems: NavItem[] = [
                     { labelKey: 'nav.campaignsSummary', enabled: false },
                     { labelKey: 'nav.couponReport', enabled: false },
                     { labelKey: 'nav.pointsReport', enabled: false },
-                    { labelKey: 'nav.featured', enabled: false },
+                    { labelKey: 'nav.featured', route: 'featured-products.index', permission: 'view_marketing', enabled: true },
                 ],
             },
             {

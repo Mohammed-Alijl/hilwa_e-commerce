@@ -9,6 +9,7 @@ use App\Http\Controllers\Dashboard\CouponController;
 use App\Http\Controllers\Dashboard\CustomerAddressController;
 use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DriverController;
+use App\Http\Controllers\Dashboard\FeaturedProductController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\ReportsController;
@@ -51,6 +52,7 @@ Route::prefix('admin')->group(function () {
             'values' => AttributeValueController::class,
             'categories' => CategoryController::class,
             'coupons' => CouponController::class,
+            'featured-products' => FeaturedProductController::class,
             'products' => ProductController::class,
         ]);
 
