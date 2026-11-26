@@ -241,7 +241,7 @@ export const navItems: NavItem[] = [
                 permission: 'view_payment-services',
                 enabled: false,
             },
-            { labelKey: 'nav.returnProducts', permission: 'view_return', enabled: false },
+            { labelKey: 'nav.returnProducts', route: 'return-requests.index', permission: 'view_return', enabled: true },
             { labelKey: 'nav.holidays', permission: 'view_holiday', enabled: false },
         ],
     },

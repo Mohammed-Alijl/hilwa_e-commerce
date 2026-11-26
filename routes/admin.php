@@ -13,6 +13,7 @@ use App\Http\Controllers\Dashboard\FeaturedProductController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\ReportsController;
+use App\Http\Controllers\Dashboard\ReturnRequestController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\SettingController;
 use App\Http\Controllers\Dashboard\StateController;
@@ -54,6 +55,7 @@ Route::prefix('admin')->group(function () {
             'coupons' => CouponController::class,
             'featured-products' => FeaturedProductController::class,
             'products' => ProductController::class,
+            'return-requests' => ReturnRequestController::class,
         ]);
 
         Route::resource('orders', OrderController::class)->except(['destroy']);

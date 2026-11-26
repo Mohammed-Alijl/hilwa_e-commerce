@@ -762,6 +762,72 @@
             }
         }
     },
+    "returnRequests": {
+        "index": {
+            "title": "طلبات الإرجاع",
+            "description": "إدارة طلبات الإرجاع والاسترداد من العملاء.",
+            "createReturnRequest": "إنشاء طلب إرجاع",
+            "back": "العودة إلى طلبات الإرجاع",
+            "table": {
+                "order": "الطلب",
+                "customer": "العميل",
+                "reason": "السبب",
+                "status": "الحالة",
+                "requestedAt": "تاريخ الطلب",
+                "actions": "إجراءات",
+                "edit": "تعديل الطلب",
+                "delete": "حذف الطلب",
+                "guest": "زائر"
+            },
+            "empty": "لا توجد طلبات إرجاع."
+        },
+        "form": {
+            "create": {
+                "title": "إنشاء طلب إرجاع",
+                "description": "تسجيل طلب إرجاع جديد من عميل."
+            },
+            "edit": {
+                "title": "تعديل طلب الإرجاع",
+                "description": "تعديل طلب الإرجاع {{id}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createReturnRequest": "إنشاء طلب إرجاع",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "order": "الطلب",
+                "selectOrder": "اختر طلبًا",
+                "reason": "السبب",
+                "status": "الحالة",
+                "selectStatus": "اختر الحالة"
+            }
+        },
+        "show": {
+            "title": "تفاصيل طلب الإرجاع",
+            "description": "عرض تفاصيل طلب الإرجاع.",
+            "editReturnRequest": "تعديل طلب الإرجاع",
+            "order": "الطلب",
+            "customer": "العميل",
+            "status": "الحالة",
+            "requestedAt": "تاريخ الطلب",
+            "resolvedAt": "تاريخ الحل",
+            "reason": "السبب"
+        },
+        "status": {
+            "pending": "قيد الانتظار",
+            "approved": "موافق عليه",
+            "rejected": "مرفوض",
+            "completed": "مكتمل"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف طلب الإرجاع؟",
+                "description": "هذا يحذف طلب الإرجاع نهائيًا.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "الخصائص",

@@ -762,6 +762,72 @@
             }
         }
     },
+    "returnRequests": {
+        "index": {
+            "title": "Return Requests",
+            "description": "Manage customer return and refund requests.",
+            "createReturnRequest": "Create return request",
+            "back": "Back to return requests",
+            "table": {
+                "order": "Order",
+                "customer": "Customer",
+                "reason": "Reason",
+                "status": "Status",
+                "requestedAt": "Requested at",
+                "actions": "Actions",
+                "edit": "Edit return request",
+                "delete": "Delete return request",
+                "guest": "Guest"
+            },
+            "empty": "No return requests found."
+        },
+        "form": {
+            "create": {
+                "title": "Create return request",
+                "description": "Record a new return request from a customer."
+            },
+            "edit": {
+                "title": "Edit return request",
+                "description": "Edit return request {{id}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createReturnRequest": "Create return request",
+            "saving": "Saving…",
+            "details": {
+                "order": "Order",
+                "selectOrder": "Select an order",
+                "reason": "Reason",
+                "status": "Status",
+                "selectStatus": "Select a status"
+            }
+        },
+        "show": {
+            "title": "Return request details",
+            "description": "View return request details.",
+            "editReturnRequest": "Edit return request",
+            "order": "Order",
+            "customer": "Customer",
+            "status": "Status",
+            "requestedAt": "Requested at",
+            "resolvedAt": "Resolved at",
+            "reason": "Reason"
+        },
+        "status": {
+            "pending": "Pending",
+            "approved": "Approved",
+            "rejected": "Rejected",
+            "completed": "Completed"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete return request?",
+                "description": "This permanently deletes the return request.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "Attributes",

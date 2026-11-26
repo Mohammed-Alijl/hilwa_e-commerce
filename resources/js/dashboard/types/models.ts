@@ -10,6 +10,8 @@ export type OrderStatus =
 
 export type PaymentStatus = 'unpaid' | 'cash_on_delivery' | 'online_paid' | 'refunded';
 
+export type ReturnStatus = 'pending' | 'approved' | 'rejected' | 'completed';
+
 /** Whitelisted customer or driver option used by order pages. */
 export type OrderPerson = {
     id: number;
