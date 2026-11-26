@@ -24,6 +24,90 @@ class ZoneService
         }
     }
 
+    public function indexData(): array
+    {
+        try {
+            return [
+                'zones' => $this->zones->list()->map(fn (Zone $zone): array => [
+                    'id' => $zone->id,
+                    'name' => $zone->name,
+                    'city_id' => $zone->city_id,
+                    'city_name' => $zone->city?->name ?? '',
+                    'store_id' => $zone->store_id,
+                    'store_name' => $zone->store?->name ?? '',
+                    'status' => $zone->status,
+                    'postal_codes' => $zone->postal_codes,
+                ])->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Zone index failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(): array
+    {
+        try {
+            return [
+                'stores' => $this->zones->listActiveStores()->map(fn ($store): array => [
+                    'id' => $store->id,
+                    'name' => $store->name,
+                ])->all(),
+                'states' => $this->zones->listStates()->map(fn ($state): array => [
+                    'id' => $state->id,
+                    'name' => $state->name,
+                ])->all(),
+            ];
+        } catch (Throwable $e) {
+            Log::error('Zone form data failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $zone = $this->zones->find($id);
+
+            return [
+                'zone' => [
+                    'id' => $zone->id,
+                    'name' => $zone->name,
+                    'city_id' => $zone->city_id,
+                    'city_name' => $zone->city?->name ?? '',
+                    'store_id' => $zone->store_id,
+                    'store_name' => $zone->store?->name ?? '',
+                    'status' => $zone->status,
+                    'postal_codes' => is_array($zone->postal_codes) ? implode(',', $zone->postal_codes) : $zone->postal_codes,
+                ],
+            ];
+        } catch (Throwable $e) {
+            Log::error('Zone show failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
+    public function editData(int $id): array
+    {
+        try {
+            $zone = $this->zones->find($id);
+
+            return array_merge($this->showData($id), [
+                'stores' => $this->zones->listActiveStores()->map(fn ($store): array => [
+                    'id' => $store->id,
+                    'name' => $store->name,
+                ])->all(),
+                'states' => $this->zones->listStates()->map(fn ($state): array => [
+                    'id' => $state->id,
+                    'name' => $state->name,
+                ])->all(),
+            ]);
+        } catch (Throwable $e) {
+            Log::error('Zone edit data failed', ['error' => $e->getMessage(), 'id' => $id]);
+            throw $e;
+        }
+    }
+
     public function find(int $id): Zone
     {
         try {

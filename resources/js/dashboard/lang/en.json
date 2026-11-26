@@ -928,6 +928,72 @@
       }
     }
   },
+  "zones": {
+    "index": {
+      "title": "Zones",
+      "description": "Manage delivery zones assigned to cities and stores.",
+      "createZone": "Add zone",
+      "back": "Back to zones"
+    },
+    "table": {
+      "name": "Name",
+      "city": "City",
+      "store": "Store",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "empty": "No zones found.",
+    "form": {
+      "create": {
+        "title": "Add zone",
+        "description": "Create a new delivery zone assigned to a city and store."
+      },
+      "edit": {
+        "title": "Edit zone",
+        "description": "Edit zone {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createZone": "Add zone",
+      "saving": "Saving…",
+      "details": {
+        "name": "Zone name",
+        "city": "City",
+        "store": "Store",
+        "status": "Status",
+        "postalCodes": "Postal codes",
+        "selectCity": "Select a city",
+        "selectStore": "Select a store",
+        "selectStatus": "Select status",
+        "statusActive": "Active",
+        "statusInactive": "Inactive"
+      }
+    },
+    "show": {
+      "title": "Zone details",
+      "description": "View zone details.",
+      "editZone": "Edit zone",
+      "name": "Zone name",
+      "city": "City",
+      "store": "Store",
+      "status": "Status",
+      "postalCodes": "Postal codes"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete zone?",
+        "description": "This permanently deletes the zone {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
   "settings": {
     "index": {
       "title": "Settings",

@@ -928,6 +928,72 @@
       }
     }
   },
+  "zones": {
+    "index": {
+      "title": "المناطق",
+      "description": "إدارة مناطق التوصيل المخصصة للمدن والمتاجر.",
+      "createZone": "إضافة منطقة",
+      "back": "العودة إلى المناطق"
+    },
+    "table": {
+      "name": "اسم المنطقة",
+      "city": "المدينة",
+      "store": "المتجر",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "empty": "لا توجد مناطق.",
+    "form": {
+      "create": {
+        "title": "إضافة منطقة",
+        "description": "إنشاء منطقة توصيل جديدة مخصصة لمدينة ومتجر."
+      },
+      "edit": {
+        "title": "تعديل المنطقة",
+        "description": "تعديل منطقة {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createZone": "إضافة منطقة",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "name": "اسم المنطقة",
+        "city": "المدينة",
+        "store": "المتجر",
+        "status": "الحالة",
+        "postalCodes": "الرموز البريدية",
+        "selectCity": "اختر مدينة",
+        "selectStore": "اختر متجر",
+        "selectStatus": "اختر الحالة",
+        "statusActive": "نشط",
+        "statusInactive": "غير نشط"
+      }
+    },
+    "show": {
+      "title": "تفاصيل المنطقة",
+      "description": "عرض تفاصيل المنطقة.",
+      "editZone": "تعديل المنطقة",
+      "name": "اسم المنطقة",
+      "city": "المدينة",
+      "store": "المتجر",
+      "status": "الحالة",
+      "postalCodes": "الرموز البريدية"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف المنطقة؟",
+        "description": "سيؤدي هذا إلى حذف منطقة {{name}} بشكل دائم.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    }
+  },
   "settings": {
     "index": {
       "title": "الإعدادات",
