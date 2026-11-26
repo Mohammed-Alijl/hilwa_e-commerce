@@ -216,7 +216,8 @@
     {"id": "D59", "name": "Users React migration", "status": "passing"},
     {"id": "D60", "name": "Roles React migration", "status": "passing"},
     {"id": "D61", "name": "Cities React migration", "status": "passing"},
-    {"id": "D62", "name": "Zones React migration", "status": "passing"}
+    {"id": "D62", "name": "Zones React migration", "status": "passing"},
+    {"id": "D63", "name": "Addresses React migration", "status": "passing"}
   ],
   "statusValues": [
     "not_started",
