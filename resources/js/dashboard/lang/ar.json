@@ -994,6 +994,36 @@
       "inactive": "غير نشط"
     }
   },
+  "addresses": {
+    "index": {
+      "title": "العناوين",
+      "description": "إدارة عناوين توصيل العملاء.",
+      "back": "العودة إلى العناوين"
+    },
+    "table": {
+      "addressOne": "خط العنوان 1",
+      "city": "المدينة",
+      "useFor": "الاستخدام",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}"
+    },
+    "empty": "لا توجد عناوين.",
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "show": {
+      "title": "تفاصيل العنوان",
+      "description": "عرض تفاصيل العنوان.",
+      "addressOne": "خط العنوان 1",
+      "addressTwo": "خط العنوان 2",
+      "street": "الشارع",
+      "district": "المنطقة",
+      "city": "المدينة",
+      "postalCode": "الرمز البريدي"
+    }
+  },
   "settings": {
     "index": {
       "title": "الإعدادات",

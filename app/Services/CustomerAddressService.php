@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Interfaces\CustomerAddressRepositoryInterface;
 use App\Models\CustomerAddress;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -17,12 +16,60 @@ class CustomerAddressService
     {
     }
 
-    public function list(): Collection
+    public function indexData(): array
     {
         try {
-            return $this->addresses->list();
+            return [
+                'addresses' => $this->addresses->list()->map(fn (CustomerAddress $address): array => [
+                    'id' => $address->id,
+                    'address_one' => $address->address_one,
+                    'address_two' => $address->address_two,
+                    'street' => $address->street,
+                    'district' => $address->district,
+                    'city_id' => $address->city_id,
+                    'city_name' => $address->city?->name ?? '',
+                    'address_type_id' => $address->address_type_id,
+                    'postal_code' => $address->postal_code,
+                    'latitude' => $address->latitude,
+                    'longitude' => $address->longitude,
+                    'status' => $address->status,
+                    'is_default' => $address->isDefault,
+                    'use_for' => $address->use_for,
+                    'customer_id' => $address->customer_id,
+                ])->all(),
+            ];
         } catch (Throwable $e) {
-            Log::error('Customer address listing failed', ['error' => $e->getMessage()]);
+            Log::error('Customer address index failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $address = $this->addresses->find($id);
+
+            return [
+                'address' => [
+                    'id' => $address->id,
+                    'address_one' => $address->address_one,
+                    'address_two' => $address->address_two,
+                    'street' => $address->street,
+                    'district' => $address->district,
+                    'city_id' => $address->city_id,
+                    'city_name' => $address->city?->name ?? '',
+                    'address_type_id' => $address->address_type_id,
+                    'postal_code' => $address->postal_code,
+                    'latitude' => $address->latitude,
+                    'longitude' => $address->longitude,
+                    'status' => $address->status,
+                    'is_default' => $address->isDefault,
+                    'use_for' => $address->use_for,
+                    'customer_id' => $address->customer_id,
+                ],
+            ];
+        } catch (Throwable $e) {
+            Log::error('Customer address show failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
         }
     }

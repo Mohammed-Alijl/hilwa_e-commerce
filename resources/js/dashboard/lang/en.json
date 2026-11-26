@@ -994,6 +994,36 @@
       "inactive": "Inactive"
     }
   },
+  "addresses": {
+    "index": {
+      "title": "Addresses",
+      "description": "Manage customer delivery addresses.",
+      "back": "Back to addresses"
+    },
+    "table": {
+      "addressOne": "Address Line 1",
+      "city": "City",
+      "useFor": "Use For",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}"
+    },
+    "empty": "No addresses found.",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "show": {
+      "title": "Address details",
+      "description": "View address details.",
+      "addressOne": "Address Line 1",
+      "addressTwo": "Address Line 2",
+      "street": "Street",
+      "district": "District",
+      "city": "City",
+      "postalCode": "Postal Code"
+    }
+  },
   "settings": {
     "index": {
       "title": "Settings",
