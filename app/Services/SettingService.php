@@ -28,12 +28,64 @@ class SettingService
     {
         try {
             return [
-                'settings' => $this->settings->list(),
-                'setting' => new Setting(),
-                'zipCodes' => $this->zipCodes->list(),
+                'settings' => $this->settings->list()->map(fn (Setting $s): array => [
+                    'id' => $s->id,
+                    'display_name' => $s->display_name,
+                    'namespace' => $s->namespace,
+                    'key' => $s->key,
+                    'value' => $s->value,
+                    'type' => $s->type,
+                ])->all(),
+                'setting' => [
+                    'id' => null,
+                    'display_name' => '',
+                    'namespace' => '',
+                    'key' => '',
+                    'value' => '',
+                    'type' => 'string',
+                ],
+                'zipCodes' => $this->zipCodes->list()->map(fn (ZipCode $z): array => [
+                    'id' => $z->id,
+                    'zip_code' => $z->zip_code,
+                ])->all(),
+                'types' => ['string', 'integer', 'float', 'boolean', 'color'],
             ];
         } catch (Throwable $e) {
             Log::error('Setting index lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function formData(): array
+    {
+        try {
+            return [
+                'types' => ['string', 'integer', 'float', 'boolean', 'color'],
+            ];
+        } catch (Throwable $e) {
+            Log::error('Setting form data failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function showData(int $id): array
+    {
+        try {
+            $setting = $this->settings->find($id);
+
+            return [
+                'setting' => [
+                    'id' => $setting->id,
+                    'display_name' => $setting->display_name,
+                    'namespace' => $setting->namespace,
+                    'key' => $setting->key,
+                    'value' => $setting->value,
+                    'type' => $setting->type,
+                ],
+                'types' => ['string', 'integer', 'float', 'boolean', 'color'],
+            ];
+        } catch (Throwable $e) {
+            Log::error('Setting show failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
         }
     }

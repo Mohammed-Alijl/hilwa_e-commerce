@@ -828,6 +828,64 @@
             }
         }
     },
+    "settings": {
+        "index": {
+            "title": "الإعدادات",
+            "description": "إدارة إعدادات النظام والتكوين.",
+            "createSetting": "إنشاء إعداد",
+            "back": "العودة إلى الإعدادات",
+            "table": {
+                "displayName": "اسم العرض",
+                "key": "المفتاح",
+                "type": "النوع",
+                "value": "القيمة",
+                "actions": "إجراءات",
+                "edit": "تعديل {{name}}",
+                "delete": "حذف {{name}}"
+            },
+            "empty": "لا توجد إعدادات."
+        },
+        "form": {
+            "create": {
+                "title": "إنشاء إعداد",
+                "description": "إضافة إعداد نظام جديد."
+            },
+            "edit": {
+                "title": "تعديل الإعداد",
+                "description": "تعديل الإعداد {{name}}."
+            },
+            "cancel": "إلغاء",
+            "saveChanges": "حفظ التغييرات",
+            "createSetting": "إنشاء إعداد",
+            "saving": "جاري الحفظ…",
+            "details": {
+                "displayName": "اسم العرض",
+                "namespace": "مساحة الأسماء",
+                "key": "المفتاح",
+                "type": "النوع",
+                "value": "القيمة",
+                "booleanValue": "قيمة بولينية",
+                "selectType": "اختر النوع"
+            }
+        },
+        "show": {
+            "title": "تفاصيل الإعداد",
+            "description": "عرض تفاصيل الإعداد.",
+            "editSetting": "تعديل الإعداد",
+            "displayName": "اسم العرض",
+            "key": "المفتاح",
+            "type": "النوع",
+            "value": "القيمة"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف الإعداد؟",
+                "description": "هذا يحذف الإعداد {{name}} نهائيًا.",
+                "confirm": "حذف",
+                "cancel": "إلغاء"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "الخصائص",

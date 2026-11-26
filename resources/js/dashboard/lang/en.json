@@ -828,6 +828,64 @@
             }
         }
     },
+    "settings": {
+        "index": {
+            "title": "Settings",
+            "description": "Manage system settings and configuration.",
+            "createSetting": "Create setting",
+            "back": "Back to settings",
+            "table": {
+                "displayName": "Display name",
+                "key": "Key",
+                "type": "Type",
+                "value": "Value",
+                "actions": "Actions",
+                "edit": "Edit {{name}}",
+                "delete": "Delete {{name}}"
+            },
+            "empty": "No settings found."
+        },
+        "form": {
+            "create": {
+                "title": "Create setting",
+                "description": "Add a new system setting."
+            },
+            "edit": {
+                "title": "Edit setting",
+                "description": "Edit setting {{name}}."
+            },
+            "cancel": "Cancel",
+            "saveChanges": "Save changes",
+            "createSetting": "Create setting",
+            "saving": "Saving…",
+            "details": {
+                "displayName": "Display name",
+                "namespace": "Namespace",
+                "key": "Key",
+                "type": "Type",
+                "value": "Value",
+                "booleanValue": "Boolean value",
+                "selectType": "Select a type"
+            }
+        },
+        "show": {
+            "title": "Setting details",
+            "description": "View setting details.",
+            "editSetting": "Edit setting",
+            "displayName": "Display name",
+            "key": "Key",
+            "type": "Type",
+            "value": "Value"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete setting?",
+                "description": "This permanently deletes the setting {{name}}.",
+                "confirm": "Delete",
+                "cancel": "Cancel"
+            }
+        }
+    },
     "attributes": {
         "index": {
             "title": "Attributes",

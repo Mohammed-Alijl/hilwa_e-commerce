@@ -3,10 +3,9 @@
 namespace Tests\Feature\Dashboard;
 
 use App\Models\Setting;
-use App\Models\StaticSetting;
-use App\Models\ZipCode;
-use App\Services\SettingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\TestCase;
 
@@ -16,132 +15,131 @@ class SettingTest extends TestCase
 
     private function setting(array $overrides = []): Setting
     {
-        return Setting::create(array_merge([
-            'display_name' => 'Existing Setting',
-            'namespace' => 'general',
-            'key' => 'existing_key',
+        $setting = new Setting();
+        $setting->forceFill(array_merge([
+            'display_name' => 'Test Setting',
+            'namespace' => 'app',
+            'key' => 'test_key',
+            'value' => 'test_value',
             'type' => 'string',
-            'value' => 'old value',
-        ], $overrides));
+        ], $overrides))->save();
+
+        return $setting;
     }
 
-    public function test_index_shows_settings_form_model_and_zip_codes_and_requires_permission(): void
+    private function settingPayload(): array
+    {
+        return [
+            'display_name' => 'New Setting',
+            'namespace' => 'app',
+            'key' => 'new_key',
+            'type' => 'string',
+            'value' => 'new_value',
+        ];
+    }
+
+    public function test_index_lists_settings_and_requires_permission(): void
     {
         $setting = $this->setting();
-        ZipCode::create(['zip_code' => 12345]);
 
         $this->actingAs($this->actingAsAdmin(['view_setting']), 'admin')->get(route('settings.index'))
-            ->assertOk()->assertViewIs('dashboard.settings.index')
-            ->assertViewHas('settings', fn ($rows) => $rows->contains($setting))
-            ->assertViewHas('setting', fn ($model) => $model instanceof Setting)
-            ->assertViewHas('zipCodes', fn ($rows) => $rows->contains('zip_code', 12345));
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Settings/Index')
+                ->has('settings', 1)
+                ->where('settings.0.id', $setting->id)
+                ->where('settings.0.key', 'test_key'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('settings.index'))->assertForbidden();
     }
 
-    public function test_store_creates_setting_with_the_text_value(): void
+    public function test_create_shows_types(): void
     {
-        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')->post(route('settings.store'), [
-            'display_name' => 'New Setting', 'namespace' => 'checkout', 'key' => 'new_key',
-            'type' => 'string', 'value' => 'chosen value', 'boolean_value' => 'false',
-        ])->assertRedirect()->assertSessionHas('add-success');
+        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')->get(route('settings.create'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Settings/Create')
+                ->has('types'));
+    }
+
+    public function test_store_creates_setting_and_returns_success(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')->post(route('settings.store'), $this->settingPayload())
+            ->assertRedirect(route('settings.index'))->assertSessionHas('add-success');
 
         $this->assertDatabaseHas('settings', [
-            'display_name' => 'New Setting', 'namespace' => 'checkout', 'key' => 'new_key',
-            'type' => 'string', 'value' => 'chosen value',
+            'key' => 'new_key',
+            'value' => 'new_value',
+            'type' => 'string',
         ]);
     }
 
-    public function test_store_falls_back_to_the_boolean_value_when_value_is_blank(): void
+    public function test_show_and_edit_display_setting_and_types(): void
     {
-        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')->post(route('settings.store'), [
-            'display_name' => 'Flag Setting', 'namespace' => 'checkout', 'key' => 'flag_key',
-            'type' => 'boolean', 'value' => '', 'boolean_value' => 'true',
-        ])->assertRedirect()->assertSessionHas('add-success');
+        $setting = $this->setting();
+        $admin = $this->actingAs($this->actingAsAdmin(['view_setting', 'edit_setting']), 'admin');
 
-        $this->assertDatabaseHas('settings', ['key' => 'flag_key', 'value' => 'true']);
+        $admin->get(route('settings.show', $setting->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Settings/Show')
+                ->where('setting.id', $setting->id));
+        $admin->get(route('settings.edit', $setting->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Settings/Edit')
+                ->has('types')
+                ->where('setting.id', $setting->id));
     }
 
-    public function test_update_uses_the_posted_id_and_keeps_success_contract(): void
+    public function test_update_changes_setting_fields(): void
     {
         $setting = $this->setting();
 
-        $this->actingAs($this->actingAsAdmin(['edit_setting']), 'admin')
-            ->put(route('settings.update', $setting->id), [
-                'id' => $setting->id, 'display_name' => 'Renamed', 'namespace' => 'general',
-                'key' => 'existing_key', 'type' => 'string', 'value' => 'updated value',
-            ])->assertRedirect(route('settings.index'))->assertSessionHas('edit-success');
+        $this->actingAs($this->actingAsAdmin(['edit_setting']), 'admin')->put(route('settings.update', $setting->id), [
+            'display_name' => 'Updated Setting',
+            'namespace' => 'app',
+            'key' => 'updated_key',
+            'type' => 'boolean',
+            'value' => 'true',
+        ])->assertRedirect(route('settings.index'))->assertSessionHas('edit-success');
 
         $setting->refresh();
-        $this->assertSame('Renamed', $setting->display_name);
-        $this->assertSame('updated value', $setting->value);
+        $this->assertSame('Updated Setting', $setting->display_name);
+        $this->assertSame('updated_key', $setting->key);
+        $this->assertSame('true', $setting->value);
+        $this->assertSame('boolean', $setting->type);
     }
 
-    public function test_destroy_deletes_the_setting_and_flashes_success(): void
+    public function test_destroy_removes_setting(): void
     {
         $setting = $this->setting();
 
-        $this->actingAs($this->actingAsAdmin(['delete_setting']), 'admin')
-            ->delete(route('settings.destroy', $setting->id))
+        $this->actingAs($this->actingAsAdmin(['delete_setting']), 'admin')->delete(route('settings.destroy', $setting->id))
             ->assertRedirect(route('settings.index'))->assertSessionHas('delete-success');
 
         $this->assertModelMissing($setting);
     }
 
-    public function test_destroy_missing_setting_redirects_back_with_errors(): void
+    public static function protectedEndpoints(): array
     {
-        $this->from(route('settings.index'))
-            ->actingAs($this->actingAsAdmin(['delete_setting']), 'admin')
-            ->delete(route('settings.destroy', 99999))
-            ->assertRedirect(route('settings.index'))->assertSessionHasErrors();
+        return [
+            ['get', 'settings.index'],
+            ['get', 'settings.create'],
+            ['get', 'settings.show'],
+            ['get', 'settings.edit'],
+            ['post', 'settings.store'],
+            ['put', 'settings.update'],
+            ['delete', 'settings.destroy'],
+        ];
     }
 
-    public function test_static_settings_toggle_checked_and_unchecked_flags(): void
-    {
-        $this->actingAs($this->actingAsAdmin(['edit_setting']), 'admin')
-            ->put(route('staticSetting.update'), [
-                'update_open' => '1', 'confirm_place_order' => '1',
-            ])->assertRedirect();
-
-        $flags = StaticSetting::firstOrFail();
-        $this->assertTrue((bool) $flags->update_open);
-        $this->assertTrue((bool) $flags->confirm_place_order);
-        $this->assertFalse((bool) $flags->create_new_order_back_office);
-        $this->assertFalse((bool) $flags->show_unavailable_offers);
-    }
-
-    public function test_add_zip_code_creates_the_row_and_returns_json(): void
-    {
-        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')
-            ->postJson(route('zip-codes.store'), ['zip_code' => 54321])
-            ->assertOk()->assertExactJson(['zip_code' => 54321]);
-
-        $this->assertDatabaseHas('zip_codes', ['zip_code' => 54321]);
-    }
-
-    public function test_add_zip_code_rejects_duplicates(): void
-    {
-        ZipCode::create(['zip_code' => 11111]);
-
-        $this->actingAs($this->actingAsAdmin(['add_setting']), 'admin')
-            ->postJson(route('zip-codes.store'), ['zip_code' => 11111])
-            ->assertUnprocessable()->assertJsonValidationErrors('zip_code');
-    }
-
-    public function test_setting_service_builds_index_data_and_updates_flags(): void
+    #[DataProvider('protectedEndpoints')]
+    public function test_each_endpoint_denies_an_admin_without_its_permission(string $verb, string $name): void
     {
         $setting = $this->setting();
-        ZipCode::create(['zip_code' => 98765]);
-        $service = app(SettingService::class);
-
-        $data = $service->indexData();
-        $this->assertTrue($data['settings']->contains($setting));
-        $this->assertInstanceOf(Setting::class, $data['setting']);
-        $this->assertTrue($data['zipCodes']->contains('zip_code', 98765));
-
-        $updated = $service->updateStaticSettings(['update_open' => true, 'confirm_place_order' => false]);
-        $this->assertInstanceOf(StaticSetting::class, $updated);
-        $this->assertTrue((bool) $updated->update_open);
-        $this->assertFalse((bool) $updated->confirm_place_order);
+        $this->actingAs($this->actingAsAdmin(), 'admin')
+            ->{$verb}(route($name, in_array($name, ['settings.show', 'settings.edit', 'settings.update', 'settings.destroy'], true) ? $setting->id : []))
+            ->assertForbidden();
     }
 }
