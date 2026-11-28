@@ -126,7 +126,11 @@
   },
   "common": {
     "close": "إغلاق",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "browse": "تصفح",
+    "clickToUpload": "انقر للتحميل",
+    "dragAndDrop": "اسحب وأفلت ملفات {{accept}} هنا، أو انقر للاستعراض",
+    "remove": "إزالة {{name}}"
   },
   "preview": {
     "title": "معاينة مكونات لوحة التحكم",

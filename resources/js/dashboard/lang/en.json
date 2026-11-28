@@ -126,7 +126,11 @@
   },
   "common": {
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "browse": "Browse",
+    "clickToUpload": "Click to upload",
+    "dragAndDrop": "Drag and drop {{accept}} files here, or click to browse",
+    "remove": "Remove {{name}}"
   },
   "preview": {
     "title": "Dashboard component preview",

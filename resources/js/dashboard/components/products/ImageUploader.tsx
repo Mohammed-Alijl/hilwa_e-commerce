@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FormField } from '@/components/ui/form/FormField';
-import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
 import type { ProductImage } from '@/types/products';
 
 export type ImageUploaderProps = {
@@ -14,7 +13,7 @@ export type ImageUploaderProps = {
     onFilesChange: (files: File[]) => void;
 };
 
-/** Product image picker with existing thumbnails and the selected file names. */
+/** Product image picker with existing thumbnails and drag-and-drop file upload. */
 export function ImageUploader({
     id,
     label,
@@ -42,26 +41,16 @@ export function ImageUploader({
                 </ul>
             ) : null}
 
-            <FormField name={id} label={label} error={error} required={required}>
-                <Input
-                    id={id}
-                    type="file"
-                    multiple
-                    accept="image/jpeg,image/png,image/svg+xml"
-                    required={required}
-                    aria-invalid={Boolean(error)}
-                    aria-describedby={`${id}-error`}
-                    onChange={(event) => onFilesChange(Array.from(event.currentTarget.files ?? []))}
-                />
-            </FormField>
-
-            {files.length > 0 ? (
-                <ul className="space-y-1 text-xs text-muted">
-                    {files.map((file) => (
-                        <li key={`${file.name}-${file.lastModified}`}>{file.name}</li>
-                    ))}
-                </ul>
-            ) : null}
+            <FileUpload
+                id={id}
+                label={label}
+                accept="image/jpeg,image/png,image/svg+xml"
+                multiple
+                files={files}
+                error={error}
+                required={required}
+                onFilesChange={onFilesChange}
+            />
         </div>
     );
 }
