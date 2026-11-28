@@ -1,0 +1,1582 @@
+{
+  "orders": {
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "assigned": "Assigned",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "returned": "Returned"
+    },
+    "index": {
+      "title": "Orders",
+      "description": "Review and manage customer orders.",
+      "tableLabel": "Orders",
+      "create": "Create order",
+      "view": "View",
+      "noDriver": "Unassigned",
+      "results": "Showing {{from}}–{{to}} of {{total}} orders",
+      "columns": {
+        "number": "Order #",
+        "customer": "Customer",
+        "total": "Total",
+        "payment": "Payment",
+        "status": "Status",
+        "driver": "Driver",
+        "placedAt": "Placed at",
+        "action": "Action"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Order number or customer",
+        "apply": "Apply",
+        "status": "Order status",
+        "payment": "Payment status",
+        "driver": "Driver",
+        "from": "From",
+        "to": "To",
+        "rows": "Rows",
+        "rowsOption": "{{count}} rows",
+        "allStatuses": "All statuses",
+        "allPayments": "All payment statuses",
+        "allDrivers": "All drivers"
+      },
+      "empty": {
+        "title": "No orders found",
+        "description": "No orders match these filters."
+      }
+    },
+    "form": {
+      "createTitle": "Create order",
+      "editTitle": "Edit order",
+      "description": "Add customer, delivery and item details for this order.",
+      "details": "Order details",
+      "customer": "Customer",
+      "selectCustomer": "Select a customer",
+      "driver": "Driver",
+      "noDriver": "Unassigned",
+      "payment": "Payment status",
+      "selectPayment": "Select payment status",
+      "notes": "Notes",
+      "items": "Order items",
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "searchProducts": "Search products",
+      "searchProductsPlaceholder": "Search by product name or SKU",
+      "product": "Product",
+      "selectProduct": "Select a product",
+      "unavailableProduct": "Unavailable product",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "totals": "Order totals",
+      "subtotal": "Subtotal",
+      "deliveryFee": "Delivery fee",
+      "discount": "Discount",
+      "total": "Total",
+      "save": "Save order",
+      "saving": "Saving order…"
+    },
+    "show": {
+      "title": "Order {{number}}",
+      "back": "Back to orders",
+      "edit": "Edit order",
+      "summary": "Order summary",
+      "number": "Order number",
+      "subtotal": "Subtotal",
+      "deliveryFee": "Delivery fee",
+      "discount": "Discount",
+      "customer": "Customer and delivery",
+      "customerId": "Customer #{{id}}",
+      "driver": "Assigned driver",
+      "noDriver": "Unassigned",
+      "timeline": "Timeline",
+      "placedAt": "Placed at",
+      "deliveredAt": "Delivered at",
+      "cashCollectedAt": "Cash collected",
+      "notes": "Notes",
+      "items": "Order items",
+      "product": "Product",
+      "sku": "SKU",
+      "unitPrice": "Unit price",
+      "quantity": "Quantity",
+      "lineTotal": "Line total",
+      "nextStatus": "Next status",
+      "updateStatus": "Update status",
+      "assignDriver": "Assign driver",
+      "saveDriver": "Save driver",
+      "cancelOrder": "Cancel order",
+      "cancelTitle": "Cancel this order?",
+      "cancelDescription": "The order will be marked cancelled. This action cannot be undone.",
+      "confirmCancel": "Cancel order"
+    }
+  },
+  "payments": {
+    "status": {
+      "unpaid": "Unpaid",
+      "cash_on_delivery": "Cash on delivery",
+      "online_paid": "Online paid",
+      "refunded": "Refunded"
+    }
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel"
+  },
+  "preview": {
+    "title": "Dashboard component preview",
+    "description": "Local-only gallery for reviewing the design-system primitives.",
+    "sections": {
+      "buttons": "Buttons",
+      "forms": "Form controls",
+      "badges": "Badges and status pills",
+      "overlays": "Overlays",
+      "table": "Table and filters",
+      "states": "Empty and loading states",
+      "chart": "Charts"
+    },
+    "buttons": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "danger": "Danger",
+      "small": "Small",
+      "large": "Large",
+      "disabled": "Disabled",
+      "icon": "Add item"
+    },
+    "forms": {
+      "name": "Customer name",
+      "namePlaceholder": "Abdullah Al-Qahtani",
+      "email": "Email",
+      "invalidEmail": "abdullah@",
+      "emailError": "Enter a valid email address.",
+      "notes": "Notes",
+      "notesPlaceholder": "Delivery instructions",
+      "status": "Order status",
+      "statusPlaceholder": "Choose a status",
+      "checkbox": "Send a receipt",
+      "switch": "Accept new orders"
+    },
+    "badges": {
+      "neutral": "Neutral",
+      "info": "Info",
+      "success": "Success",
+      "warning": "Warning",
+      "danger": "Danger"
+    },
+    "overlays": {
+      "openDialog": "Open dialog",
+      "openConfirm": "Open confirm",
+      "openMenu": "Open menu",
+      "menuLabel": "Account",
+      "menuProfile": "Profile",
+      "menuSettings": "Settings",
+      "menuSignOut": "Sign out",
+      "showToast": "Show toast",
+      "tooltip": "Create a new record"
+    },
+    "table": {
+      "tabAll": "All orders",
+      "tabPending": "Pending",
+      "rangeLabel": "Date range",
+      "rangeMonth": "This month",
+      "rangeQuarter": "This quarter",
+      "rangeYear": "This year",
+      "order": "Order",
+      "customer": "Customer",
+      "status": "Status",
+      "total": "Total",
+      "amount": "{{value}} SAR",
+      "customers": {
+        "abdullah": "Abdullah Al-Qahtani",
+        "noura": "Noura Al-Harbi",
+        "saad": "Saad Al-Otaibi"
+      }
+    },
+    "states": {
+      "emptyTitle": "No orders yet",
+      "emptyDescription": "Orders that match this filter will appear here.",
+      "emptyAction": "Create order"
+    },
+    "chart": {
+      "title": "Revenue this year",
+      "description": "Monthly revenue in SAR.",
+      "revenue": "Revenue",
+      "months": {
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun"
+      }
+    },
+    "dialog": {
+      "title": "Order details",
+      "description": "Dialog content scrolls inside the panel while the page behind it stays put."
+    },
+    "confirm": {
+      "title": "Cancel this order?",
+      "description": "The customer will be notified and the order cannot be restored.",
+      "confirm": "Cancel order"
+    },
+    "toast": {
+      "title": "Order updated",
+      "description": "The delivery date moved to 24 November."
+    }
+  },
+  "shell": {
+    "tagline": "WATER · مياه",
+    "sidebar": "Sidebar",
+    "navigation": "Navigation",
+    "openNavigation": "Open navigation",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "backOffice": "HILWA BACK OFFICE",
+    "workspace": "Workspace",
+    "storeStatusUnavailable": "Store status unavailable",
+    "messagesUnavailable": "Messages unavailable",
+    "fullscreen": "Fullscreen",
+    "language": "Language",
+    "languageCode": {
+      "en": "EN",
+      "ar": "AR"
+    },
+    "languages": {
+      "en": "English",
+      "ar": "العربية"
+    },
+    "accountMenu": "Account menu",
+    "signOut": "Sign out",
+    "notification": "Notification",
+    "notifications": "Notifications"
+  },
+  "errors": {
+    "code": "Error {{status}}",
+    "backToDashboard": "Back to dashboard",
+    "reload": "Reload page",
+    "clientDescription": "This page could not be displayed. Reload the page to try again.",
+    "403": {
+      "title": "Access denied",
+      "description": "You do not have permission to view this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "This page is missing or has moved. Return to the dashboard to continue."
+    },
+    "500": {
+      "title": "Something went wrong",
+      "description": "We could not complete this request. Return to the dashboard and try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Monitor sales, orders and store activity.",
+    "kpis": {
+      "revenue": "Revenue today",
+      "orders": "Orders today",
+      "activeDeliveries": "Active deliveries",
+      "customers": "Customers",
+      "drivers": "Drivers online",
+      "lowStock": "Low stock"
+    },
+    "range": {
+      "label": "Date range",
+      "today": "Today",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days"
+    },
+    "tables": {
+      "latestOrders": "Latest orders",
+      "viewAll": "View all",
+      "lowStock": "Low stock products",
+      "topSelling": "Top-selling products",
+      "emptyOrders": "No orders in this range",
+      "emptyStock": "No low-stock products",
+      "emptySales": "No sales in this range",
+      "product": "Product",
+      "sku": "SKU",
+      "quantity": "Quantity",
+      "units": "Units sold",
+      "revenue": "Revenue"
+    },
+    "actions": {
+      "title": "Quick actions",
+      "addOrder": "Add order",
+      "addProduct": "Add product",
+      "addCategory": "Add category",
+      "addCustomer": "Add customer",
+      "addDriver": "Add driver"
+    },
+    "alerts": {
+      "title": "Alerts",
+      "unassignedOrders": "Unassigned orders",
+      "lowStock": "Low-stock products",
+      "pendingReturns": "Pending returns",
+      "expiringDiscounts": "Expiring discounts"
+    },
+    "driver": {
+      "title": "Drivers",
+      "online": "Online",
+      "onDelivery": "On delivery",
+      "offline": "Offline"
+    },
+    "cash": {
+      "title": "Cash on hand",
+      "description": "Uncollected delivered COD orders"
+    },
+    "charts": {
+      "revenueAndOrders": "Revenue and orders",
+      "ordersByStatus": "Orders by status",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "delivered": "delivered",
+      "emptyTitle": "No chart data",
+      "emptyDescription": "No data is available for this date range.",
+      "pointCount": "{{count}} chart points"
+    }
+  },
+  "reports": {
+    "index": {
+      "title": "Reports",
+      "description": "Sales, revenue, driver and order performance reports.",
+      "orders": "Orders",
+      "revenue": "Net revenue",
+      "averageOrderValue": "Average order value",
+      "codPending": "COD pending collection",
+      "revenueByPeriod": "Revenue by period",
+      "orderStatus": "Orders by status",
+      "topProducts": "Top-selling products",
+      "driverPerformance": "Driver performance",
+      "recentOrders": "Recent orders",
+      "guest": "Guest",
+      "unassigned": "Unassigned",
+      "range": {
+        "label": "Date range",
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "custom": "Custom range"
+      },
+      "columns": {
+        "order": "Order",
+        "customer": "Customer",
+        "driver": "Driver",
+        "status": "Status",
+        "total": "Total",
+        "placedAt": "Placed at",
+        "product": "Product",
+        "units": "Units",
+        "revenue": "Revenue"
+      }
+    }
+  },
+  "products": {
+    "index": {
+      "title": "Products",
+      "description": "Review and manage your product catalog.",
+      "create": "Create product",
+      "delete": {
+        "title": "Delete product?",
+        "description": "This permanently deletes {{name}} and its images, discounts and variants."
+      }
+    },
+    "create": {
+      "title": "Create product",
+      "description": "Configure product details and linked catalog data."
+    },
+    "edit": {
+      "title": "Edit product",
+      "missing": "Product not found"
+    },
+    "show": {
+      "title": "Product details",
+      "summary": "Summary",
+      "type": "Type",
+      "simple": "Simple",
+      "complex": "Complex",
+      "edit": "Edit product",
+      "details": "Catalog details",
+      "descriptions": "Descriptions",
+      "descriptionEn": "Description (English)",
+      "descriptionAr": "Description (Arabic)",
+      "images": "Images",
+      "imageCount": "{{count}} image(s)",
+      "noImages": "No images uploaded.",
+      "discounts": "Discounts",
+      "noDiscounts": "No discounts scheduled.",
+      "featured": "Featured placement",
+      "noFeatured": "This product is not featured.",
+      "cities": "Available cities",
+      "noCities": "Not limited to specific cities.",
+      "related": "Related products",
+      "noRelated": "No related products selected.",
+      "attributes": "Attributes",
+      "variants": "Variants",
+      "noVariants": "No variants generated yet.",
+      "values": "Values",
+      "image": "Image",
+      "price": "Price",
+      "effectivePrice": "Effective price",
+      "specialPrice": "Special price",
+      "stockQuantity": "Stock quantity",
+      "stockStatus": "Stock status",
+      "weight": "Weight in points",
+      "category": "Category",
+      "unit": "Unit",
+      "minQuantity": "Minimum quantity",
+      "maxQuantity": "Maximum quantity",
+      "showInApp": "Visible in customer app",
+      "dateRange": "Period",
+      "displayOrder": "Display order",
+      "status": "Status"
+    },
+    "table": {
+      "image": "Image",
+      "name": "Name",
+      "sku": "SKU",
+      "category": "Category",
+      "unit": "Unit",
+      "price": "Price",
+      "stock": "Stock",
+      "stockStatus": "Stock status",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "stock": {
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "twoToThreeDays": "Delivered in 2–3 days",
+      "fourToSevenDays": "Delivered in 4–7 days"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToProducts": "Back to products",
+      "backToProduct": "Back to product"
+    },
+    "form": {
+      "progress": "Uploading files… {{value}}%",
+      "currentImages": "Current images",
+      "dateRangeHint": "Use the format YYYY-MM-DD to YYYY-MM-DD.",
+      "dateRangePlaceholder": "2026-01-01 to 2026-01-31",
+      "remove": "Remove",
+      "save": "Save changes",
+      "create": "Create product",
+      "saving": "Saving…",
+      "tabs": {
+        "details": "Details",
+        "images": "Images",
+        "discounts": "Discounts",
+        "related": "Related products",
+        "cities": "Cities",
+        "featured": "Featured",
+        "variants": "Attributes and variants"
+      },
+      "details": {
+        "title": "Product details",
+        "type": "Product type",
+        "simple": "Simple",
+        "complex": "Complex",
+        "sku": "SKU",
+        "nameEn": "Name (English)",
+        "nameAr": "Name (Arabic)",
+        "descriptionEn": "Description (English)",
+        "descriptionAr": "Description (Arabic)",
+        "category": "Category",
+        "selectCategory": "Select a category",
+        "unit": "Unit",
+        "selectUnit": "Select a unit",
+        "price": "Price",
+        "specialPrice": "Special price",
+        "weight": "Weight in points",
+        "stockQuantity": "Stock quantity",
+        "minQuantity": "Minimum quantity",
+        "maxQuantity": "Maximum quantity",
+        "stockStatus": "Stock status",
+        "status": "Status",
+        "showInApp": "Visible in customer app"
+      },
+      "images": {
+        "title": "Product images",
+        "label": "Product images"
+      },
+      "discounts": {
+        "title": "Discounts",
+        "type": "Discount type",
+        "fixed": "Fixed amount",
+        "percent": "Percentage",
+        "value": "Discount value",
+        "date": "Discount period",
+        "add": "Add discount"
+      },
+      "related": {
+        "title": "Related products"
+      },
+      "cities": {
+        "title": "Availability",
+        "states": "States",
+        "cities": "Cities"
+      },
+      "featured": {
+        "title": "Featured placement",
+        "enabled": "Feature this product",
+        "date": "Featured period",
+        "displayOrder": "Display order",
+        "status": "Featured status"
+      },
+      "attributes": {
+        "title": "Attributes",
+        "empty": "No active attributes are available."
+      },
+      "variants": {
+        "title": "Variants",
+        "price": "Variant price",
+        "quantity": "Variant quantity",
+        "replaceImage": "Replace image",
+        "image": "Variant image",
+        "empty": "Select attribute values to generate variants."
+      }
+    },
+    "empty": {
+      "title": "No products yet",
+      "description": "Create your first product to start selling."
+    }
+  },
+  "categories": {
+    "index": {
+      "title": "Categories",
+      "description": "Review and manage your product categories.",
+      "create": "Create category",
+      "delete": {
+        "title": "Delete category?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create category",
+      "description": "Add a new product category to the catalog."
+    },
+    "edit": {
+      "title": "Edit category",
+      "missing": "Category not found"
+    },
+    "show": {
+      "title": "Category details",
+      "summary": "Summary",
+      "translations": "Translations",
+      "children": "Child categories",
+      "childCount": "{{count}} child category/categories",
+      "edit": "Edit category",
+      "colorCode": "Color code",
+      "status": "Status",
+      "parentCategory": "Parent category",
+      "noParent": "No parent",
+      "noChildren": "No child categories."
+    },
+    "table": {
+      "image": "Image",
+      "name": "Name",
+      "displayOrder": "Display order",
+      "color": "Color",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToCategories": "Back to categories",
+      "backToCategory": "Back to category",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create category",
+      "details": {
+        "title": "Category details",
+        "name": "Name",
+        "selectLanguage": "Select a language",
+        "language": "Language",
+        "displayOrder": "Display order",
+        "colorCode": "Color code",
+        "status": "Status",
+        "parentCategory": "Parent category",
+        "selectParentCategory": "Select a parent category",
+        "noParent": "No parent",
+        "image": "Image"
+      },
+      "appearance": {
+        "title": "Appearance"
+      }
+    },
+    "empty": {
+      "title": "No categories yet",
+      "description": "Create your first category to start organizing products."
+    }
+  },
+  "coupons": {
+    "index": {
+      "title": "Coupons",
+      "description": "Manage product discount coupons.",
+      "createCoupon": "Create coupon",
+      "back": "Back to coupons",
+      "table": {
+        "product": "Product",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "type": "Type",
+        "value": "Value",
+        "actions": "Actions",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}"
+      },
+      "empty": "No coupons found."
+    },
+    "form": {
+      "create": {
+        "title": "Create coupon",
+        "description": "Create a new product discount coupon."
+      },
+      "edit": {
+        "title": "Edit coupon",
+        "description": "Edit coupon for {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createCoupon": "Create coupon",
+      "saving": "Saving…",
+      "details": {
+        "product": "Product",
+        "selectProduct": "Select a product",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "type": "Type",
+        "selectType": "Select a type",
+        "value": "Value"
+      }
+    },
+    "show": {
+      "title": "Coupon details",
+      "description": "View coupon details.",
+      "editCoupon": "Edit coupon",
+      "product": "Product",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "type": "Type",
+      "value": "Value"
+    },
+    "type": {
+      "fixed": "Fixed",
+      "percent": "Percent"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete coupon?",
+        "description": "This permanently deletes the coupon for {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "featuredProducts": {
+    "index": {
+      "title": "Featured Products",
+      "description": "Manage products featured on the storefront.",
+      "createFeatured": "Feature a product",
+      "back": "Back to featured products",
+      "table": {
+        "product": "Product",
+        "startAt": "Start date",
+        "endAt": "End date",
+        "displayOrder": "Display order",
+        "status": "Status",
+        "actions": "Actions",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}"
+      },
+      "empty": "No featured products found."
+    },
+    "form": {
+      "create": {
+        "title": "Feature a product",
+        "description": "Add a product to the featured collection."
+      },
+      "edit": {
+        "title": "Edit featured product",
+        "description": "Edit featured product for {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createFeatured": "Feature product",
+      "saving": "Saving…",
+      "details": {
+        "product": "Product",
+        "selectProduct": "Select a product",
+        "startAt": "Start date",
+        "endAt": "End date",
+        "displayOrder": "Display order",
+        "status": "Status",
+        "selectStatus": "Select a status"
+      }
+    },
+    "show": {
+      "title": "Featured product details",
+      "description": "View featured product details.",
+      "editFeatured": "Edit featured product",
+      "product": "Product",
+      "startAt": "Start date",
+      "endAt": "End date",
+      "displayOrder": "Display order",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete featured product?",
+        "description": "This removes {{name}} from the featured collection.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "returnRequests": {
+    "index": {
+      "title": "Return Requests",
+      "description": "Manage customer return and refund requests.",
+      "createReturnRequest": "Create return request",
+      "back": "Back to return requests",
+      "table": {
+        "order": "Order",
+        "customer": "Customer",
+        "reason": "Reason",
+        "status": "Status",
+        "requestedAt": "Requested at",
+        "actions": "Actions",
+        "edit": "Edit return request",
+        "delete": "Delete return request",
+        "guest": "Guest"
+      },
+      "empty": "No return requests found."
+    },
+    "form": {
+      "create": {
+        "title": "Create return request",
+        "description": "Record a new return request from a customer."
+      },
+      "edit": {
+        "title": "Edit return request",
+        "description": "Edit return request {{id}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createReturnRequest": "Create return request",
+      "saving": "Saving…",
+      "details": {
+        "order": "Order",
+        "selectOrder": "Select an order",
+        "reason": "Reason",
+        "status": "Status",
+        "selectStatus": "Select a status"
+      }
+    },
+    "show": {
+      "title": "Return request details",
+      "description": "View return request details.",
+      "editReturnRequest": "Edit return request",
+      "order": "Order",
+      "customer": "Customer",
+      "status": "Status",
+      "requestedAt": "Requested at",
+      "resolvedAt": "Resolved at",
+      "reason": "Reason"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "completed": "Completed"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete return request?",
+        "description": "This permanently deletes the return request.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "roles": {
+    "index": {
+      "title": "Roles",
+      "description": "Manage system roles and permissions.",
+      "createRole": "Create role",
+      "back": "Back to roles",
+      "table": {
+        "name": "Name",
+        "permissions": "Permissions",
+        "actions": "Actions",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}"
+      },
+      "empty": "No roles found."
+    },
+    "form": {
+      "create": {
+        "title": "Create role",
+        "description": "Create a new system role with permissions."
+      },
+      "edit": {
+        "title": "Edit role",
+        "description": "Edit role {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createRole": "Create role",
+      "saving": "Saving…",
+      "details": {
+        "name": "Name",
+        "permissions": "Permissions",
+        "selectPermissions": "Select permissions"
+      }
+    },
+    "show": {
+      "title": "Role details",
+      "description": "View role details.",
+      "editRole": "Edit role",
+      "name": "Name",
+      "permissions": "Permissions"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete role?",
+        "description": "This permanently deletes the role {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "cities": {
+    "index": {
+      "title": "Cities",
+      "description": "Manage delivery cities and their states.",
+      "createCity": "Add city",
+      "back": "Back to cities"
+    },
+    "table": {
+      "name": "Name",
+      "state": "State",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "empty": "No cities found.",
+    "form": {
+      "create": {
+        "title": "Add city",
+        "description": "Create a new delivery city assigned to a state."
+      },
+      "edit": {
+        "title": "Edit city",
+        "description": "Edit city {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createCity": "Add city",
+      "saving": "Saving…",
+      "details": {
+        "name": "City name",
+        "state": "State",
+        "selectState": "Select a state"
+      }
+    },
+    "show": {
+      "title": "City details",
+      "description": "View city details.",
+      "editCity": "Edit city",
+      "name": "City name",
+      "state": "State"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete city?",
+        "description": "This permanently deletes the city {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "zones": {
+    "index": {
+      "title": "Zones",
+      "description": "Manage delivery zones assigned to cities and stores.",
+      "createZone": "Add zone",
+      "back": "Back to zones"
+    },
+    "table": {
+      "name": "Name",
+      "city": "City",
+      "store": "Store",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "empty": "No zones found.",
+    "form": {
+      "create": {
+        "title": "Add zone",
+        "description": "Create a new delivery zone assigned to a city and store."
+      },
+      "edit": {
+        "title": "Edit zone",
+        "description": "Edit zone {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createZone": "Add zone",
+      "saving": "Saving…",
+      "details": {
+        "name": "Zone name",
+        "city": "City",
+        "store": "Store",
+        "status": "Status",
+        "postalCodes": "Postal codes",
+        "selectCity": "Select a city",
+        "selectStore": "Select a store",
+        "selectStatus": "Select status",
+        "statusActive": "Active",
+        "statusInactive": "Inactive"
+      }
+    },
+    "show": {
+      "title": "Zone details",
+      "description": "View zone details.",
+      "editZone": "Edit zone",
+      "name": "Zone name",
+      "city": "City",
+      "store": "Store",
+      "status": "Status",
+      "postalCodes": "Postal codes"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete zone?",
+        "description": "This permanently deletes the zone {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+  "addresses": {
+    "index": {
+      "title": "Addresses",
+      "description": "Manage customer delivery addresses.",
+      "back": "Back to addresses"
+    },
+    "table": {
+      "addressOne": "Address Line 1",
+      "city": "City",
+      "useFor": "Use For",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}"
+    },
+    "empty": "No addresses found.",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "show": {
+      "title": "Address details",
+      "description": "View address details.",
+      "addressOne": "Address Line 1",
+      "addressTwo": "Address Line 2",
+      "street": "Street",
+      "district": "District",
+      "city": "City",
+      "postalCode": "Postal Code"
+    }
+  },
+  "settings": {
+    "index": {
+      "title": "Settings",
+      "description": "Manage system settings and configuration.",
+      "createSetting": "Create setting",
+      "back": "Back to settings",
+      "table": {
+        "displayName": "Display name",
+        "key": "Key",
+        "type": "Type",
+        "value": "Value",
+        "actions": "Actions",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}"
+      },
+      "empty": "No settings found."
+    },
+    "form": {
+      "create": {
+        "title": "Create setting",
+        "description": "Add a new system setting."
+      },
+      "edit": {
+        "title": "Edit setting",
+        "description": "Edit setting {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createSetting": "Create setting",
+      "saving": "Saving…",
+      "details": {
+        "displayName": "Display name",
+        "namespace": "Namespace",
+        "key": "Key",
+        "type": "Type",
+        "value": "Value",
+        "booleanValue": "Boolean value",
+        "selectType": "Select a type"
+      }
+    },
+    "show": {
+      "title": "Setting details",
+      "description": "View setting details.",
+      "editSetting": "Edit setting",
+      "displayName": "Display name",
+      "key": "Key",
+      "type": "Type",
+      "value": "Value"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete setting?",
+        "description": "This permanently deletes the setting {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "attributes": {
+    "index": {
+      "title": "Attributes",
+      "description": "Review and manage product attributes.",
+      "create": "Create attribute",
+      "delete": {
+        "title": "Delete attribute?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create attribute",
+      "description": "Add a new product attribute to the catalog."
+    },
+    "edit": {
+      "title": "Edit attribute",
+      "missing": "Attribute not found"
+    },
+    "show": {
+      "title": "Attribute details",
+      "summary": "Summary",
+      "translations": "Translations",
+      "values": "Attribute values",
+      "valueCount": "{{count}} attribute value/categories",
+      "edit": "Edit attribute",
+      "frontendType": "Frontend type",
+      "status": "Status",
+      "noValues": "No attribute values yet."
+    },
+    "table": {
+      "name": "Name",
+      "displayOrder": "Display order",
+      "frontendType": "Frontend type",
+      "frontendTypeValue": "Frontend type value",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToAttributes": "Back to attributes",
+      "backToAttribute": "Back to attribute",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create attribute",
+      "details": {
+        "title": "Attribute details",
+        "name": "Name",
+        "selectLanguage": "Select a language",
+        "language": "Language",
+        "displayOrder": "Display order",
+        "frontendType": "Frontend type",
+        "selectFrontendType": "Select a frontend type",
+        "status": "Status"
+      },
+      "frontendTypes": {
+        "menu": "Menu",
+        "list": "List",
+        "color": "Color",
+        "image": "Image"
+      }
+    },
+    "empty": {
+      "title": "No attributes yet",
+      "description": "Create your first attribute to start organizing products."
+    }
+  },
+  "units": {
+    "index": {
+      "title": "Units",
+      "description": "Review and manage units of measure.",
+      "create": "Create unit",
+      "delete": {
+        "title": "Delete unit?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create unit",
+      "description": "Add a new unit of measure to the catalog."
+    },
+    "edit": {
+      "title": "Edit unit",
+      "missing": "Unit not found"
+    },
+    "show": {
+      "title": "Unit details",
+      "summary": "Summary",
+      "translations": "Translations",
+      "edit": "Edit unit",
+      "name": "Name"
+    },
+    "table": {
+      "name": "Name",
+      "translations": "Translations",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToUnits": "Back to units",
+      "backToUnit": "Back to unit",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create unit",
+      "details": {
+        "title": "Unit details",
+        "name": "Name",
+        "selectLanguage": "Select a language",
+        "language": "Language"
+      }
+    },
+    "empty": {
+      "title": "No units yet",
+      "description": "Create your first unit to start organizing products."
+    }
+  },
+  "stores": {
+    "index": {
+      "title": "Stores",
+      "description": "Review and manage store locations.",
+      "create": "Create store",
+      "delete": {
+        "title": "Delete store?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create store",
+      "description": "Add a new store location to the catalog."
+    },
+    "edit": {
+      "title": "Edit store",
+      "missing": "Store not found"
+    },
+    "show": {
+      "title": "Store details",
+      "summary": "Summary",
+      "translations": "Translations",
+      "location": "Location",
+      "edit": "Edit store",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "hours": "Hours",
+      "zipCode": "Zip Code",
+      "city": "City",
+      "address": "Address",
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    },
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "hours": "Hours",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToStores": "Back to stores",
+      "backToStore": "Back to store",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create store",
+      "details": {
+        "title": "Store details",
+        "name": "Name",
+        "selectLanguage": "Select a language",
+        "language": "Language",
+        "email": "Email",
+        "mobileNumber": "Mobile Number",
+        "openTime": "Open Time",
+        "closeTime": "Close Time",
+        "city": "City",
+        "selectCity": "Select a city",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "zipCode": "Zip Code",
+        "status": "Status"
+      }
+    },
+    "empty": {
+      "title": "No stores yet",
+      "description": "Create your first store to start organizing locations."
+    }
+  },
+  "users": {
+    "index": {
+      "title": "Users",
+      "description": "Review and manage system users.",
+      "createUser": "Create user",
+      "back": "Back to users",
+      "table": {
+        "image": "Image",
+        "name": "Name",
+        "email": "Email",
+        "mobileNumber": "Mobile",
+        "type": "Type",
+        "role": "Role",
+        "status": "Status",
+        "actions": "Actions",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}"
+      },
+      "empty": "No users found."
+    },
+    "form": {
+      "create": {
+        "title": "Create user",
+        "description": "Add a new system user account."
+      },
+      "edit": {
+        "title": "Edit user",
+        "description": "Edit user {{name}}."
+      },
+      "cancel": "Cancel",
+      "saveChanges": "Save changes",
+      "createUser": "Create user",
+      "saving": "Saving…",
+      "details": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "role": "Role",
+        "selectRole": "Select a role",
+        "code": "Code",
+        "mobileNumber": "Mobile number",
+        "city": "City",
+        "selectCity": "Select a city",
+        "address": "Address",
+        "limitState": "Limit state"
+      }
+    },
+    "show": {
+      "title": "User details",
+      "description": "View user details.",
+      "editUser": "Edit user",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile number",
+      "type": "Type",
+      "role": "Role",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "dialog": {
+      "delete": {
+        "title": "Delete user?",
+        "description": "This permanently deletes the user {{name}}.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "customers": {
+    "index": {
+      "title": "Customers",
+      "description": "Review and manage customer accounts.",
+      "create": "Create customer",
+      "delete": {
+        "title": "Delete customer?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create customer",
+      "description": "Add a new customer account to the system."
+    },
+    "edit": {
+      "title": "Edit customer",
+      "missing": "Customer not found"
+    },
+    "show": {
+      "title": "Customer details",
+      "summary": "Summary",
+      "addresses": "Addresses",
+      "addressCount": "{{count}} address/addresses",
+      "edit": "Edit customer",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "status": "Status",
+      "address": "Address",
+      "district": "District",
+      "city": "City",
+      "noAddresses": "No addresses added."
+    },
+    "table": {
+      "image": "Image",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToCustomers": "Back to customers",
+      "backToCustomer": "Back to customer",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create customer",
+      "details": {
+        "title": "Customer details",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "mobileNumber": "Mobile Number",
+        "password": "Password"
+      }
+    },
+    "empty": {
+      "title": "No customers yet",
+      "description": "Create your first customer to start managing accounts."
+    }
+  },
+  "drivers": {
+    "index": {
+      "title": "Drivers",
+      "description": "Review and manage driver accounts.",
+      "create": "Create driver",
+      "delete": {
+        "title": "Delete driver?",
+        "description": "This permanently deletes {{name}}."
+      }
+    },
+    "create": {
+      "title": "Create driver",
+      "description": "Add a new driver account to the system."
+    },
+    "edit": {
+      "title": "Edit driver",
+      "missing": "Driver not found"
+    },
+    "show": {
+      "title": "Driver details",
+      "summary": "Summary",
+      "edit": "Edit driver",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "address": "Address",
+      "status": "Status",
+      "zone": "Zone"
+    },
+    "table": {
+      "image": "Image",
+      "name": "Name",
+      "email": "Email",
+      "mobileNumber": "Mobile Number",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "backToDrivers": "Back to drivers",
+      "backToDriver": "Back to driver",
+      "edit": "Edit"
+    },
+    "form": {
+      "saving": "Saving…",
+      "save": "Save changes",
+      "create": "Create driver",
+      "details": {
+        "title": "Driver details",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "mobileNumber": "Mobile Number",
+        "password": "Password",
+        "zone": "Zone",
+        "selectZone": "Select a zone",
+        "address": "Address",
+        "status": "Status",
+        "image": "Image"
+      }
+    },
+    "empty": {
+      "title": "No drivers yet",
+      "description": "Create your first driver to start managing deliveries."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "customers": "Customers",
+    "drivers": "Drivers",
+    "reports": "Reports",
+    "customersLocation": "Customers Location",
+    "driverReports": "Driver Reports",
+    "activeDrivers": "Active Drivers",
+    "driversStatus": "Drivers Status",
+    "assignDriverOrder": "Assign Driver Order",
+    "finance": "Finance",
+    "cashOnHand": "Cash On Hand",
+    "marketing": "Marketing",
+    "abandonedCart": "Abandoned Cart",
+    "campaignsSummary": "Campaigns Summary",
+    "couponReport": "Coupon Report",
+    "pointsReport": "Points Report",
+    "featured": "Featured",
+    "sales": "Sales",
+    "salesReport": "Sales Report",
+    "driverDailySummary": "Driver Daily Summary",
+    "purchasedProducts": "Purchased Products",
+    "salesByHour": "Sales By Hour",
+    "salesReturn": "Sales Return",
+    "topCustomerSales": "Top Customer Sales",
+    "oneTimeCustomer": "One Time Customer",
+    "productsStockLevel": "Products Stock Level",
+    "reportsOthers": "Others",
+    "giftCardUsage": "Gift Card Usage",
+    "reportsTimeslots": "Timeslots",
+    "contactRequest": "Contact Request",
+    "driverRating": "Driver Rating",
+    "categories": "Categories",
+    "products": "Products",
+    "attribute": "Attribute",
+    "comments": "Comments",
+    "preSales": "Pre Sales",
+    "preSalesCustomers": "Customers",
+    "advertisement": "Advertisement",
+    "marketingCampaigns": "Marketing",
+    "giftVouchers": "Gift Vouchers",
+    "coupons": "Coupons",
+    "rewards": "Rewards",
+    "notifications": "Notification",
+    "definitions": "Definitions",
+    "users": "Users",
+    "roles": "Roles",
+    "timeslots": "Timeslots",
+    "units": "Units",
+    "stores": "Stores",
+    "locationManagement": "Location Management",
+    "cities": "City",
+    "zones": "Zone",
+    "system": "System",
+    "settings": "Settings",
+    "logs": "Logs",
+    "pages": "Pages",
+    "others": "Others",
+    "paymentServices": "Payment Services",
+    "returnProducts": "Return Products",
+    "holidays": "Holidays"
+  }
+}

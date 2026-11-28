@@ -22,7 +22,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'day_id'=>'required|numeric|exists:days,id',
+            'day_id' => 'required|numeric|exists:days,id',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'total_order' => 'required|integer|min:1',

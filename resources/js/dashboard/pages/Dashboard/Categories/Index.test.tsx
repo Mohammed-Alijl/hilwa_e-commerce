@@ -1,0 +1,75 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { router } from '@inertiajs/react';
+import type { ComponentProps } from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { CategorySummary } from '@/types/categories';
+import CategoriesIndex from './Index';
+
+const page = vi.hoisted(() => ({ permissions: [] as string[] }));
+
+vi.mock('@inertiajs/react', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@inertiajs/react')>();
+
+    return {
+        ...actual,
+        Head: () => null,
+        router: { delete: vi.fn() },
+        usePage: () => ({
+            props: { currency: 'SAR', auth: { permissions: page.permissions } },
+        }),
+        Link: ({ href, children, ...props }: ComponentProps<'a'>) => (
+            <a href={href} {...props}>
+                {children}
+            </a>
+        ),
+    };
+});
+
+const category: CategorySummary = {
+    id: 5,
+    name: 'Clothes',
+    display_order: 1,
+    color_code: '#0000ff',
+    status: true,
+    image_url: null,
+    parent_category_id: null,
+};
+
+describe('CategoriesIndex', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        page.permissions = ['view_category', 'add_category', 'edit_category', 'delete_category'];
+        vi.stubGlobal('route', (name: string, id?: number) =>
+            id === undefined ? `/admin/categories/${name.split('.')[1]}` : `/admin/categories/${id}`,
+        );
+    });
+
+    it('creates, edits and deletes when the admin has the permissions', () => {
+        render(<CategoriesIndex categories={[category]} />);
+
+        expect(screen.getByRole('link', { name: 'Create category' })).toHaveAttribute(
+            'href',
+            '/admin/categories/create',
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Delete Clothes' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+        expect(router.delete).toHaveBeenCalledWith(
+            '/admin/categories/5',
+            expect.objectContaining({ preserveScroll: true }),
+        );
+    });
+
+    it('hides mutations when the admin can only view categories', () => {
+        page.permissions = ['view_category'];
+
+        render(<CategoriesIndex categories={[category]} />);
+
+        expect(screen.queryByRole('link', { name: 'Create category' })).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole('button', { name: 'Delete Clothes' }),
+        ).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Edit Clothes' })).not.toBeInTheDocument();
+    });
+});

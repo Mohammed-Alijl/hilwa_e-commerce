@@ -1,0 +1,1582 @@
+{
+  "orders": {
+    "status": {
+      "pending": "قيد الانتظار",
+      "confirmed": "مؤكد",
+      "assigned": "معيّن",
+      "out_for_delivery": "قيد التوصيل",
+      "delivered": "تم التوصيل",
+      "cancelled": "ملغي",
+      "returned": "مرتجع"
+    },
+    "index": {
+      "title": "الطلبات",
+      "description": "مراجعة طلبات العملاء وإدارتها.",
+      "tableLabel": "الطلبات",
+      "create": "إنشاء طلب",
+      "view": "عرض",
+      "noDriver": "غير معيّن",
+      "results": "عرض {{from}}–{{to}} من {{total}} طلب",
+      "columns": {
+        "number": "رقم الطلب",
+        "customer": "العميل",
+        "total": "الإجمالي",
+        "payment": "الدفع",
+        "status": "الحالة",
+        "driver": "السائق",
+        "placedAt": "تاريخ الطلب",
+        "action": "الإجراء"
+      },
+      "filters": {
+        "search": "بحث",
+        "searchPlaceholder": "رقم الطلب أو اسم العميل",
+        "apply": "تطبيق",
+        "status": "حالة الطلب",
+        "payment": "حالة الدفع",
+        "driver": "السائق",
+        "from": "من",
+        "to": "إلى",
+        "rows": "الصفوف",
+        "rowsOption": "{{count}} صفوف",
+        "allStatuses": "كل الحالات",
+        "allPayments": "كل حالات الدفع",
+        "allDrivers": "كل السائقين"
+      },
+      "empty": {
+        "title": "لم يتم العثور على طلبات",
+        "description": "لا توجد طلبات تطابق عوامل التصفية هذه."
+      }
+    },
+    "form": {
+      "createTitle": "إنشاء طلب",
+      "editTitle": "تعديل الطلب",
+      "description": "أضف العميل وتفاصيل التوصيل والعناصر لهذا الطلب.",
+      "details": "تفاصيل الطلب",
+      "customer": "العميل",
+      "selectCustomer": "اختر عميلاً",
+      "driver": "السائق",
+      "noDriver": "غير معيّن",
+      "payment": "حالة الدفع",
+      "selectPayment": "اختر حالة الدفع",
+      "notes": "ملاحظات",
+      "items": "عناصر الطلب",
+      "addItem": "إضافة عنصر",
+      "removeItem": "إزالة العنصر",
+      "searchProducts": "البحث عن المنتجات",
+      "searchProductsPlaceholder": "ابحث باسم المنتج أو رمزه",
+      "product": "المنتج",
+      "selectProduct": "اختر منتجاً",
+      "unavailableProduct": "منتج غير متاح",
+      "quantity": "الكمية",
+      "unitPrice": "سعر الوحدة",
+      "totals": "إجمالي الطلب",
+      "subtotal": "المجموع الفرعي",
+      "deliveryFee": "رسوم التوصيل",
+      "discount": "الخصم",
+      "total": "الإجمالي",
+      "save": "حفظ الطلب",
+      "saving": "جارٍ حفظ الطلب…"
+    },
+    "show": {
+      "title": "الطلب {{number}}",
+      "back": "العودة إلى الطلبات",
+      "edit": "تعديل الطلب",
+      "summary": "ملخص الطلب",
+      "number": "رقم الطلب",
+      "subtotal": "المجموع الفرعي",
+      "deliveryFee": "رسوم التوصيل",
+      "discount": "الخصم",
+      "customer": "العميل والتوصيل",
+      "customerId": "العميل رقم {{id}}",
+      "driver": "السائق المعيّن",
+      "noDriver": "غير معيّن",
+      "timeline": "الجدول الزمني",
+      "placedAt": "تاريخ الطلب",
+      "deliveredAt": "تاريخ التوصيل",
+      "cashCollectedAt": "تحصيل المبلغ النقدي",
+      "notes": "ملاحظات",
+      "items": "عناصر الطلب",
+      "product": "المنتج",
+      "sku": "رمز المنتج",
+      "unitPrice": "سعر الوحدة",
+      "quantity": "الكمية",
+      "lineTotal": "إجمالي العنصر",
+      "nextStatus": "الحالة التالية",
+      "updateStatus": "تحديث الحالة",
+      "assignDriver": "تعيين السائق",
+      "saveDriver": "حفظ السائق",
+      "cancelOrder": "إلغاء الطلب",
+      "cancelTitle": "هل تريد إلغاء هذا الطلب؟",
+      "cancelDescription": "ستتغير حالة الطلب إلى ملغي. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmCancel": "إلغاء الطلب"
+    }
+  },
+  "payments": {
+    "status": {
+      "unpaid": "غير مدفوع",
+      "cash_on_delivery": "الدفع عند الاستلام",
+      "online_paid": "مدفوع أونلاين",
+      "refunded": "مسترد"
+    }
+  },
+  "pagination": {
+    "label": "ترقيم الصفحات",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "common": {
+    "close": "إغلاق",
+    "cancel": "إلغاء"
+  },
+  "preview": {
+    "title": "معاينة مكونات لوحة التحكم",
+    "description": "معرض محلي لمراجعة عناصر نظام التصميم.",
+    "sections": {
+      "buttons": "الأزرار",
+      "forms": "عناصر النماذج",
+      "badges": "الشارات وحالات الطلب",
+      "overlays": "الطبقات العلوية",
+      "table": "الجدول وعوامل التصفية",
+      "states": "حالات الفراغ والتحميل",
+      "chart": "الرسوم البيانية"
+    },
+    "buttons": {
+      "primary": "أساسي",
+      "secondary": "ثانوي",
+      "outline": "محدد",
+      "ghost": "شفاف",
+      "danger": "خطر",
+      "small": "صغير",
+      "large": "كبير",
+      "disabled": "معطل",
+      "icon": "إضافة عنصر"
+    },
+    "forms": {
+      "name": "اسم العميل",
+      "namePlaceholder": "عبدالله القحطاني",
+      "email": "البريد الإلكتروني",
+      "invalidEmail": "abdullah@",
+      "emailError": "أدخل بريدًا إلكترونيًا صالحًا.",
+      "notes": "ملاحظات",
+      "notesPlaceholder": "تعليمات التوصيل",
+      "status": "حالة الطلب",
+      "statusPlaceholder": "اختر حالة",
+      "checkbox": "إرسال إيصال",
+      "switch": "استقبال طلبات جديدة"
+    },
+    "badges": {
+      "neutral": "محايد",
+      "info": "معلومات",
+      "success": "نجاح",
+      "warning": "تحذير",
+      "danger": "خطر"
+    },
+    "overlays": {
+      "openDialog": "فتح نافذة",
+      "openConfirm": "فتح تأكيد",
+      "openMenu": "فتح القائمة",
+      "menuLabel": "الحساب",
+      "menuProfile": "الملف الشخصي",
+      "menuSettings": "الإعدادات",
+      "menuSignOut": "تسجيل الخروج",
+      "showToast": "إظهار تنبيه",
+      "tooltip": "إنشاء سجل جديد"
+    },
+    "table": {
+      "tabAll": "كل الطلبات",
+      "tabPending": "قيد الانتظار",
+      "rangeLabel": "النطاق الزمني",
+      "rangeMonth": "هذا الشهر",
+      "rangeQuarter": "هذا الربع",
+      "rangeYear": "هذه السنة",
+      "order": "الطلب",
+      "customer": "العميل",
+      "status": "الحالة",
+      "total": "الإجمالي",
+      "amount": "{{value}} ر.س",
+      "customers": {
+        "abdullah": "عبدالله القحطاني",
+        "noura": "نورة الحربي",
+        "saad": "سعد العتيبي"
+      }
+    },
+    "states": {
+      "emptyTitle": "لا توجد طلبات بعد",
+      "emptyDescription": "ستظهر هنا الطلبات المطابقة لعامل التصفية.",
+      "emptyAction": "إنشاء طلب"
+    },
+    "chart": {
+      "title": "الإيرادات هذا العام",
+      "description": "الإيرادات الشهرية بالريال السعودي.",
+      "revenue": "الإيرادات",
+      "months": {
+        "jan": "يناير",
+        "feb": "فبراير",
+        "mar": "مارس",
+        "apr": "أبريل",
+        "may": "مايو",
+        "jun": "يونيو"
+      }
+    },
+    "dialog": {
+      "title": "تفاصيل الطلب",
+      "description": "يتم تمرير محتوى النافذة داخل اللوحة وتبقى الصفحة خلفها ثابتة."
+    },
+    "confirm": {
+      "title": "إلغاء هذا الطلب؟",
+      "description": "سيتم إشعار العميل ولا يمكن استعادة الطلب.",
+      "confirm": "إلغاء الطلب"
+    },
+    "toast": {
+      "title": "تم تحديث الطلب",
+      "description": "تم نقل موعد التوصيل إلى 24 نوفمبر."
+    }
+  },
+  "shell": {
+    "tagline": "مياه · WATER",
+    "sidebar": "الشريط الجانبي",
+    "navigation": "التنقل",
+    "openNavigation": "فتح القائمة",
+    "collapseSidebar": "طي الشريط الجانبي",
+    "expandSidebar": "توسيع الشريط الجانبي",
+    "backOffice": "لوحة تحكم hilwa",
+    "workspace": "مساحة العمل",
+    "storeStatusUnavailable": "حالة المتجر غير متاحة",
+    "messagesUnavailable": "الرسائل غير متاحة",
+    "fullscreen": "ملء الشاشة",
+    "language": "اللغة",
+    "languageCode": {
+      "en": "EN",
+      "ar": "AR"
+    },
+    "languages": {
+      "en": "English",
+      "ar": "العربية"
+    },
+    "accountMenu": "قائمة الحساب",
+    "signOut": "تسجيل الخروج",
+    "notification": "إشعار",
+    "notifications": "الإشعارات"
+  },
+  "errors": {
+    "code": "خطأ {{status}}",
+    "backToDashboard": "العودة إلى لوحة التحكم",
+    "reload": "إعادة تحميل الصفحة",
+    "clientDescription": "تعذر عرض هذه الصفحة. أعد تحميل الصفحة للمحاولة مجددًا.",
+    "403": {
+      "title": "الوصول غير مسموح",
+      "description": "ليس لديك إذن لعرض هذه الصفحة."
+    },
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "description": "هذه الصفحة غير موجودة أو تم نقلها. عد إلى لوحة التحكم للمتابعة."
+    },
+    "500": {
+      "title": "حدث خطأ",
+      "description": "تعذر إكمال هذا الطلب. عد إلى لوحة التحكم وحاول مجددًا."
+    }
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "description": "راقب المبيعات والطلبات ونشاط المتجر.",
+    "kpis": {
+      "revenue": "إيرادات اليوم",
+      "orders": "طلبات اليوم",
+      "activeDeliveries": "التوصيلات النشطة",
+      "customers": "العملاء",
+      "drivers": "السائقون المتصلون",
+      "lowStock": "مخزون منخفض"
+    },
+    "range": {
+      "label": "النطاق الزمني",
+      "today": "اليوم",
+      "7d": "آخر 7 أيام",
+      "30d": "آخر 30 يومًا"
+    },
+    "tables": {
+      "latestOrders": "أحدث الطلبات",
+      "viewAll": "عرض الكل",
+      "lowStock": "منتجات مخزونها منخفض",
+      "topSelling": "الأكثر مبيعًا",
+      "emptyOrders": "لا توجد طلبات في هذا النطاق",
+      "emptyStock": "لا توجد منتجات منخفضة المخزون",
+      "emptySales": "لا توجد مبيعات في هذا النطاق",
+      "product": "المنتج",
+      "sku": "رمز المنتج",
+      "quantity": "الكمية",
+      "units": "الوحدات المباعة",
+      "revenue": "الإيرادات"
+    },
+    "actions": {
+      "title": "إجراءات سريعة",
+      "addOrder": "إضافة طلب",
+      "addProduct": "إضافة منتج",
+      "addCategory": "إضافة تصنيف",
+      "addCustomer": "إضافة عميل",
+      "addDriver": "إضافة سائق"
+    },
+    "alerts": {
+      "title": "تنبيهات",
+      "unassignedOrders": "طلبات غير مسندة",
+      "lowStock": "منتجات منخفضة المخزون",
+      "pendingReturns": "مرتجعات معلقة",
+      "expiringDiscounts": "خصومات على وشك الانتهاء"
+    },
+    "driver": {
+      "title": "السائقون",
+      "online": "متصل",
+      "onDelivery": "قيد التوصيل",
+      "offline": "غير متصل"
+    },
+    "cash": {
+      "title": "النقد في الصندوق",
+      "description": "طلبات الدفع عند الاستلام غير المحصلة"
+    },
+    "charts": {
+      "revenueAndOrders": "الإيرادات والطلبات",
+      "ordersByStatus": "الطلبات حسب الحالة",
+      "revenue": "الإيرادات",
+      "orders": "الطلبات",
+      "delivered": "تم التسليم",
+      "emptyTitle": "لا توجد بيانات للرسم البياني",
+      "emptyDescription": "لا توجد بيانات متاحة للنطاق الزمني المحدد.",
+      "pointCount": "{{count}} نقطة للرسم البياني"
+    }
+  },
+  "reports": {
+    "index": {
+      "title": "التقارير",
+      "description": "تقارير المبيعات والإيرادات وأداء السائقين والطلبات.",
+      "orders": "الطلبات",
+      "revenue": "صافي الإيرادات",
+      "averageOrderValue": "متوسط قيمة الطلب",
+      "codPending": "الدفع عند الاستلام قيد التحصيل",
+      "revenueByPeriod": "الإيرادات حسب الفترة",
+      "orderStatus": "الطلبات حسب الحالة",
+      "topProducts": "أكثر المنتجات مبيعًا",
+      "driverPerformance": "أداء السائقين",
+      "recentOrders": "آخر الطلبات",
+      "guest": "زائر",
+      "unassigned": "غير معيّن",
+      "range": {
+        "label": "نطاق التاريخ",
+        "today": "اليوم",
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا",
+        "custom": "نطاق مخصص"
+      },
+      "columns": {
+        "order": "الطلب",
+        "customer": "العميل",
+        "driver": "السائق",
+        "status": "الحالة",
+        "total": "الإجمالي",
+        "placedAt": "تاريخ الطلب",
+        "product": "المنتج",
+        "units": "الوحدات",
+        "revenue": "الإيرادات"
+      }
+    }
+  },
+  "products": {
+    "index": {
+      "title": "المنتجات",
+      "description": "استعرض وأدر كتالوج المنتجات.",
+      "create": "إضافة منتج",
+      "delete": {
+        "title": "حذف المنتج؟",
+        "description": "سيتم حذف {{name}} وصوره وخصوماته ومتغيراته نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إضافة منتج",
+      "description": "إعداد تفاصيل المنتج وربطه ببيانات الكتالوج."
+    },
+    "edit": {
+      "title": "تعديل المنتج",
+      "missing": "المنتج غير موجود"
+    },
+    "show": {
+      "title": "تفاصيل المنتج",
+      "summary": "الملخص",
+      "type": "النوع",
+      "simple": "بسيط",
+      "complex": "مركب",
+      "edit": "تعديل المنتج",
+      "details": "بيانات الكتالوج",
+      "descriptions": "الأوصاف",
+      "descriptionEn": "الوصف بالإنجليزية",
+      "descriptionAr": "الوصف بالعربية",
+      "images": "الصور",
+      "imageCount": "{{count}} صورة",
+      "noImages": "لا توجد صور.",
+      "discounts": "الخصومات",
+      "noDiscounts": "لا توجد خصومات مجدولة.",
+      "featured": "التمييز",
+      "noFeatured": "هذا المنتج غير مميز.",
+      "cities": "المدن المتاحة",
+      "noCities": "غير مقيد بمدن معينة.",
+      "related": "منتجات ذات صلة",
+      "noRelated": "لم يتم اختيار منتجات ذات صلة.",
+      "attributes": "الخصائص",
+      "variants": "المتغيرات",
+      "noVariants": "لم يتم إنشاء متغيرات بعد.",
+      "values": "القيم",
+      "image": "الصورة",
+      "price": "السعر",
+      "effectivePrice": "السعر الفعلي",
+      "specialPrice": "السعر الخاص",
+      "stockQuantity": "الكمية في المخزون",
+      "stockStatus": "حالة المخزون",
+      "weight": "الوزن بالنقاط",
+      "category": "الفئة",
+      "unit": "الوحدة",
+      "minQuantity": "الحد الأدنى للكمية",
+      "maxQuantity": "الحد الأعلى للكمية",
+      "showInApp": "ظاهر في تطبيق العملاء",
+      "dateRange": "الفترة",
+      "displayOrder": "ترتيب العرض",
+      "status": "الحالة"
+    },
+    "table": {
+      "image": "الصورة",
+      "name": "الاسم",
+      "sku": "رمز المنتج",
+      "category": "الفئة",
+      "unit": "الوحدة",
+      "price": "السعر",
+      "stock": "المخزون",
+      "stockStatus": "حالة المخزون",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "stock": {
+      "inStock": "متوفر",
+      "outOfStock": "غير متوفر",
+      "twoToThreeDays": "التوصيل خلال 2–3 أيام",
+      "fourToSevenDays": "التوصيل خلال 4–7 أيام"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToProducts": "العودة إلى المنتجات",
+      "backToProduct": "العودة إلى المنتج"
+    },
+    "form": {
+      "progress": "جارٍ رفع الملفات… {{value}}%",
+      "currentImages": "الصور الحالية",
+      "dateRangeHint": "استخدم الصيغة YYYY-MM-DD to YYYY-MM-DD.",
+      "dateRangePlaceholder": "2026-01-01 to 2026-01-31",
+      "remove": "إزالة",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء المنتج",
+      "saving": "جارٍ الحفظ…",
+      "tabs": {
+        "details": "التفاصيل",
+        "images": "الصور",
+        "discounts": "الخصومات",
+        "related": "منتجات ذات صلة",
+        "cities": "المدن",
+        "featured": "التمييز",
+        "variants": "الخصائص والمتغيرات"
+      },
+      "details": {
+        "title": "بيانات المنتج",
+        "type": "نوع المنتج",
+        "simple": "بسيط",
+        "complex": "مركب",
+        "sku": "رمز المنتج",
+        "nameEn": "الاسم بالإنجليزية",
+        "nameAr": "الاسم بالعربية",
+        "descriptionEn": "الوصف بالإنجليزية",
+        "descriptionAr": "الوصف بالعربية",
+        "category": "الفئة",
+        "selectCategory": "اختر الفئة",
+        "unit": "الوحدة",
+        "selectUnit": "اختر الوحدة",
+        "price": "السعر",
+        "specialPrice": "السعر الخاص",
+        "weight": "الوزن بالنقاط",
+        "stockQuantity": "الكمية في المخزون",
+        "minQuantity": "الحد الأدنى للكمية",
+        "maxQuantity": "الحد الأعلى للكمية",
+        "stockStatus": "حالة المخزون",
+        "status": "الحالة",
+        "showInApp": "ظاهر في تطبيق العملاء"
+      },
+      "images": {
+        "title": "صور المنتج",
+        "label": "صور المنتج"
+      },
+      "discounts": {
+        "title": "الخصومات",
+        "type": "نوع الخصم",
+        "fixed": "مبلغ ثابت",
+        "percent": "نسبة مئوية",
+        "value": "قيمة الخصم",
+        "date": "فترة الخصم",
+        "add": "إضافة خصم"
+      },
+      "related": {
+        "title": "منتجات ذات صلة"
+      },
+      "cities": {
+        "title": "التوفر",
+        "states": "المناطق",
+        "cities": "المدن"
+      },
+      "featured": {
+        "title": "التمييز",
+        "enabled": "تمييز هذا المنتج",
+        "date": "فترة التمييز",
+        "displayOrder": "ترتيب العرض",
+        "status": "حالة التمييز"
+      },
+      "attributes": {
+        "title": "الخصائص",
+        "empty": "لا توجد خصائص نشطة متاحة."
+      },
+      "variants": {
+        "title": "المتغيرات",
+        "price": "سعر المتغير",
+        "quantity": "كمية المتغير",
+        "replaceImage": "استبدال الصورة",
+        "image": "صورة المتغير",
+        "empty": "اختر قيم الخصائص لإنشاء المتغيرات."
+      }
+    },
+    "empty": {
+      "title": "لا توجد منتجات بعد",
+      "description": "أضف أول منتج لبدء البيع."
+    }
+  },
+  "categories": {
+    "index": {
+      "title": "الفئات",
+      "description": "استعراض وإدارة تصنيفات المنتجات.",
+      "create": "إنشاء تصنيف",
+      "delete": {
+        "title": "حذف التصنيف؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إنشاء تصنيف",
+      "description": "أضف تصنيف منتج جديد إلى الكتالوج."
+    },
+    "edit": {
+      "title": "تعديل التصنيف",
+      "missing": "التصنيف غير موجود"
+    },
+    "show": {
+      "title": "تفاصيل التصنيف",
+      "summary": "الملخص",
+      "translations": "الترجمات",
+      "children": "التصنيفات الفرعية",
+      "childCount": "{{count}} تصنيف فرعي",
+      "edit": "تعديل التصنيف",
+      "colorCode": "رمز اللون",
+      "status": "الحالة",
+      "parentCategory": "التصنيف الأصل",
+      "noParent": "لا يوجد أصل",
+      "noChildren": "لا توجد تصنيفات فرعية."
+    },
+    "table": {
+      "image": "الصورة",
+      "name": "الاسم",
+      "displayOrder": "ترتيب العرض",
+      "color": "اللون",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToCategories": "العودة إلى التصنيفات",
+      "backToCategory": "العودة إلى التصنيف",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء التصنيف",
+      "details": {
+        "title": "تفاصيل التصنيف",
+        "name": "الاسم",
+        "selectLanguage": "اختر لغة",
+        "language": "اللغة",
+        "displayOrder": "ترتيب العرض",
+        "colorCode": "رمز اللون",
+        "status": "الحالة",
+        "parentCategory": "التصنيف الأصل",
+        "selectParentCategory": "اختر تصنيفًا أصليًا",
+        "noParent": "لا يوجد أصل",
+        "image": "صورة"
+      },
+      "appearance": {
+        "title": "المظهر"
+      }
+    },
+    "empty": {
+      "title": "لا توجد تصنيفات بعد",
+      "description": "أنشئ أول تصنيف لتنظيم المنتجات."
+    }
+  },
+  "coupons": {
+    "index": {
+      "title": "كوبونات الخصم",
+      "description": "إدارة كوبونات خصم المنتجات.",
+      "createCoupon": "إنشاء كوبون",
+      "back": "العودة إلى الكوبونات",
+      "table": {
+        "product": "المنتج",
+        "startDate": "تاريخ البداية",
+        "endDate": "تاريخ الانتهاء",
+        "type": "النوع",
+        "value": "القيمة",
+        "actions": "إجراءات",
+        "edit": "تعديل {{name}}",
+        "delete": "حذف {{name}}"
+      },
+      "empty": "لا توجد كوبونات."
+    },
+    "form": {
+      "create": {
+        "title": "إنشاء كوبون",
+        "description": "إنشاء كوبون خصم منتج جديد."
+      },
+      "edit": {
+        "title": "تعديل الكوبون",
+        "description": "تعديل الكوبون لـ {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createCoupon": "إنشاء كوبون",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "product": "المنتج",
+        "selectProduct": "اختر منتجًا",
+        "startDate": "تاريخ البداية",
+        "endDate": "تاريخ الانتهاء",
+        "type": "النوع",
+        "selectType": "اختر النوع",
+        "value": "القيمة"
+      }
+    },
+    "show": {
+      "title": "تفاصيل الكوبون",
+      "description": "عرض تفاصيل الكوبون.",
+      "editCoupon": "تعديل الكوبون",
+      "product": "المنتج",
+      "startDate": "تاريخ البداية",
+      "endDate": "تاريخ الانتهاء",
+      "type": "النوع",
+      "value": "القيمة"
+    },
+    "type": {
+      "fixed": "مبلغ ثابت",
+      "percent": "نسبة مئوية"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف الكوبون؟",
+        "description": "هذا يحذف الكوبون لـ {{name}} نهائيًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "featuredProducts": {
+    "index": {
+      "title": "المنتجات المميزة",
+      "description": "إدارة المنتجات المعروضة في الواجهة الأمامية.",
+      "createFeatured": "إظهار منتج",
+      "back": "العودة إلى المنتجات المميزة",
+      "table": {
+        "product": "المنتج",
+        "startAt": "تاريخ البداية",
+        "endAt": "تاريخ الانتهاء",
+        "displayOrder": "ترتيب العرض",
+        "status": "الحالة",
+        "actions": "إجراءات",
+        "edit": "تعديل {{name}}",
+        "delete": "حذف {{name}}"
+      },
+      "empty": "لا توجد منتجات مميزة."
+    },
+    "form": {
+      "create": {
+        "title": "إظهار منتج",
+        "description": "إضافة منتج إلى مجموعة المنتجات المميزة."
+      },
+      "edit": {
+        "title": "تعديل المنتج المميز",
+        "description": "تعديل المنتج المميز لـ {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createFeatured": "إظهار منتج",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "product": "المنتج",
+        "selectProduct": "اختر منتجًا",
+        "startAt": "تاريخ البداية",
+        "endAt": "تاريخ الانتهاء",
+        "displayOrder": "ترتيب العرض",
+        "status": "الحالة",
+        "selectStatus": "اختر الحالة"
+      }
+    },
+    "show": {
+      "title": "تفاصيل المنتج المميز",
+      "description": "عرض تفاصيل المنتج المميز.",
+      "editFeatured": "تعديل المنتج المميز",
+      "product": "المنتج",
+      "startAt": "تاريخ البداية",
+      "endAt": "تاريخ الانتهاء",
+      "displayOrder": "ترتيب العرض",
+      "status": "الحالة"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف المنتج المميز؟",
+        "description": "هذا يزيل {{name}} من مجموعة المنتجات المميزة.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "returnRequests": {
+    "index": {
+      "title": "طلبات الإرجاع",
+      "description": "إدارة طلبات الإرجاع والاسترداد من العملاء.",
+      "createReturnRequest": "إنشاء طلب إرجاع",
+      "back": "العودة إلى طلبات الإرجاع",
+      "table": {
+        "order": "الطلب",
+        "customer": "العميل",
+        "reason": "السبب",
+        "status": "الحالة",
+        "requestedAt": "تاريخ الطلب",
+        "actions": "إجراءات",
+        "edit": "تعديل الطلب",
+        "delete": "حذف الطلب",
+        "guest": "زائر"
+      },
+      "empty": "لا توجد طلبات إرجاع."
+    },
+    "form": {
+      "create": {
+        "title": "إنشاء طلب إرجاع",
+        "description": "تسجيل طلب إرجاع جديد من عميل."
+      },
+      "edit": {
+        "title": "تعديل طلب الإرجاع",
+        "description": "تعديل طلب الإرجاع {{id}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createReturnRequest": "إنشاء طلب إرجاع",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "order": "الطلب",
+        "selectOrder": "اختر طلبًا",
+        "reason": "السبب",
+        "status": "الحالة",
+        "selectStatus": "اختر الحالة"
+      }
+    },
+    "show": {
+      "title": "تفاصيل طلب الإرجاع",
+      "description": "عرض تفاصيل طلب الإرجاع.",
+      "editReturnRequest": "تعديل طلب الإرجاع",
+      "order": "الطلب",
+      "customer": "العميل",
+      "status": "الحالة",
+      "requestedAt": "تاريخ الطلب",
+      "resolvedAt": "تاريخ الحل",
+      "reason": "السبب"
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض",
+      "completed": "مكتمل"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف طلب الإرجاع؟",
+        "description": "هذا يحذف طلب الإرجاع نهائيًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "roles": {
+    "index": {
+      "title": "الأدوار",
+      "description": "إدارة أدوار النظام وصلاحياته.",
+      "createRole": "إضافة دور",
+      "back": "العودة إلى الأدوار",
+      "table": {
+        "name": "الاسم",
+        "permissions": "الصلاحيات",
+        "actions": "إجراءات",
+        "edit": "تعديل {{name}}",
+        "delete": "حذف {{name}}"
+      },
+      "empty": "لا توجد أدوار."
+    },
+    "form": {
+      "create": {
+        "title": "إضافة دور",
+        "description": "إضافة دور نظام جديد مع صلاحياته."
+      },
+      "edit": {
+        "title": "تعديل الدور",
+        "description": "تعديل الدور {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createRole": "إضافة دور",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "name": "الاسم",
+        "permissions": "الصلاحيات",
+        "selectPermissions": "اختر الصلاحيات"
+      }
+    },
+    "show": {
+      "title": "تفاصيل الدور",
+      "description": "عرض تفاصيل الدور.",
+      "editRole": "تعديل الدور",
+      "name": "الاسم",
+      "permissions": "الصلاحيات"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف الدور؟",
+        "description": "هذا يحذف الدور {{name}} نهائيًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "cities": {
+    "index": {
+      "title": "المدن",
+      "description": "إدارة مدن التوصيل والولايات التابعة لها.",
+      "createCity": "إضافة مدينة",
+      "back": "العودة إلى المدن"
+    },
+    "table": {
+      "name": "اسم المدينة",
+      "state": "الولاية",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "empty": "لا توجد مدن.",
+    "form": {
+      "create": {
+        "title": "إضافة مدينة",
+        "description": "إنشاء مدينة توصيل جديدة مرتبطة بولاية."
+      },
+      "edit": {
+        "title": "تعديل المدينة",
+        "description": "تعديل مدينة {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createCity": "إضافة مدينة",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "name": "اسم المدينة",
+        "state": "الولاية",
+        "selectState": "اختر ولاية"
+      }
+    },
+    "show": {
+      "title": "تفاصيل المدينة",
+      "description": "عرض تفاصيل المدينة.",
+      "editCity": "تعديل المدينة",
+      "name": "اسم المدينة",
+      "state": "الولاية"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف المدينة؟",
+        "description": "سيؤدي هذا إلى حذف مدينة {{name}} بشكل دائم.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "zones": {
+    "index": {
+      "title": "المناطق",
+      "description": "إدارة مناطق التوصيل المخصصة للمدن والمتاجر.",
+      "createZone": "إضافة منطقة",
+      "back": "العودة إلى المناطق"
+    },
+    "table": {
+      "name": "اسم المنطقة",
+      "city": "المدينة",
+      "store": "المتجر",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "empty": "لا توجد مناطق.",
+    "form": {
+      "create": {
+        "title": "إضافة منطقة",
+        "description": "إنشاء منطقة توصيل جديدة مخصصة لمدينة ومتجر."
+      },
+      "edit": {
+        "title": "تعديل المنطقة",
+        "description": "تعديل منطقة {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createZone": "إضافة منطقة",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "name": "اسم المنطقة",
+        "city": "المدينة",
+        "store": "المتجر",
+        "status": "الحالة",
+        "postalCodes": "الرموز البريدية",
+        "selectCity": "اختر مدينة",
+        "selectStore": "اختر متجر",
+        "selectStatus": "اختر الحالة",
+        "statusActive": "نشط",
+        "statusInactive": "غير نشط"
+      }
+    },
+    "show": {
+      "title": "تفاصيل المنطقة",
+      "description": "عرض تفاصيل المنطقة.",
+      "editZone": "تعديل المنطقة",
+      "name": "اسم المنطقة",
+      "city": "المدينة",
+      "store": "المتجر",
+      "status": "الحالة",
+      "postalCodes": "الرموز البريدية"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف المنطقة؟",
+        "description": "سيؤدي هذا إلى حذف منطقة {{name}} بشكل دائم.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    }
+  },
+  "addresses": {
+    "index": {
+      "title": "العناوين",
+      "description": "إدارة عناوين توصيل العملاء.",
+      "back": "العودة إلى العناوين"
+    },
+    "table": {
+      "addressOne": "خط العنوان 1",
+      "city": "المدينة",
+      "useFor": "الاستخدام",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}"
+    },
+    "empty": "لا توجد عناوين.",
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "show": {
+      "title": "تفاصيل العنوان",
+      "description": "عرض تفاصيل العنوان.",
+      "addressOne": "خط العنوان 1",
+      "addressTwo": "خط العنوان 2",
+      "street": "الشارع",
+      "district": "المنطقة",
+      "city": "المدينة",
+      "postalCode": "الرمز البريدي"
+    }
+  },
+  "settings": {
+    "index": {
+      "title": "الإعدادات",
+      "description": "إدارة إعدادات النظام والتكوين.",
+      "createSetting": "إنشاء إعداد",
+      "back": "العودة إلى الإعدادات",
+      "table": {
+        "displayName": "اسم العرض",
+        "key": "المفتاح",
+        "type": "النوع",
+        "value": "القيمة",
+        "actions": "إجراءات",
+        "edit": "تعديل {{name}}",
+        "delete": "حذف {{name}}"
+      },
+      "empty": "لا توجد إعدادات."
+    },
+    "form": {
+      "create": {
+        "title": "إنشاء إعداد",
+        "description": "إضافة إعداد نظام جديد."
+      },
+      "edit": {
+        "title": "تعديل الإعداد",
+        "description": "تعديل الإعداد {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createSetting": "إنشاء إعداد",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "displayName": "اسم العرض",
+        "namespace": "مساحة الأسماء",
+        "key": "المفتاح",
+        "type": "النوع",
+        "value": "القيمة",
+        "booleanValue": "قيمة بولينية",
+        "selectType": "اختر النوع"
+      }
+    },
+    "show": {
+      "title": "تفاصيل الإعداد",
+      "description": "عرض تفاصيل الإعداد.",
+      "editSetting": "تعديل الإعداد",
+      "displayName": "اسم العرض",
+      "key": "المفتاح",
+      "type": "النوع",
+      "value": "القيمة"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف الإعداد؟",
+        "description": "هذا يحذف الإعداد {{name}} نهائيًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "attributes": {
+    "index": {
+      "title": "الخصائص",
+      "description": "استعراض وإدارة خصائص المنتجات.",
+      "create": "إنشاء خاصية",
+      "delete": {
+        "title": "حذف الخاصية؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إنشاء خاصية",
+      "description": "أضف خاصية منتج جديدة إلى الكتالوج."
+    },
+    "edit": {
+      "title": "تعديل الخاصية",
+      "missing": "الخاصية غير موجودة"
+    },
+    "show": {
+      "title": "تفاصيل الخاصية",
+      "summary": "الملخص",
+      "translations": "الترجمات",
+      "values": "قيم الخاصية",
+      "valueCount": "{{count}} قيمة خاصة",
+      "edit": "تعديل الخاصية",
+      "frontendType": "نوع الواجهة الأمامية",
+      "status": "الحالة",
+      "noValues": "لا توجد قيم للخاصية بعد."
+    },
+    "table": {
+      "name": "الاسم",
+      "displayOrder": "ترتيب العرض",
+      "frontendType": "نوع الواجهة الأمامية",
+      "frontendTypeValue": "قيمة نوع الواجهة الأمامية",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToAttributes": "العودة إلى الخصائص",
+      "backToAttribute": "العودة إلى الخاصية",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء الخاصية",
+      "details": {
+        "title": "تفاصيل الخاصية",
+        "name": "الاسم",
+        "selectLanguage": "اختر لغة",
+        "language": "اللغة",
+        "displayOrder": "ترتيب العرض",
+        "frontendType": "نوع الواجهة الأمامية",
+        "selectFrontendType": "اختر نوع واجهة أمامية",
+        "status": "الحالة"
+      },
+      "frontendTypes": {
+        "menu": "قائمة",
+        "list": "قائمة",
+        "color": "لون",
+        "image": "صورة"
+      }
+    },
+    "empty": {
+      "title": "لا توجد خصائص بعد",
+      "description": "أنشئ أول خاصية لتنظيم المنتجات."
+    }
+  },
+  "units": {
+    "index": {
+      "title": "الوحدات",
+      "description": "استعراض وإدارة وحدات القياس.",
+      "create": "إنشاء وحدة",
+      "delete": {
+        "title": "حذف الوحدة؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إنشاء وحدة",
+      "description": "أضف وحدة قياس جديدة إلى الكتالوج."
+    },
+    "edit": {
+      "title": "تعديل الوحدة",
+      "missing": "الوحدة غير موجودة"
+    },
+    "show": {
+      "title": "تفاصيل الوحدة",
+      "summary": "الملخص",
+      "translations": "الترجمات",
+      "edit": "تعديل الوحدة",
+      "name": "الاسم"
+    },
+    "table": {
+      "name": "الاسم",
+      "translations": "الترجمات",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToUnits": "العودة إلى الوحدات",
+      "backToUnit": "العودة إلى الوحدة",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء الوحدة",
+      "details": {
+        "title": "تفاصيل الوحدة",
+        "name": "الاسم",
+        "selectLanguage": "اختر لغة",
+        "language": "اللغة"
+      }
+    },
+    "empty": {
+      "title": "لا توجد وحدات بعد",
+      "description": "أنشئ أول وحدة لتنظيم المنتجات."
+    }
+  },
+  "stores": {
+    "index": {
+      "title": "المتاجر",
+      "description": "استعراض وإدارة مواقع المتاجر.",
+      "create": "إنشاء متجر",
+      "delete": {
+        "title": "حذف المتجر؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إنشاء متجر",
+      "description": "أضف موقع متجر جديد إلى الكتالوج."
+    },
+    "edit": {
+      "title": "تعديل المتجر",
+      "missing": "المتجر غير موجود"
+    },
+    "show": {
+      "title": "تفاصيل المتجر",
+      "summary": "الملخص",
+      "translations": "الترجمات",
+      "location": "الموقع",
+      "edit": "تعديل المتجر",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "hours": "ساعات العمل",
+      "zipCode": "الرمز البريدي",
+      "city": "المدينة",
+      "address": "العنوان",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول"
+    },
+    "table": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "hours": "ساعات العمل",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToStores": "العودة إلى المتاجر",
+      "backToStore": "العودة إلى المتجر",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء المتجر",
+      "details": {
+        "title": "تفاصيل المتجر",
+        "name": "الاسم",
+        "selectLanguage": "اختر لغة",
+        "language": "اللغة",
+        "email": "البريد الإلكتروني",
+        "mobileNumber": "رقم الجوال",
+        "openTime": "وقت الفتح",
+        "closeTime": "وقت الإغلاق",
+        "city": "المدينة",
+        "selectCity": "اختر مدينة",
+        "latitude": "خط العرض",
+        "longitude": "خط الطول",
+        "zipCode": "الرمز البريدي",
+        "status": "الحالة"
+      }
+    },
+    "empty": {
+      "title": "لا توجد متاجر بعد",
+      "description": "أنشئ أول متجر لتنظيم المواقع."
+    }
+  },
+  "users": {
+    "index": {
+      "title": "المستخدمون",
+      "description": "مراجعة وإدارة مستخدمي النظام.",
+      "createUser": "إضافة مستخدم",
+      "back": "العودة إلى المستخدمين",
+      "table": {
+        "image": "الصورة",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "mobileNumber": "الجوال",
+        "type": "النوع",
+        "role": "الدور",
+        "status": "الحالة",
+        "actions": "إجراءات",
+        "edit": "تعديل {{name}}",
+        "delete": "حذف {{name}}"
+      },
+      "empty": "لا توجد مستخدمين."
+    },
+    "form": {
+      "create": {
+        "title": "إضافة مستخدم",
+        "description": "إضافة مستخدم نظام جديد."
+      },
+      "edit": {
+        "title": "تعديل المستخدم",
+        "description": "تعديل المستخدم {{name}}."
+      },
+      "cancel": "إلغاء",
+      "saveChanges": "حفظ التغييرات",
+      "createUser": "إضافة مستخدم",
+      "saving": "جاري الحفظ…",
+      "details": {
+        "firstName": "الاسم الأول",
+        "lastName": "الاسم الأخير",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "confirmPassword": "تأكيد كلمة المرور",
+        "role": "الدور",
+        "selectRole": "اختر دورًا",
+        "code": "الرمز",
+        "mobileNumber": "رقم الجوال",
+        "city": "المدينة",
+        "selectCity": "اختر مدينة",
+        "address": "العنوان",
+        "limitState": "تحديد الولاية"
+      }
+    },
+    "show": {
+      "title": "تفاصيل المستخدم",
+      "description": "عرض تفاصيل المستخدم.",
+      "editUser": "تعديل المستخدم",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "type": "النوع",
+      "role": "الدور",
+      "status": "الحالة"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "dialog": {
+      "delete": {
+        "title": "حذف المستخدم؟",
+        "description": "هذا يحذف المستخدم {{name}} نهائيًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "customers": {
+    "index": {
+      "title": "العملاء",
+      "description": "استعراض وإدارة حسابات العملاء.",
+      "create": "إضافة عميل",
+      "delete": {
+        "title": "حذف العميل؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إضافة عميل",
+      "description": "إضافة حساب عميل جديد إلى النظام."
+    },
+    "edit": {
+      "title": "تعديل العميل",
+      "missing": "العميل غير موجود"
+    },
+    "show": {
+      "title": "تفاصيل العميل",
+      "summary": "الملخص",
+      "addresses": "العناوين",
+      "addressCount": "{{count}} عنوان",
+      "edit": "تعديل العميل",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "status": "الحالة",
+      "address": "العنوان",
+      "district": "المنطقة",
+      "city": "المدينة",
+      "noAddresses": "لا توجد عناوين مضافة."
+    },
+    "table": {
+      "image": "الصورة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToCustomers": "العودة إلى العملاء",
+      "backToCustomer": "العودة إلى العميل",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إضافة عميل",
+      "details": {
+        "title": "تفاصيل العميل",
+        "firstName": "الاسم الأول",
+        "lastName": "الاسم الأخير",
+        "email": "البريد الإلكتروني",
+        "mobileNumber": "رقم الجوال",
+        "password": "كلمة المرور"
+      }
+    },
+    "empty": {
+      "title": "لا توجد عملاء بعد",
+      "description": "أنشئ أول عميل لبدء إدارة الحسابات."
+    }
+  },
+  "drivers": {
+    "index": {
+      "title": "السائقون",
+      "description": "استعراض وإدارة حسابات السائقين.",
+      "create": "إضافة سائق",
+      "delete": {
+        "title": "حذف السائق؟",
+        "description": "سيتم حذف {{name}} نهائيًا."
+      }
+    },
+    "create": {
+      "title": "إضافة سائق",
+      "description": "إضافة حساب سائق جديد إلى النظام."
+    },
+    "edit": {
+      "title": "تعديل السائق",
+      "missing": "السائق غير موجود"
+    },
+    "show": {
+      "title": "تفاصيل السائق",
+      "summary": "الملخص",
+      "edit": "تعديل السائق",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "address": "العنوان",
+      "status": "الحالة",
+      "zone": "المنطقة"
+    },
+    "table": {
+      "image": "الصورة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "mobileNumber": "رقم الجوال",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "edit": "تعديل {{name}}",
+      "delete": "حذف {{name}}"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "backToDrivers": "العودة إلى السائقين",
+      "backToDriver": "العودة إلى السائق",
+      "edit": "تعديل"
+    },
+    "form": {
+      "saving": "جارٍ الحفظ…",
+      "save": "حفظ التغييرات",
+      "create": "إضافة سائق",
+      "details": {
+        "title": "تفاصيل السائق",
+        "firstName": "الاسم الأول",
+        "lastName": "الاسم الأخير",
+        "email": "البريد الإلكتروني",
+        "mobileNumber": "رقم الجوال",
+        "password": "كلمة المرور",
+        "zone": "المنطقة",
+        "selectZone": "اختر منطقة",
+        "address": "العنوان",
+        "status": "الحالة",
+        "image": "الصورة"
+      }
+    },
+    "empty": {
+      "title": "لا توجد سائقين بعد",
+      "description": "أنشئ أول سائق لبدء إدارة التوصيلات."
+    }
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "orders": "الطلبات",
+    "customers": "العملاء",
+    "drivers": "السائقون",
+    "reports": "التقارير",
+    "customersLocation": "مواقع العملاء",
+    "driverReports": "تقارير السائقين",
+    "activeDrivers": "السائقون النشطون",
+    "driversStatus": "حالات السائقين",
+    "assignDriverOrder": "إسناد طلب لسائق",
+    "finance": "المالية",
+    "cashOnHand": "النقد المتوفر",
+    "marketing": "التسويق",
+    "abandonedCart": "السلات المتروكة",
+    "campaignsSummary": "ملخص الحملات",
+    "couponReport": "تقرير الكوبونات",
+    "pointsReport": "تقرير النقاط",
+    "featured": "المميزة",
+    "sales": "المبيعات",
+    "salesReport": "تقرير المبيعات",
+    "driverDailySummary": "ملخص السائق اليومي",
+    "purchasedProducts": "المنتجات المشتراة",
+    "salesByHour": "المبيعات حسب الساعة",
+    "salesReturn": "مرتجع المبيعات",
+    "topCustomerSales": "أعلى مبيعات العملاء",
+    "oneTimeCustomer": "عملاء الشراء لمرة واحدة",
+    "productsStockLevel": "مستوى مخزون المنتجات",
+    "reportsOthers": "أخرى",
+    "giftCardUsage": "استخدام بطاقات الهدايا",
+    "reportsTimeslots": "الفترات الزمنية",
+    "contactRequest": "طلبات التواصل",
+    "driverRating": "تقييم السائقين",
+    "categories": "الفئات",
+    "products": "المنتجات",
+    "attribute": "الخصائص",
+    "comments": "التعليقات",
+    "preSales": "البيع المسبق",
+    "preSalesCustomers": "العملاء",
+    "advertisement": "الإعلانات",
+    "marketingCampaigns": "التسويق",
+    "giftVouchers": "قسائم الهدايا",
+    "coupons": "الكوبونات",
+    "rewards": "المكافآت",
+    "notifications": "الإشعارات",
+    "definitions": "التعريفات",
+    "users": "المستخدمون",
+    "roles": "الأدوار",
+    "timeslots": "الفترات الزمنية",
+    "units": "الوحدات",
+    "stores": "المتاجر",
+    "locationManagement": "إدارة المواقع",
+    "cities": "المدن",
+    "zones": "المناطق",
+    "system": "النظام",
+    "settings": "الإعدادات",
+    "logs": "السجلات",
+    "pages": "الصفحات",
+    "others": "أخرى",
+    "paymentServices": "خدمات الدفع",
+    "returnProducts": "المنتجات المرتجعة",
+    "holidays": "العطلات"
+  }
+}

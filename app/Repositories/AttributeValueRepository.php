@@ -2,63 +2,36 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\AttributeValueRepositoryInterface;
 use App\Models\AttributeValue;
-use App\Traits\AttachmentTrait;
 
-class AttributeValueRepository implements BasicRepositoryInterface
+class AttributeValueRepository implements AttributeValueRepositoryInterface
 {
-    use AttachmentTrait;
-
-    public function getAll()
-    {
-        return AttributeValue::get();
-    }
-
-    public function find($id)
+    public function find(int $id): AttributeValue
     {
         return AttributeValue::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): AttributeValue
     {
-        $value = new AttributeValue();
-        $value->name = $request->name;
-        $value->attribute_id = $request->attribute_id;
-        if ($files = $request->file('image_value')) {
-            $imageName = $this->save_attachment($files, "img/attributes");
-            $value->frontend_type_value = $imageName;
-
-        }
-        if ($request->filled('color_code_value')) {
-            $value->frontend_type_value = $request->color_code_value;
-        }
-        $value->save();
+        return AttributeValue::create($data);
     }
 
-    public function update($request, $id)
+    public function update(int $id, array $data): AttributeValue
     {
-        $value = AttributeValue::findOrFail($id);
-        $value->name = $request->name;
-        if ($files = $request->file('image_value')) {
-            if ($value->frontend_type_value != null)
-                $this->delete_attachment('img/attributes/' . $value->frontend_type_value);
-            $imageName = $this->save_attachment($files, "img/attributes");
-            $value->frontend_type_value = $imageName;
+        $value = $this->find($id);
+        $value->update($data);
 
-        }
-        if ($request->filled('color_code_value')) {
-            $value->frontend_type_value = $request->color_code_value;
-        }
-
-        $value->save();
+        return $value;
     }
 
-    public function delete($id)
+    public function delete(int $id): bool
     {
-        $value = AttributeValue::findOrFail($id);
-        if ($value->frontend_type_value != null)
-            $this->delete_attachment('img/attributes/' . $value->frontend_type_value);
-        $value->delete();
+        return (bool) $this->find($id)->delete();
+    }
+
+    public function hasProducts(int $id): bool
+    {
+        return $this->find($id)->products()->exists();
     }
 }

@@ -2,40 +2,56 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\CityRepositoryInterface;
 use App\Models\City;
+use Illuminate\Support\Collection;
 
-class CityRepository implements BasicRepositoryInterface
+class CityRepository implements CityRepositoryInterface
 {
-    public function getAll()
+    public function list(): Collection
     {
         return City::get();
     }
 
-    public function find($id)
+    public function find(int $id): City
     {
-        return City::find($id);
+        return City::findOrFail($id);
     }
 
-    public function create($data)
+    public function findByName(string $name): ?City
+    {
+        return City::where('name', $name)->first();
+    }
+
+    public function create(array $data): City
     {
         $city = new City();
         $city->name = $data['name'];
         $city->state_id = $data['state_id'];
         $city->save();
+
         return $city;
     }
 
-    public function update($data, $id)
+    public function update(int $id, array $data): City
     {
         $city = City::findOrFail($id);
         $city->name = $data['name'];
         $city->state_id = $data['state_id'];
         $city->save();
+
+        return $city;
     }
 
-    public function delete($id)
+    public function activeZonesForCity(int $id): array
     {
-        // TODO: Implement delete() method.
+        return $this->find($id)->zones->where('status', 1)->pluck('name', 'id')->all();
+    }
+
+    public function delete(int $id): bool
+    {
+        $city = $this->find($id);
+
+        return (bool) $city->delete();
     }
 }

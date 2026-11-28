@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\Timeslot\StoreRequest;
 use App\Http\Requests\Timeslot\UpdateRequest;
-use App\Repositories\TimeslotRepository;
+use App\Services\TimeslotService;
 
 class TimeslotController extends Controller
 {
-    function __construct(private TimeslotRepository $timeslotRepository)
+    public function __construct(private TimeslotService $timeslotService)
     {
         $this->middleware('permission:view_timeslot', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_timeslot', ['only' => ['create', 'store']]);
@@ -21,8 +21,9 @@ class TimeslotController extends Controller
      */
     public function index()
     {
-        $days = $this->timeslotRepository->getDays();
+        $days = $this->timeslotService->days();
         $rowNumber = 1;
+
         return view('dashboard.timeslots.index', compact('days', 'rowNumber'));
     }
 
@@ -31,7 +32,8 @@ class TimeslotController extends Controller
      */
     public function create()
     {
-        $days = $this->timeslotRepository->getDays();
+        $days = $this->timeslotService->days();
+
         return view('dashboard.timeslots.create', compact('days'));
     }
 
@@ -40,7 +42,8 @@ class TimeslotController extends Controller
      */
     public function store(StoreRequest $request)
     {
-        $this->timeslotRepository->create($request);
+        $this->timeslotService->create($request->validated());
+
         return redirect()->route('timeslots.index')->with('add-success', __('success_messages.timeslot.add.success'));
     }
 
@@ -57,9 +60,7 @@ class TimeslotController extends Controller
      */
     public function edit(string $id)
     {
-        $day = $this->timeslotRepository->findDay($id);
-        $days = $this->timeslotRepository->getDays();
-        return view('dashboard.timeslots.edit', compact('day', 'days'));
+        return view('dashboard.timeslots.edit', $this->timeslotService->editData((int) $id));
     }
 
     /**
@@ -67,7 +68,8 @@ class TimeslotController extends Controller
      */
     public function update(UpdateRequest $request, string $id)
     {
-        $this->timeslotRepository->update($request, $id);
+        $this->timeslotService->update($request->validated());
+
         return redirect()->route('timeslots.index')->with('edit-success', __('success_messages.timeslot.edit.success'));
     }
 
@@ -78,6 +80,4 @@ class TimeslotController extends Controller
     {
         //
     }
-
-
 }

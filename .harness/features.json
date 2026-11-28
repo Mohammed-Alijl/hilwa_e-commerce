@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "active": "D37",
+  "features": [
+    {
+      "id": "T01",
+      "name": "Test infrastructure",
+      "status": "passing"
+    },
+    {
+      "id": "T02",
+      "name": "Image service",
+      "status": "passing"
+    },
+    {
+      "id": "T03",
+      "name": "Unit",
+      "status": "passing"
+    },
+    {
+      "id": "T04",
+      "name": "State",
+      "status": "passing"
+    },
+    {
+      "id": "T05",
+      "name": "City",
+      "status": "passing"
+    },
+    {
+      "id": "T06",
+      "name": "Zone",
+      "status": "passing"
+    },
+    {
+      "id": "T07",
+      "name": "Timeslot and Day",
+      "status": "passing"
+    },
+    {
+      "id": "T08",
+      "name": "Attribute",
+      "status": "passing"
+    },
+    {
+      "id": "T09",
+      "name": "AttributeValue",
+      "status": "passing"
+    },
+    {
+      "id": "T10",
+      "name": "Store",
+      "status": "passing"
+    },
+    {
+      "id": "T11",
+      "name": "Category",
+      "status": "passing"
+    },
+    {
+      "id": "T12",
+      "name": "Role",
+      "status": "passing"
+    },
+    {
+      "id": "T13",
+      "name": "Admin",
+      "status": "passing"
+    },
+    {
+      "id": "T14",
+      "name": "Profile",
+      "status": "passing"
+    },
+    {
+      "id": "T15",
+      "name": "Auth",
+      "status": "passing"
+    },
+    {
+      "id": "T16",
+      "name": "Driver",
+      "status": "passing"
+    },
+    {
+      "id": "T17",
+      "name": "Setting",
+      "status": "passing"
+    },
+    {
+      "id": "T18",
+      "name": "Customer",
+      "status": "passing"
+    },
+    {
+      "id": "T19",
+      "name": "Product",
+      "status": "passing"
+    },
+    {
+      "id": "T20",
+      "name": "Remove deprecated plumbing",
+      "status": "passing"
+    },
+    {
+      "id": "T21",
+      "name": "Documentation and verification",
+      "status": "passing"
+    },
+    {
+      "id": "D22",
+      "name": "Permission-aware dashboard navigation",
+      "status": "passing"
+    },
+    {
+      "id": "D23",
+      "name": "Dashboard header and account menus",
+      "status": "passing"
+    },
+    {
+      "id": "D24",
+      "name": "Dashboard flash and error handling",
+      "status": "passing"
+    },
+    {
+      "id": "D25",
+      "name": "Dashboard Arabic RTL and locale QA",
+      "status": "passing"
+    },
+    {
+      "id": "D26",
+      "name": "Orders enums and schema",
+      "status": "passing"
+    },
+    {
+      "id": "D27",
+      "name": "Order models and factories",
+      "status": "passing"
+    },
+    {
+      "id": "D28",
+      "name": "Order repository and bindings",
+      "status": "passing"
+    },
+    {
+      "id": "D29",
+      "name": "Order lifecycle service",
+      "status": "passing"
+    },
+    {
+      "id": "D30",
+      "name": "Order endpoints and validation",
+      "status": "passing"
+    },
+    {
+      "id": "D31",
+      "name": "Returns, presence and cash data",
+      "status": "passing"
+    },
+    {
+      "id": "D32",
+      "name": "Deterministic dashboard demo data",
+      "status": "passing"
+    },
+    {
+      "id": "D33",
+      "name": "Orders index page",
+      "status": "passing"
+    },
+    {
+      "id": "D34",
+      "name": "Order create and edit form",
+      "status": "passing"
+    },
+    {
+      "id": "D34",
+      "name": "Order create and edit form",
+      "status": "passing"
+    },
+    {
+      "id": "D35",
+      "name": "Order detail and status actions",
+      "status": "passing"
+    },
+    {
+      "id": "D36",
+      "name": "Orders phase end-to-end exit verification",
+      "status": "passing"
+    },
+    {
+      "id": "D37",
+      "name": "Dashboard filter and summary service contract",
+      "status": "passing"
+    },
+    {"id": "D38", "name": "Dashboard controller and route flip", "status": "passing"},
+    {"id": "D39", "name": "Dashboard KPI row", "status": "passing"},
+    {"id": "D40", "name": "Revenue and orders chart", "status": "passing"},
+    {"id": "D41", "name": "Orders by status donut", "status": "passing"},
+    {"id": "D42", "name": "Dashboard stock and latest-order tables", "status": "passing"},
+    {"id": "D43", "name": "Quick actions, alerts, drivers and cash", "status": "passing"},
+    {"id": "D44", "name": "Dashboard page assembly and date range", "status": "passing"},
+    {"id": "D45", "name": "Dashboard QA and visual parity", "status": "passing"},
+    {"id": "D46", "name": "Shared list and form infrastructure", "status": "passing"},
+    {"id": "D47", "name": "Products React migration", "status": "passing"},
+    {"id": "D48", "name": "Categories React migration", "status": "passing"},
+    {"id": "D49", "name": "Attributes React migration", "status": "passing"},
+    {"id": "D50", "name": "Units React migration", "status": "passing"},
+    {"id": "D51", "name": "Stores React migration", "status": "passing"},
+    {"id": "D52", "name": "Customers React migration", "status": "passing"},
+    {"id": "D53", "name": "Drivers React migration", "status": "passing"},
+    {"id": "D54", "name": "Reports React migration", "status": "passing"},
+    {"id": "D55", "name": "Coupons React migration", "status": "passing"},
+    {"id": "D56", "name": "Featured Products React migration", "status": "passing"},
+    {"id": "D57", "name": "Return Requests React migration", "status": "passing"},
+    {"id": "D58", "name": "Settings React migration", "status": "passing"},
+    {"id": "D59", "name": "Users React migration", "status": "passing"},
+    {"id": "D60", "name": "Roles React migration", "status": "passing"},
+    {"id": "D61", "name": "Cities React migration", "status": "passing"},
+    {"id": "D62", "name": "Zones React migration", "status": "passing"},
+    {"id": "D63", "name": "Addresses React migration", "status": "passing"}
+  ],
+  "statusValues": [
+    "not_started",
+    "active",
+    "passing",
+    "blocked"
+  ]
+}

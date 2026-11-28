@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers\Dashboard;
 
-use App\Http\Requests\SettingRequest;
-use App\Models\Setting;
-use App\Repositories\SettingRepository;
+use App\Http\Requests\Setting\StoreRequest;
+use App\Http\Requests\Setting\UpdateRequest;
+use App\Http\Requests\ZipCodeRequest;
+use App\Services\SettingService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class SettingController extends Controller
 {
-    function __construct(private SettingRepository $settingRepository)
+    public function __construct(private SettingService $setting)
     {
         $this->middleware('permission:view_setting', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_setting', ['only' => ['create', 'store']]);
@@ -17,91 +21,69 @@ class SettingController extends Controller
         $this->middleware('permission:delete_setting', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $settings = $this->settingRepository->getAll();
-        $setting = new Setting();
-        $zipCodes = $this->settingRepository->getZipCodes();
-        return view('dashboard.settings.index', compact('settings', 'setting', 'zipCodes'));
+        return Inertia::render('Dashboard/Settings/Index', $this->setting->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        //
+        return Inertia::render('Dashboard/Settings/Create', $this->setting->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(SettingRequest $request)
+    public function store(StoreRequest $request)
     {
-        try {
-            $this->settingRepository->create($request);
-            return redirect()->back()->with('add-success', __('success_messages.setting.add.success'));
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->setting->create($request->validated() + [
+            'value' => $request->input('value'),
+            'boolean_value' => $request->input('boolean_value'),
+        ]);
+
+        return Redirect::route('settings.index')->with('add-success', __('success_messages.setting.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(int $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Settings/Show', $this->setting->showData($id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(int $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Settings/Edit', $this->setting->showData($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(SettingRequest $request)
+    public function update(UpdateRequest $request, int $id)
     {
-        try {
-            $this->settingRepository->update($request, $request->id);
-            return redirect()->route('settings.index')->with('edit-success', __('success_messages.setting.edit.success'));
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->setting->update($id, $request->validated() + [
+            'value' => $request->input('value'),
+            'boolean_value' => $request->input('boolean_value'),
+        ]);
+
+        return Redirect::route('settings.index')->with('edit-success', __('success_messages.setting.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(int $id)
     {
-        try {
-            if ($this->settingRepository->delete($id))
-                return redirect()->route('settings.index')->with('delete-success', __('success_messages.setting.delete.success'));
-            else
-                return redirect()->back()->withErrors('failed', 'failed to delete the setting');
-        } catch (\Exception $ex) {
-            return redirect()->back()->withErrors($ex->getMessage());
-        }
+        $this->setting->delete($id);
+
+        return Redirect::route('settings.index')->with('delete-success', __('success_messages.setting.delete.success'));
     }
 
     public function staticSetting(Request $request)
     {
-        $this->settingRepository->staticSetting($request);
+        $this->setting->updateStaticSettings([
+            'update_open' => $request->has('update_open'),
+            'confirm_place_order' => $request->has('confirm_place_order'),
+            'create_new_order_back_office' => $request->has('create_new_order_back_office'),
+            'show_unavailable_offers' => $request->has('show_unavailable_offers'),
+        ]);
+
         return redirect()->back();
     }
 
-    public function addZipCode(\App\Http\Requests\ZipCodeRequest $request)
+    public function addZipCode(ZipCodeRequest $request)
     {
-        $zipCode = $this->settingRepository->addZipCode($request);
+        $zipCode = $this->setting->addZipCode($request->validated());
+
         return response()->json(['zip_code' => $zipCode->zip_code]);
     }
 }

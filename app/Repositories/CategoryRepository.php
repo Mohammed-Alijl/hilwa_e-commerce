@@ -2,98 +2,57 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BasicRepositoryInterface;
+use App\Interfaces\CategoryRepositoryInterface;
 use App\Models\Category;
-use App\Models\Language;
-use App\Traits\AttachmentTrait;
+use Illuminate\Support\Collection;
 
-class CategoryRepository implements BasicRepositoryInterface
+class CategoryRepository implements CategoryRepositoryInterface
 {
-    use AttachmentTrait;
-
-    public function getAll()
-    {
-        return Category::get();
-    }
-
-    public function find($id)
+    public function find(int $id): Category
     {
         return Category::findOrFail($id);
     }
 
-    public function create($request)
+    public function create(array $data): Category
     {
-        $category = new Category();
-        $category->setTranslation('name','en',$request->name);
-        $category->display_order = $request->display_order;
-        $category->color_code = $request->color_code;
-        $category->status = $request->status;
-        $imageName = $this->save_attachment($request->file('image'), 'img/categories');
-        $category->image = $imageName;
-        if ($request->filled('parent_category_id'))
-            $category->parent_category_id = $request->parent_category_id;
-        $category->save();
+        return Category::create($data);
     }
 
-    public function update($request, $id)
+    public function update(int $id, array $data): Category
     {
-        $category = Category::findOrFail($id);
-        $category->setTranslation('name',Language::findOrFail($request->language_id)->code,$request->name);
-        $category->display_order = $request->display_order;
-        $category->color_code = $request->color_code;
-        $category->status = $request->status;
-        if ($files = $request->file('image')) {
-            $this->delete_attachment('img/categories/' . $category->image);
-            $imageName = $this->save_attachment($files, 'img/categories');
-            $category->image = $imageName;
-        }
-        if ($request->filled('parent_category_id'))
-            $category->parent_category_id = $request->parent_category_id;
-        $category->save();
-        if(!$request->status){
-            $this->updateNestedCategoriesStatus($category, $request->status);
-        }
+        $category = $this->find($id);
+        $category->update($data);
+
+        return $category;
     }
 
-    public function delete($id)
+    public function delete(int $id): bool
     {
-        $category = Category::findOrFail($id);
-        // prevent delete if the category has products
-        $this->delete_attachment('img/categories/' . $category->image);
-        $category->delete();
+        return (bool) $this->find($id)->delete();
     }
 
-    public function getParentsCategories()
+    public function getParentsCategories(): Collection
     {
         return Category::where('parent_category_id', null)->get();
     }
 
-    public function getChildCategories($id)
+    public function getChildCategories(int $id): Collection
     {
         return Category::where('parent_category_id', $id)->get();
     }
 
-    public function getCategoryLanguages($langId, $categoryId)
-    {
-        return $this->find($categoryId)->getTranslation('name',Language::findOrFail($langId)->code);
-    }
-
-    public function getActiveCategories()
+    public function getActiveCategories(): Collection
     {
         return Category::where('status', 1)->get();
     }
 
-
-    public function updateNestedCategoriesStatus($category, $status)
+    public function hasChildren(int $id): bool
     {
-        $category->status = $status;
-        $category->save();
-
-        $childCategories = $this->getChildCategories($category->id);
-
-        foreach ($childCategories as $childCategory) {
-            $this->updateNestedCategoriesStatus($childCategory, $status);
-        }
+        return Category::where('parent_category_id', $id)->exists();
     }
 
+    public function hasProducts(int $id): bool
+    {
+        return $this->find($id)->products()->exists();
+    }
 }

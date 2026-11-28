@@ -3,15 +3,14 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\AttributeRequest;
-use App\Repositories\AttributeRepository;
-use App\Repositories\EntityRepository;
-use App\Repositories\LanguageRepository;
+use App\Services\AttributeService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AttributeController extends Controller
 {
-    function __construct(private AttributeRepository $attributeRepository,
-                         private LanguageRepository  $languageRepository
-    )
+    public function __construct(private AttributeService $attributeService)
     {
         $this->middleware('permission:view_attribute', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_attribute', ['only' => ['create', 'store']]);
@@ -19,85 +18,62 @@ class AttributeController extends Controller
         $this->middleware('permission:delete_attribute', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $attributes = $this->attributeRepository->getAll();
-        $rowNumber = 1;
-        return view('dashboard.attributes.index', compact('attributes', 'rowNumber'));
+        return Inertia::render('Dashboard/Attributes/Index', $this->attributeService->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        return view('dashboard.attributes.create');
+        return Inertia::render('Dashboard/Attributes/Create', $this->attributeService->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(AttributeRequest $request)
+    public function store(AttributeRequest $request): RedirectResponse
     {
-        $this->attributeRepository->create($request);
+        $this->attributeService->create($request->validated());
+
         return redirect()->route('attributes.index')->with('add-success', __('success_messages.attribute.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        $attribute = $this->attributeRepository->find($id);
-        $values = $this->attributeRepository->getAttributeValues($id);
-        return view('dashboard.attributes.show',compact('values','attribute'));
+        return Inertia::render('Dashboard/Attributes/Show', $this->attributeService->showData((int) $id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        $languages = $this->languageRepository->getAll();
-        $attribute = $this->attributeRepository->find($id);
-        return view('dashboard.attributes.edit', compact('languages', 'attribute'));
+        return Inertia::render('Dashboard/Attributes/Edit', $this->attributeService->formData((int) $id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(AttributeRequest $request, string $id)
+    public function update(AttributeRequest $request, string $id): RedirectResponse
     {
-        $this->attributeRepository->update($request, $id);
+        $this->attributeService->update((int) $id, $request->validated());
+
         return redirect()->route('attributes.index')->with('edit-success', __('success_messages.attribute.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
-        $attribute = $this->attributeRepository->find($id);
-        if ($attribute->products->count() > 0)
+        if (! $this->attributeService->delete((int) $id)) {
             return redirect()->route('attributes.index')->with('delete-failed', __('failed_messages.attribute.delete.failed'));
-        $this->attributeRepository->delete($id);
+        }
+
         return redirect()->route('attributes.index')->with('delete-success', __('success_messages.attribute.delete.success'));
     }
 
     public function getAttributeLanguages($langId, $attributeId)
     {
-        $attributeTranslation = $this->attributeRepository->getAttributeLanguages($langId, $attributeId);
+        $attributeTranslation = $this->attributeService->languagesForAttribute((int) $langId, (int) $attributeId);
 
-        if (!$attributeTranslation) {
+        if (! $attributeTranslation) {
             return json_decode('');
         }
+
         return response()->json(['attribute_name' => $attributeTranslation]);
     }
 
-    public function getAttributeValues($id){
-        return json_decode($this->attributeRepository->find($id)->values->pluck('name','id'));
+    public function getAttributeValues($id)
+    {
+        return $this->attributeService->valuesForAttribute((int) $id);
     }
 }

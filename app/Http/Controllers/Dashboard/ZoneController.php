@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\ZoneRequest;
-use App\Repositories\StateRepository;
-use App\Repositories\StoreRepository;
-use App\Repositories\ZoneRepository;
+use App\Services\ZoneService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ZoneController extends Controller
 {
-    function __construct(private ZoneRepository $zoneRepository, private StateRepository $stateRepository, private StoreRepository $storeRepository)
+    public function __construct(private ZoneService $zone)
     {
         $this->middleware('permission:view_zone', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_zone', ['only' => ['create', 'store']]);
@@ -17,71 +18,44 @@ class ZoneController extends Controller
         $this->middleware('permission:delete_zone', ['only' => ['destroy']]);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): Response
     {
-        $zones = $this->zoneRepository->getAll();
-        $rowNumber = 1;
-        return view('dashboard.zones.index', compact('zones', 'rowNumber'));
+        return Inertia::render('Dashboard/Zones/Index', $this->zone->indexData());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): Response
     {
-        $stores = $this->storeRepository->getActiveStores();
-        $states = $this->stateRepository->getAll();
-        return view('dashboard.zones.create', compact('stores', 'states'));
+        return Inertia::render('Dashboard/Zones/Create', $this->zone->formData());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(ZoneRequest $request)
+    public function store(ZoneRequest $request): RedirectResponse
     {
-        $this->zoneRepository->create($request);
+        $this->zone->create($request->validated());
+
         return redirect()->route('zones.index')->with('add-success', __('success_messages.zone.add.success'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(int $id): Response
     {
-        //
+        return Inertia::render('Dashboard/Zones/Show', $this->zone->showData($id));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(int $id): Response
     {
-        $zone = $this->zoneRepository->find($id);
-        $stores = $this->storeRepository->getActiveStores();
-        $states = $this->stateRepository->getAll();
-        $postal_codes = implode(',', $zone->postal_codes);
-
-        return view('dashboard.zones.edit', compact('zone', 'stores', 'states', 'postal_codes'));
+        return Inertia::render('Dashboard/Zones/Edit', $this->zone->editData($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(ZoneRequest $request, string $id)
+    public function update(ZoneRequest $request, int $id): RedirectResponse
     {
-        $this->zoneRepository->update($request, $id);
+        $this->zone->update($id, $request->validated());
+
         return redirect()->route('zones.index')->with('edit-success', __('success_messages.zone.edit.success'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(int $id): RedirectResponse
     {
-        $this->zoneRepository->delete($id);
-        return redirect()->back()->with('delete-success', __('success_messages.zone.delete.success'));
+        $this->zone->delete($id);
+
+        return redirect()->route('zones.index')->with('delete-success', __('success_messages.zone.delete.success'));
     }
 }

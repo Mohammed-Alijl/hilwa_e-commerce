@@ -1,0 +1,49 @@
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('/fonts/inter-latin-400-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Noto Sans Arabic';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('/fonts/noto-sans-arabic-400-600.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: #f5f8fa;
+    --surface: #ffffff;
+    --surface-muted: #f7f9fb;
+    --border: #e4ebf0;
+    --foreground: #102e3c;
+    --muted-foreground: #5e717c;
+    --primary: #087f8c;
+    --primary-foreground: #ffffff;
+    --primary-hover: #086f7a;
+    --accent: #e6f5f4;
+    --accent-foreground: #086f7a;
+    --success: #167d64;
+    --success-soft: #e7f6f4;
+    --warning: #f0b64a;
+    --warning-soft: #fff4dd;
+    --warning-foreground: #936009;
+    --danger: #a74854;
+    --danger-soft: #fbecee;
+    --danger-foreground: #ffffff;
+    --danger-hover: #8e3a45;
+    --ring: #087f8c;
+    --chart-1: #087f8c;
+    --chart-2: #0e8d9a;
+    --chart-3: #a4d8dc;
+    --chart-4: #f0b64a;
+    --chart-5: #8f9bcc;
+    --chart-6: #20677d;
+}

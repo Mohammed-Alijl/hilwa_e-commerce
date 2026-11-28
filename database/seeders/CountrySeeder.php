@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Country;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CountrySeeder extends Seeder
@@ -14,12 +13,10 @@ class CountrySeeder extends Seeder
     public function run(): void
     {
         $names = [
-            'Saudi Arabia'
+            'Saudi Arabia',
         ];
-        foreach ($names as $name){
-            $country = new Country();
-            $country->name = $name;
-            $country->save();
+        foreach ($names as $name) {
+            Country::firstOrCreate(['name' => $name]);
         }
     }
 }

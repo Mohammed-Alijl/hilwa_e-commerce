@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-23T07:51:11.825351+00:00",
+  "results": [
+    {
+      "name": "test",
+      "status": "passed",
+      "command": "php8.1 artisan test --env=testing && npm run test",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "command": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r php8.1 vendor/bin/pint --test && npm run lint && npm run format:check",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "status": "passed",
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "npm run build -- --outDir /tmp/opencode/hilwa-dashboard-build --emptyOutDir=false",
+      "exitCode": 0
+    },
+    {
+      "name": "smoke",
+      "status": "passed",
+      "command": "php8.1 artisan route:list --json && php8.1 artisan migrate:status",
+      "exitCode": 0
+    }
+  ]
+}

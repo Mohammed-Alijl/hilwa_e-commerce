@@ -3,48 +3,64 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\CityRequest;
-use App\Repositories\CityRepository;
-use App\Repositories\StateRepository;
+use App\Services\CityService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CityController extends Controller
 {
-    private $cityRepository;
-    private $stateRepository;
-
-    function __construct(CityRepository $cityRepository, StateRepository $stateRepository)
+    public function __construct(private CityService $city)
     {
-        $this->cityRepository = $cityRepository;
-        $this->stateRepository = $stateRepository;
         $this->middleware('permission:view_city', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_city', ['only' => ['create', 'store']]);
         $this->middleware('permission:edit_city', ['only' => ['edit', 'update']]);
         $this->middleware('permission:delete_city', ['only' => ['destroy']]);
     }
 
-    public function index()
+    public function index(): Response
     {
-        $cities = $this->cityRepository->getAll();
-        $states = $this->stateRepository->getAll();
-        $rowNumber = 1;
-        return view('dashboard.cities.index', compact('cities', 'rowNumber', 'states'));
+        return Inertia::render('Dashboard/Cities/Index', $this->city->indexData());
     }
 
-    public function store(CityRequest $request)
+    public function create(): Response
     {
-        $this->cityRepository->create($request->only(['name', 'state_id']));
-        return redirect()->back()->with('add-success', __('success_messages.city.add.success'));
+        return Inertia::render('Dashboard/Cities/Create', $this->city->formData());
     }
 
-    public function update(CityRequest $request)
+    public function store(CityRequest $request): RedirectResponse
     {
-        $this->cityRepository->update($request->only(['name', 'state_id']), $request->id);
-        return redirect()->back()->with('edit-success', __('success_messages.city.edit.success'));
+        $this->city->create($request->validated());
+
+        return redirect()->route('cities.index')->with('add-success', __('success_messages.city.add.success'));
     }
 
-    public function getCityZones($id)
+    public function show(int $id): Response
     {
-        $city = $this->cityRepository->find($id);
-        $zones = $city->zones->where('status', 1)->pluck('name', 'id');
-        return json_decode($zones);
+        return Inertia::render('Dashboard/Cities/Show', $this->city->showData($id));
+    }
+
+    public function edit(int $id): Response
+    {
+        return Inertia::render('Dashboard/Cities/Edit', $this->city->editData($id));
+    }
+
+    public function update(CityRequest $request, int $id): RedirectResponse
+    {
+        $this->city->update($id, $request->validated());
+
+        return redirect()->route('cities.index')->with('edit-success', __('success_messages.city.edit.success'));
+    }
+
+    public function destroy(int $id): RedirectResponse
+    {
+        $this->city->delete($id);
+
+        return redirect()->route('cities.index')->with('delete-success', __('success_messages.city.delete.success'));
+    }
+
+    public function getCityZones(int $id)
+    {
+        return $this->city->zonesForCity($id);
     }
 }

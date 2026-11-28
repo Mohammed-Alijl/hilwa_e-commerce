@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\CategoryRequest;
-use App\Repositories\CategoryRepository;
-use App\Repositories\LanguageRepository;
-use Illuminate\Http\Request;
+use App\Services\CategoryService;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CategoryController extends Controller
 {
-    public function __construct(private CategoryRepository $categoryRepository,private LanguageRepository $languageRepository)
+    public function __construct(private CategoryService $categoryService)
     {
         $this->middleware('permission:view_category', ['only' => ['index', 'show']]);
         $this->middleware('permission:add_category', ['only' => ['create', 'store']]);
@@ -20,92 +21,86 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): Response
     {
-        $categories = $this->categoryRepository->getParentsCategories();
-        return view('dashboard.categories.index', compact('categories'));
+        return Inertia::render('Dashboard/Categories/Index', $this->categoryService->indexData());
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): Response
     {
-        $categories = $this->categoryRepository->getActiveCategories();
-        return view('dashboard.categories.create', compact('categories'));
+        return Inertia::render('Dashboard/Categories/Create', $this->categoryService->formData());
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CategoryRequest $request)
+    public function store(CategoryRequest $request): RedirectResponse
     {
-        $this->categoryRepository->create($request);
-        if ($request->filled('parent_category_id'))
-            return redirect()->route('categories.show', $request->parent_category_id)->with('add-success', __('success_messages.category.add.success'));
-        else
-            return redirect()->route('categories.index')->with('add-success', __('success_messages.category.add.success'));
+        $category = $this->categoryService->create($request->validated());
+
+        return redirect()->route($category->parent_category_id ? 'categories.show' : 'categories.index', $category->parent_category_id)
+            ->with('add-success', __('success_messages.category.add.success'));
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): Response
     {
-        $this->categoryRepository->find($id);
-        $categories = $this->categoryRepository->getChildCategories($id);
-        return view('dashboard.categories.show', compact('categories','id'));
+        return Inertia::render('Dashboard/Categories/Show', $this->categoryService->showData((int) $id));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(string $id): Response
     {
-        $category = $this->categoryRepository->find($id);
-        $categories = $this->categoryRepository->getActiveCategories();
-        $languages = $this->languageRepository->getAll();
-        return view('dashboard.categories.edit',compact('category','languages','categories'));
+        return Inertia::render('Dashboard/Categories/Edit', $this->categoryService->formData((int) $id));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(CategoryRequest $request, string $id): RedirectResponse
     {
-        $this->categoryRepository->update($request,$id);
-        return redirect()->route('categories.index')->with('edit-success',__('success_messages.category.edit.success'));
+        $this->categoryService->update((int) $id, $request->validated());
+
+        return redirect()->route('categories.index')->with('edit-success', __('success_messages.category.edit.success'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id): RedirectResponse
     {
-        $category = $this->categoryRepository->find($id);
-        if ($this->categoryRepository->getChildCategories($category->id)->count() > 0 || $category->products->count() > 0) {
+        if (! $this->categoryService->delete((int) $id)) {
             return redirect()->route('categories.index')->with('delete-failed', __('failed_messages.category.delete.failed'));
-        } else {
-            $this->categoryRepository->delete($id);
-            return redirect()->route('categories.index')->with('delete-success',__('success_messages.category.delete.success'));
         }
+
+        return redirect()->route('categories.index')->with('delete-success', __('success_messages.category.delete.success'));
     }
 
-    public function createChild($id)
+    public function createChild($id): Response
     {
-        $this->categoryRepository->find($id);
-        return view('dashboard.categories.create_child_category', compact('id'));
+        $this->categoryService->find((int) $id);
+
+        return Inertia::render('Dashboard/Categories/Create', [
+            ...$this->categoryService->formData(),
+            'parent_category_id' => (int) $id,
+        ]);
     }
 
     public function getCategoryLanguages($langId, $categoryId)
     {
-        $storeTranslation = $this->categoryRepository->getCategoryLanguages($langId, $categoryId);
+        $categoryTranslation = $this->categoryService->languagesForCategory((int) $langId, (int) $categoryId);
 
-        if (!$storeTranslation) {
+        if (! $categoryTranslation) {
             return json_decode('');
         }
-        return response()->json(['category_name' => $storeTranslation]);
+
+        return response()->json(['category_name' => $categoryTranslation]);
     }
-
-
 }
