@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
 import type { AttributeLookup, ProductVariant, VariantCombination } from '@/types/products';
 
 export type VariantInput = {
@@ -142,22 +143,15 @@ export function VariantEditor({
                                 />
                             </FormField>
                             <div className="sm:col-span-2">
-                                <FormField
-                                    name={`old_variant_image_${variant.id}`}
+                                <FileUpload
+                                    id={`old_variant_image_${variant.id}`}
                                     label={t('products.form.variants.replaceImage')}
-                                >
-                                    <Input
-                                        id={`old_variant_image_${variant.id}`}
-                                        type="file"
-                                        accept="image/jpeg,image/png,image/svg+xml"
-                                        onChange={(event) =>
-                                            onExistingImage(
-                                                variant.id,
-                                                event.currentTarget.files?.[0] ?? null,
-                                            )
-                                        }
-                                    />
-                                </FormField>
+                                    accept="image/jpeg,image/png,image/svg+xml"
+                                    files={[]}
+                                    onFilesChange={(files) =>
+                                        onExistingImage(variant.id, files[0] ?? null)
+                                    }
+                                />
                             </div>
                         </div>
                     );
@@ -209,24 +203,16 @@ export function VariantEditor({
                                 />
                             </FormField>
                             <div className="sm:col-span-2">
-                                <FormField
-                                    name={`variant_image_${combination.key}`}
+                                <FileUpload
+                                    id={`variant_image_${combination.key}`}
                                     label={t('products.form.variants.image')}
+                                    accept="image/jpeg,image/png,image/svg+xml"
+                                    files={[]}
                                     required
-                                >
-                                    <Input
-                                        id={`variant_image_${combination.key}`}
-                                        type="file"
-                                        accept="image/jpeg,image/png,image/svg+xml"
-                                        required
-                                        onChange={(event) =>
-                                            onNewImage(
-                                                combination.key,
-                                                event.currentTarget.files?.[0] ?? null,
-                                            )
-                                        }
-                                    />
-                                </FormField>
+                                    onFilesChange={(files) =>
+                                        onNewImage(combination.key, files[0] ?? null)
+                                    }
+                                />
                             </div>
                         </div>
                     );

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { DriverFormData, DriverFormProps } from '@/types/drivers';
@@ -59,9 +60,13 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.first_name)}
                             aria-describedby="first_name-error"
-                            onChange={(event) => form.setData('first_name', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('first_name', event.currentTarget.value)
+                            }
                         />
-                        <span id="first_name-error" hidden>{form.errors.first_name}</span>
+                        <span id="first_name-error" hidden>
+                            {form.errors.first_name}
+                        </span>
                     </FormField>
                     <FormField
                         name="last_name"
@@ -75,9 +80,13 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.last_name)}
                             aria-describedby="last_name-error"
-                            onChange={(event) => form.setData('last_name', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('last_name', event.currentTarget.value)
+                            }
                         />
-                        <span id="last_name-error" hidden>{form.errors.last_name}</span>
+                        <span id="last_name-error" hidden>
+                            {form.errors.last_name}
+                        </span>
                     </FormField>
                     <FormField
                         name="email"
@@ -94,7 +103,9 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             aria-describedby="email-error"
                             onChange={(event) => form.setData('email', event.currentTarget.value)}
                         />
-                        <span id="email-error" hidden>{form.errors.email}</span>
+                        <span id="email-error" hidden>
+                            {form.errors.email}
+                        </span>
                     </FormField>
                     <FormField
                         name="mobile_number"
@@ -109,9 +120,13 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.mobile_number)}
                             aria-describedby="mobile_number-error"
-                            onChange={(event) => form.setData('mobile_number', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('mobile_number', event.currentTarget.value)
+                            }
                         />
-                        <span id="mobile_number-error" hidden>{form.errors.mobile_number}</span>
+                        <span id="mobile_number-error" hidden>
+                            {form.errors.mobile_number}
+                        </span>
                     </FormField>
                     <FormField
                         name="password"
@@ -126,9 +141,13 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             required={!editing}
                             aria-invalid={Boolean(form.errors.password)}
                             aria-describedby="password-error"
-                            onChange={(event) => form.setData('password', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('password', event.currentTarget.value)
+                            }
                         />
-                        <span id="password-error" hidden>{form.errors.password}</span>
+                        <span id="password-error" hidden>
+                            {form.errors.password}
+                        </span>
                     </FormField>
                     <FormField
                         name="zone_id"
@@ -138,12 +157,16 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                     >
                         <Select
                             id="zone_id"
-                            value={form.data.zone_id === null ? undefined : String(form.data.zone_id)}
+                            value={
+                                form.data.zone_id === null ? undefined : String(form.data.zone_id)
+                            }
                             options={[]}
                             placeholder={t('drivers.form.details.selectZone')}
                             onValueChange={(value) => form.setData('zone_id', Number(value))}
                         />
-                        <span id="zone_id-error" hidden>{form.errors.zone_id}</span>
+                        <span id="zone_id-error" hidden>
+                            {form.errors.zone_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="address"
@@ -157,7 +180,9 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             aria-describedby="address-error"
                             onChange={(event) => form.setData('address', event.currentTarget.value)}
                         />
-                        <span id="address-error" hidden>{form.errors.address}</span>
+                        <span id="address-error" hidden>
+                            {form.errors.address}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -170,28 +195,19 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             checked={form.data.status}
                             onCheckedChange={(checked) => form.setData('status', checked)}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
-                    <FormField
-                        name="image"
+                    <FileUpload
+                        id="image"
                         label={t('drivers.form.details.image')}
+                        accept="image/jpeg,image/png,image/svg+xml"
+                        files={form.data.image ? [form.data.image] : []}
                         error={form.errors.image}
                         required={!editing}
-                    >
-                        <Input
-                            id="image"
-                            type="file"
-                            accept="image/jpeg,image/png,image/svg+xml"
-                            required={!editing}
-                            aria-invalid={Boolean(form.errors.image)}
-                            aria-describedby="image-error"
-                            onChange={(event) => {
-                                const file = event.currentTarget.files?.[0] ?? null;
-                                form.setData('image', file);
-                            }}
-                        />
-                        <span id="image-error" hidden>{form.errors.image}</span>
-                    </FormField>
+                        onFilesChange={(files) => form.setData('image', files[0] ?? null)}
+                    />
                 </CardContent>
             </Card>
             <div className="flex justify-end">
@@ -199,8 +215,8 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                     {form.processing
                         ? t('drivers.form.saving')
                         : editing
-                            ? t('drivers.form.save')
-                            : t('drivers.form.create')}
+                          ? t('drivers.form.save')
+                          : t('drivers.form.create')}
                 </Button>
             </div>
         </form>

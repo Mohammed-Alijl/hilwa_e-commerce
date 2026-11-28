@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { CategoryFormData, CategoryFormProps } from '@/types/categories';
@@ -72,7 +73,9 @@ export function CategoryForm({
                             aria-describedby="name-error"
                             onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="language_id"
@@ -82,12 +85,18 @@ export function CategoryForm({
                     >
                         <Select
                             id="language_id"
-                            value={form.data.language_id === null ? undefined : String(form.data.language_id)}
+                            value={
+                                form.data.language_id === null
+                                    ? undefined
+                                    : String(form.data.language_id)
+                            }
                             options={languageOptions}
                             placeholder={t('categories.form.details.selectLanguage')}
                             onValueChange={(value) => form.setData('language_id', Number(value))}
                         />
-                        <span id="language_id-error" hidden>{form.errors.language_id}</span>
+                        <span id="language_id-error" hidden>
+                            {form.errors.language_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="display_order"
@@ -103,9 +112,13 @@ export function CategoryForm({
                             required
                             aria-invalid={Boolean(form.errors.display_order)}
                             aria-describedby="display_order-error"
-                            onChange={(event) => form.setData('display_order', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('display_order', event.currentTarget.value)
+                            }
                         />
-                        <span id="display_order-error" hidden>{form.errors.display_order}</span>
+                        <span id="display_order-error" hidden>
+                            {form.errors.display_order}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
@@ -128,9 +141,13 @@ export function CategoryForm({
                             required
                             aria-invalid={Boolean(form.errors.color_code)}
                             aria-describedby="color_code-error"
-                            onChange={(event) => form.setData('color_code', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('color_code', event.currentTarget.value)
+                            }
                         />
-                        <span id="color_code-error" hidden>{form.errors.color_code}</span>
+                        <span id="color_code-error" hidden>
+                            {form.errors.color_code}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -143,7 +160,9 @@ export function CategoryForm({
                             checked={form.data.status}
                             onCheckedChange={(checked) => form.setData('status', checked)}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                     <FormField
                         name="parent_category_id"
@@ -154,37 +173,37 @@ export function CategoryForm({
                             id="parent_category_id"
                             value={
                                 form.data.parent_category_id === null
-                                    ? parent_category_id === undefined || parent_category_id === null
+                                    ? parent_category_id === undefined ||
+                                      parent_category_id === null
                                         ? undefined
                                         : String(parent_category_id)
                                     : String(form.data.parent_category_id)
                             }
-                            options={[{ value: '', label: t('categories.form.details.noParent') }, ...categoryOptions]}
+                            options={[
+                                { value: '', label: t('categories.form.details.noParent') },
+                                ...categoryOptions,
+                            ]}
                             placeholder={t('categories.form.details.selectParentCategory')}
-                            onValueChange={(value) => form.setData('parent_category_id', value === '' ? null : Number(value))}
+                            onValueChange={(value) =>
+                                form.setData(
+                                    'parent_category_id',
+                                    value === '' ? null : Number(value),
+                                )
+                            }
                         />
-                        <span id="parent_category_id-error" hidden>{form.errors.parent_category_id}</span>
+                        <span id="parent_category_id-error" hidden>
+                            {form.errors.parent_category_id}
+                        </span>
                     </FormField>
-                    <FormField
-                        name="image"
+                    <FileUpload
+                        id="image"
                         label={t('categories.form.details.image')}
+                        accept="image/jpeg,image/png,image/gif,image/svg+xml"
+                        files={form.data.image ? [form.data.image] : []}
                         error={form.errors.image}
                         required={!editing}
-                    >
-                        <Input
-                            id="image"
-                            type="file"
-                            accept="image/jpeg,image/png,image/gif,image/svg+xml"
-                            required={!editing}
-                            aria-invalid={Boolean(form.errors.image)}
-                            aria-describedby="image-error"
-                            onChange={(event) => {
-                                const file = event.currentTarget.files?.[0] ?? null;
-                                form.setData('image', file);
-                            }}
-                        />
-                        <span id="image-error" hidden>{form.errors.image}</span>
-                    </FormField>
+                        onFilesChange={(files) => form.setData('image', files[0] ?? null)}
+                    />
                 </CardContent>
             </Card>
 
