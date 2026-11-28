@@ -19,16 +19,49 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
         $this->call([
+            // Foundation data (no dependencies)
             CountrySeeder::class,
             StateSeeder::class,
-            CitySeeder::class,
-            PermissionSeeder::class,
-            AdminSeeder::class,
-            StaticSettingSeeder::class,
+            LanguageSeeder::class,
+            UnitSeeder::class,
+            EntitySeeder::class,
             AddressTypeSeeder::class,
             DaySeeder::class,
-            LanguageSeeder::class,
-            EntitySeeder::class
+            TimeslotSeeder::class,
+
+            // Dependent on foundation
+            CitySeeder::class,
+            StoreSeeder::class,
+            ZoneSeeder::class,
+
+            // Users & Admins
+            AdminSeeder::class,
+
+            // Settings
+            SettingSeeder::class,
+            ZipCodeSeeder::class,
+            StaticSettingSeeder::class,
+
+            // Catalog
+            AttributeSeeder::class,
+            AttributeValueSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            VariantSeeder::class,
+            ProductImageSeeder::class,
+            ProductDiscountSeeder::class,
+            FeaturedProductSeeder::class,
+
+            // Customer data
+            CustomerAddressSeeder::class,
+
+            // Orders & Returns
+            OrderSeeder::class,
+            OrderItemSeeder::class,
+            ReturnRequestSeeder::class,
+
+            // Permissions
+            PermissionSeeder::class,
         ]);
     }
 }
