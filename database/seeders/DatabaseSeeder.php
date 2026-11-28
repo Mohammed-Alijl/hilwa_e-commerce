@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             ZoneSeeder::class,
 
             // Users & Admins
+            PermissionSeeder::class,
             AdminSeeder::class,
 
             // Settings
@@ -59,9 +60,6 @@ class DatabaseSeeder extends Seeder
             OrderSeeder::class,
             OrderItemSeeder::class,
             ReturnRequestSeeder::class,
-
-            // Permissions
-            PermissionSeeder::class,
         ]);
     }
 }
