@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
@@ -12,8 +12,8 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        // The app assumes its seeded baseline data (languages, days, address
-        // types, permissions) exists — see DatabaseSeeder.
-        $this->seed(DatabaseSeeder::class);
+        // The app assumes its seeded reference data and permissions exist —
+        // see TestFixtureSeeder. Demo rows are seeded only by tests that need them.
+        $this->seed(TestFixtureSeeder::class);
     }
 }

@@ -50,9 +50,10 @@ class AddressTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Addresses/Index')
-                ->has('addresses')
-                ->where('addresses.0.id', $address->id)
-                ->where('addresses.0.address_one', 'Existing Address'));
+                ->has('addresses', 1)
+                ->where('addresses', fn ($addresses) => $addresses->contains(
+                    fn (array $row): bool => $row['id'] === $address->id && $row['address_one'] === 'Existing Address'
+                )));
     }
 
     public function test_show_displays_address(): void
