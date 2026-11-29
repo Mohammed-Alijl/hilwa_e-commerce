@@ -1,4 +1,9 @@
-import { useState, type ChangeEvent, type ReactElement } from 'react';
+import {
+    useState,
+    type ChangeEvent,
+    type DragEvent as ReactDragEvent,
+    type ReactElement,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Upload, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -30,14 +35,14 @@ export function FileUpload({
     const { t } = useTranslation();
     const [isDragActive, setIsDragActive] = useState(false);
 
-    function onDrop(event: DragEvent): void {
+    function onDrop(event: ReactDragEvent<HTMLDivElement>): void {
         event.preventDefault();
         setIsDragActive(false);
-        const dropped = Array.from(event.dataTransfer.files ?? []);
+        const dropped = Array.from(event.dataTransfer.files);
         onFilesChange([...files, ...dropped]);
     }
 
-    function onDragOver(event: DragEvent): void {
+    function onDragOver(event: ReactDragEvent<HTMLDivElement>): void {
         event.preventDefault();
         setIsDragActive(true);
     }

@@ -37,7 +37,7 @@ export function ZoneTable({ zones, onDelete, canEdit = false }: ZoneTableProps):
             id: 'status',
             header: t('zones.table.status'),
             cell: (zone) => (
-                <Badge variant={zone.status ? 'success' : 'destructive'}>
+                <Badge tone={zone.status ? 'success' : 'danger'}>
                     {zone.status ? t('zones.status.active') : t('zones.status.inactive')}
                 </Badge>
             ),

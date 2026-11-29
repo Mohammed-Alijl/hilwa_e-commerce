@@ -76,7 +76,6 @@ export function CityForm(props: CitiesFormProps): ReactElement {
                             }))}
                             placeholder={t('cities.form.details.selectState')}
                             value={String(form.data.state_id)}
-                            mode="single"
                             onValueChange={(value) =>
                                 form.setData('state_id', value ? parseInt(value, 10) : 0)
                             }

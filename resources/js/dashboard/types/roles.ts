@@ -20,8 +20,6 @@ export type RolesIndexProps = {
 /** Props for the roles create/edit forms. */
 export type RolesFormProps = {
     permissions: { id: number; name: string; guardName: string }[];
-    methods: string[];
-    models: string[];
     role?: RoleRow;
 };
 

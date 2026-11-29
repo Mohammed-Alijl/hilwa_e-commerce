@@ -34,6 +34,7 @@ const ZonesEdit = Object.assign(
                     </header>
                     <ZoneForm
                         stores={props.stores}
+                        states={props.states}
                         zone={props.zone}
                     />
                 </div>

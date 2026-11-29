@@ -3,9 +3,9 @@ import type { FormEvent, ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import type { RoleFormData, RolesFormProps } from '@/types/roles';
 
 function initialValues(props: RolesFormProps): RoleFormData {
@@ -16,11 +16,19 @@ function initialValues(props: RolesFormProps): RoleFormData {
     };
 }
 
-/** Role create/edit form with name and multi-select permissions. */
+/** Role create/edit form with name and multiple permission grants. */
 export function RoleForm(props: RolesFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.role !== undefined;
     const form = useForm<RoleFormData>(initialValues(props));
+
+    function togglePermission(name: string, checked: boolean): void {
+        const selected = form.data.permission;
+        form.setData(
+            'permission',
+            checked ? [...selected, name] : selected.filter((grant) => grant !== name),
+        );
+    }
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
@@ -68,19 +76,29 @@ export function RoleForm(props: RolesFormProps): ReactElement {
                         error={form.errors.permission}
                         required
                     >
-                        <Select
-                            id="permission"
-                            options={props.permissions.map((permission) => ({
-                                value: permission.name,
-                                label: `${permission.name}`,
-                            }))}
-                            placeholder={t('roles.form.details.selectPermissions')}
-                            value={form.data.permission}
-                            mode="multi"
-                            onValueChange={(value) =>
-                                form.setData('permission', Array.isArray(value) ? value : [value])
-                            }
-                        />
+                        <div
+                            role="group"
+                            aria-label={t('roles.form.details.permissions')}
+                            className="grid gap-2"
+                        >
+                            {props.permissions.map((permission) => (
+                                <label
+                                    key={permission.id}
+                                    htmlFor={`permission-${permission.id}`}
+                                    className="flex items-center gap-2 text-sm text-foreground"
+                                >
+                                    <Checkbox
+                                        id={`permission-${permission.id}`}
+                                        aria-label={permission.name}
+                                        checked={form.data.permission.includes(permission.name)}
+                                        onCheckedChange={(checked) =>
+                                            togglePermission(permission.name, checked === true)
+                                        }
+                                    />
+                                    <span>{permission.name}</span>
+                                </label>
+                            ))}
+                        </div>
                         <span id="permission-error" hidden>{form.errors.permission}</span>
                     </FormField>
                 </CardContent>

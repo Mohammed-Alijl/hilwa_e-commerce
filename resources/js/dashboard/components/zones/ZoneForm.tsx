@@ -73,10 +73,12 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                     >
                         <Select
                             id="city_id"
-                            options={[]}
+                            options={props.states.map((state) => ({
+                                value: String(state.id),
+                                label: state.name,
+                            }))}
                             placeholder={t('zones.form.details.selectCity')}
                             value={String(form.data.city_id)}
-                            mode="single"
                             onValueChange={(value) =>
                                 form.setData('city_id', value ? parseInt(value, 10) : 0)
                             }
@@ -97,7 +99,6 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                             }))}
                             placeholder={t('zones.form.details.selectStore')}
                             value={String(form.data.store_id)}
-                            mode="single"
                             onValueChange={(value) =>
                                 form.setData('store_id', value ? parseInt(value, 10) : 0)
                             }
@@ -118,7 +119,6 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                             ]}
                             placeholder={t('zones.form.details.selectStatus')}
                             value={String(form.data.status ? 1 : 0)}
-                            mode="single"
                             onValueChange={(value) =>
                                 form.setData('status', value === '1')
                             }
