@@ -72,7 +72,8 @@ export function UserForm(props: UsersFormProps): ReactElement {
                                 form.setData('firstName', event.currentTarget.value)
                             }
                         />
-                        <FormField
+                    </FormField>
+                    <FormField
                         name="lastName"
                         label={t('users.form.details.lastName')}
                         error={form.errors.lastName}
