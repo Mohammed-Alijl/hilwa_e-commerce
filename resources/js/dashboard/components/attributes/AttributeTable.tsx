@@ -36,14 +36,24 @@ export function AttributeTable({
                 </Link>
             ),
         },
-        { id: 'display_order', header: t('attributes.table.displayOrder'), cell: (attribute) => attribute.display_order },
-        { id: 'frontend_type', header: t('attributes.table.frontendType'), cell: (attribute) => attribute.frontend_type },
+        {
+            id: 'display_order',
+            header: t('attributes.table.displayOrder'),
+            cell: (attribute) => attribute.display_order,
+        },
+        {
+            id: 'frontend_type',
+            header: t('attributes.table.frontendType'),
+            cell: (attribute) => attribute.frontend_type,
+        },
         {
             id: 'status',
             header: t('attributes.table.status'),
             cell: (attribute) => (
                 <Badge tone={attribute.status ? 'success' : 'neutral'}>
-                    {attribute.status ? t('attributes.status.active') : t('attributes.status.inactive')}
+                    {attribute.status
+                        ? t('attributes.status.active')
+                        : t('attributes.status.inactive')}
                 </Badge>
             ),
         },

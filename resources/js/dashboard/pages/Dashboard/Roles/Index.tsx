@@ -19,10 +19,10 @@ const RolesIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('roles.destroy', deleteForm.data.roleId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() }
-            );
+            router.delete(route('roles.destroy', deleteForm.data.roleId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (

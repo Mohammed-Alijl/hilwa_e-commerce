@@ -7,13 +7,7 @@ function Harness(): ReactElement {
     const [files, setFiles] = useState<File[]>([]);
 
     return (
-        <FileUpload
-            id="photos"
-            label="Photos"
-            multiple
-            files={files}
-            onFilesChange={setFiles}
-        />
+        <FileUpload id="photos" label="Photos" multiple files={files} onFilesChange={setFiles} />
     );
 }
 

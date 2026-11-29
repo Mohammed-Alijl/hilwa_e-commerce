@@ -66,10 +66,10 @@ const ReturnRequestsShow = Object.assign(
                                         request.status === 'pending'
                                             ? 'warning'
                                             : request.status === 'approved'
-                                                ? 'success'
-                                                : request.status === 'rejected'
-                                                    ? 'danger'
-                                                    : 'neutral'
+                                              ? 'success'
+                                              : request.status === 'rejected'
+                                                ? 'danger'
+                                                : 'neutral'
                                     }
                                 >
                                     {request.status.replace(/_/g, ' ')}

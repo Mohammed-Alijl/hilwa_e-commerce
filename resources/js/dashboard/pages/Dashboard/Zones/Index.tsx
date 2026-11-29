@@ -19,10 +19,10 @@ const ZonesIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('zones.destroy', deleteForm.data.zoneId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() },
-            );
+            router.delete(route('zones.destroy', deleteForm.data.zoneId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (

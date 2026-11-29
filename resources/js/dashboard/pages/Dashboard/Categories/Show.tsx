@@ -4,7 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { CategoryDetail } from '@/types/categories';
@@ -36,7 +43,8 @@ const CategoriesShow = Object.assign(
                                 {category.name}
                             </h1>
                             <p className="mt-1 text-sm text-muted">
-                                #{category.id} · {t('categories.show.displayOrder')}: {category.display_order}
+                                #{category.id} · {t('categories.show.displayOrder')}:{' '}
+                                {category.display_order}
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -46,7 +54,9 @@ const CategoriesShow = Object.assign(
                                 aria-label={category.color_code}
                             />
                             <Badge tone={category.status ? 'success' : 'neutral'}>
-                                {category.status ? t('categories.status.active') : t('categories.status.inactive')}
+                                {category.status
+                                    ? t('categories.status.active')
+                                    : t('categories.status.inactive')}
                             </Badge>
                             {can('edit_category') ? (
                                 <Button asChild variant="outline">
@@ -73,16 +83,30 @@ const CategoriesShow = Object.assign(
                                 ) : null}
                                 <dl className="space-y-2 text-sm">
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('categories.show.colorCode')}</dt>
+                                        <dt className="text-muted">
+                                            {t('categories.show.colorCode')}
+                                        </dt>
                                         <dd className="tabular-nums">{category.color_code}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('categories.show.status')}</dt>
-                                        <dd>{category.status ? t('categories.status.active') : t('categories.status.inactive')}</dd>
+                                        <dt className="text-muted">
+                                            {t('categories.show.status')}
+                                        </dt>
+                                        <dd>
+                                            {category.status
+                                                ? t('categories.status.active')
+                                                : t('categories.status.inactive')}
+                                        </dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('categories.show.parentCategory')}</dt>
-                                        <dd>{category.parent_category_id !== null ? String(category.parent_category_id) : t('categories.show.noParent')}</dd>
+                                        <dt className="text-muted">
+                                            {t('categories.show.parentCategory')}
+                                        </dt>
+                                        <dd>
+                                            {category.parent_category_id !== null
+                                                ? String(category.parent_category_id)
+                                                : t('categories.show.noParent')}
+                                        </dd>
                                     </div>
                                 </dl>
                             </CardContent>
@@ -115,9 +139,15 @@ const CategoriesShow = Object.assign(
                                         <TableHeader>
                                             <TableRow>
                                                 <TableHead>{t('categories.table.name')}</TableHead>
-                                                <TableHead>{t('categories.table.displayOrder')}</TableHead>
-                                                <TableHead>{t('categories.table.status')}</TableHead>
-                                                <TableHead>{t('categories.table.action')}</TableHead>
+                                                <TableHead>
+                                                    {t('categories.table.displayOrder')}
+                                                </TableHead>
+                                                <TableHead>
+                                                    {t('categories.table.status')}
+                                                </TableHead>
+                                                <TableHead>
+                                                    {t('categories.table.action')}
+                                                </TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
@@ -125,22 +155,36 @@ const CategoriesShow = Object.assign(
                                                 <TableRow key={child.id}>
                                                     <TableCell>
                                                         <Link
-                                                            href={route('categories.show', child.id)}
+                                                            href={route(
+                                                                'categories.show',
+                                                                child.id,
+                                                            )}
                                                             className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                         >
                                                             {child.name}
                                                         </Link>
                                                     </TableCell>
-                                                    <TableCell className="tabular-nums">{child.display_order}</TableCell>
+                                                    <TableCell className="tabular-nums">
+                                                        {child.display_order}
+                                                    </TableCell>
                                                     <TableCell>
-                                                        <Badge tone={child.status ? 'success' : 'neutral'}>
-                                                            {child.status ? t('categories.status.active') : t('categories.status.inactive')}
+                                                        <Badge
+                                                            tone={
+                                                                child.status ? 'success' : 'neutral'
+                                                            }
+                                                        >
+                                                            {child.status
+                                                                ? t('categories.status.active')
+                                                                : t('categories.status.inactive')}
                                                         </Badge>
                                                     </TableCell>
                                                     <TableCell>
                                                         {can('edit_category') ? (
                                                             <Link
-                                                                href={route('categories.edit', child.id)}
+                                                                href={route(
+                                                                    'categories.edit',
+                                                                    child.id,
+                                                                )}
                                                                 className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                             >
                                                                 {t('categories.actions.edit')}
@@ -152,7 +196,9 @@ const CategoriesShow = Object.assign(
                                         </TableBody>
                                     </Table>
                                 ) : (
-                                    <p className="text-sm text-muted">{t('categories.show.noChildren')}</p>
+                                    <p className="text-sm text-muted">
+                                        {t('categories.show.noChildren')}
+                                    </p>
                                 )}
                             </CardContent>
                         </Card>

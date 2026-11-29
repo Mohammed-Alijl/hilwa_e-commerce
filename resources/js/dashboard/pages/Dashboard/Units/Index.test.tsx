@@ -63,9 +63,7 @@ describe('UnitsIndex', () => {
         render(<UnitsIndex units={[unit]} />);
 
         expect(screen.queryByRole('link', { name: 'Create unit' })).not.toBeInTheDocument();
-        expect(
-            screen.queryByRole('button', { name: 'Delete Kilogram' }),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Delete Kilogram' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Edit Kilogram' })).not.toBeInTheDocument();
     });
 });

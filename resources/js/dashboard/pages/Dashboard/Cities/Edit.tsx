@@ -32,10 +32,7 @@ const CitiesEdit = Object.assign(
                             {t('cities.index.back')}
                         </a>
                     </header>
-                    <CityForm
-                        states={props.states}
-                        city={props.city}
-                    />
+                    <CityForm states={props.states} city={props.city} />
                 </div>
             </>
         );

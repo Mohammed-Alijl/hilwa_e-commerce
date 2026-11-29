@@ -60,9 +60,7 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
                             }))}
                             placeholder={t('returnRequests.form.details.selectOrder')}
                             value={String(form.data.orderId)}
-                            onValueChange={(value) =>
-                                form.setData('orderId', Number(value))
-                            }
+                            onValueChange={(value) => form.setData('orderId', Number(value))}
                         />
                         <span id="orderId-error" hidden>
                             {form.errors.orderId}
@@ -80,11 +78,11 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
                             required
                             aria-invalid={Boolean(form.errors.reason)}
                             aria-describedby="reason-error"
-                            onChange={(event) =>
-                                form.setData('reason', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('reason', event.currentTarget.value)}
                         />
-                        <span id="reason-error" hidden>{form.errors.reason}</span>
+                        <span id="reason-error" hidden>
+                            {form.errors.reason}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -102,11 +100,11 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
                             ]}
                             placeholder={t('returnRequests.form.details.selectStatus')}
                             value={form.data.status}
-                            onValueChange={(value) =>
-                                form.setData('status', value as ReturnStatus)
-                            }
+                            onValueChange={(value) => form.setData('status', value as ReturnStatus)}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
@@ -120,8 +118,8 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
                     {form.processing
                         ? t('returnRequests.form.saving')
                         : editing
-                            ? t('returnRequests.form.saveChanges')
-                            : t('returnRequests.form.createReturnRequest')}
+                          ? t('returnRequests.form.saveChanges')
+                          : t('returnRequests.form.createReturnRequest')}
                 </Button>
             </div>
         </form>

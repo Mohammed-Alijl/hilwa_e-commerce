@@ -36,7 +36,10 @@ export function CustomerTable({
                         className="h-9 w-9 rounded-lg object-cover"
                     />
                 ) : (
-                    <span className="block h-9 w-9 rounded-lg bg-surface-muted" aria-hidden="true" />
+                    <span
+                        className="block h-9 w-9 rounded-lg bg-surface-muted"
+                        aria-hidden="true"
+                    />
                 ),
         },
         {
@@ -52,13 +55,19 @@ export function CustomerTable({
             ),
         },
         { id: 'email', header: t('customers.table.email'), cell: (customer) => customer.email },
-        { id: 'mobile_number', header: t('customers.table.mobileNumber'), cell: (customer) => customer.mobile_number },
+        {
+            id: 'mobile_number',
+            header: t('customers.table.mobileNumber'),
+            cell: (customer) => customer.mobile_number,
+        },
         {
             id: 'status',
             header: t('customers.table.status'),
             cell: (customer) => (
                 <Badge tone={customer.status ? 'success' : 'neutral'}>
-                    {customer.status ? t('customers.status.active') : t('customers.status.inactive')}
+                    {customer.status
+                        ? t('customers.status.active')
+                        : t('customers.status.inactive')}
                 </Badge>
             ),
         },

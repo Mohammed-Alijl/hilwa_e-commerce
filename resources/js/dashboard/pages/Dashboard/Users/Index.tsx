@@ -19,10 +19,10 @@ const UsersIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('users.destroy', deleteForm.data.userId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() }
-            );
+            router.delete(route('users.destroy', deleteForm.data.userId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (
@@ -45,11 +45,7 @@ const UsersIndex = Object.assign(
                             {t('users.index.createUser')}
                         </a>
                     </header>
-                    <UserTable
-                        users={props.users}
-                        onDelete={handleDelete}
-                        canEdit
-                    />
+                    <UserTable users={props.users} onDelete={handleDelete} canEdit />
                     <ConfirmDialog
                         open={deleteForm.data.userId !== null}
                         onOpenChange={(open) => {

@@ -4,7 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { AttributeDetail } from '@/types/attributes';
@@ -37,12 +44,15 @@ const AttributesShow = Object.assign(
                                 {attribute.name}
                             </h1>
                             <p className="mt-1 text-sm text-muted">
-                                #{attribute.id} · {t('attributes.show.displayOrder')}: {attribute.display_order}
+                                #{attribute.id} · {t('attributes.show.displayOrder')}:{' '}
+                                {attribute.display_order}
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge tone={attribute.status ? 'success' : 'neutral'}>
-                                {attribute.status ? t('attributes.status.active') : t('attributes.status.inactive')}
+                                {attribute.status
+                                    ? t('attributes.status.active')
+                                    : t('attributes.status.inactive')}
                             </Badge>
                             <Badge tone="info">{attribute.frontend_type}</Badge>
                             {can('edit_attribute') ? (
@@ -63,12 +73,20 @@ const AttributesShow = Object.assign(
                             <CardContent className="space-y-2 text-sm">
                                 <dl className="space-y-2">
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('attributes.show.frontendType')}</dt>
+                                        <dt className="text-muted">
+                                            {t('attributes.show.frontendType')}
+                                        </dt>
                                         <dd>{attribute.frontend_type}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('attributes.show.status')}</dt>
-                                        <dd>{attribute.status ? t('attributes.status.active') : t('attributes.status.inactive')}</dd>
+                                        <dt className="text-muted">
+                                            {t('attributes.show.status')}
+                                        </dt>
+                                        <dd>
+                                            {attribute.status
+                                                ? t('attributes.status.active')
+                                                : t('attributes.status.inactive')}
+                                        </dd>
                                     </div>
                                 </dl>
                             </CardContent>
@@ -101,20 +119,26 @@ const AttributesShow = Object.assign(
                                         <TableHeader>
                                             <TableRow>
                                                 <TableHead>{t('attributes.table.name')}</TableHead>
-                                                <TableHead>{t('attributes.table.frontendTypeValue')}</TableHead>
+                                                <TableHead>
+                                                    {t('attributes.table.frontendTypeValue')}
+                                                </TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {values.map((value) => (
                                                 <TableRow key={value.id}>
                                                     <TableCell>{value.name}</TableCell>
-                                                    <TableCell>{value.frontend_type_value}</TableCell>
+                                                    <TableCell>
+                                                        {value.frontend_type_value}
+                                                    </TableCell>
                                                 </TableRow>
                                             ))}
                                         </TableBody>
                                     </Table>
                                 ) : (
-                                    <p className="text-sm text-muted">{t('attributes.show.noValues')}</p>
+                                    <p className="text-sm text-muted">
+                                        {t('attributes.show.noValues')}
+                                    </p>
                                 )}
                             </CardContent>
                         </Card>

@@ -61,9 +61,7 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                             }))}
                             placeholder={t('featuredProducts.form.details.selectProduct')}
                             value={String(form.data.productId)}
-                            onValueChange={(value) =>
-                                form.setData('productId', Number(value))
-                            }
+                            onValueChange={(value) => form.setData('productId', Number(value))}
                         />
                         <span id="productId-error" hidden>
                             {form.errors.productId}
@@ -82,11 +80,11 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                             required
                             aria-invalid={Boolean(form.errors.startAt)}
                             aria-describedby="startAt-error"
-                            onChange={(event) =>
-                                form.setData('startAt', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('startAt', event.currentTarget.value)}
                         />
-                        <span id="startAt-error" hidden>{form.errors.startAt}</span>
+                        <span id="startAt-error" hidden>
+                            {form.errors.startAt}
+                        </span>
                     </FormField>
                     <FormField
                         name="endAt"
@@ -101,11 +99,11 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                             required
                             aria-invalid={Boolean(form.errors.endAt)}
                             aria-describedby="endAt-error"
-                            onChange={(event) =>
-                                form.setData('endAt', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('endAt', event.currentTarget.value)}
                         />
-                        <span id="endAt-error" hidden>{form.errors.endAt}</span>
+                        <span id="endAt-error" hidden>
+                            {form.errors.endAt}
+                        </span>
                     </FormField>
                     <FormField
                         name="displayOrder"
@@ -125,7 +123,9 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                                 form.setData('displayOrder', Number(event.currentTarget.value))
                             }
                         />
-                        <span id="displayOrder-error" hidden>{form.errors.displayOrder}</span>
+                        <span id="displayOrder-error" hidden>
+                            {form.errors.displayOrder}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -141,11 +141,11 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                             ]}
                             placeholder={t('featuredProducts.form.details.selectStatus')}
                             value={String(form.data.status)}
-                            onValueChange={(value) =>
-                                form.setData('status', value === 'true')
-                            }
+                            onValueChange={(value) => form.setData('status', value === 'true')}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
@@ -159,8 +159,8 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                     {form.processing
                         ? t('featuredProducts.form.saving')
                         : editing
-                            ? t('featuredProducts.form.saveChanges')
-                            : t('featuredProducts.form.createFeatured')}
+                          ? t('featuredProducts.form.saveChanges')
+                          : t('featuredProducts.form.createFeatured')}
                 </Button>
             </div>
         </form>

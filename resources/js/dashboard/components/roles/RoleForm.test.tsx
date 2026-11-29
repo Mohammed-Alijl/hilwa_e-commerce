@@ -65,7 +65,10 @@ describe('RoleForm', () => {
 
         expect(formState.data.permission).toEqual(['view_product', 'add_product']);
         expect(formState.setData).toHaveBeenCalledWith('permission', ['view_product']);
-        expect(formState.setData).toHaveBeenCalledWith('permission', ['view_product', 'add_product']);
+        expect(formState.setData).toHaveBeenCalledWith('permission', [
+            'view_product',
+            'add_product',
+        ]);
 
         fireEvent.click(viewProduct);
         expect(formState.data.permission).toEqual(['add_product']);

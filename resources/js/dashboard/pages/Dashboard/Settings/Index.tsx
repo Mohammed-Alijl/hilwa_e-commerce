@@ -19,10 +19,10 @@ const SettingsIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('settings.destroy', deleteForm.data.settingId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() }
-            );
+            router.delete(route('settings.destroy', deleteForm.data.settingId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (
@@ -45,11 +45,7 @@ const SettingsIndex = Object.assign(
                             {t('settings.index.createSetting')}
                         </a>
                     </header>
-                    <SettingTable
-                        settings={props.settings}
-                        onDelete={handleDelete}
-                        canEdit
-                    />
+                    <SettingTable settings={props.settings} onDelete={handleDelete} canEdit />
                     <ConfirmDialog
                         open={deleteForm.data.settingId !== null}
                         onOpenChange={(open) => {

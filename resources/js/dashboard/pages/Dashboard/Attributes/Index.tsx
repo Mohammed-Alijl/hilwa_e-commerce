@@ -59,7 +59,9 @@ const AttributesIndex = Object.assign(
                             <AttributeTable
                                 attributes={attributes}
                                 canEdit={canEdit}
-                                onDelete={can('delete_attribute') ? setAttributeToDelete : undefined}
+                                onDelete={
+                                    can('delete_attribute') ? setAttributeToDelete : undefined
+                                }
                                 emptyAction={
                                     canCreate ? (
                                         <Button asChild size="sm">

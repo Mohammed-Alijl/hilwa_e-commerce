@@ -37,7 +37,9 @@ const DriversShow = Object.assign(
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge tone={driver.status ? 'success' : 'neutral'}>
-                                {driver.status ? t('drivers.status.active') : t('drivers.status.inactive')}
+                                {driver.status
+                                    ? t('drivers.status.active')
+                                    : t('drivers.status.inactive')}
                             </Badge>
                             {can('edit_driver') ? (
                                 <Button asChild variant="outline">
@@ -65,7 +67,9 @@ const DriversShow = Object.assign(
                                         <dd>{driver.email}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.mobileNumber')}</dt>
+                                        <dt className="text-muted">
+                                            {t('drivers.show.mobileNumber')}
+                                        </dt>
                                         <dd>{driver.mobile_number}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
@@ -74,7 +78,11 @@ const DriversShow = Object.assign(
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt className="text-muted">{t('drivers.show.status')}</dt>
-                                        <dd>{driver.status ? t('drivers.status.active') : t('drivers.status.inactive')}</dd>
+                                        <dd>
+                                            {driver.status
+                                                ? t('drivers.status.active')
+                                                : t('drivers.status.inactive')}
+                                        </dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt className="text-muted">{t('drivers.show.zone')}</dt>

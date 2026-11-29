@@ -35,9 +35,7 @@ export function SettingTable({
         {
             id: 'type',
             header: t('settings.table.type'),
-            cell: (setting) => (
-                <Badge tone="neutral">{setting.type}</Badge>
-            ),
+            cell: (setting) => <Badge tone="neutral">{setting.type}</Badge>,
         },
         {
             id: 'value',

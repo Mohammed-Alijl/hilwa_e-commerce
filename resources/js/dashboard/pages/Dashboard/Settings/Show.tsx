@@ -52,9 +52,7 @@ const SettingsShow = Object.assign(
                             <p className="text-xs font-medium text-muted uppercase tracking-wider">
                                 {t('settings.show.key')}
                             </p>
-                            <p className="mt-2 text-lg font-mono text-foreground">
-                                {setting.key}
-                            </p>
+                            <p className="mt-2 text-lg font-mono text-foreground">{setting.key}</p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
                             <p className="text-xs font-medium text-muted uppercase tracking-wider">

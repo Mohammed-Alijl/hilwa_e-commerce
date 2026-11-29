@@ -36,7 +36,10 @@ export function DriverTable({
                         className="h-9 w-9 rounded-lg object-cover"
                     />
                 ) : (
-                    <span className="block h-9 w-9 rounded-lg bg-surface-muted" aria-hidden="true" />
+                    <span
+                        className="block h-9 w-9 rounded-lg bg-surface-muted"
+                        aria-hidden="true"
+                    />
                 ),
         },
         {
@@ -52,7 +55,11 @@ export function DriverTable({
             ),
         },
         { id: 'email', header: t('drivers.table.email'), cell: (driver) => driver.email },
-        { id: 'mobile_number', header: t('drivers.table.mobileNumber'), cell: (driver) => driver.mobile_number },
+        {
+            id: 'mobile_number',
+            header: t('drivers.table.mobileNumber'),
+            cell: (driver) => driver.mobile_number,
+        },
         {
             id: 'status',
             header: t('drivers.table.status'),

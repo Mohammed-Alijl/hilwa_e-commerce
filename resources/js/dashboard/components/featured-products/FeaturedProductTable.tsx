@@ -47,7 +47,9 @@ export function FeaturedProductTable({
             header: t('featuredProducts.table.status'),
             cell: (item) => (
                 <Badge tone={item.status ? 'success' : 'neutral'}>
-                    {item.status ? t('featuredProducts.status.active') : t('featuredProducts.status.inactive')}
+                    {item.status
+                        ? t('featuredProducts.status.active')
+                        : t('featuredProducts.status.inactive')}
                 </Badge>
             ),
         },
@@ -61,7 +63,9 @@ export function FeaturedProductTable({
                         <Button asChild variant="ghost" size="icon">
                             <Link
                                 href={route('featured-products.edit', item.id)}
-                                aria-label={t('featuredProducts.table.edit', { name: item.productName })}
+                                aria-label={t('featuredProducts.table.edit', {
+                                    name: item.productName,
+                                })}
                             >
                                 <Pencil className="h-4 w-4" aria-hidden="true" />
                             </Link>
@@ -72,7 +76,9 @@ export function FeaturedProductTable({
                             variant="danger"
                             size="icon"
                             onClick={() => onDelete(item)}
-                            aria-label={t('featuredProducts.table.delete', { name: item.productName })}
+                            aria-label={t('featuredProducts.table.delete', {
+                                name: item.productName,
+                            })}
                         >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </Button>

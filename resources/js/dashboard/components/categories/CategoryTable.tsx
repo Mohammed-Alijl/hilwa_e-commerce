@@ -55,14 +55,24 @@ export function CategoryTable({
                 </Link>
             ),
         },
-        { id: 'display_order', header: t('categories.table.displayOrder'), cell: (category) => category.display_order },
-        { id: 'color', header: t('categories.table.color'), cell: (category) => category.color_code },
+        {
+            id: 'display_order',
+            header: t('categories.table.displayOrder'),
+            cell: (category) => category.display_order,
+        },
+        {
+            id: 'color',
+            header: t('categories.table.color'),
+            cell: (category) => category.color_code,
+        },
         {
             id: 'status',
             header: t('categories.table.status'),
             cell: (category) => (
                 <Badge tone={category.status ? 'success' : 'neutral'}>
-                    {category.status ? t('categories.status.active') : t('categories.status.inactive')}
+                    {category.status
+                        ? t('categories.status.active')
+                        : t('categories.status.inactive')}
                 </Badge>
             ),
         },

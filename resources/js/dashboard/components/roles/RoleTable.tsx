@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
 import type { RoleRow } from '@/types/roles';

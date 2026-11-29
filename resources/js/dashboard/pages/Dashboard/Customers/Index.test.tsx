@@ -69,6 +69,8 @@ describe('CustomersIndex', () => {
         expect(
             screen.queryByRole('button', { name: 'Delete Existing Customer' }),
         ).not.toBeInTheDocument();
-        expect(screen.queryByRole('link', { name: 'Edit Existing Customer' })).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole('link', { name: 'Edit Existing Customer' }),
+        ).not.toBeInTheDocument();
     });
 });

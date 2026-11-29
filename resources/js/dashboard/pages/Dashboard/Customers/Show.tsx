@@ -4,7 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { CustomerDetail } from '@/types/customers';
@@ -38,7 +45,9 @@ const CustomersShow = Object.assign(
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge tone={customer.status ? 'success' : 'neutral'}>
-                                {customer.status ? t('customers.status.active') : t('customers.status.inactive')}
+                                {customer.status
+                                    ? t('customers.status.active')
+                                    : t('customers.status.inactive')}
                             </Badge>
                             {can('edit_customer') ? (
                                 <Button asChild variant="outline">
@@ -66,13 +75,17 @@ const CustomersShow = Object.assign(
                                         <dd>{customer.email}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('customers.show.mobileNumber')}</dt>
+                                        <dt className="text-muted">
+                                            {t('customers.show.mobileNumber')}
+                                        </dt>
                                         <dd>{customer.mobile_number}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt className="text-muted">{t('customers.show.status')}</dt>
                                         <dd>
-                                            {customer.status ? t('customers.status.active') : t('customers.status.inactive')}
+                                            {customer.status
+                                                ? t('customers.status.active')
+                                                : t('customers.status.inactive')}
                                         </dd>
                                     </div>
                                 </dl>
@@ -83,7 +96,9 @@ const CustomersShow = Object.assign(
                             <CardHeader>
                                 <CardTitle>{t('customers.show.addresses')}</CardTitle>
                                 <CardDescription>
-                                    {t('customers.show.addressCount', { count: customer.addresses.length })}
+                                    {t('customers.show.addressCount', {
+                                        count: customer.addresses.length,
+                                    })}
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
@@ -92,7 +107,9 @@ const CustomersShow = Object.assign(
                                         <TableHeader>
                                             <TableRow>
                                                 <TableHead>{t('customers.show.address')}</TableHead>
-                                                <TableHead>{t('customers.show.district')}</TableHead>
+                                                <TableHead>
+                                                    {t('customers.show.district')}
+                                                </TableHead>
                                                 <TableHead>{t('customers.show.city')}</TableHead>
                                                 <TableHead>{t('customers.show.status')}</TableHead>
                                             </TableRow>
@@ -104,8 +121,16 @@ const CustomersShow = Object.assign(
                                                     <TableCell>{address.district}</TableCell>
                                                     <TableCell>{address.postal_code}</TableCell>
                                                     <TableCell>
-                                                        <Badge tone={address.status ? 'success' : 'neutral'}>
-                                                            {address.status ? t('customers.status.active') : t('customers.status.inactive')}
+                                                        <Badge
+                                                            tone={
+                                                                address.status
+                                                                    ? 'success'
+                                                                    : 'neutral'
+                                                            }
+                                                        >
+                                                            {address.status
+                                                                ? t('customers.status.active')
+                                                                : t('customers.status.inactive')}
                                                         </Badge>
                                                     </TableCell>
                                                 </TableRow>
@@ -113,7 +138,9 @@ const CustomersShow = Object.assign(
                                         </TableBody>
                                     </Table>
                                 ) : (
-                                    <p className="text-sm text-muted">{t('customers.show.noAddresses')}</p>
+                                    <p className="text-sm text-muted">
+                                        {t('customers.show.noAddresses')}
+                                    </p>
                                 )}
                             </CardContent>
                         </Card>

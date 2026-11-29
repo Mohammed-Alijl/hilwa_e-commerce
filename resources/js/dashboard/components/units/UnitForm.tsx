@@ -59,7 +59,9 @@ export function UnitForm({ unit, languages }: UnitFormProps): ReactElement {
                             aria-describedby="name-error"
                             onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="language_id"
@@ -69,19 +71,27 @@ export function UnitForm({ unit, languages }: UnitFormProps): ReactElement {
                     >
                         <Select
                             id="language_id"
-                            value={form.data.language_id === null ? undefined : String(form.data.language_id)}
+                            value={
+                                form.data.language_id === null
+                                    ? undefined
+                                    : String(form.data.language_id)
+                            }
                             options={languageOptions}
                             placeholder={t('units.form.details.selectLanguage')}
                             onValueChange={(value) => form.setData('language_id', Number(value))}
                         />
-                        <span id="language_id-error" hidden>{form.errors.language_id}</span>
+                        <span id="language_id-error" hidden>
+                            {form.errors.language_id}
+                        </span>
                     </FormField>
                     <FormField name="id" label=" ">
                         <Input
                             id="id"
                             type="hidden"
                             value={form.data.id ?? ''}
-                            onChange={(event) => form.setData('id', Number(event.currentTarget.value))}
+                            onChange={(event) =>
+                                form.setData('id', Number(event.currentTarget.value))
+                            }
                         />
                     </FormField>
                 </CardContent>

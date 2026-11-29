@@ -22,17 +22,15 @@ export function UserTable({ users, onDelete, canEdit = false }: UserTableProps):
             id: 'image',
             header: <span className="sr-only">{t('users.table.image')}</span>,
             className: 'w-12',
-            cell: (user) => (
+            cell: (user) =>
                 user.image ? (
-                    <img
-                        src={user.image}
-                        alt=""
-                        className="h-9 w-9 rounded-lg object-cover"
-                    />
+                    <img src={user.image} alt="" className="h-9 w-9 rounded-lg object-cover" />
                 ) : (
-                    <span className="block h-9 w-9 rounded-lg bg-surface-muted" aria-hidden="true" />
-                )
-            ),
+                    <span
+                        className="block h-9 w-9 rounded-lg bg-surface-muted"
+                        aria-hidden="true"
+                    />
+                ),
         },
         {
             id: 'name',

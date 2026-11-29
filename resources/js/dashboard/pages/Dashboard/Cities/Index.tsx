@@ -19,10 +19,10 @@ const CitiesIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('cities.destroy', deleteForm.data.cityId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() },
-            );
+            router.delete(route('cities.destroy', deleteForm.data.cityId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (

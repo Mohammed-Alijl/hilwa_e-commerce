@@ -41,9 +41,7 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('zones.form.edit.title')
-                            : t('zones.form.create.title')}
+                        {editing ? t('zones.form.edit.title') : t('zones.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -59,11 +57,11 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.name)}
                             aria-describedby="name-error"
-                            onChange={(event) =>
-                                form.setData('name', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="city_id"
@@ -83,7 +81,9 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                                 form.setData('city_id', value ? parseInt(value, 10) : 0)
                             }
                         />
-                        <span id="city_id-error" hidden>{form.errors.city_id}</span>
+                        <span id="city_id-error" hidden>
+                            {form.errors.city_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="store_id"
@@ -103,7 +103,9 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                                 form.setData('store_id', value ? parseInt(value, 10) : 0)
                             }
                         />
-                        <span id="store_id-error" hidden>{form.errors.store_id}</span>
+                        <span id="store_id-error" hidden>
+                            {form.errors.store_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -119,11 +121,11 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                             ]}
                             placeholder={t('zones.form.details.selectStatus')}
                             value={String(form.data.status ? 1 : 0)}
-                            onValueChange={(value) =>
-                                form.setData('status', value === '1')
-                            }
+                            onValueChange={(value) => form.setData('status', value === '1')}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                     <FormField
                         name="postal_codes"
@@ -141,22 +143,22 @@ export function ZoneForm(props: ZonesFormProps): ReactElement {
                                 form.setData('postal_codes', event.currentTarget.value)
                             }
                         />
-                        <span id="postal_codes-error" hidden>{form.errors.postal_codes}</span>
+                        <span id="postal_codes-error" hidden>
+                            {form.errors.postal_codes}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('zones.index')}>
-                        {t('zones.form.cancel')}
-                    </Link>
+                    <Link href={route('zones.index')}>{t('zones.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('zones.form.saving')
                         : editing
-                            ? t('zones.form.saveChanges')
-                            : t('zones.form.createZone')}
+                          ? t('zones.form.saveChanges')
+                          : t('zones.form.createZone')}
                 </Button>
             </div>
         </form>

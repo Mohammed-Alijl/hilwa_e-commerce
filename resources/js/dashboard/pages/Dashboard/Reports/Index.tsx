@@ -80,10 +80,13 @@ const ReportsIndex = Object.assign(
                                 {t('reports.index.codPending')}
                             </p>
                             <p className="mt-2 text-2xl font-semibold text-foreground">
-                                {props.financialSummary.codPendingCollection.toLocaleString(undefined, {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2,
-                                })}
+                                {props.financialSummary.codPendingCollection.toLocaleString(
+                                    undefined,
+                                    {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2,
+                                    },
+                                )}
                             </p>
                         </div>
                     </div>
@@ -104,7 +107,10 @@ const ReportsIndex = Object.assign(
                             <div className="space-y-3">
                                 {Object.entries(props.orderStatusBreakdown).map(
                                     ([status, count]) => (
-                                        <div key={status} className="flex items-center justify-between py-2">
+                                        <div
+                                            key={status}
+                                            className="flex items-center justify-between py-2"
+                                        >
                                             <span className="text-sm text-muted">
                                                 {status.replace(/_/g, ' ')}
                                             </span>

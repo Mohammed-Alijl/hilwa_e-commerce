@@ -40,7 +40,9 @@ describe('CategoriesIndex', () => {
         vi.clearAllMocks();
         page.permissions = ['view_category', 'add_category', 'edit_category', 'delete_category'];
         vi.stubGlobal('route', (name: string, id?: number) =>
-            id === undefined ? `/admin/categories/${name.split('.')[1]}` : `/admin/categories/${id}`,
+            id === undefined
+                ? `/admin/categories/${name.split('.')[1]}`
+                : `/admin/categories/${id}`,
         );
     });
 
@@ -67,9 +69,7 @@ describe('CategoriesIndex', () => {
         render(<CategoriesIndex categories={[category]} />);
 
         expect(screen.queryByRole('link', { name: 'Create category' })).not.toBeInTheDocument();
-        expect(
-            screen.queryByRole('button', { name: 'Delete Clothes' }),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Delete Clothes' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Edit Clothes' })).not.toBeInTheDocument();
     });
 });

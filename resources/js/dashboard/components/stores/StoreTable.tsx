@@ -37,7 +37,11 @@ export function StoreTable({
             ),
         },
         { id: 'email', header: t('stores.table.email'), cell: (store) => store.email },
-        { id: 'mobile_number', header: t('stores.table.mobileNumber'), cell: (store) => store.mobile_number },
+        {
+            id: 'mobile_number',
+            header: t('stores.table.mobileNumber'),
+            cell: (store) => store.mobile_number,
+        },
         {
             id: 'hours',
             header: t('stores.table.hours'),

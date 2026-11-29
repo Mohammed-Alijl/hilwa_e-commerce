@@ -32,11 +32,7 @@ const ZonesEdit = Object.assign(
                             {t('zones.index.back')}
                         </a>
                     </header>
-                    <ZoneForm
-                        stores={props.stores}
-                        states={props.states}
-                        zone={props.zone}
-                    />
+                    <ZoneForm stores={props.stores} states={props.states} zone={props.zone} />
                 </div>
             </>
         );

@@ -46,9 +46,7 @@ export function RoleForm(props: RolesFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('roles.form.edit.title')
-                            : t('roles.form.create.title')}
+                        {editing ? t('roles.form.edit.title') : t('roles.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -64,11 +62,11 @@ export function RoleForm(props: RolesFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.name)}
                             aria-describedby="name-error"
-                            onChange={(event) =>
-                                form.setData('name', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="permission"
@@ -99,22 +97,22 @@ export function RoleForm(props: RolesFormProps): ReactElement {
                                 </label>
                             ))}
                         </div>
-                        <span id="permission-error" hidden>{form.errors.permission}</span>
+                        <span id="permission-error" hidden>
+                            {form.errors.permission}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('roles.index')}>
-                        {t('roles.form.cancel')}
-                    </Link>
+                    <Link href={route('roles.index')}>{t('roles.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('roles.form.saving')
                         : editing
-                            ? t('roles.form.saveChanges')
-                            : t('roles.form.createRole')}
+                          ? t('roles.form.saveChanges')
+                          : t('roles.form.createRole')}
                 </Button>
             </div>
         </form>

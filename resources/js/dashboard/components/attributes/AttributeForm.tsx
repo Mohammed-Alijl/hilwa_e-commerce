@@ -20,10 +20,7 @@ function initialValues(attribute: AttributeFormProps['attribute']): AttributeFor
 }
 
 /** Shared create/edit attribute form; all validation stays in the Laravel request. */
-export function AttributeForm({
-    attribute,
-    languages,
-}: AttributeFormProps): ReactElement {
+export function AttributeForm({ attribute, languages }: AttributeFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = attribute !== null;
     const form = useForm<AttributeFormData>(initialValues(attribute));
@@ -72,7 +69,9 @@ export function AttributeForm({
                             aria-describedby="name-error"
                             onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="language_id"
@@ -82,12 +81,18 @@ export function AttributeForm({
                     >
                         <Select
                             id="language_id"
-                            value={form.data.language_id === null ? undefined : String(form.data.language_id)}
+                            value={
+                                form.data.language_id === null
+                                    ? undefined
+                                    : String(form.data.language_id)
+                            }
                             options={languageOptions}
                             placeholder={t('attributes.form.details.selectLanguage')}
                             onValueChange={(value) => form.setData('language_id', Number(value))}
                         />
-                        <span id="language_id-error" hidden>{form.errors.language_id}</span>
+                        <span id="language_id-error" hidden>
+                            {form.errors.language_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="display_order"
@@ -103,9 +108,13 @@ export function AttributeForm({
                             required
                             aria-invalid={Boolean(form.errors.display_order)}
                             aria-describedby="display_order-error"
-                            onChange={(event) => form.setData('display_order', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('display_order', event.currentTarget.value)
+                            }
                         />
-                        <span id="display_order-error" hidden>{form.errors.display_order}</span>
+                        <span id="display_order-error" hidden>
+                            {form.errors.display_order}
+                        </span>
                     </FormField>
                     <FormField
                         name="frontend_type"
@@ -120,7 +129,9 @@ export function AttributeForm({
                             placeholder={t('attributes.form.details.selectFrontendType')}
                             onValueChange={(value) => form.setData('frontend_type', value)}
                         />
-                        <span id="frontend_type-error" hidden>{form.errors.frontend_type}</span>
+                        <span id="frontend_type-error" hidden>
+                            {form.errors.frontend_type}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -133,7 +144,9 @@ export function AttributeForm({
                             checked={form.data.status}
                             onCheckedChange={(checked) => form.setData('status', checked)}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>

@@ -38,9 +38,7 @@ export function CityForm(props: CitiesFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('cities.form.edit.title')
-                            : t('cities.form.create.title')}
+                        {editing ? t('cities.form.edit.title') : t('cities.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -56,11 +54,11 @@ export function CityForm(props: CitiesFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.name)}
                             aria-describedby="name-error"
-                            onChange={(event) =>
-                                form.setData('name', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="state_id"
@@ -80,22 +78,22 @@ export function CityForm(props: CitiesFormProps): ReactElement {
                                 form.setData('state_id', value ? parseInt(value, 10) : 0)
                             }
                         />
-                        <span id="state_id-error" hidden>{form.errors.state_id}</span>
+                        <span id="state_id-error" hidden>
+                            {form.errors.state_id}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('cities.index')}>
-                        {t('cities.form.cancel')}
-                    </Link>
+                    <Link href={route('cities.index')}>{t('cities.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('cities.form.saving')
                         : editing
-                            ? t('cities.form.saveChanges')
-                            : t('cities.form.createCity')}
+                          ? t('cities.form.saveChanges')
+                          : t('cities.form.createCity')}
                 </Button>
             </div>
         </form>

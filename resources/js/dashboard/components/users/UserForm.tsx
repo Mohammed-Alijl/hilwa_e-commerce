@@ -50,9 +50,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('users.form.edit.title')
-                            : t('users.form.create.title')}
+                        {editing ? t('users.form.edit.title') : t('users.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -89,7 +87,9 @@ export function UserForm(props: UsersFormProps): ReactElement {
                                 form.setData('lastName', event.currentTarget.value)
                             }
                         />
-                        <span id="lastName-error" hidden>{form.errors.lastName}</span>
+                        <span id="lastName-error" hidden>
+                            {form.errors.lastName}
+                        </span>
                     </FormField>
                     <FormField
                         name="email"
@@ -106,7 +106,9 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             aria-describedby="email-error"
                             onChange={(event) => form.setData('email', event.currentTarget.value)}
                         />
-                        <span id="email-error" hidden>{form.errors.email}</span>
+                        <span id="email-error" hidden>
+                            {form.errors.email}
+                        </span>
                     </FormField>
                     <FormField
                         name="password"
@@ -124,7 +126,9 @@ export function UserForm(props: UsersFormProps): ReactElement {
                                 form.setData('password', event.currentTarget.value)
                             }
                         />
-                        <span id="password-error" hidden>{form.errors.password}</span>
+                        <span id="password-error" hidden>
+                            {form.errors.password}
+                        </span>
                     </FormField>
                     <FormField
                         name="confirmPassword"
@@ -160,11 +164,11 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             }))}
                             placeholder={t('users.form.details.selectRole')}
                             value={form.data.rolesName}
-                            onValueChange={(value) =>
-                                form.setData('rolesName', value)
-                            }
+                            onValueChange={(value) => form.setData('rolesName', value)}
                         />
-                        <span id="rolesName-error" hidden>{form.errors.rolesName}</span>
+                        <span id="rolesName-error" hidden>
+                            {form.errors.rolesName}
+                        </span>
                     </FormField>
                     <FormField
                         name="code"
@@ -180,7 +184,9 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             aria-describedby="code-error"
                             onChange={(event) => form.setData('code', event.currentTarget.value)}
                         />
-                        <span id="code-error" hidden>{form.errors.code}</span>
+                        <span id="code-error" hidden>
+                            {form.errors.code}
+                        </span>
                     </FormField>
                     <FormField
                         name="mobileNumber"
@@ -216,11 +222,11 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             }))}
                             placeholder={t('users.form.details.selectCity')}
                             value={String(form.data.cityId)}
-                            onValueChange={(value) =>
-                                form.setData('cityId', Number(value))
-                            }
+                            onValueChange={(value) => form.setData('cityId', Number(value))}
                         />
-                        <span id="cityId-error" hidden>{form.errors.cityId}</span>
+                        <span id="cityId-error" hidden>
+                            {form.errors.cityId}
+                        </span>
                     </FormField>
                     <FormField
                         name="address"
@@ -232,11 +238,11 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             value={form.data.address}
                             aria-invalid={Boolean(form.errors.address)}
                             aria-describedby="address-error"
-                            onChange={(event) =>
-                                form.setData('address', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('address', event.currentTarget.value)}
                         />
-                        <span id="address-error" hidden>{form.errors.address}</span>
+                        <span id="address-error" hidden>
+                            {form.errors.address}
+                        </span>
                     </FormField>
                     <FormField
                         name="limitState"
@@ -245,26 +251,24 @@ export function UserForm(props: UsersFormProps): ReactElement {
                     >
                         <Switch
                             checked={form.data.limitState}
-                            onCheckedChange={(checked) =>
-                                form.setData('limitState', checked)
-                            }
+                            onCheckedChange={(checked) => form.setData('limitState', checked)}
                         />
-                        <span id="limitState-error" hidden>{form.errors.limitState}</span>
+                        <span id="limitState-error" hidden>
+                            {form.errors.limitState}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('users.index')}>
-                        {t('users.form.cancel')}
-                    </Link>
+                    <Link href={route('users.index')}>{t('users.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('users.form.saving')
                         : editing
-                            ? t('users.form.saveChanges')
-                            : t('users.form.createUser')}
+                          ? t('users.form.saveChanges')
+                          : t('users.form.createUser')}
                 </Button>
             </div>
         </form>

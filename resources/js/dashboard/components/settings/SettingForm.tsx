@@ -45,9 +45,7 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('settings.form.edit.title')
-                            : t('settings.form.create.title')}
+                        {editing ? t('settings.form.edit.title') : t('settings.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -105,7 +103,9 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                             aria-describedby="key-error"
                             onChange={(event) => form.setData('key', event.currentTarget.value)}
                         />
-                        <span id="key-error" hidden>{form.errors.key}</span>
+                        <span id="key-error" hidden>
+                            {form.errors.key}
+                        </span>
                     </FormField>
                     <FormField
                         name="type"
@@ -121,11 +121,11 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                             }))}
                             placeholder={t('settings.form.details.selectType')}
                             value={form.data.type}
-                            onValueChange={(value) =>
-                                form.setData('type', value)
-                            }
+                            onValueChange={(value) => form.setData('type', value)}
                         />
-                        <span id="type-error" hidden>{form.errors.type}</span>
+                        <span id="type-error" hidden>
+                            {form.errors.type}
+                        </span>
                     </FormField>
                     {isBoolean ? (
                         <FormField
@@ -135,9 +135,7 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                         >
                             <Switch
                                 checked={form.data.booleanValue}
-                                onCheckedChange={(checked) =>
-                                    form.setData('booleanValue', checked)
-                                }
+                                onCheckedChange={(checked) => form.setData('booleanValue', checked)}
                             />
                         </FormField>
                     ) : (
@@ -155,23 +153,23 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                                     form.setData('value', event.currentTarget.value)
                                 }
                             />
-                            <span id="value-error" hidden>{form.errors.value}</span>
+                            <span id="value-error" hidden>
+                                {form.errors.value}
+                            </span>
                         </FormField>
                     )}
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('settings.index')}>
-                        {t('settings.form.cancel')}
-                    </Link>
+                    <Link href={route('settings.index')}>{t('settings.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('settings.form.saving')
                         : editing
-                            ? t('settings.form.saveChanges')
-                            : t('settings.form.createSetting')}
+                          ? t('settings.form.saveChanges')
+                          : t('settings.form.createSetting')}
                 </Button>
             </div>
         </form>

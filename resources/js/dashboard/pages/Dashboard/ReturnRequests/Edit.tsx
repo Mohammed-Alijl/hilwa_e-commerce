@@ -32,10 +32,7 @@ const ReturnRequestsEdit = Object.assign(
                             {t('returnRequests.index.back')}
                         </a>
                     </header>
-                    <ReturnRequestForm
-                        orders={props.orders}
-                        returnRequest={props.returnRequest}
-                    />
+                    <ReturnRequestForm orders={props.orders} returnRequest={props.returnRequest} />
                 </div>
             </>
         );

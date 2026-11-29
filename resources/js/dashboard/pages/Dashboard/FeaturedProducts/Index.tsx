@@ -21,7 +21,7 @@ const FeaturedProductsIndex = Object.assign(
         function confirmDelete(): void {
             router.delete(
                 route('featured-products.destroy', deleteForm.data.featuredProductId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() }
+                { preserveState: true, onSuccess: () => deleteForm.reset() },
             );
         }
 

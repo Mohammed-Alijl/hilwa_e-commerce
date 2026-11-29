@@ -60,9 +60,13 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.first_name)}
                             aria-describedby="first_name-error"
-                            onChange={(event) => form.setData('first_name', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('first_name', event.currentTarget.value)
+                            }
                         />
-                        <span id="first_name-error" hidden>{form.errors.first_name}</span>
+                        <span id="first_name-error" hidden>
+                            {form.errors.first_name}
+                        </span>
                     </FormField>
                     <FormField
                         name="last_name"
@@ -76,9 +80,13 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.last_name)}
                             aria-describedby="last_name-error"
-                            onChange={(event) => form.setData('last_name', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('last_name', event.currentTarget.value)
+                            }
                         />
-                        <span id="last_name-error" hidden>{form.errors.last_name}</span>
+                        <span id="last_name-error" hidden>
+                            {form.errors.last_name}
+                        </span>
                     </FormField>
                     <FormField
                         name="email"
@@ -95,7 +103,9 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                             aria-describedby="email-error"
                             onChange={(event) => form.setData('email', event.currentTarget.value)}
                         />
-                        <span id="email-error" hidden>{form.errors.email}</span>
+                        <span id="email-error" hidden>
+                            {form.errors.email}
+                        </span>
                     </FormField>
                     <FormField
                         name="mobile_number"
@@ -110,9 +120,13 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.mobile_number)}
                             aria-describedby="mobile_number-error"
-                            onChange={(event) => form.setData('mobile_number', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('mobile_number', event.currentTarget.value)
+                            }
                         />
-                        <span id="mobile_number-error" hidden>{form.errors.mobile_number}</span>
+                        <span id="mobile_number-error" hidden>
+                            {form.errors.mobile_number}
+                        </span>
                     </FormField>
                     <FormField
                         name="password"
@@ -127,9 +141,13 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                             required={!editing}
                             aria-invalid={Boolean(form.errors.password)}
                             aria-describedby="password-error"
-                            onChange={(event) => form.setData('password', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('password', event.currentTarget.value)
+                            }
                         />
-                        <span id="password-error" hidden>{form.errors.password}</span>
+                        <span id="password-error" hidden>
+                            {form.errors.password}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
@@ -138,8 +156,8 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                     {form.processing
                         ? t('customers.form.saving')
                         : editing
-                            ? t('customers.form.save')
-                            : t('customers.form.create')}
+                          ? t('customers.form.save')
+                          : t('customers.form.create')}
                 </Button>
             </div>
         </form>

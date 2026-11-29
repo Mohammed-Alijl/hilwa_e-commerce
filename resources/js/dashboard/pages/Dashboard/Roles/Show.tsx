@@ -19,9 +19,7 @@ const RolesShow = Object.assign(
                             <h1 className="text-2xl font-semibold leading-tight text-foreground">
                                 {t('roles.show.title')}
                             </h1>
-                            <p className="mt-1 text-sm text-muted">
-                                {t('roles.show.description')}
-                            </p>
+                            <p className="mt-1 text-sm text-muted">{t('roles.show.description')}</p>
                         </div>
                         <div className="flex items-center gap-2">
                             <a

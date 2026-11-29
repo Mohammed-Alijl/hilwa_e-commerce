@@ -47,11 +47,7 @@ const CouponsIndex = Object.assign(
                             {t('coupons.index.createCoupon')}
                         </a>
                     </header>
-                    <CouponTable
-                        coupons={props.coupons}
-                        onDelete={handleDelete}
-                        canEdit
-                    />
+                    <CouponTable coupons={props.coupons} onDelete={handleDelete} canEdit />
                     <ConfirmDialog
                         open={deleteForm.data.couponId !== null}
                         onOpenChange={(open) => {

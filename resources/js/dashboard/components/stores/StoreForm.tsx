@@ -67,7 +67,9 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             aria-describedby="name-error"
                             onChange={(event) => form.setData('name', event.currentTarget.value)}
                         />
-                        <span id="name-error" hidden>{form.errors.name}</span>
+                        <span id="name-error" hidden>
+                            {form.errors.name}
+                        </span>
                     </FormField>
                     <FormField
                         name="language_id"
@@ -77,12 +79,18 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                     >
                         <Select
                             id="language_id"
-                            value={form.data.language_id === null ? undefined : String(form.data.language_id)}
+                            value={
+                                form.data.language_id === null
+                                    ? undefined
+                                    : String(form.data.language_id)
+                            }
                             options={[]}
                             placeholder={t('stores.form.details.selectLanguage')}
                             onValueChange={(value) => form.setData('language_id', Number(value))}
                         />
-                        <span id="language_id-error" hidden>{form.errors.language_id}</span>
+                        <span id="language_id-error" hidden>
+                            {form.errors.language_id}
+                        </span>
                     </FormField>
                     <FormField
                         name="email"
@@ -99,7 +107,9 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             aria-describedby="email-error"
                             onChange={(event) => form.setData('email', event.currentTarget.value)}
                         />
-                        <span id="email-error" hidden>{form.errors.email}</span>
+                        <span id="email-error" hidden>
+                            {form.errors.email}
+                        </span>
                     </FormField>
                     <FormField
                         name="mobile_number"
@@ -114,9 +124,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.mobile_number)}
                             aria-describedby="mobile_number-error"
-                            onChange={(event) => form.setData('mobile_number', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('mobile_number', event.currentTarget.value)
+                            }
                         />
-                        <span id="mobile_number-error" hidden>{form.errors.mobile_number}</span>
+                        <span id="mobile_number-error" hidden>
+                            {form.errors.mobile_number}
+                        </span>
                     </FormField>
                     <FormField
                         name="open_time"
@@ -131,9 +145,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.open_time)}
                             aria-describedby="open_time-error"
-                            onChange={(event) => form.setData('open_time', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('open_time', event.currentTarget.value)
+                            }
                         />
-                        <span id="open_time-error" hidden>{form.errors.open_time}</span>
+                        <span id="open_time-error" hidden>
+                            {form.errors.open_time}
+                        </span>
                     </FormField>
                     <FormField
                         name="close_time"
@@ -148,9 +166,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.close_time)}
                             aria-describedby="close_time-error"
-                            onChange={(event) => form.setData('close_time', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('close_time', event.currentTarget.value)
+                            }
                         />
-                        <span id="close_time-error" hidden>{form.errors.close_time}</span>
+                        <span id="close_time-error" hidden>
+                            {form.errors.close_time}
+                        </span>
                     </FormField>
                     <FormField
                         name="city_id"
@@ -160,13 +182,18 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                     >
                         <Select
                             id="city_id"
-                            value={form.data.city_id === null ? undefined : String(form.data.city_id)}
+                            value={
+                                form.data.city_id === null ? undefined : String(form.data.city_id)
+                            }
                             options={stateOptions}
                             placeholder={t('stores.form.details.selectCity')}
                             onValueChange={(value) => form.setData('city_id', Number(value))}
                         />
-                        <span id="city_id-error" hidden>{form.errors.city_id}</span>
-                    </FormField>                    <FormField
+                        <span id="city_id-error" hidden>
+                            {form.errors.city_id}
+                        </span>
+                    </FormField>{' '}
+                    <FormField
                         name="latitude"
                         label={t('stores.form.details.latitude')}
                         error={form.errors.latitude}
@@ -180,9 +207,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.latitude)}
                             aria-describedby="latitude-error"
-                            onChange={(event) => form.setData('latitude', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('latitude', event.currentTarget.value)
+                            }
                         />
-                        <span id="latitude-error" hidden>{form.errors.latitude}</span>
+                        <span id="latitude-error" hidden>
+                            {form.errors.latitude}
+                        </span>
                     </FormField>
                     <FormField
                         name="longitude"
@@ -198,9 +229,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.longitude)}
                             aria-describedby="longitude-error"
-                            onChange={(event) => form.setData('longitude', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('longitude', event.currentTarget.value)
+                            }
                         />
-                        <span id="longitude-error" hidden>{form.errors.longitude}</span>
+                        <span id="longitude-error" hidden>
+                            {form.errors.longitude}
+                        </span>
                     </FormField>
                     <FormField
                         name="zip_code"
@@ -214,9 +249,13 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.zip_code)}
                             aria-describedby="zip_code-error"
-                            onChange={(event) => form.setData('zip_code', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData('zip_code', event.currentTarget.value)
+                            }
                         />
-                        <span id="zip_code-error" hidden>{form.errors.zip_code}</span>
+                        <span id="zip_code-error" hidden>
+                            {form.errors.zip_code}
+                        </span>
                     </FormField>
                     <FormField
                         name="status"
@@ -229,7 +268,9 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                             checked={form.data.status}
                             onCheckedChange={(checked) => form.setData('status', checked)}
                         />
-                        <span id="status-error" hidden>{form.errors.status}</span>
+                        <span id="status-error" hidden>
+                            {form.errors.status}
+                        </span>
                     </FormField>
                 </CardContent>
             </Card>
@@ -238,8 +279,8 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                     {form.processing
                         ? t('stores.form.saving')
                         : editing
-                            ? t('stores.form.save')
-                            : t('stores.form.create')}
+                          ? t('stores.form.save')
+                          : t('stores.form.create')}
                 </Button>
             </div>
         </form>

@@ -48,9 +48,7 @@ const UnitsIndex = Object.assign(
                         </div>
                         {canCreate ? (
                             <Button asChild>
-                                <Link href={route('units.create')}>
-                                    {t('units.index.create')}
-                                </Link>
+                                <Link href={route('units.create')}>{t('units.index.create')}</Link>
                             </Button>
                         ) : null}
                     </header>

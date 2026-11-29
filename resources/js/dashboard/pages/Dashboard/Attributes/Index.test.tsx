@@ -36,9 +36,16 @@ const attribute: AttributeSummary = {
 describe('AttributesIndex', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        page.permissions = ['view_attribute', 'add_attribute', 'edit_attribute', 'delete_attribute'];
+        page.permissions = [
+            'view_attribute',
+            'add_attribute',
+            'edit_attribute',
+            'delete_attribute',
+        ];
         vi.stubGlobal('route', (name: string, id?: number) =>
-            id === undefined ? `/admin/attributes/${name.split('.')[1]}` : `/admin/attributes/${id}`,
+            id === undefined
+                ? `/admin/attributes/${name.split('.')[1]}`
+                : `/admin/attributes/${id}`,
         );
     });
 
@@ -65,9 +72,7 @@ describe('AttributesIndex', () => {
         render(<AttributesIndex attributes={[attribute]} />);
 
         expect(screen.queryByRole('link', { name: 'Create attribute' })).not.toBeInTheDocument();
-        expect(
-            screen.queryByRole('button', { name: 'Delete Size' }),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Delete Size' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Edit Size' })).not.toBeInTheDocument();
     });
 });

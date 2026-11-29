@@ -70,6 +70,8 @@ describe('DriversIndex', () => {
         expect(
             screen.queryByRole('button', { name: 'Delete Existing Driver' }),
         ).not.toBeInTheDocument();
-        expect(screen.queryByRole('link', { name: 'Edit Existing Driver' })).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole('link', { name: 'Edit Existing Driver' }),
+        ).not.toBeInTheDocument();
     });
 });

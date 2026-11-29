@@ -32,11 +32,7 @@ const UsersEdit = Object.assign(
                             {t('users.index.back')}
                         </a>
                     </header>
-                    <UserForm
-                        roles={props.roles}
-                        states={props.states}
-                        user={props.user}
-                    />
+                    <UserForm roles={props.roles} states={props.states} user={props.user} />
                 </div>
             </>
         );

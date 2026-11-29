@@ -37,7 +37,9 @@ const StoresShow = Object.assign(
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge tone={store.status ? 'success' : 'neutral'}>
-                                {store.status ? t('stores.status.active') : t('stores.status.inactive')}
+                                {store.status
+                                    ? t('stores.status.active')
+                                    : t('stores.status.inactive')}
                             </Badge>
                             {can('edit_store') ? (
                                 <Button asChild variant="outline">
@@ -65,12 +67,16 @@ const StoresShow = Object.assign(
                                         <dd>{store.email}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('stores.show.mobileNumber')}</dt>
+                                        <dt className="text-muted">
+                                            {t('stores.show.mobileNumber')}
+                                        </dt>
                                         <dd>{store.mobile_number}</dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt className="text-muted">{t('stores.show.hours')}</dt>
-                                        <dd>{store.open_time} – {store.close_time}</dd>
+                                        <dd>
+                                            {store.open_time} – {store.close_time}
+                                        </dd>
                                     </div>
                                     <div className="flex justify-between gap-3">
                                         <dt className="text-muted">{t('stores.show.zipCode')}</dt>

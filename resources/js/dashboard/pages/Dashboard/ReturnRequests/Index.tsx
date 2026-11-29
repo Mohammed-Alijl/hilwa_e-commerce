@@ -19,10 +19,10 @@ const ReturnRequestsIndex = Object.assign(
         }
 
         function confirmDelete(): void {
-            router.delete(
-                route('return-requests.destroy', deleteForm.data.returnRequestId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() }
-            );
+            router.delete(route('return-requests.destroy', deleteForm.data.returnRequestId ?? 0), {
+                preserveState: true,
+                onSuccess: () => deleteForm.reset(),
+            });
         }
 
         return (

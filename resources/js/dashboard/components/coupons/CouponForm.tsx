@@ -41,9 +41,7 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        {editing
-                            ? t('coupons.form.edit.title')
-                            : t('coupons.form.create.title')}
+                        {editing ? t('coupons.form.edit.title') : t('coupons.form.create.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -61,9 +59,7 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                             }))}
                             placeholder={t('coupons.form.details.selectProduct')}
                             value={String(form.data.productId)}
-                            onValueChange={(value) =>
-                                form.setData('productId', Number(value))
-                            }
+                            onValueChange={(value) => form.setData('productId', Number(value))}
                         />
                         <span id="productId-error" hidden>
                             {form.errors.productId}
@@ -86,7 +82,9 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 form.setData('startDate', event.currentTarget.value)
                             }
                         />
-                        <span id="startDate-error" hidden>{form.errors.startDate}</span>
+                        <span id="startDate-error" hidden>
+                            {form.errors.startDate}
+                        </span>
                     </FormField>
                     <FormField
                         name="endDate"
@@ -101,11 +99,11 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                             required
                             aria-invalid={Boolean(form.errors.endDate)}
                             aria-describedby="endDate-error"
-                            onChange={(event) =>
-                                form.setData('endDate', event.currentTarget.value)
-                            }
+                            onChange={(event) => form.setData('endDate', event.currentTarget.value)}
                         />
-                        <span id="endDate-error" hidden>{form.errors.endDate}</span>
+                        <span id="endDate-error" hidden>
+                            {form.errors.endDate}
+                        </span>
                     </FormField>
                     <FormField
                         name="discountType"
@@ -162,16 +160,14 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
             </Card>
             <div className="flex justify-end gap-2">
                 <Button type="button" asChild>
-                    <Link href={route('coupons.index')}>
-                        {t('coupons.form.cancel')}
-                    </Link>
+                    <Link href={route('coupons.index')}>{t('coupons.form.cancel')}</Link>
                 </Button>
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
                         ? t('coupons.form.saving')
                         : editing
-                            ? t('coupons.form.saveChanges')
-                            : t('coupons.form.createCoupon')}
+                          ? t('coupons.form.saveChanges')
+                          : t('coupons.form.createCoupon')}
                 </Button>
             </div>
         </form>
