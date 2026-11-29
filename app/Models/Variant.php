@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Variant extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'product_id',
         'price',
@@ -18,15 +19,18 @@ class Variant extends Model
     //=======================================================
     //==================RELATIONSHIPS========================
     //=======================================================
-    public function product(){
+    public function product()
+    {
         return $this->belongsTo(Product::class);
     }
 
-    public function attributes(){
+    public function attributes()
+    {
         return $this->belongsToMany(Attribute::class)->withPivot('attribute_value_id')->as('attribute_value_id');
     }
 
-    public function values(){
+    public function values()
+    {
         return $this->belongsToMany(AttributeValue::class, 'attribute_variant', 'variant_id', 'attribute_value_id');
     }
 }

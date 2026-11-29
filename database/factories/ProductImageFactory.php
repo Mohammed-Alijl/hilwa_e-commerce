@@ -13,7 +13,7 @@ class ProductImageFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'product-' . fake()->unique()->numerify('###') . '.jpg',
+            'name' => 'product-'.fake()->unique()->numerify('###').'.jpg',
             'product_id' => Product::factory(),
         ];
     }

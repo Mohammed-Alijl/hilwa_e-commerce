@@ -25,52 +25,61 @@ class Product extends Model
         'stock_quantity',
         'stock_status',
         'category_id',
-        'status'
+        'status',
     ];
 
     public $translatable = ['name'];
 
-
     //=======================================================
     //==================RELATIONSHIPS========================
     //=======================================================
-    public function variants(){
+    public function variants()
+    {
         return $this->hasMany(Variant::class);
     }
 
-    public function attributes(){
+    public function attributes()
+    {
         return $this->belongsToMany(Attribute::class);
     }
 
-    public function category(){
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
-    public function unit(){
+    public function unit()
+    {
         return $this->belongsTo(Unit::class);
     }
 
-    public function images(){
+    public function images()
+    {
         return $this->hasMany(ProductImage::class);
     }
 
-    public function discounts(){
+    public function discounts()
+    {
         return $this->hasMany(ProductDiscount::class);
     }
 
-    public function options(){
-        return $this->belongsToMany(AttributeValue::class,'attribute_value_product');
+    public function options()
+    {
+        return $this->belongsToMany(AttributeValue::class, 'attribute_value_product');
     }
 
-    public function cities(){
-        return $this->belongsToMany(City::class,'product_restricted_in_city');
+    public function cities()
+    {
+        return $this->belongsToMany(City::class, 'product_restricted_in_city');
     }
 
-    public function featured(){
+    public function featured()
+    {
         return $this->hasOne(ProductFeatured::class);
     }
 
-    public function relatedProducts(){
+    public function relatedProducts()
+    {
         return $this->belongsToMany(Product::class, 'related_products', 'product_id', 'related_product_id');
     }
 }
