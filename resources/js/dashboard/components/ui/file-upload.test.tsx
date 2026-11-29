@@ -42,15 +42,16 @@ describe('FileUpload', () => {
         expect(screen.getByText('two.png')).toBeInTheDocument();
     });
 
-    it('keeps the browse button focusable and activates the file input', () => {
+    it('exposes a focusable native browse button that activates the file input', () => {
         render(<Harness />);
         const browse = screen.getByRole('button', { name: 'Browse' });
         const input = screen.getByLabelText('Photos');
         const click = vi.spyOn(input, 'click').mockImplementation(() => {});
 
+        expect(browse.tagName).toBe('BUTTON');
+        expect(browse).not.toHaveAttribute('tabindex', '-1');
         browse.focus();
         expect(browse).toHaveFocus();
-        fireEvent.keyDown(browse, { key: 'Enter' });
         fireEvent.click(browse);
 
         expect(click).toHaveBeenCalledTimes(1);
