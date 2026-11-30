@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import i18n from '@/lib/i18n';
 import ReportsIndex from './Index';
 
 vi.mock('@inertiajs/react', async (importOriginal) => {
@@ -82,9 +83,40 @@ describe('ReportsIndex', () => {
         expect(screen.getByText('ORD-009')).toBeInTheDocument();
     });
 
+    afterEach(async () => {
+        await i18n.changeLanguage('en');
+    });
+
     it('renders the revenue chart from revenueByPeriod props', () => {
         render(<ReportsIndex {...serverProps} />);
 
         expect(screen.getByText('Revenue and orders')).toBeInTheDocument();
+    });
+
+    it('renders translated date-range labels in English', async () => {
+        render(<ReportsIndex {...serverProps} />);
+
+        const trigger = screen.getByRole('button', { name: 'Date range' });
+        expect(trigger).toHaveTextContent('Today');
+        fireEvent.keyDown(trigger, { key: 'Enter' });
+
+        expect(await screen.findByRole('menuitem', { name: 'Today' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'Last 7 days' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'Last 30 days' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'Custom range' })).toBeInTheDocument();
+    });
+
+    it('renders translated date-range labels in Arabic', async () => {
+        await i18n.changeLanguage('ar');
+        render(<ReportsIndex {...serverProps} />);
+
+        const trigger = screen.getByRole('button', { name: 'نطاق التاريخ' });
+        expect(trigger).toHaveTextContent('اليوم');
+        fireEvent.keyDown(trigger, { key: 'Enter' });
+
+        expect(await screen.findByRole('menuitem', { name: 'اليوم' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'آخر 7 أيام' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'آخر 30 يومًا' })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: 'نطاق مخصص' })).toBeInTheDocument();
     });
 });

@@ -348,6 +348,13 @@
         }
     },
     "reports": {
+        "range": {
+            "label": "Date range",
+            "today": "Today",
+            "7d": "Last 7 days",
+            "30d": "Last 30 days",
+            "custom": "Custom range"
+        },
         "index": {
             "title": "Reports",
             "description": "Sales, revenue, driver and order performance reports.",
@@ -362,13 +369,6 @@
             "recentOrders": "Recent orders",
             "guest": "Guest",
             "unassigned": "Unassigned",
-            "range": {
-                "label": "Date range",
-                "today": "Today",
-                "7d": "Last 7 days",
-                "30d": "Last 30 days",
-                "custom": "Custom range"
-            },
             "columns": {
                 "order": "Order",
                 "customer": "Customer",

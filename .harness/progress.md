@@ -201,3 +201,9 @@
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.
 - Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Handoff 2026-11-30T11:54:20.541764+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
