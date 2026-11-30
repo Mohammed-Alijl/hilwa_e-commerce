@@ -9,13 +9,13 @@ class CouponRepository implements CouponRepositoryInterface
 {
     public function all(): array
     {
-        return ProductDiscount::with('prodcut')
+        return ProductDiscount::with('product')
             ->orderByDesc('start_date')
             ->get()
             ->map(fn (ProductDiscount $discount) => [
                 'id' => $discount->id,
                 'product_id' => $discount->product_id,
-                'product_name' => $discount->prodcut?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
+                'product_name' => $discount->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
                 'start_date' => $discount->start_date,
                 'end_date' => $discount->end_date,
                 'discount_type' => $discount->discount_type,
@@ -26,7 +26,7 @@ class CouponRepository implements CouponRepositoryInterface
 
     public function find(int $id): ?array
     {
-        $discount = ProductDiscount::with('prodcut')->find($id);
+        $discount = ProductDiscount::with('product')->find($id);
 
         if (! $discount) {
             return null;
@@ -35,7 +35,7 @@ class CouponRepository implements CouponRepositoryInterface
         return [
             'id' => $discount->id,
             'product_id' => $discount->product_id,
-            'product_name' => $discount->prodcut?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
+            'product_name' => $discount->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
             'start_date' => $discount->start_date,
             'end_date' => $discount->end_date,
             'discount_type' => $discount->discount_type,

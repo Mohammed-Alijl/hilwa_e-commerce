@@ -44,7 +44,7 @@ const CouponsShow = Object.assign(
                                 {t('coupons.show.product')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {coupon.productName}
+                                {coupon.product_name}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -52,7 +52,7 @@ const CouponsShow = Object.assign(
                                 {t('coupons.show.startDate')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {coupon.startDate}
+                                {coupon.start_date}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -60,7 +60,7 @@ const CouponsShow = Object.assign(
                                 {t('coupons.show.endDate')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {coupon.endDate}
+                                {coupon.end_date}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -68,7 +68,7 @@ const CouponsShow = Object.assign(
                                 {t('coupons.show.type')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {coupon.discountType === 'fixed'
+                                {coupon.discount_type === 'fixed'
                                     ? t('coupons.type.fixed')
                                     : t('coupons.type.percent')}
                             </p>
@@ -78,8 +78,8 @@ const CouponsShow = Object.assign(
                                 {t('coupons.show.value')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {coupon.discountValue}
-                                {coupon.discountType === 'percent' ? '%' : ''}
+                                {coupon.discount_value}
+                                {coupon.discount_type === 'percent' ? '%' : ''}
                             </p>
                         </div>
                     </div>

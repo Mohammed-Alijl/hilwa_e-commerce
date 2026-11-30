@@ -11,11 +11,11 @@ import type { CouponFormData, CouponsFormProps } from '@/types/coupons';
 function initialValues(props: CouponsFormProps): CouponFormData {
     const coupon = props.coupon;
     return {
-        productId: coupon?.productId ?? 0,
-        startDate: coupon?.startDate ?? '',
-        endDate: coupon?.endDate ?? '',
-        discountType: coupon?.discountType ?? 'percent',
-        discountValue: coupon?.discountValue ?? 0,
+        product_id: coupon?.product_id ?? 0,
+        start_date: coupon?.start_date ?? '',
+        end_date: coupon?.end_date ?? '',
+        discount_type: coupon?.discount_type ?? 'percent',
+        discount_value: coupon?.discount_value ?? 0,
     };
 }
 
@@ -46,73 +46,75 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        name="productId"
+                        name="product_id"
                         label={t('coupons.form.details.product')}
-                        error={form.errors.productId}
+                        error={form.errors.product_id}
                         required
                     >
                         <Select
-                            id="productId"
+                            id="product_id"
                             options={props.products.map((product) => ({
                                 value: String(product.id),
                                 label: product.name,
                             }))}
                             placeholder={t('coupons.form.details.selectProduct')}
-                            value={String(form.data.productId)}
-                            onValueChange={(value) => form.setData('productId', Number(value))}
+                            value={String(form.data.product_id)}
+                            onValueChange={(value) => form.setData('product_id', Number(value))}
                         />
-                        <span id="productId-error" hidden>
-                            {form.errors.productId}
+                        <span id="product_id-error" hidden>
+                            {form.errors.product_id}
                         </span>
                     </FormField>
                     <FormField
-                        name="startDate"
+                        name="start_date"
                         label={t('coupons.form.details.startDate')}
-                        error={form.errors.startDate}
+                        error={form.errors.start_date}
                         required
                     >
                         <Input
-                            id="startDate"
+                            id="start_date"
                             type="date"
-                            value={form.data.startDate}
+                            value={form.data.start_date}
                             required
-                            aria-invalid={Boolean(form.errors.startDate)}
-                            aria-describedby="startDate-error"
+                            aria-invalid={Boolean(form.errors.start_date)}
+                            aria-describedby="start_date-error"
                             onChange={(event) =>
-                                form.setData('startDate', event.currentTarget.value)
+                                form.setData('start_date', event.currentTarget.value)
                             }
                         />
-                        <span id="startDate-error" hidden>
-                            {form.errors.startDate}
+                        <span id="start_date-error" hidden>
+                            {form.errors.start_date}
                         </span>
                     </FormField>
                     <FormField
-                        name="endDate"
+                        name="end_date"
                         label={t('coupons.form.details.endDate')}
-                        error={form.errors.endDate}
+                        error={form.errors.end_date}
                         required
                     >
                         <Input
-                            id="endDate"
+                            id="end_date"
                             type="date"
-                            value={form.data.endDate}
+                            value={form.data.end_date}
                             required
-                            aria-invalid={Boolean(form.errors.endDate)}
-                            aria-describedby="endDate-error"
-                            onChange={(event) => form.setData('endDate', event.currentTarget.value)}
+                            aria-invalid={Boolean(form.errors.end_date)}
+                            aria-describedby="end_date-error"
+                            onChange={(event) =>
+                                form.setData('end_date', event.currentTarget.value)
+                            }
                         />
-                        <span id="endDate-error" hidden>
-                            {form.errors.endDate}
+                        <span id="end_date-error" hidden>
+                            {form.errors.end_date}
                         </span>
                     </FormField>
                     <FormField
-                        name="discountType"
+                        name="discount_type"
                         label={t('coupons.form.details.type')}
-                        error={form.errors.discountType}
+                        error={form.errors.discount_type}
                         required
                     >
                         <Select
-                            id="discountType"
+                            id="discount_type"
                             options={[
                                 {
                                     value: 'fixed',
@@ -124,36 +126,36 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 },
                             ]}
                             placeholder={t('coupons.form.details.selectType')}
-                            value={form.data.discountType}
+                            value={form.data.discount_type}
                             onValueChange={(value) =>
-                                form.setData('discountType', value as 'fixed' | 'percent')
+                                form.setData('discount_type', value as 'fixed' | 'percent')
                             }
                         />
-                        <span id="discountType-error" hidden>
-                            {form.errors.discountType}
+                        <span id="discount_type-error" hidden>
+                            {form.errors.discount_type}
                         </span>
                     </FormField>
                     <FormField
-                        name="discountValue"
+                        name="discount_value"
                         label={t('coupons.form.details.value')}
-                        error={form.errors.discountValue}
+                        error={form.errors.discount_value}
                         required
                     >
                         <Input
-                            id="discountValue"
+                            id="discount_value"
                             type="number"
                             step="0.01"
                             min="0"
-                            value={form.data.discountValue}
+                            value={form.data.discount_value}
                             required
-                            aria-invalid={Boolean(form.errors.discountValue)}
-                            aria-describedby="discountValue-error"
+                            aria-invalid={Boolean(form.errors.discount_value)}
+                            aria-describedby="discount_value-error"
                             onChange={(event) =>
-                                form.setData('discountValue', Number(event.currentTarget.value))
+                                form.setData('discount_value', Number(event.currentTarget.value))
                             }
                         />
-                        <span id="discountValue-error" hidden>
-                            {form.errors.discountValue}
+                        <span id="discount_value-error" hidden>
+                            {form.errors.discount_value}
                         </span>
                     </FormField>
                 </CardContent>

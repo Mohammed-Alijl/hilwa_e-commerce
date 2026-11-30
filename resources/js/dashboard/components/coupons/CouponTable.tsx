@@ -23,44 +23,44 @@ export function CouponTable({
 
     const columns: DataTableColumn<CouponRow>[] = [
         {
-            id: 'productName',
-            header: t('coupons.table.product'),
-            cell: (coupon) => coupon.productName,
+            id: 'product_name',
+            header: t('coupons.index.table.product'),
+            cell: (coupon) => coupon.product_name,
         },
         {
-            id: 'startDate',
-            header: t('coupons.table.startDate'),
-            cell: (coupon) => coupon.startDate,
+            id: 'start_date',
+            header: t('coupons.index.table.startDate'),
+            cell: (coupon) => coupon.start_date,
         },
         {
-            id: 'endDate',
-            header: t('coupons.table.endDate'),
-            cell: (coupon) => coupon.endDate,
+            id: 'end_date',
+            header: t('coupons.index.table.endDate'),
+            cell: (coupon) => coupon.end_date,
         },
         {
-            id: 'discountType',
-            header: t('coupons.table.type'),
+            id: 'discount_type',
+            header: t('coupons.index.table.type'),
             cell: (coupon) => (
                 <Badge tone="neutral">
-                    {coupon.discountType === 'fixed'
+                    {coupon.discount_type === 'fixed'
                         ? t('coupons.type.fixed')
                         : t('coupons.type.percent')}
                 </Badge>
             ),
         },
         {
-            id: 'discountValue',
-            header: t('coupons.table.value'),
+            id: 'discount_value',
+            header: t('coupons.index.table.value'),
             cell: (coupon) => (
                 <>
-                    {coupon.discountValue}
-                    {coupon.discountType === 'percent' ? '%' : ''}
+                    {coupon.discount_value}
+                    {coupon.discount_type === 'percent' ? '%' : ''}
                 </>
             ),
         },
         {
             id: 'actions',
-            header: <span className="sr-only">{t('coupons.table.actions')}</span>,
+            header: <span className="sr-only">{t('coupons.index.table.actions')}</span>,
             className: 'text-end',
             cell: (coupon) => (
                 <div className="flex items-center justify-end gap-1">
@@ -68,7 +68,9 @@ export function CouponTable({
                         <Button asChild variant="ghost" size="icon">
                             <Link
                                 href={route('coupons.edit', coupon.id)}
-                                aria-label={t('coupons.table.edit', { name: coupon.productName })}
+                                aria-label={t('coupons.index.table.edit', {
+                                    name: coupon.product_name,
+                                })}
                             >
                                 <Pencil className="h-4 w-4" aria-hidden="true" />
                             </Link>
@@ -79,7 +81,9 @@ export function CouponTable({
                             variant="danger"
                             size="icon"
                             onClick={() => onDelete(coupon)}
-                            aria-label={t('coupons.table.delete', { name: coupon.productName })}
+                            aria-label={t('coupons.index.table.delete', {
+                                name: coupon.product_name,
+                            })}
                         >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </Button>
@@ -94,7 +98,7 @@ export function CouponTable({
             columns={columns}
             rows={coupons}
             rowKey={(coupon) => String(coupon.id)}
-            emptyTitle={t('coupons.empty')}
+            emptyTitle={t('coupons.index.empty')}
             emptyAction={
                 <Link
                     href={route('coupons.create')}

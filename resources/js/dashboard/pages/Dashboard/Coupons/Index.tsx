@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CouponTable } from '@/components/coupons/CouponTable';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { CouponsIndexProps } from '@/types/coupons';
+import type { CouponRow, CouponsIndexProps } from '@/types/coupons';
 
 /** Renders the coupons index page with delete confirmation. */
 const CouponsIndex = Object.assign(
@@ -14,7 +14,7 @@ const CouponsIndex = Object.assign(
             couponId: null,
         });
 
-        function handleDelete(coupon: { id: number; productName: string }): void {
+        function handleDelete(coupon: CouponRow): void {
             deleteForm.setData('couponId', coupon.id);
         }
 

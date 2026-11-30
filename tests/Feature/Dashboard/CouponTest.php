@@ -77,6 +77,7 @@ class CouponTest extends TestCase
                 ->component('Dashboard/Coupons/Index')
                 ->has('coupons', 1)
                 ->where('coupons.0.id', $coupon->id)
+                ->where('coupons.0.product_name', 'Test Product')
                 ->where('coupons.0.discount_type', 'percent'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('coupons.index'))->assertForbidden();

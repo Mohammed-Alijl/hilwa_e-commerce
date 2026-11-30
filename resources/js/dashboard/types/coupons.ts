@@ -1,27 +1,24 @@
 /** A coupon (product discount) row shown in the coupons index table. */
 export type CouponRow = {
     id: number;
-    productId: number;
-    productName: string;
-    startDate: string;
-    endDate: string;
-    discountType: 'fixed' | 'percent';
-    discountValue: number;
+    product_id: number;
+    product_name: string;
+    start_date: string;
+    end_date: string;
+    discount_type: 'fixed' | 'percent';
+    discount_value: number;
 };
 
 /** A coupon detail shown on the show page. */
-export type CouponDetail = CouponRow & {
-    createdAt: string | null;
-    updatedAt: string | null;
-};
+export type CouponDetail = CouponRow;
 
-/** Coupon form data (create/edit). */
+/** Fields named exactly like the coupon FormRequest rules. */
 export type CouponFormData = {
-    productId: number;
-    startDate: string;
-    endDate: string;
-    discountType: 'fixed' | 'percent';
-    discountValue: number;
+    product_id: number;
+    start_date: string;
+    end_date: string;
+    discount_type: 'fixed' | 'percent';
+    discount_value: number;
 };
 
 /** Props for the coupons index page. */
