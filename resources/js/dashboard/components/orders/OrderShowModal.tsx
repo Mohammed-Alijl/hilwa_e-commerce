@@ -1,15 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { useTableQuery } from '@/hooks/use-table-query';
 import { OrderSummary } from '@/types/models';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { usePermissions } from '@/hooks/use-permissions';
 
 /** Order detail view in a modal dialog. */
 export function OrderShowModal({ order, drivers }: { order: OrderSummary; drivers: { id: number; name: string }[] }) {
-    const { t } = useTranslation();
-    const { can } = usePermissions();
-    const { search, setSearch } = useTableQuery();
+    const { t, i18n } = useTranslation();
 
     return (
         <Dialog>
