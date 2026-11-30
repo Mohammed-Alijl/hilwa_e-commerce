@@ -21,23 +21,24 @@ class InertiaLegacyNavigationTest extends TestCase
         ]);
     }
 
-    public function test_inertia_navigation_to_blade_uses_a_full_page_visit(): void
+    public function test_inertia_navigation_stays_inside_the_inertia_app(): void
     {
         $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin');
         $url = route('customers.index', ['page' => 2]);
 
         $this->get($url, ['X-Inertia' => 'true'])
-            ->assertStatus(409)
-            ->assertHeader('X-Inertia-Location', $url);
+            ->assertOk()
+            ->assertHeader('X-Inertia', 'true')
+            ->assertJsonPath('component', 'Dashboard/Customers/Index');
     }
 
-    public function test_ordinary_blade_visits_still_render_html(): void
+    public function test_ordinary_visits_render_the_inertia_root(): void
     {
         $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin');
 
         $this->get(route('customers.index'))
             ->assertOk()
-            ->assertViewIs('dashboard.customers.index')
+            ->assertViewIs('dashboard-react')
             ->assertHeaderMissing('X-Inertia-Location');
     }
 
@@ -52,7 +53,7 @@ class InertiaLegacyNavigationTest extends TestCase
             ->assertJsonPath('props.auth.permissions', ['view_dashboard']);
     }
 
-    public function test_blade_navigation_keeps_the_permission_and_guard_gates(): void
+    public function test_navigation_keeps_the_permission_and_guard_gates(): void
     {
         $this->get(route('customers.index'), ['X-Inertia' => 'true'])->assertRedirect();
 

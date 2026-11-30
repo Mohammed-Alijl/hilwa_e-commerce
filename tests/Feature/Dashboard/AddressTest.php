@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\CustomerAddress;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\TestCase;
@@ -46,7 +47,7 @@ class AddressTest extends TestCase
     {
         $address = $this->address();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->get(route('addresses.index'))
+        $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')->get(route('addresses.index'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Addresses/Index')
@@ -60,7 +61,7 @@ class AddressTest extends TestCase
     {
         $address = $this->address();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->get(route('addresses.show', $address->id))
+        $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')->get(route('addresses.show', $address->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Addresses/Show')
@@ -71,9 +72,34 @@ class AddressTest extends TestCase
     {
         $address = $this->address();
 
-        $this->actingAs($this->actingAsAdmin(), 'admin')->delete(route('addresses.destroy', $address->id))
+        $this->actingAs($this->actingAsAdmin(['edit_customer']), 'admin')->delete(route('addresses.destroy', $address->id))
             ->assertRedirect()->assertSessionHas('delete-success');
 
         $this->assertModelMissing($address);
+    }
+
+    public function test_unimplemented_write_and_form_routes_are_not_registered(): void
+    {
+        $this->assertFalse(Route::has('addresses.create'));
+        $this->assertFalse(Route::has('addresses.store'));
+        $this->assertFalse(Route::has('addresses.edit'));
+        $this->assertFalse(Route::has('addresses.update'));
+    }
+
+    public function test_create_path_does_not_match_the_show_route(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')
+            ->get(route('addresses.index').'/create')
+            ->assertNotFound();
+    }
+
+    public function test_address_endpoints_deny_admins_without_customer_permissions(): void
+    {
+        $address = $this->address();
+        $this->actingAs($this->actingAsAdmin([]), 'admin');
+
+        $this->get(route('addresses.index'))->assertForbidden();
+        $this->get(route('addresses.show', $address->id))->assertForbidden();
+        $this->delete(route('addresses.destroy', $address->id))->assertForbidden();
     }
 }

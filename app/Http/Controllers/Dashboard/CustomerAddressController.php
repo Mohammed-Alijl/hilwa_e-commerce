@@ -11,6 +11,8 @@ class CustomerAddressController extends Controller
 {
     public function __construct(private CustomerAddressService $address)
     {
+        $this->middleware('permission:view_customer', ['only' => ['index', 'show']]);
+        $this->middleware('permission:edit_customer', ['only' => ['destroy']]);
     }
 
     public function index(): Response

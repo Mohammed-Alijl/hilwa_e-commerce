@@ -80,13 +80,17 @@ class DriverTest extends TestCase
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('drivers.index'))->assertForbidden();
     }
 
-    public function test_create_shows_state_lookups(): void
+    public function test_create_shows_state_and_zone_lookups(): void
     {
+        Zone::factory()->create(['name' => 'North Zone']);
+
         $this->actingAs($this->actingAsAdmin(['add_driver']), 'admin')->get(route('drivers.create'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Drivers/Create')
-                ->has('states'));
+                ->has('states')
+                ->has('zones', 1)
+                ->where('zones.0.name', 'North Zone'));
     }
 
     public function test_store_creates_driver_with_concatenated_name_hash_and_default_image(): void

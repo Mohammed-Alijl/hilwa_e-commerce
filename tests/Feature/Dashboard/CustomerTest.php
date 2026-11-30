@@ -343,7 +343,7 @@ class CustomerTest extends TestCase
     {
         $address = $this->address($this->customer());
 
-        $this->actingAs($this->actingAsAdmin([]), 'admin')
+        $this->actingAs($this->actingAsAdmin(['edit_customer']), 'admin')
             ->delete(route('addresses.destroy', $address->id))
             ->assertRedirect()->assertSessionHas('delete-success');
 

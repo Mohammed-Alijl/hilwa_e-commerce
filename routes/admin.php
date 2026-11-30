@@ -44,7 +44,6 @@ Route::prefix('admin')->group(function () {
             'settings' => SettingController::class,
             'cities' => CityController::class,
             'zones' => ZoneController::class,
-            'addresses' => CustomerAddressController::class,
             'drivers' => DriverController::class,
             'timeslots' => TimeslotController::class,
             'units' => UnitController::class,
@@ -58,6 +57,9 @@ Route::prefix('admin')->group(function () {
             'return-requests' => ReturnRequestController::class,
         ]);
 
+        Route::resource('addresses', CustomerAddressController::class)
+            ->only(['index', 'show', 'destroy'])
+            ->whereNumber('address');
         Route::resource('orders', OrderController::class)->except(['destroy']);
         Route::put('orders/{order}/driver', [OrderController::class, 'updateDriver'])->name('orders.driver.update');
         Route::post('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');

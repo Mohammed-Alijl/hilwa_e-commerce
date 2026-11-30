@@ -40,12 +40,14 @@ class StoreTest extends TestCase
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('stores.index'))->assertForbidden();
     }
 
-    public function test_create_shows_state_lookups(): void
+    public function test_create_shows_language_and_state_lookups(): void
     {
         $this->actingAs($this->actingAsAdmin(['add_store']), 'admin')->get(route('stores.create'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Stores/Create')
+                ->has('languages', 2)
+                ->where('languages.0.code', 'en')
                 ->has('states'));
     }
 

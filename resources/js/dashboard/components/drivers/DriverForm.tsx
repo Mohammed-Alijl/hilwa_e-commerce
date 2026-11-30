@@ -25,10 +25,14 @@ function initialValues(driver: DriverFormProps['driver']): DriverFormData {
     };
 }
 
-export function DriverForm({ driver }: DriverFormProps): ReactElement {
+export function DriverForm({ driver, zones }: DriverFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = driver !== null;
     const form = useForm<DriverFormData>(initialValues(driver));
+    const zoneOptions = zones.map((zone) => ({
+        value: String(zone.id),
+        label: zone.name,
+    }));
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
@@ -160,7 +164,7 @@ export function DriverForm({ driver }: DriverFormProps): ReactElement {
                             value={
                                 form.data.zone_id === null ? undefined : String(form.data.zone_id)
                             }
-                            options={[]}
+                            options={zoneOptions}
                             placeholder={t('drivers.form.details.selectZone')}
                             onValueChange={(value) => form.setData('zone_id', Number(value))}
                         />

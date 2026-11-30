@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { RevenueOrdersChart } from '@/components/dashboard/RevenueOrdersChart';
 import { DateRangeMenu } from '@/components/ui/date-range-menu';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { ReportSummaryProps } from '@/types/reports';
@@ -80,7 +81,7 @@ const ReportsIndex = Object.assign(
                                 {t('reports.index.codPending')}
                             </p>
                             <p className="mt-2 text-2xl font-semibold text-foreground">
-                                {props.financialSummary.codPendingCollection.toLocaleString(
+                                {props.financialSummary.cod_pending_collection.toLocaleString(
                                     undefined,
                                     {
                                         minimumFractionDigits: 2,
@@ -92,14 +93,13 @@ const ReportsIndex = Object.assign(
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-2">
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <h2 className="text-sm font-semibold text-foreground mb-4">
-                                {t('reports.index.revenueByPeriod')}
-                            </h2>
-                            <div className="h-64">
-                                <canvas id="revenueChart" width={600} height={300} />
-                            </div>
-                        </div>
+                        <RevenueOrdersChart
+                            data={props.revenueByPeriod.map((point) => ({
+                                bucket: point.bucket,
+                                revenue: point.revenue,
+                                orders: point.order_count,
+                            }))}
+                        />
                         <div className="rounded-xl border border-subtle bg-surface p-6">
                             <h2 className="text-sm font-semibold text-foreground mb-4">
                                 {t('reports.index.orderStatus')}
@@ -191,13 +191,16 @@ const ReportsIndex = Object.assign(
                                                     {driver.name}
                                                 </td>
                                                 <td className="py-3 text-right text-foreground">
-                                                    {driver.orderCount}
+                                                    {driver.order_count}
                                                 </td>
                                                 <td className="py-3 text-right text-foreground">
-                                                    {driver.totalRevenue.toLocaleString(undefined, {
-                                                        minimumFractionDigits: 2,
-                                                        maximumFractionDigits: 2,
-                                                    })}
+                                                    {driver.total_revenue.toLocaleString(
+                                                        undefined,
+                                                        {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2,
+                                                        },
+                                                    )}
                                                 </td>
                                             </tr>
                                         ))}
@@ -238,13 +241,13 @@ const ReportsIndex = Object.assign(
                                     {props.recentOrders.map((order) => (
                                         <tr key={order.id} className="hover:bg-muted/50">
                                             <td className="py-3 text-foreground font-mono">
-                                                {order.orderNumber}
+                                                {order.order_number}
                                             </td>
                                             <td className="py-3 text-foreground">
-                                                {order.customerName ?? t('reports.index.guest')}
+                                                {order.customer_name ?? t('reports.index.guest')}
                                             </td>
                                             <td className="py-3 text-foreground">
-                                                {order.driverName ?? t('reports.index.unassigned')}
+                                                {order.driver_name ?? t('reports.index.unassigned')}
                                             </td>
                                             <td className="py-3 text-foreground">
                                                 <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium border-transparent">
@@ -258,7 +261,7 @@ const ReportsIndex = Object.assign(
                                                 })}
                                             </td>
                                             <td className="py-3 text-foreground text-muted text-xs">
-                                                {order.placedAt ?? '—'}
+                                                {order.placed_at ?? '—'}
                                             </td>
                                         </tr>
                                     ))}

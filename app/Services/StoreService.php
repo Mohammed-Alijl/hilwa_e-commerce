@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Interfaces\LanguageRepositoryInterface;
 use App\Interfaces\StateRepositoryInterface;
 use App\Interfaces\StoreRepositoryInterface;
+use App\Models\Language;
 use App\Models\Store;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -132,6 +133,11 @@ class StoreService
     {
         try {
             $data = [
+                'languages' => $this->languages->getAll()->map(fn (Language $language): array => [
+                    'id' => $language->id,
+                    'code' => (string) $language->code,
+                    'name' => (string) $language->name,
+                ])->all(),
                 'states' => $this->states->list()->map(fn ($state): array => [
                     'id' => $state->id,
                     'name' => (string) $state->name,

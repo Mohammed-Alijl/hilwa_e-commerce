@@ -35,6 +35,7 @@ export type StoreState = {
 /** Props shared by the store create and edit forms. */
 export type StoreFormProps = {
     store: StoreDetail | null;
+    languages: StoreLanguage[];
     states: StoreState[];
 };
 

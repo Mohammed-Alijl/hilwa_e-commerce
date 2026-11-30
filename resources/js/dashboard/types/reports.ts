@@ -3,8 +3,6 @@ import type { OrderStatus, PaymentStatus } from '@/types/models';
 /** Date range query state accepted by the reports page. */
 export type ReportFilters = {
     range: 'today' | '7d' | '30d' | 'custom';
-    from: string;
-    to: string;
 };
 
 /** Aggregate sales metrics for the selected period. */
@@ -21,7 +19,7 @@ export type SalesSummary = {
 export type RevenuePeriod = {
     bucket: string;
     revenue: number;
-    orderCount: number;
+    order_count: number;
 };
 
 /** Order status counts keyed by status value. */
@@ -40,27 +38,27 @@ export type TopSellingProduct = {
 export type DriverPerformance = {
     id: number;
     name: string;
-    totalRevenue: number;
-    orderCount: number;
+    total_revenue: number;
+    order_count: number;
 };
 
 /** Financial summary for the selected period. */
 export type FinancialSummary = {
-    netRevenue: number;
-    codPendingCollection: number;
+    net_revenue: number;
+    cod_pending_collection: number;
     currency: string;
 };
 
 /** A recent order shown in the reports table. */
 export type RecentOrder = {
     id: number;
-    orderNumber: string;
-    customerName: string | null;
-    driverName: string | null;
+    order_number: string;
+    customer_name: string | null;
+    driver_name: string | null;
     status: OrderStatus;
-    paymentStatus: PaymentStatus;
+    payment_status: PaymentStatus;
     total: number;
-    placedAt: string | null;
+    placed_at: string | null;
 };
 
 /** Whitelisted report summary returned by ReportService. */

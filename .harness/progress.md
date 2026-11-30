@@ -177,3 +177,21 @@
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.
 - Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Runtime error sweep — 2026-11-30
+
+- [x] Reports page now consumes the server's snake_case props and renders the shared `RevenueOrdersChart` instead of an empty `<canvas>`; two Vitest regressions were watched RED (undefined `toLocaleString`) then GREEN.
+- [x] Address resource registers only `index/show/destroy`, constrains the id to digits (so `/admin/addresses/create` returns 404 instead of a 500 from the typed `show`), and uses existing `view_customer` / `edit_customer` permissions. Six `AddressTest` cases cover routes, permissions and the path collision; the stale `CustomerTest` caller now grants `edit_customer`.
+- [x] Stale Blade-era assertions in `InertiaLegacyNavigationTest` and `SmokeTest` now assert the Inertia component/`dashboard-react` root; seven targeted tests pass.
+- [x] Shared `Select` viewport now respects available height; driver forms receive zone options and store forms receive language options, each with a new Vitest regression.
+- [x] Added placeholder images/CSS for missing asset URLs. An initial `public/admin/` CSS shim shadowed Laravel's `/admin` route on the dev server; it was removed and the dashboard route re-verified.
+- Verification: full PHP suite `421 passed / 2661 assertions` (`/tmp/opencode/hilwa-full-suite-final.log`); `npm run test` 38 files / 90 tests; typecheck, ESLint and Prettier clean; isolated production build passed (existing >500 kB chunk warning); Pint clean across 269 changed PHP files.
+- Browser CDP sweep (`/tmp/opencode/hilwa-verify/report.json`): `/admin`, `/admin/reports` (en + ar), `/admin/addresses` all render with the correct `dir`, zero JS exceptions; `/admin/addresses/create` returns 404; checked placeholder image/CSS URLs all return 200.
+- Gate preserved: local worktree only — no merge or push until the human merge gate is cleared.
+- Harness verify (`/tmp/opencode/hilwa-harness-verify-final.log`): all five gates passed — PHP+Vitest tests, Pint/ESLint/Prettier, TypeScript, isolated production build, route/migration smoke. Result also recorded in `.harness/last-verification.json`.
+
+## Handoff 2026-11-30T09:06:24.607702+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.

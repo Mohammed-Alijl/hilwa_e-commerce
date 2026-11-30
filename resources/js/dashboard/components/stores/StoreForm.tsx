@@ -25,11 +25,15 @@ function initialValues(store: StoreFormProps['store']): StoreFormData {
     };
 }
 
-export function StoreForm({ store, states }: StoreFormProps): ReactElement {
+export function StoreForm({ store, languages, states }: StoreFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = store !== null;
     const form = useForm<StoreFormData>(initialValues(store));
 
+    const languageOptions = languages.map((language) => ({
+        value: String(language.id),
+        label: language.name,
+    }));
     const stateOptions = states.map((state) => ({
         value: String(state.id),
         label: state.name,
@@ -84,7 +88,7 @@ export function StoreForm({ store, states }: StoreFormProps): ReactElement {
                                     ? undefined
                                     : String(form.data.language_id)
                             }
-                            options={[]}
+                            options={languageOptions}
                             placeholder={t('stores.form.details.selectLanguage')}
                             onValueChange={(value) => form.setData('language_id', Number(value))}
                         />

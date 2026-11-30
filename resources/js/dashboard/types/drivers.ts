@@ -20,10 +20,17 @@ export type DriverState = {
     name: string;
 };
 
+/** Zone lookup option for the driver assignment select. */
+export type DriverZone = {
+    id: number;
+    name: string;
+};
+
 /** Props shared by the driver create and edit forms. */
 export type DriverFormProps = {
     driver: DriverDetail | null;
     states: DriverState[];
+    zones: DriverZone[];
 };
 
 /** Fields named exactly like the Driver StoreRequest / UpdateRequest rules. */

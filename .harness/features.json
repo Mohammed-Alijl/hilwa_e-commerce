@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "D37",
+  "active": "D64",
   "features": [
     {
       "id": "T01",
@@ -217,7 +217,8 @@
     {"id": "D60", "name": "Roles React migration", "status": "passing"},
     {"id": "D61", "name": "Cities React migration", "status": "passing"},
     {"id": "D62", "name": "Zones React migration", "status": "passing"},
-    {"id": "D63", "name": "Addresses React migration", "status": "passing"}
+    {"id": "D63", "name": "Addresses React migration", "status": "passing"},
+    {"id": "D64", "name": "Runtime error sweep and regression fixes", "status": "passing"}
   ],
   "statusValues": [
     "not_started",

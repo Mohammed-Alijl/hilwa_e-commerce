@@ -3,6 +3,7 @@
 namespace Tests\Feature\Dashboard;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Concerns\ActingAsAdmin;
 use Tests\TestCase;
 
@@ -17,8 +18,9 @@ class SmokeTest extends TestCase
         $this->actingAs($admin, 'admin')
             ->get(route('units.index'))
             ->assertOk()
-            ->assertViewIs('dashboard.units.index')
-            ->assertViewHas('units');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Units/Index')
+                ->has('units'));
     }
 
     public function test_admin_without_view_unit_permission_is_forbidden(): void

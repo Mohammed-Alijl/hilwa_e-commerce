@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Interfaces\DriverRepositoryInterface;
 use App\Interfaces\ImageServiceInterface;
 use App\Interfaces\StateRepositoryInterface;
+use App\Interfaces\ZoneRepositoryInterface;
 use App\Models\User;
+use App\Models\Zone;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -21,6 +23,7 @@ class DriverService
     public function __construct(
         private DriverRepositoryInterface $drivers,
         private StateRepositoryInterface $states,
+        private ZoneRepositoryInterface $zones,
         private ImageServiceInterface $images,
     ) {
     }
@@ -140,6 +143,10 @@ class DriverService
                 'states' => $this->states->list()->map(fn ($state): array => [
                     'id' => $state->id,
                     'name' => (string) $state->name,
+                ])->all(),
+                'zones' => $this->zones->list()->map(fn (Zone $zone): array => [
+                    'id' => $zone->id,
+                    'name' => (string) $zone->name,
                 ])->all(),
             ];
             if ($id !== null) {
