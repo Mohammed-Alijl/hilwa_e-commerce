@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Customer\IndexRequest;
 use App\Http\Requests\Customer\StoreRequest;
 use App\Http\Requests\Customer\UpdateRequest;
 use App\Services\CustomerService;
@@ -20,9 +21,9 @@ class CustomerController extends Controller
         $this->middleware('permission:delete_customer', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Customers/Index', $this->customerService->indexData());
+        return Inertia::render('Dashboard/Customers/Index', $this->customerService->indexData($request->validated()));
     }
 
     public function create(): Response

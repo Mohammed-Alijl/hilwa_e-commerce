@@ -124,11 +124,18 @@ class CustomerService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters): array
     {
         try {
+            $page = $this->customers->paginate($filters);
+
             return [
-                'customers' => $this->customers->list()->map(fn (User $customer): array => $this->customerSummary($customer))->all(),
+                'customers' => $page->appends($filters)->through(fn (User $customer): array => $this->customerSummary($customer))->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Customer index data lookup failed', ['error' => $e->getMessage()]);

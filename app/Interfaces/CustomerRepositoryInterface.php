@@ -3,12 +3,20 @@
 namespace App\Interfaces;
 
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface CustomerRepositoryInterface
 {
     /** Get all customers. */
     public function list(): Collection;
+
+    /**
+     * Paginate customers filtered by free-text search.
+     *
+     * @param  array{search?: string, per_page?: int}  $filters
+     */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find a user or fail. */
     public function find(int $id): User;

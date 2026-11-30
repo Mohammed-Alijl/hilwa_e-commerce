@@ -1,23 +1,22 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CustomerFilters } from '@/components/customers/CustomerFilters';
 import { CustomerTable } from '@/components/customers/CustomerTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { CustomerSummary } from '@/types/customers';
+import type { CustomerSummary, CustomersIndexProps } from '@/types/customers';
 
-type CustomersIndexProps = {
-    customers: CustomerSummary[];
-};
-
-/** Customer catalog list with permission-gated create, edit and delete actions. */
+/** Customer list with server-owned search, pagination and permission-gated actions. */
 const CustomersIndex = Object.assign(
-    function CustomersIndexContent({ customers }: CustomersIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function CustomersIndexContent({ customers, filters }: CustomersIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [customerToDelete, setCustomerToDelete] = useState<CustomerSummary | null>(null);
         const canCreate = can('add_customer');
         const canEdit = can('edit_customer');
@@ -54,23 +53,38 @@ const CustomersIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <CustomerFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <CustomerTable
-                                customers={customers}
-                                canEdit={canEdit}
-                                onDelete={can('delete_customer') ? setCustomerToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('customers.create')}>
-                                                {t('customers.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {customers.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('customers.index.results', {
+                                    from: number.format(customers.from ?? 0),
+                                    to: number.format(customers.to ?? 0),
+                                    total: number.format(customers.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <CustomerTable
+                            customers={customers.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_customer') ? setCustomerToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('customers.create')}>
+                                            {t('customers.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {customers.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={customers.links} />
+                            </div>
+                        ) : null}
                     </Card>
 
                     <ConfirmDialog
