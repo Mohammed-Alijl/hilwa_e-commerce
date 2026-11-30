@@ -8,6 +8,12 @@ export type TableQuery = {
     params: TableQueryParams;
     setParam: (key: string, value?: string | null) => void;
     setParams: (partial: Record<string, string | null | undefined>) => void;
+    /** Set a search value; always resets to page 1. */
+    setSearch: (value: string) => void;
+    /** Set the pagination page. */
+    setPage: (page: number) => void;
+    /** Set the number of items per page; resets to page 1. */
+    setPerPage: (perPage: number) => void;
     /** Drop every filter and return to the bare list URL. */
     reset: () => void;
 };
