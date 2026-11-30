@@ -48,11 +48,28 @@ class StoreRequest extends FormRequest
             $count = count($this->input('latitude', []));
             foreach ($fields as $field) {
                 if (count($this->input($field, [])) !== $count) {
-                    $validator->errors()->add('latitude', 'Some Thing Error');
+                    $validator->errors()->add('latitude', __('failed_messages.customer.address.mismatch'));
 
                     return;
                 }
             }
         });
+    }
+
+    public function attributes(): array
+    {
+        $ar = app()->getLocale() === 'ar';
+
+        return [
+            'first_name' => $ar ? 'الاسم الأول' : 'First Name',
+            'last_name' => $ar ? 'الاسم الأخير' : 'Last Name',
+            'email' => $ar ? 'البريد الإلكتروني' : 'Email',
+            'password' => $ar ? 'كلمة المرور' : 'Password',
+            'confirm-password' => $ar ? 'تأكيد كلمة المرور' : 'Confirm Password',
+            'mobile_number' => $ar ? 'رقم الجوال' : 'Mobile Number',
+            'pic' => $ar ? 'الصورة' : 'Picture',
+            'latitude' => $ar ? 'خط العرض' : 'Latitude',
+            'longitude' => $ar ? 'خط الطول' : 'Longitude',
+        ];
     }
 }

@@ -1447,7 +1447,8 @@
                 "lastName": "الاسم الأخير",
                 "email": "البريد الإلكتروني",
                 "mobileNumber": "رقم الجوال",
-                "password": "كلمة المرور"
+                "password": "كلمة المرور",
+                "confirmPassword": "تأكيد كلمة المرور"
             }
         },
         "empty": {

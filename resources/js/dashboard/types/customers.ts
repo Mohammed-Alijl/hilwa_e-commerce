@@ -68,6 +68,7 @@ export type CustomerFormData = {
     last_name: string;
     email: string;
     password: string;
+    'confirm-password': string;
     mobile_number: string;
     latitude: number[];
     longitude: number[];

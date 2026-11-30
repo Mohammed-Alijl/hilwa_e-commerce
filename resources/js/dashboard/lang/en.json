@@ -1447,7 +1447,8 @@
                 "lastName": "Last Name",
                 "email": "Email",
                 "mobileNumber": "Mobile Number",
-                "password": "Password"
+                "password": "Password",
+                "confirmPassword": "Confirm Password"
             }
         },
         "empty": {

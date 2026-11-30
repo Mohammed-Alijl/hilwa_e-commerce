@@ -13,6 +13,7 @@ function initialValues(customer: CustomerFormProps['customer']): CustomerFormDat
         last_name: customer?.name?.split(' ').slice(1).join(' ') ?? '',
         email: customer?.email ?? '',
         password: '',
+        'confirm-password': '',
         mobile_number: customer?.mobile_number ?? '',
         latitude: customer?.addresses.map((a) => a.latitude) ?? [],
         longitude: customer?.addresses.map((a) => a.longitude) ?? [],
@@ -147,6 +148,27 @@ export function CustomerForm({ customer }: CustomerFormProps): ReactElement {
                         />
                         <span id="password-error" hidden>
                             {form.errors.password}
+                        </span>
+                    </FormField>
+                    <FormField
+                        name="confirm-password"
+                        label={t('customers.form.details.confirmPassword')}
+                        error={form.errors['confirm-password']}
+                        required={!editing}
+                    >
+                        <Input
+                            id="confirm-password"
+                            type="password"
+                            value={form.data['confirm-password']}
+                            required={!editing}
+                            aria-invalid={Boolean(form.errors['confirm-password'])}
+                            aria-describedby="confirm-password-error"
+                            onChange={(event) =>
+                                form.setData('confirm-password', event.currentTarget.value)
+                            }
+                        />
+                        <span id="confirm-password-error" hidden>
+                            {form.errors['confirm-password']}
                         </span>
                     </FormField>
                 </CardContent>
