@@ -29,4 +29,7 @@ interface CustomerRepositoryInterface
 
     /** Delete a customer or fail. */
     public function delete(int $id): bool;
+
+    /** Whether the customer has any orders referencing them. */
+    public function hasOrders(int $id): bool;
 }

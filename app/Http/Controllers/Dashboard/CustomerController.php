@@ -67,7 +67,9 @@ class CustomerController extends Controller
 
     public function destroy(string $id): RedirectResponse
     {
-        $this->customerService->delete((int) $id);
+        if (! $this->customerService->delete((int) $id)) {
+            return redirect()->route('customers.index')->with('delete-failed', __('failed_messages.customer.delete.failed'));
+        }
 
         return redirect()->route('customers.index')->with('delete-success', __('success_messages.customer.delete.success'));
     }

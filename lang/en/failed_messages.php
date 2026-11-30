@@ -111,5 +111,5 @@ return [
     //===================================================================================
     'unit.delete.failed' => 'You cannot delete this unit because it is already in use.',
 
-
+    'customer.delete.failed' => 'You cannot delete this customer because it is already in use (has orders).',
 ];

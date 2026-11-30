@@ -78,18 +78,17 @@ class CustomerService
     public function delete(int $id): bool
     {
         try {
-            return DB::transaction(function () use ($id) {
-                $customer = $this->customers->find($id);
-                $deleted = $this->customers->delete($id);
-                if ($deleted && $customer->image !== 'default.png') {
-                    $this->images->delete(self::IMAGE_PATH.'/'.$customer->image);
-                }
+            if ($this->customers->hasOrders($id)) {
+                return false;
+            }
 
-                return $deleted;
-            });
-        } catch (ModelNotFoundException $e) {
-            Log::error('Customer delete lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
-            throw ValidationException::withMessages(['latitude' => 'Customer not found']);
+            $customer = $this->customers->find($id);
+            $deleted = $this->customers->delete($id);
+            if ($deleted && $customer->image !== 'default.png') {
+                $this->images->delete(self::IMAGE_PATH.'/'.$customer->image);
+            }
+
+            return $deleted;
         } catch (Throwable $e) {
             Log::error('Customer deletion failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -104,7 +103,9 @@ class CustomerService
                 'address_types' => $this->addressTypes->list(),
             ];
             if ($id !== null) {
-                $data['customer'] = $this->customers->find($id);
+                $customer = $this->customers->find($id);
+                $customer->load('addresses');
+                $data['customer'] = $this->customerDetail($customer);
             }
 
             return $data;

@@ -55,7 +55,8 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn () => $request->hasSession() ? ($request->session()->get('add-success')
                     ?? $request->session()->get('edit-success')
                     ?? $request->session()->get('delete-success')) : null,
-                'error' => fn () => $request->hasSession() ? $request->session()->get('error') : null,
+                'error' => fn () => $request->hasSession() ? ($request->session()->get('error')
+                    ?? $request->session()->get('delete-failed')) : null,
             ],
             'appName' => config('app.name'),
             'currency' => 'SAR',

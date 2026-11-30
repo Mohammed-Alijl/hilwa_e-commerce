@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\CustomerRepositoryInterface;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -56,5 +57,10 @@ class CustomerRepository implements CustomerRepositoryInterface
     public function delete(int $id): bool
     {
         return (bool) $this->find($id)->delete();
+    }
+
+    public function hasOrders(int $id): bool
+    {
+        return Order::where('customer_id', $id)->exists();
     }
 }
