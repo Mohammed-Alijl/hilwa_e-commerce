@@ -4,6 +4,8 @@ namespace App\Repositories;
 
 use App\Interfaces\CustomerRepositoryInterface;
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class CustomerRepository implements CustomerRepositoryInterface
@@ -11,6 +13,22 @@ class CustomerRepository implements CustomerRepositoryInterface
     public function list(): Collection
     {
         return User::where('type', 'customer')->get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return User::where('type', 'customer')
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $like = '%'.$search.'%';
+
+                $query->where(function (Builder $query) use ($like) {
+                    $query->where('name', 'like', $like)
+                        ->orWhere('email', 'like', $like)
+                        ->orWhere('mobile_number', 'like', $like);
+                });
+            })
+            ->orderByDesc('id')
+            ->paginate((int) ($filters['per_page'] ?? 15));
     }
 
     public function find(int $id): User

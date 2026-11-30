@@ -1383,6 +1383,14 @@
             "delete": {
                 "title": "حذف العميل؟",
                 "description": "سيتم حذف {{name}} نهائيًا."
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} عميل",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "الاسم أو البريد أو الجوال",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
             }
         },
         "create": {

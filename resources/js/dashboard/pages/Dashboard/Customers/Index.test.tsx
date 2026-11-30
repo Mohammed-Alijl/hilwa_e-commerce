@@ -13,8 +13,9 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     return {
         ...actual,
         Head: () => null,
-        router: { delete: vi.fn() },
+        router: { delete: vi.fn(), get: vi.fn() },
         usePage: () => ({
+            url: '/admin/customers',
             props: { currency: 'SAR', auth: { permissions: page.permissions } },
         }),
         Link: ({ href, children, ...props }: ComponentProps<'a'>) => (
@@ -34,6 +35,19 @@ const customer: CustomerSummary = {
     image_url: null,
 };
 
+function customersPage(customers: CustomerSummary[]) {
+    return {
+        data: customers,
+        current_page: 1,
+        last_page: 1,
+        per_page: 15,
+        total: customers.length,
+        from: customers.length > 0 ? 1 : null,
+        to: customers.length > 0 ? customers.length : null,
+        links: [],
+    };
+}
+
 describe('CustomersIndex', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -44,7 +58,12 @@ describe('CustomersIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<CustomersIndex customers={[customer]} />);
+        render(
+            <CustomersIndex
+                customers={customersPage([customer])}
+                filters={{ search: '', per_page: 15, page: 1 }}
+            />,
+        );
 
         expect(screen.getByRole('link', { name: 'Create customer' })).toHaveAttribute(
             'href',
@@ -63,7 +82,12 @@ describe('CustomersIndex', () => {
     it('hides mutations when the admin can only view customers', () => {
         page.permissions = ['view_customer'];
 
-        render(<CustomersIndex customers={[customer]} />);
+        render(
+            <CustomersIndex
+                customers={customersPage([customer])}
+                filters={{ search: '', per_page: 15, page: 1 }}
+            />,
+        );
 
         expect(screen.queryByRole('link', { name: 'Create customer' })).not.toBeInTheDocument();
         expect(
@@ -72,5 +96,24 @@ describe('CustomersIndex', () => {
         expect(
             screen.queryByRole('link', { name: 'Edit Existing Customer' }),
         ).not.toBeInTheDocument();
+    });
+
+    it('sends the search term through the query string', () => {
+        render(
+            <CustomersIndex
+                customers={customersPage([customer])}
+                filters={{ search: '', per_page: 15, page: 1 }}
+            />,
+        );
+
+        const search = screen.getByRole('searchbox');
+        fireEvent.change(search, { target: { value: 'mona' } });
+        fireEvent.submit(search.closest('form') as HTMLFormElement);
+
+        expect(router.get).toHaveBeenCalledWith(
+            '/admin/customers',
+            expect.objectContaining({ search: 'mona', page: '1' }),
+            expect.anything(),
+        );
     });
 });

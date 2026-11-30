@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the customer index table. */
 export type CustomerSummary = {
     id: number;
@@ -6,6 +8,19 @@ export type CustomerSummary = {
     mobile_number: string;
     status: boolean;
     image_url: string | null;
+};
+
+/** Normalized query-string state returned by the customers index. */
+export type CustomerFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props supplied by the customer index endpoint. */
+export type CustomersIndexProps = {
+    customers: Paginated<CustomerSummary>;
+    filters: CustomerFilters;
 };
 
 /** Full customer payload used by the show and edit pages. */

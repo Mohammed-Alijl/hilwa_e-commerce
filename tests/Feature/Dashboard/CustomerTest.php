@@ -109,11 +109,29 @@ class CustomerTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Customers/Index')
-                ->has('customers', 1)
-                ->where('customers.0.id', $customer->id)
-                ->where('customers.0.name', 'Existing Customer'));
+                ->has('customers.data', 1)
+                ->where('customers.data.0.id', $customer->id)
+                ->where('customers.data.0.name', 'Existing Customer')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('customers.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_and_paginates_customers(): void
+    {
+        $this->customer();
+        $match = $this->customer(['name' => 'Mona Search', 'email' => 'mona@example.test']);
+
+        $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')
+            ->get(route('customers.index', ['search' => 'Mona', 'per_page' => 30]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Customers/Index')
+                ->has('customers.data', 1)
+                ->where('customers.data.0.id', $match->id)
+                ->where('filters.search', 'Mona')
+                ->where('filters.per_page', 30));
     }
 
     public function test_create_shows_states_and_address_types(): void

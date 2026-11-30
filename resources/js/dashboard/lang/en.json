@@ -1383,6 +1383,14 @@
             "delete": {
                 "title": "Delete customer?",
                 "description": "This permanently deletes {{name}}."
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} customers",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Name, email or mobile",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
             }
         },
         "create": {
