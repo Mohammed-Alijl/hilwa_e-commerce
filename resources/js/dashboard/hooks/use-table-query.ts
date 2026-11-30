@@ -80,5 +80,30 @@ export function useTableQuery(): TableQuery {
 
     const reset = useCallback(() => visit({}), [visit]);
 
-    return { params, setParam, setParams, reset };
+    /**
+     * Set a search value; always resets to page 1.
+     * Search is stored in the URL query string and persists on refresh/sidebar nav.
+     */
+    const setSearch = useCallback(
+        (value: string) => setParams({ search: value, page: '1' }),
+        [setParams],
+    );
+
+    /**
+     * Set the pagination page; resets filters when changing page programmatically.
+     */
+    const setPage = useCallback(
+        (page: number) => setParams({ page: String(page) }),
+        [setParams],
+    );
+
+    /**
+     * Set the number of items per page; resets to page 1 when changing per_page.
+     */
+    const setPerPage = useCallback(
+        (perPage: number) => setParams({ per_page: String(perPage), page: '1' }),
+        [setParams],
+    );
+
+    return { params, setParam, setParams, setSearch, setPage, setPerPage, reset };
 }

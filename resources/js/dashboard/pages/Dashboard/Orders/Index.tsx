@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ReactElement, ReactNode } from 'react';
+import { useTableQuery } from '@/hooks/use-table-query';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -10,7 +11,7 @@ import { OrderFilters } from '@/components/orders/OrderFilters';
 import { OrderTable } from '@/components/orders/OrderTable';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { OrdersIndexProps } from '@/types/orders';
+import type { OrdersIndexProps, OrderFilters as OrderFilterValues } from '@/types/orders';
 
 /** Order list with server-owned filters, pagination and permission-gated creation. */
 const OrdersIndex = Object.assign(
@@ -24,6 +25,9 @@ const OrdersIndex = Object.assign(
         const { t, i18n } = useTranslation();
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
+        // Table query state lives in the URL query string; reset on fresh page load
+        // to prevent stale filter state from carrying over between sidebar navigations.
+        const { params, setParam, setParams, reset } = useTableQuery();
 
         return (
             <>
