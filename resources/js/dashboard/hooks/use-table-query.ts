@@ -26,7 +26,16 @@ function parseParams(url: string): TableQueryParams {
 /** List state lives in the query string; every change visits the same page with replace. */
 export function useTableQuery(): TableQuery {
     const { url } = usePage();
-    const params = useMemo(() => parseParams(url), [url]);
+    // Reset params on fresh page load (no query string) or when URL changes.
+    // This ensures filter state doesn't carry over from previous navigation,
+    // which was causing "no orders found" on sidebar navigation vs data on refresh.
+    const parsed = useMemo(() => {
+        if (!url) return {};
+        const query = url.split('?')[1] ?? '';
+        if (!query) return {};
+        return parseParams(url);
+    }, [url]);
+    const params = parsed;
 
     const visit = useCallback(
         (next: TableQueryParams) => {
