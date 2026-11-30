@@ -183,5 +183,3 @@ return [
     'attributes' => [],
 
 ];
-EOF
-echo written
