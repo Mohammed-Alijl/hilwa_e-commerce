@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CustomerFilters } from '@/components/customers/CustomerFilters';
+import { CustomerShowModal } from '@/components/customers/CustomerShowModal';
 import { CustomerTable } from '@/components/customers/CustomerTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -18,6 +19,7 @@ const CustomersIndex = Object.assign(
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
         const [customerToDelete, setCustomerToDelete] = useState<CustomerSummary | null>(null);
+        const [customerToShow, setCustomerToShow] = useState<CustomerSummary | null>(null);
         const canCreate = can('add_customer');
         const canEdit = can('edit_customer');
 
@@ -69,6 +71,7 @@ const CustomersIndex = Object.assign(
                         <CustomerTable
                             customers={customers.data}
                             canEdit={canEdit}
+                            onView={setCustomerToShow}
                             onDelete={can('delete_customer') ? setCustomerToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -86,6 +89,11 @@ const CustomersIndex = Object.assign(
                             </div>
                         ) : null}
                     </Card>
+
+                    <CustomerShowModal
+                        customer={customerToShow}
+                        onClose={() => setCustomerToShow(null)}
+                    />
 
                     <ConfirmDialog
                         open={customerToDelete !== null}

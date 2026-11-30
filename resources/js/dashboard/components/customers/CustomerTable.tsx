@@ -12,6 +12,7 @@ export type CustomerTableProps = {
     onDelete?: (customer: CustomerSummary) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
+    onView?: (customer: CustomerSummary) => void;
 };
 
 /** Customer list table with contact info, status and permission-aware actions. */
@@ -20,6 +21,7 @@ export function CustomerTable({
     onDelete,
     canEdit = false,
     emptyAction,
+    onView,
 }: CustomerTableProps): ReactElement {
     const { t } = useTranslation();
 
@@ -45,14 +47,23 @@ export function CustomerTable({
         {
             id: 'name',
             header: t('customers.table.name'),
-            cell: (customer) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('customers.show', customer.id)}
-                >
-                    {customer.name}
-                </Link>
-            ),
+            cell: (customer) =>
+                onView ? (
+                    <button
+                        type="button"
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(customer)}
+                    >
+                        {customer.name}
+                    </button>
+                ) : (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('customers.show', customer.id)}
+                    >
+                        {customer.name}
+                    </Link>
+                ),
         },
         { id: 'email', header: t('customers.table.email'), cell: (customer) => customer.email },
         {
