@@ -88,7 +88,7 @@ export function CategoryTable({
                                 href={route('categories.edit', category.id)}
                                 aria-label={t('categories.table.edit', { name: category.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -97,10 +97,11 @@ export function CategoryTable({
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             aria-label={t('categories.table.delete', { name: category.name })}
                             onClick={() => onDelete(category)}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

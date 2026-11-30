@@ -83,7 +83,7 @@ export function CustomerTable({
                                 href={route('customers.edit', customer.id)}
                                 aria-label={t('customers.table.edit', { name: customer.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -92,10 +92,11 @@ export function CustomerTable({
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             aria-label={t('customers.table.delete', { name: customer.name })}
                             onClick={() => onDelete(customer)}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

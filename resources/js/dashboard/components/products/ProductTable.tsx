@@ -113,7 +113,7 @@ export function ProductTable({
                                 href={route('products.edit', product.id)}
                                 aria-label={t('products.table.edit', { name: product.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -122,10 +122,11 @@ export function ProductTable({
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             aria-label={t('products.table.delete', { name: product.name })}
                             onClick={() => onDelete(product)}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

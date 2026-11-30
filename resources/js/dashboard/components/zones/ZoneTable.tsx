@@ -54,7 +54,7 @@ export function ZoneTable({ zones, onDelete, canEdit = false }: ZoneTableProps):
                                 href={route('zones.edit', zone.id)}
                                 aria-label={t('zones.table.edit', { name: zone.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -62,10 +62,11 @@ export function ZoneTable({ zones, onDelete, canEdit = false }: ZoneTableProps):
                         <Button
                             variant="danger"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             onClick={() => onDelete(zone)}
                             aria-label={t('zones.table.delete', { name: zone.name })}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

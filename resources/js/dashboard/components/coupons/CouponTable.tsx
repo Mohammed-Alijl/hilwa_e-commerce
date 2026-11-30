@@ -72,7 +72,7 @@ export function CouponTable({
                                     name: coupon.product_name,
                                 })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -80,12 +80,13 @@ export function CouponTable({
                         <Button
                             variant="danger"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             onClick={() => onDelete(coupon)}
                             aria-label={t('coupons.index.table.delete', {
                                 name: coupon.product_name,
                             })}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

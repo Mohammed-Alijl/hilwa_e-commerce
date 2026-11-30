@@ -81,7 +81,7 @@ export function DriverTable({
                                 href={route('drivers.edit', driver.id)}
                                 aria-label={t('drivers.table.edit', { name: driver.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -90,10 +90,11 @@ export function DriverTable({
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             aria-label={t('drivers.table.delete', { name: driver.name })}
                             onClick={() => onDelete(driver)}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>

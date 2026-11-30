@@ -68,7 +68,7 @@ export function StoreTable({
                                 href={route('stores.edit', store.id)}
                                 aria-label={t('stores.table.edit', { name: store.name })}
                             >
-                                <Pencil className="h-4 w-4" aria-hidden="true" />
+                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                             </Link>
                         </Button>
                     ) : null}
@@ -77,10 +77,11 @@ export function StoreTable({
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className="text-muted hover:text-destructive"
                             aria-label={t('stores.table.delete', { name: store.name })}
                             onClick={() => onDelete(store)}
                         >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
                     ) : null}
                 </div>
