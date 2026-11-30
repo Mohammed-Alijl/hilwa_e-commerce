@@ -203,13 +203,19 @@ class CustomerService
                 ];
                 $customer = $this->customers->create($data);
 
-                foreach ($addresses['latitude'] as $index => $latitude) {
+                $latitudes = $addresses['latitude'] ?? [];
+                foreach ($latitudes as $index => $latitude) {
                     // The create form posts a placeholder card at index 1.
                     if ($index === 1) {
                         continue;
                     }
 
-                    $location = $this->maps->geocode($latitude, $addresses['longitude'][$index]);
+                    $longitude = $addresses['longitude'][$index] ?? null;
+                    if ($longitude === null) {
+                        continue;
+                    }
+
+                    $location = $this->maps->geocode($latitude, $longitude);
                     if (isset($location['error'])) {
                         throw ValidationException::withMessages(['latitude' => $location['error']]);
                     }
