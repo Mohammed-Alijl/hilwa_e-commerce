@@ -5,13 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
-import type { DriverSummary } from '@/types/drivers';
+import { formatMobile } from '@/lib/format';
+import type { DriverDetail } from '@/types/drivers';
 
 export type DriverTableProps = {
-    drivers: DriverSummary[];
-    onDelete?: (driver: DriverSummary) => void;
+    drivers: DriverDetail[];
+    onDelete?: (driver: DriverDetail) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
+    onView?: (driver: DriverDetail) => void;
 };
 
 /** Driver list table with contact info, status and permission-aware actions. */
@@ -20,10 +22,11 @@ export function DriverTable({
     onDelete,
     canEdit = false,
     emptyAction,
+    onView,
 }: DriverTableProps): ReactElement {
     const { t } = useTranslation();
 
-    const columns: DataTableColumn<DriverSummary>[] = [
+    const columns: DataTableColumn<DriverDetail>[] = [
         {
             id: 'image',
             header: <span className="sr-only">{t('drivers.table.image')}</span>,
@@ -45,21 +48,34 @@ export function DriverTable({
         {
             id: 'name',
             header: t('drivers.table.name'),
-            cell: (driver) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('drivers.show', driver.id)}
-                >
-                    {driver.name}
-                </Link>
-            ),
+            cell: (driver) =>
+                onView ? (
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(driver)}
+                    >
+                        {driver.name}
+                    </button>
+                ) : (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('drivers.show', driver.id)}
+                    >
+                        {driver.name}
+                    </Link>
+                ),
         },
         { id: 'email', header: t('drivers.table.email'), cell: (driver) => driver.email },
         {
             id: 'mobile_number',
             header: t('drivers.table.mobileNumber'),
-            cell: (driver) => driver.mobile_number,
+            cell: (driver) => formatMobile(driver.mobile_number),
         },
+        { id: 'state', header: t('drivers.table.state'), cell: (driver) => driver.state_name || '—' },
+        { id: 'city', header: t('drivers.table.city'), cell: (driver) => driver.city_name || '—' },
+        { id: 'zone', header: t('drivers.table.zone'), cell: (driver) => driver.zone_name || '—' },
         {
             id: 'status',
             header: t('drivers.table.status'),

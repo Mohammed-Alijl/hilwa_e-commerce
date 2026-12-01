@@ -22,6 +22,8 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'first_name' => 'string|max:255',
+            'last_name' => 'string|max:255',
             'name' => 'max:255|string',
             'email' => 'email|unique:users,email,'.$this->route('driver'),
             'password' => 'same:confirm-password',

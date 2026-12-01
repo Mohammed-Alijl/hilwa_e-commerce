@@ -73,9 +73,10 @@ class DriverTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Drivers/Index')
-                ->has('drivers', 1)
-                ->where('drivers.0.id', $driver->id)
-                ->where('drivers.0.name', 'Existing Driver'));
+                ->has('drivers.data', 1)
+                ->where('drivers.data.0.id', $driver->id)
+                ->where('drivers.data.0.name', 'Existing Driver')
+                ->has('filters'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('drivers.index'))->assertForbidden();
     }

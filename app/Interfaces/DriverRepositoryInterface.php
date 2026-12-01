@@ -3,12 +3,16 @@
 namespace App\Interfaces;
 
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface DriverRepositoryInterface
 {
     /** Get all drivers. */
     public function list(): Collection;
+
+    /** Paginate drivers with optional search. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find a user or fail. */
     public function find(int $id): User;

@@ -27,7 +27,7 @@ function initialValues(driver: DriverFormProps['driver']): DriverFormData {
 
 export function DriverForm({ driver, zones }: DriverFormProps): ReactElement {
     const { t } = useTranslation();
-    const editing = driver !== null;
+    const editing = driver != null;
     const form = useForm<DriverFormData>(initialValues(driver));
     const zoneOptions = zones.map((zone) => ({
         value: String(zone.id),

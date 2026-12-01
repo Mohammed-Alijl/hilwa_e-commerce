@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DriverOverview } from '@/components/drivers/DriverOverview';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { DriverDetail } from '@/types/drivers';
@@ -12,7 +12,7 @@ type DriverShowProps = {
     driver: DriverDetail;
 };
 
-/** Read-only driver detail: contact info, status and address. */
+/** Read-only driver detail: contact info, status and location. */
 const DriversShow = Object.assign(
     function DriversShowContent({ driver }: DriverShowProps): ReactElement {
         const { t } = useTranslation();
@@ -51,47 +51,7 @@ const DriversShow = Object.assign(
                         </div>
                     </header>
 
-                    <div className="grid gap-4 lg:grid-cols-3">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>{t('drivers.show.summary')}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-2 text-sm">
-                                <dl className="space-y-2">
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.name')}</dt>
-                                        <dd>{driver.name}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.email')}</dt>
-                                        <dd>{driver.email}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">
-                                            {t('drivers.show.mobileNumber')}
-                                        </dt>
-                                        <dd>{driver.mobile_number}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.address')}</dt>
-                                        <dd>{driver.address}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.status')}</dt>
-                                        <dd>
-                                            {driver.status
-                                                ? t('drivers.status.active')
-                                                : t('drivers.status.inactive')}
-                                        </dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('drivers.show.zone')}</dt>
-                                        <dd>{String(driver.zone_id ?? '-')}</dd>
-                                    </div>
-                                </dl>
-                            </CardContent>
-                        </Card>
-                    </div>
+                    <DriverOverview driver={driver} />
                 </div>
             </>
         );

@@ -1515,6 +1515,14 @@
             "delete": {
                 "title": "حذف السائق؟",
                 "description": "سيتم حذف {{name}} نهائيًا."
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} سائق",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "الاسم أو البريد أو الجوال",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
             }
         },
         "create": {
@@ -1534,7 +1542,11 @@
             "mobileNumber": "رقم الجوال",
             "address": "العنوان",
             "status": "الحالة",
-            "zone": "المنطقة"
+            "zone": "المنطقة",
+            "contact": "معلومات التواصل",
+            "location": "الموقع",
+            "state": "المنطقة",
+            "city": "المدينة"
         },
         "table": {
             "image": "الصورة",
@@ -1542,6 +1554,9 @@
             "email": "البريد الإلكتروني",
             "mobileNumber": "رقم الجوال",
             "status": "الحالة",
+            "state": "المنطقة",
+            "city": "المدينة",
+            "zone": "المنطقة",
             "actions": "الإجراءات",
             "edit": "تعديل {{name}}",
             "delete": "حذف {{name}}"

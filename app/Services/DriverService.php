@@ -84,7 +84,11 @@ class DriverService
         $persisted = false;
         try {
             $driver = $this->drivers->find($id);
+            $name = $this->composeName($data);
             $fields = Arr::only($data, ['name', 'email', 'address', 'zone_id', 'status']);
+            if ($name !== null) {
+                $fields['name'] = $name;
+            }
             $fields = array_filter($fields, fn ($value) => $value !== null && $value !== '');
             if (array_key_exists('password', $data) && trim((string) $data['password']) !== '') {
                 $fields['password'] = Hash::make($data['password']);
@@ -124,11 +128,18 @@ class DriverService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->drivers->paginate($filters);
+
             return [
-                'drivers' => $this->drivers->list()->map(fn (User $driver): array => $this->driverSummary($driver))->all(),
+                'drivers' => $page->appends($filters)->through(fn (User $driver): array => $this->driverSummary($driver))->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Driver index data lookup failed', ['error' => $e->getMessage()]);
@@ -184,6 +195,9 @@ class DriverService
             'status' => (bool) $driver->status,
             'image_url' => $driver->image ? asset('img/drivers/'.$driver->image) : null,
             'zone_id' => $driver->zone_id ?? null,
+            'zone_name' => (string) ($driver->zone?->name ?? ''),
+            'city_name' => (string) ($driver->zone?->city?->name ?? ''),
+            'state_name' => (string) ($driver->zone?->city?->state?->name ?? ''),
         ];
     }
 
@@ -192,6 +206,19 @@ class DriverService
         return array_merge($this->driverSummary($driver), [
             'address' => (string) ($driver->address ?? ''),
         ]);
+    }
+
+    private function composeName(array $data): ?string
+    {
+        $first = trim((string) ($data['first_name'] ?? ''));
+        $last = trim((string) ($data['last_name'] ?? ''));
+        if ($first !== '' || $last !== '') {
+            return trim($first.' '.$last);
+        }
+
+        $name = trim((string) ($data['name'] ?? ''));
+
+        return $name !== '' ? $name : null;
     }
 
     private function discardImage(?string $imageName): void

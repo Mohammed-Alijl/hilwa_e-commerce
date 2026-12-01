@@ -2,7 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { DriverSummary } from '@/types/drivers';
+import type { Paginated } from '@/types/models';
+import type { DriverDetail } from '@/types/drivers';
 import DriversIndex from './Index';
 
 const page = vi.hoisted(() => ({ permissions: [] as string[] }));
@@ -25,7 +26,7 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     };
 });
 
-const driver: DriverSummary = {
+const driver: DriverDetail = {
     id: 5,
     name: 'Existing Driver',
     email: 'driver@example.test',
@@ -33,6 +34,16 @@ const driver: DriverSummary = {
     status: true,
     image_url: null,
     zone_id: 1,
+    zone_name: 'North Zone',
+    city_name: 'Riyadh',
+    state_name: 'Riyadh',
+    address: '123 Main St',
+};
+
+const filters = {
+    search: '',
+    per_page: 15,
+    page: 1,
 };
 
 describe('DriversIndex', () => {
@@ -45,7 +56,12 @@ describe('DriversIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<DriversIndex drivers={[driver]} />);
+        render(
+            <DriversIndex
+                drivers={{ data: [driver], links: [], from: 1, to: 1, total: 1, last_page: 1, current_page: 1, per_page: 15 } as unknown as Paginated<DriverDetail>}
+                filters={filters}
+            />,
+        );
 
         expect(screen.getByRole('link', { name: 'Create driver' })).toHaveAttribute(
             'href',
@@ -64,7 +80,12 @@ describe('DriversIndex', () => {
     it('hides mutations when the admin can only view drivers', () => {
         page.permissions = ['view_driver'];
 
-        render(<DriversIndex drivers={[driver]} />);
+        render(
+            <DriversIndex
+                drivers={{ data: [driver], links: [], from: 1, to: 1, total: 1, last_page: 1, current_page: 1, per_page: 15 } as unknown as Paginated<DriverDetail>}
+                filters={filters}
+            />,
+        );
 
         expect(screen.queryByRole('link', { name: 'Create driver' })).not.toBeInTheDocument();
         expect(

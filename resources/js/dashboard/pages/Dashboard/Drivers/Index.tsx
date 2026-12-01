@@ -1,24 +1,25 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DriverFilters } from '@/components/drivers/DriverFilters';
+import { DriverShowModal } from '@/components/drivers/DriverShowModal';
 import { DriverTable } from '@/components/drivers/DriverTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { DriverSummary } from '@/types/drivers';
+import type { DriverDetail, DriversIndexProps } from '@/types/drivers';
 
-type DriversIndexProps = {
-    drivers: DriverSummary[];
-};
-
-/** Driver catalog list with permission-gated create, edit and delete actions. */
+/** Driver catalog list with server-owned search, pagination and permission-gated actions. */
 const DriversIndex = Object.assign(
-    function DriversIndexContent({ drivers }: DriversIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function DriversIndexContent({ drivers, filters }: DriversIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
-        const [driverToDelete, setDriverToDelete] = useState<DriverSummary | null>(null);
+        const number = new Intl.NumberFormat(i18n.language);
+        const [driverToDelete, setDriverToDelete] = useState<DriverDetail | null>(null);
+        const [driverToShow, setDriverToShow] = useState<DriverDetail | null>(null);
         const canCreate = can('add_driver');
         const canEdit = can('edit_driver');
 
@@ -54,24 +55,45 @@ const DriversIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <DriverFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <DriverTable
-                                drivers={drivers}
-                                canEdit={canEdit}
-                                onDelete={can('delete_driver') ? setDriverToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('drivers.create')}>
-                                                {t('drivers.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {drivers.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('drivers.index.results', {
+                                    from: number.format(drivers.from ?? 0),
+                                    to: number.format(drivers.to ?? 0),
+                                    total: number.format(drivers.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <DriverTable
+                            drivers={drivers.data}
+                            canEdit={canEdit}
+                            onView={setDriverToShow}
+                            onDelete={can('delete_driver') ? setDriverToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('drivers.create')}>
+                                            {t('drivers.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {drivers.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={drivers.links} />
+                            </div>
+                        ) : null}
                     </Card>
+
+                    <DriverShowModal
+                        driver={driverToShow}
+                        onClose={() => setDriverToShow(null)}
+                    />
 
                     <ConfirmDialog
                         open={driverToDelete !== null}

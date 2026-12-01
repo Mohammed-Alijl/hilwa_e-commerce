@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the driver index table. */
 export type DriverSummary = {
     id: number;
@@ -7,11 +9,27 @@ export type DriverSummary = {
     status: boolean;
     image_url: string | null;
     zone_id: number | null;
+    zone_name: string;
+    city_name: string;
+    state_name: string;
 };
 
 /** Full driver payload used by the show and edit pages. */
 export type DriverDetail = DriverSummary & {
     address: string;
+};
+
+/** Normalized query-string state returned by the drivers index. */
+export type DriverFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props supplied by the driver index endpoint. */
+export type DriversIndexProps = {
+    drivers: Paginated<DriverDetail>;
+    filters: DriverFilters;
 };
 
 /** State lookup option for the driver form. */
@@ -28,8 +46,8 @@ export type DriverZone = {
 
 /** Props shared by the driver create and edit forms. */
 export type DriverFormProps = {
-    driver: DriverDetail | null;
-    states: DriverState[];
+    driver?: DriverDetail | null;
+    states?: DriverState[];
     zones: DriverZone[];
 };
 

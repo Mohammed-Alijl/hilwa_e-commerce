@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Driver\IndexRequest;
 use App\Http\Requests\Driver\StoreRequest;
 use App\Http\Requests\Driver\UpdateRequest;
 use App\Services\DriverService;
@@ -19,9 +20,9 @@ class DriverController extends Controller
         $this->middleware('permission:delete_driver', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Drivers/Index', $this->driverService->indexData());
+        return Inertia::render('Dashboard/Drivers/Index', $this->driverService->indexData($request->validated()));
     }
 
     public function create(): Response

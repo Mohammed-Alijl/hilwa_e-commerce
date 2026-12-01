@@ -1515,6 +1515,14 @@
             "delete": {
                 "title": "Delete driver?",
                 "description": "This permanently deletes {{name}}."
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} drivers",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Name, email or mobile",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
             }
         },
         "create": {
@@ -1534,7 +1542,11 @@
             "mobileNumber": "Mobile Number",
             "address": "Address",
             "status": "Status",
-            "zone": "Zone"
+            "zone": "Zone",
+            "contact": "Contact information",
+            "location": "Location",
+            "state": "State",
+            "city": "City"
         },
         "table": {
             "image": "Image",
@@ -1542,6 +1554,9 @@
             "email": "Email",
             "mobileNumber": "Mobile Number",
             "status": "Status",
+            "state": "State",
+            "city": "City",
+            "zone": "Zone",
             "actions": "Actions",
             "edit": "Edit {{name}}",
             "delete": "Delete {{name}}"
