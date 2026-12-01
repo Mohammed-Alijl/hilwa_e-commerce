@@ -1583,6 +1583,7 @@
                 "email": "البريد الإلكتروني",
                 "mobileNumber": "رقم الجوال",
                 "password": "كلمة المرور",
+                "confirmPassword": "تأكيد كلمة المرور",
                 "zone": "المنطقة",
                 "selectZone": "اختر منطقة",
                 "address": "العنوان",

@@ -1583,6 +1583,7 @@
                 "email": "Email",
                 "mobileNumber": "Mobile Number",
                 "password": "Password",
+                "confirmPassword": "Confirm Password",
                 "zone": "Zone",
                 "selectZone": "Select a zone",
                 "address": "Address",

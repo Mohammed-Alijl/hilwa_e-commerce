@@ -57,6 +57,7 @@ export type DriverFormData = {
     last_name: string;
     email: string;
     password: string;
+    'confirm-password': string;
     mobile_number: string;
     zone_id: number | null;
     address: string;

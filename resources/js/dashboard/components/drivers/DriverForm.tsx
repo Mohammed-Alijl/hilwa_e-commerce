@@ -17,6 +17,7 @@ function initialValues(driver: DriverFormProps['driver']): DriverFormData {
         last_name: parts.slice(1).join(' ') ?? '',
         email: driver?.email ?? '',
         password: '',
+        'confirm-password': '',
         mobile_number: driver?.mobile_number ?? '',
         zone_id: driver?.zone_id ?? null,
         address: driver?.address ?? '',
@@ -151,6 +152,28 @@ export function DriverForm({ driver, zones }: DriverFormProps): ReactElement {
                         />
                         <span id="password-error" hidden>
                             {form.errors.password}
+                        </span>
+                    </FormField>
+                    <FormField
+                        name="confirm-password"
+                        label={t('drivers.form.details.confirmPassword')}
+                        error={form.errors['confirm-password']}
+                        required={!editing}
+                    >
+                        <Input
+                            id="confirm-password"
+                            type="password"
+                            value={form.data['confirm-password']}
+                            autoComplete="new-password"
+                            required={!editing}
+                            aria-invalid={Boolean(form.errors['confirm-password'])}
+                            aria-describedby="confirm-password-error"
+                            onChange={(event) =>
+                                form.setData('confirm-password', event.currentTarget.value)
+                            }
+                        />
+                        <span id="confirm-password-error" hidden>
+                            {form.errors['confirm-password']}
                         </span>
                     </FormField>
                     <FormField
