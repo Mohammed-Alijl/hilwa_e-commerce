@@ -34,6 +34,8 @@ class StoreRequest extends FormRequest
             'use_for.*' => ['nullable', Rule::in(['delivery', 'billing'])],
             'status' => 'nullable|array',
             'status.*' => 'nullable|boolean',
+            'address_two' => 'nullable|array',
+            'address_two.*' => 'nullable|string|max:255',
         ];
     }
 

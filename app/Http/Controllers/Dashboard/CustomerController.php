@@ -56,10 +56,11 @@ class CustomerController extends Controller
     {
         $this->customerService->updateWithAddresses(
             (int) $id,
-            $request->only(['name', 'email', 'mobile_number', 'password']),
+            $request->only(['first_name', 'last_name', 'name', 'email', 'mobile_number', 'password']),
             $request->only(['latitude', 'longitude', 'isDefault', 'address_type', 'use_for', 'status', 'address_two']),
             $request->file('pic'),
             $request->input('address_id', []),
+            $request->input('deleted_address_ids', []),
         );
 
         return redirect()->route('customers.index')->with('edit-success', __('success_messages.customer.edit.success'));

@@ -1403,17 +1403,23 @@
         },
         "show": {
             "title": "تفاصيل العميل",
-            "summary": "الملخص",
+            "contact": "معلومات التواصل",
             "addresses": "العناوين",
             "addressCount": "{{count}} عنوان",
             "edit": "تعديل العميل",
-            "name": "الاسم",
+            "addAddress": "إضافة عنوان",
+            "customerSince": "عميل منذ",
+            "defaultAddress": "افتراضي",
+            "useFor": "الاستخدام",
+            "coordinates": "الإحداثيات",
             "email": "البريد الإلكتروني",
             "mobileNumber": "رقم الجوال",
             "status": "الحالة",
             "address": "العنوان",
-            "district": "المنطقة",
+            "district": "الحي",
+            "street": "الشارع",
             "city": "المدينة",
+            "postalCode": "الرمز البريدي",
             "noAddresses": "لا توجد عناوين مضافة."
         },
         "table": {
@@ -1437,6 +1443,17 @@
             "backToCustomer": "العودة إلى العميل",
             "edit": "تعديل"
         },
+        "address": {
+            "types": {
+                "home": "المنزل",
+                "office": "العمل",
+                "other": "آخر"
+            },
+            "useFor": {
+                "delivery": "التوصيل",
+                "billing": "الفوترة"
+            }
+        },
         "form": {
             "saving": "جارٍ الحفظ…",
             "save": "حفظ التغييرات",
@@ -1447,8 +1464,42 @@
                 "lastName": "الاسم الأخير",
                 "email": "البريد الإلكتروني",
                 "mobileNumber": "رقم الجوال",
+                "mobilePrefix": "05",
                 "password": "كلمة المرور",
-                "confirmPassword": "تأكيد كلمة المرور"
+                "passwordHint": "اتركه فارغًا للاحتفاظ بكلمة المرور الحالية.",
+                "confirmPassword": "تأكيد كلمة المرور",
+                "image": "صورة الملف الشخصي"
+            },
+            "addresses": {
+                "title": "العناوين",
+                "description": "أضف عناوين التوصيل أو الفوترة لهذا العميل.",
+                "add": "إضافة عنوان",
+                "empty": "لم تتم إضافة عناوين بعد."
+            },
+            "address": {
+                "title": "العنوان {{index}}",
+                "description": "أدخل الإحداثيات ثم ابحث عن الموقع لملء الحقول.",
+                "remove": "حذف العنوان {{index}}",
+                "latitude": "خط العرض",
+                "longitude": "خط الطول",
+                "lookUp": "البحث عن الموقع",
+                "lookingUp": "جارٍ البحث…",
+                "lookupHint": "تملأ الإحداثيات حقول العنوان.",
+                "lookupFailed": "تعذر البحث عن الموقع. حاول مرة أخرى.",
+                "coordinatesRequired": "كل عنوان يحتاج إلى خط عرض وخط طول.",
+                "country": "الدولة",
+                "state": "المنطقة",
+                "city": "المدينة",
+                "district": "الحي",
+                "street": "الشارع",
+                "addressOne": "العنوان الأول",
+                "addressTwo": "العنوان الثاني",
+                "postalCode": "الرمز البريدي",
+                "addressType": "نوع العنوان",
+                "useFor": "الاستخدام",
+                "isDefault": "العنوان الافتراضي",
+                "status": "الحالة",
+                "choose": "اختر"
             }
         },
         "empty": {

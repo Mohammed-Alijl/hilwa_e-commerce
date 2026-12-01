@@ -113,4 +113,5 @@ return [
 
     'customer.delete.failed' => 'You cannot delete this customer because it is already in use (has orders).',
     'customer.address.mismatch' => 'All address rows must have the same number of entries.',
+    'customer.address.not_found' => 'Address not found',
 ];

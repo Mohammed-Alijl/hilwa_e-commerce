@@ -45,3 +45,10 @@ export function formatNumber(value: number | string, locale: string): string {
         ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(number)
         : '—';
 }
+
+/** Formats a Saudi mobile number stored as the eight digits after the 05 prefix. */
+export function formatMobile(value: string): string {
+    const digits = value.replace(/\D/g, '');
+
+    return digits === '' ? '—' : `05${digits.slice(-8)}`;
+}

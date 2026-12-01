@@ -19,6 +19,7 @@ class CustomerRepository implements CustomerRepositoryInterface
     public function paginate(array $filters): LengthAwarePaginator
     {
         return User::where('type', 'customer')
+            ->with(['addresses.city.state', 'addresses.addressType'])
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $like = '%'.$search.'%';
 
@@ -34,7 +35,7 @@ class CustomerRepository implements CustomerRepositoryInterface
 
     public function find(int $id): User
     {
-        return User::findOrFail($id);
+        return User::with(['addresses.city.state', 'addresses.addressType'])->findOrFail($id);
     }
 
     public function create(array $data): User

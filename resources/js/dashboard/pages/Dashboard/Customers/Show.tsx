@@ -1,17 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CustomerOverview } from '@/components/customers/CustomerOverview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { CustomerDetail } from '@/types/customers';
@@ -20,7 +12,7 @@ type CustomerShowProps = {
     customer: CustomerDetail;
 };
 
-/** Read-only customer detail: contact info, status and addresses. */
+/** Read-only customer detail page; shares its body with the index view modal. */
 const CustomersShow = Object.assign(
     function CustomersShowContent({ customer }: CustomerShowProps): ReactElement {
         const { t } = useTranslation();
@@ -59,92 +51,7 @@ const CustomersShow = Object.assign(
                         </div>
                     </header>
 
-                    <div className="grid gap-4 lg:grid-cols-3">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>{t('customers.show.summary')}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-2 text-sm">
-                                <dl className="space-y-2">
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('customers.show.name')}</dt>
-                                        <dd>{customer.name}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('customers.show.email')}</dt>
-                                        <dd>{customer.email}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">
-                                            {t('customers.show.mobileNumber')}
-                                        </dt>
-                                        <dd>{customer.mobile_number}</dd>
-                                    </div>
-                                    <div className="flex justify-between gap-3">
-                                        <dt className="text-muted">{t('customers.show.status')}</dt>
-                                        <dd>
-                                            {customer.status
-                                                ? t('customers.status.active')
-                                                : t('customers.status.inactive')}
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </CardContent>
-                        </Card>
-
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>{t('customers.show.addresses')}</CardTitle>
-                                <CardDescription>
-                                    {t('customers.show.addressCount', {
-                                        count: customer.addresses.length,
-                                    })}
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                {customer.addresses.length > 0 ? (
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead>{t('customers.show.address')}</TableHead>
-                                                <TableHead>
-                                                    {t('customers.show.district')}
-                                                </TableHead>
-                                                <TableHead>{t('customers.show.city')}</TableHead>
-                                                <TableHead>{t('customers.show.status')}</TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {customer.addresses.map((address) => (
-                                                <TableRow key={address.id}>
-                                                    <TableCell>{address.address_one}</TableCell>
-                                                    <TableCell>{address.district}</TableCell>
-                                                    <TableCell>{address.postal_code}</TableCell>
-                                                    <TableCell>
-                                                        <Badge
-                                                            tone={
-                                                                address.status
-                                                                    ? 'success'
-                                                                    : 'neutral'
-                                                            }
-                                                        >
-                                                            {address.status
-                                                                ? t('customers.status.active')
-                                                                : t('customers.status.inactive')}
-                                                        </Badge>
-                                                    </TableCell>
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                ) : (
-                                    <p className="text-sm text-muted">
-                                        {t('customers.show.noAddresses')}
-                                    </p>
-                                )}
-                            </CardContent>
-                        </Card>
-                    </div>
+                    <CustomerOverview customer={customer} />
                 </div>
             </>
         );

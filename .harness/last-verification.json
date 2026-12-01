@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-11-30T11:54:00.400812+00:00",
+  "checkedAt": "2026-12-01T16:54:38.456021+00:00",
   "results": [
     {
       "name": "test",
-      "status": "passed",
+      "status": "failed",
       "command": "php8.1 artisan test --env=testing && npm run test",
-      "exitCode": 0
+      "exitCode": 2
     },
     {
       "name": "lint",
-      "status": "passed",
+      "status": "failed",
       "command": "git diff --name-only --diff-filter=ACMR 9ea3c73 -- '*.php' ':(exclude)resources/views/**' | xargs -r php8.1 vendor/bin/pint --test && npm run lint && npm run format:check",
-      "exitCode": 0
+      "exitCode": 123
     },
     {
       "name": "typecheck",

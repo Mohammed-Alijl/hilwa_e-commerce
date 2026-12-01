@@ -115,4 +115,5 @@ return [
 
     'customer.delete.failed' => 'لا يمكنك حذف هذا العميل لانه مستخدم بالفعل (لديه طلبات).',
     'customer.address.mismatch' => 'يجب أن تحتوي جميع صفوف العنوان على نفس عدد المدخلات.',
+    'customer.address.not_found' => 'العنوان غير موجود',
 ];

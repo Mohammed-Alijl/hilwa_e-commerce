@@ -103,7 +103,7 @@ class CustomerTest extends TestCase
     public function test_index_lists_customers_and_requires_permission(): void
     {
         $customer = $this->customer();
-        $this->address($customer);
+        $address = $this->address($customer);
 
         $this->actingAs($this->actingAsAdmin(['view_customer']), 'admin')->get(route('customers.index'))
             ->assertOk()
@@ -112,6 +112,11 @@ class CustomerTest extends TestCase
                 ->has('customers.data', 1)
                 ->where('customers.data.0.id', $customer->id)
                 ->where('customers.data.0.name', 'Existing Customer')
+                ->where('customers.data.0.created_at', $customer->created_at->toIso8601String())
+                ->has('customers.data.0.addresses', 1)
+                ->where('customers.data.0.addresses.0.city_name', $address->city->name)
+                ->where('customers.data.0.addresses.0.state_name', $address->city->state->name)
+                ->where('customers.data.0.addresses.0.address_type_name', $address->addressType->name)
                 ->where('filters.search', '')
                 ->where('filters.per_page', 15));
 
@@ -141,15 +146,20 @@ class CustomerTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Customers/Create')
                 ->has('states')
-                ->has('address_types'));
+                ->has('address_types')
+                ->where('country', 'Saudi Arabia')
+                ->where('use_for_types', ['delivery', 'billing']));
     }
 
     public function test_store_creates_customer_and_address_from_parallel_arrays(): void
     {
         $this->fakeGeocode($this->location());
 
+        $payload = $this->customerPayload() + $this->addressArrays();
+        $payload['address_two'] = ['Apartment 4'];
+
         $this->actingAs($this->actingAsAdmin(['add_customer']), 'admin')
-            ->post(route('customers.store'), $this->customerPayload() + $this->addressArrays())
+            ->post(route('customers.store'), $payload)
             ->assertRedirect(route('customers.index'))->assertSessionHas('add-success');
 
         $customer = User::where('email', 'new-customer@example.test')->firstOrFail();
@@ -163,21 +173,22 @@ class CustomerTest extends TestCase
         $this->assertSame('Malaz', $address->district);
         $this->assertSame('King Road', $address->street);
         $this->assertSame('King Road, Riyadh', $address->address_one);
+        $this->assertSame('Apartment 4', $address->address_two);
         $this->assertEquals('12345', $address->postal_code);
         $this->assertSame('Test City', $address->city->name);
         $this->assertSame('Riyadh Province', $address->city->state->name);
     }
 
-    public function test_store_skips_the_second_address_row_legacy_quirk(): void
+    public function test_store_creates_every_address_row(): void
     {
-        $this->fakeGeocode($this->location(), 2);
+        $this->fakeGeocode($this->location(), 3);
 
         $this->actingAs($this->actingAsAdmin(['add_customer']), 'admin')
             ->post(route('customers.store'), $this->customerPayload() + $this->addressArrays(3))
             ->assertRedirect(route('customers.index'))->assertSessionHas('add-success');
 
         $customer = User::where('email', 'new-customer@example.test')->firstOrFail();
-        $this->assertSame(2, CustomerAddress::where('customer_id', $customer->id)->count());
+        $this->assertSame(3, CustomerAddress::where('customer_id', $customer->id)->count());
     }
 
     public function test_store_uploads_to_the_customer_image_directory(): void
@@ -233,6 +244,7 @@ class CustomerTest extends TestCase
     public function test_show_and_edit_display_the_customer_and_lookups(): void
     {
         $customer = $this->customer();
+        $address = $this->address($customer);
         $admin = $this->actingAs($this->actingAsAdmin(['view_customer', 'edit_customer']), 'admin');
 
         $admin->get(route('customers.show', $customer->id))
@@ -240,13 +252,17 @@ class CustomerTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Customers/Show')
                 ->where('customer.id', $customer->id)
-                ->where('customer.name', 'Existing Customer'));
+                ->where('customer.name', 'Existing Customer')
+                ->where('customer.addresses.0.city_name', $address->city->name)
+                ->where('customer.addresses.0.state_name', $address->city->state->name)
+                ->where('customer.addresses.0.address_type_name', $address->addressType->name));
         $admin->get(route('customers.edit', $customer->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Customers/Edit')
                 ->has('states')
                 ->has('address_types')
+                ->where('country', 'Saudi Arabia')
                 ->where('customer.id', $customer->id));
     }
 
@@ -340,7 +356,62 @@ class CustomerTest extends TestCase
                 'mobile_number' => '11112222', 'address_id' => [99999],
             ] + $this->addressArrays())
             ->assertRedirect(route('customers.edit', $customer->id))
-            ->assertSessionHasErrors(['latitude' => 'Address not found']);
+            ->assertSessionHasErrors(['address_id' => 'Address not found']);
+    }
+
+    public function test_update_composes_the_name_from_first_and_last_name(): void
+    {
+        $customer = $this->customer();
+        $address = $this->address($customer);
+        $this->fakeGeocode($this->location());
+
+        $this->actingAs($this->actingAsAdmin(['edit_customer']), 'admin')
+            ->put(route('customers.update', $customer->id), [
+                'first_name' => 'Mona',
+                'last_name' => 'Al Harbi',
+                'email' => 'customer@example.test',
+                'mobile_number' => '11112222',
+                'address_id' => [$address->id],
+            ] + $this->addressArrays())
+            ->assertRedirect(route('customers.index'))->assertSessionHas('edit-success');
+
+        $this->assertSame('Mona Al Harbi', $customer->refresh()->name);
+    }
+
+    public function test_update_deletes_requested_addresses_and_allows_none_left(): void
+    {
+        $customer = $this->customer();
+        $first = $this->address($customer);
+        $second = $this->address($customer);
+
+        $this->actingAs($this->actingAsAdmin(['edit_customer']), 'admin')
+            ->put(route('customers.update', $customer->id), [
+                'deleted_address_ids' => [$first->id, $second->id],
+            ])
+            ->assertRedirect(route('customers.index'))->assertSessionHas('edit-success');
+
+        $this->assertSame(0, CustomerAddress::where('customer_id', $customer->id)->count());
+    }
+
+    public function test_update_rejects_an_address_that_belongs_to_another_customer(): void
+    {
+        $customer = $this->customer();
+        $other = $this->customer(['email' => 'other@example.test', 'mobile_number' => '33334444']);
+        $foreign = $this->address($other);
+        $this->fakeGeocode($this->location());
+
+        $this->from(route('customers.edit', $customer->id))
+            ->actingAs($this->actingAsAdmin(['edit_customer']), 'admin')
+            ->put(route('customers.update', $customer->id), [
+                'email' => 'customer@example.test',
+                'mobile_number' => '11112222',
+                'address_id' => [$foreign->id],
+            ] + $this->addressArrays())
+            ->assertRedirect(route('customers.edit', $customer->id))
+            ->assertSessionHasErrors('address_id');
+
+        $this->assertSame('Old District', $foreign->refresh()->district);
+        $this->assertSame(0, CustomerAddress::where('customer_id', $customer->id)->count());
     }
 
     public function test_destroy_removes_customer_and_non_default_image(): void

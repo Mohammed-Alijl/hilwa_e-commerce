@@ -1403,17 +1403,23 @@
         },
         "show": {
             "title": "Customer details",
-            "summary": "Summary",
+            "contact": "Contact information",
             "addresses": "Addresses",
             "addressCount": "{{count}} address/addresses",
             "edit": "Edit customer",
-            "name": "Name",
+            "addAddress": "Add address",
+            "customerSince": "Customer since",
+            "defaultAddress": "Default",
+            "useFor": "Use for",
+            "coordinates": "Coordinates",
             "email": "Email",
             "mobileNumber": "Mobile Number",
             "status": "Status",
             "address": "Address",
             "district": "District",
+            "street": "Street",
             "city": "City",
+            "postalCode": "Postal Code",
             "noAddresses": "No addresses added."
         },
         "table": {
@@ -1437,6 +1443,17 @@
             "backToCustomer": "Back to customer",
             "edit": "Edit"
         },
+        "address": {
+            "types": {
+                "home": "Home",
+                "office": "Office",
+                "other": "Other"
+            },
+            "useFor": {
+                "delivery": "Delivery",
+                "billing": "Billing"
+            }
+        },
         "form": {
             "saving": "Saving…",
             "save": "Save changes",
@@ -1447,8 +1464,42 @@
                 "lastName": "Last Name",
                 "email": "Email",
                 "mobileNumber": "Mobile Number",
+                "mobilePrefix": "05",
                 "password": "Password",
-                "confirmPassword": "Confirm Password"
+                "passwordHint": "Leave blank to keep the current password.",
+                "confirmPassword": "Confirm Password",
+                "image": "Profile image"
+            },
+            "addresses": {
+                "title": "Addresses",
+                "description": "Add delivery or billing addresses for this customer.",
+                "add": "Add address",
+                "empty": "No addresses added yet."
+            },
+            "address": {
+                "title": "Address {{index}}",
+                "description": "Enter the coordinates, look up the location, then review the filled fields.",
+                "remove": "Remove address {{index}}",
+                "latitude": "Latitude",
+                "longitude": "Longitude",
+                "lookUp": "Look up location",
+                "lookingUp": "Looking up…",
+                "lookupHint": "Coordinates fill the address fields.",
+                "lookupFailed": "Location lookup failed. Try again.",
+                "coordinatesRequired": "Every address needs a latitude and longitude.",
+                "country": "Country",
+                "state": "State",
+                "city": "City",
+                "district": "District",
+                "street": "Street",
+                "addressOne": "Address One",
+                "addressTwo": "Address Two",
+                "postalCode": "Postal Code",
+                "addressType": "Address Type",
+                "useFor": "Use For",
+                "isDefault": "Default address",
+                "status": "Status",
+                "choose": "Choose"
             }
         },
         "empty": {

@@ -1,6 +1,6 @@
 import type { Paginated } from '@/types/models';
 
-/** Row shape shared by the customer index table. */
+/** Row shape shared by the customer index table and detail views. */
 export type CustomerSummary = {
     id: number;
     name: string;
@@ -8,6 +8,32 @@ export type CustomerSummary = {
     mobile_number: string;
     status: boolean;
     image_url: string | null;
+};
+
+/** Address shape returned by the customer detail payload. */
+export type CustomerAddress = {
+    id: number;
+    latitude: number;
+    longitude: number;
+    district: string;
+    street: string;
+    address_one: string;
+    address_two: string;
+    postal_code: string;
+    is_default: boolean;
+    address_type_id: number;
+    address_type_name: string;
+    city_id: number;
+    city_name: string;
+    state_name: string;
+    use_for: string;
+    status: boolean;
+};
+
+/** Full customer payload used by the index, show, edit and detail modal. */
+export type CustomerDetail = CustomerSummary & {
+    created_at: string | null;
+    addresses: CustomerAddress[];
 };
 
 /** Normalized query-string state returned by the customers index. */
@@ -19,28 +45,8 @@ export type CustomerFilters = {
 
 /** Props supplied by the customer index endpoint. */
 export type CustomersIndexProps = {
-    customers: Paginated<CustomerSummary>;
+    customers: Paginated<CustomerDetail>;
     filters: CustomerFilters;
-};
-
-/** Full customer payload used by the show and edit pages. */
-export type CustomerDetail = CustomerSummary & {
-    addresses: CustomerAddressSummary[];
-};
-
-/** Customer address summary used by the show page. */
-export type CustomerAddressSummary = {
-    id: number;
-    latitude: number;
-    longitude: number;
-    district: string;
-    street: string;
-    address_one: string;
-    postal_code: string;
-    is_default: boolean;
-    address_type_id: number;
-    use_for: string;
-    status: boolean;
 };
 
 /** State lookup option for the customer form. */
@@ -57,12 +63,15 @@ export type CustomerAddressType = {
 
 /** Props shared by the customer create and edit forms. */
 export type CustomerFormProps = {
-    customer: CustomerDetail | null;
+    /** Absent on the create endpoint; null when passed explicitly. */
+    customer?: CustomerDetail | null;
     states: CustomerState[];
     address_types: CustomerAddressType[];
+    country: string;
+    use_for_types: string[];
 };
 
-/** Fields named exactly like the Customer StoreRequest / UpdateRequest rules. */
+/** Customer fields named exactly like the Customer StoreRequest / UpdateRequest rules. */
 export type CustomerFormData = {
     first_name: string;
     last_name: string;
@@ -70,12 +79,5 @@ export type CustomerFormData = {
     password: string;
     'confirm-password': string;
     mobile_number: string;
-    latitude: number[];
-    longitude: number[];
-    is_default: boolean[];
-    address_type: number[];
-    use_for: string[];
-    status: boolean[];
-    address_two: string[];
-    image: File | null;
+    pic: File | null;
 };

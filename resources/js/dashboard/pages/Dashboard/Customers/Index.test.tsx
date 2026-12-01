@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CustomerSummary } from '@/types/customers';
+import type { CustomerDetail } from '@/types/customers';
 import CustomersIndex from './Index';
 
 const page = vi.hoisted(() => ({ permissions: [] as string[] }));
@@ -26,16 +26,37 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     };
 });
 
-const customer: CustomerSummary = {
+const customer: CustomerDetail = {
     id: 5,
     name: 'Existing Customer',
     email: 'customer@example.test',
     mobile_number: '11112222',
     status: true,
     image_url: null,
+    created_at: '2026-01-05T10:00:00+00:00',
+    addresses: [
+        {
+            id: 9,
+            latitude: 24.7136,
+            longitude: 46.6753,
+            district: 'Al Olaya',
+            street: 'King Fahd Road',
+            address_one: 'Building 12',
+            address_two: 'Floor 3',
+            postal_code: '12211',
+            is_default: true,
+            address_type_id: 1,
+            address_type_name: 'home',
+            city_id: 1,
+            city_name: 'Riyadh',
+            state_name: 'Riyadh',
+            use_for: 'delivery',
+            status: true,
+        },
+    ],
 };
 
-function customersPage(customers: CustomerSummary[]) {
+function customersPage(customers: CustomerDetail[]) {
     return {
         data: customers,
         current_page: 1,
@@ -77,6 +98,24 @@ describe('CustomersIndex', () => {
             '/admin/customers/5',
             expect.objectContaining({ preserveScroll: true }),
         );
+    });
+
+    it('opens the view modal with the customer contact and addresses', async () => {
+        render(
+            <CustomersIndex
+                customers={customersPage([customer])}
+                filters={{ search: '', per_page: 15, page: 1 }}
+            />,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Existing Customer' }));
+
+        const dialog = await screen.findByRole('dialog');
+
+        expect(within(dialog).getByText('0511112222')).toBeInTheDocument();
+        expect(within(dialog).getByText('Building 12')).toBeInTheDocument();
+        expect(within(dialog).getByText('Floor 3')).toBeInTheDocument();
+        expect(within(dialog).getByText('Home')).toBeInTheDocument();
     });
 
     it('hides mutations when the admin can only view customers', () => {

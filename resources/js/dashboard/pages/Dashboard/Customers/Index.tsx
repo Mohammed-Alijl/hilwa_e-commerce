@@ -10,7 +10,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { CustomerSummary, CustomersIndexProps } from '@/types/customers';
+import type { CustomerDetail, CustomersIndexProps } from '@/types/customers';
 
 /** Customer list with server-owned search, pagination and permission-gated actions. */
 const CustomersIndex = Object.assign(
@@ -18,8 +18,8 @@ const CustomersIndex = Object.assign(
         const { t, i18n } = useTranslation();
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
-        const [customerToDelete, setCustomerToDelete] = useState<CustomerSummary | null>(null);
-        const [customerToShow, setCustomerToShow] = useState<CustomerSummary | null>(null);
+        const [customerToDelete, setCustomerToDelete] = useState<CustomerDetail | null>(null);
+        const [customerToShow, setCustomerToShow] = useState<CustomerDetail | null>(null);
         const canCreate = can('add_customer');
         const canEdit = can('edit_customer');
 

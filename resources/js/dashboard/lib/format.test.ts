@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatMoney, formatNumber } from './format';
+import { formatDate, formatMobile, formatMoney, formatNumber } from './format';
 
 describe('dashboard formatters', () => {
     it('formats dates and falls back for invalid values', () => {
@@ -22,5 +22,10 @@ describe('dashboard formatters', () => {
     it('formats numbers and falls back for unknown values', () => {
         expect(formatNumber('1248', 'en')).toBe('1,248');
         expect(formatNumber('unknown', 'en')).toBe('—');
+    });
+
+    it('formats the stored mobile digits with the 05 prefix', () => {
+        expect(formatMobile('11112222')).toBe('0511112222');
+        expect(formatMobile('')).toBe('—');
     });
 });

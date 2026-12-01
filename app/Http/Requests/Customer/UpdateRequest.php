@@ -30,6 +30,10 @@ class UpdateRequest extends FormRequest
             'password' => 'same:confirm-password',
             'pic' => 'nullable|file|mimes:jpeg,jpg,png,svg|max:5000',
             'mobile_number' => 'size:8|unique:users,mobile_number,'.$this->route('customer'),
+            'address_id' => 'nullable|array',
+            'address_id.*' => 'nullable|integer',
+            'deleted_address_ids' => 'nullable|array',
+            'deleted_address_ids.*' => 'integer',
             'latitude' => 'nullable|array',
             'latitude.*' => 'nullable|numeric',
             'longitude' => 'nullable|array',
@@ -42,6 +46,8 @@ class UpdateRequest extends FormRequest
             'use_for.*' => ['nullable', Rule::in(['delivery', 'billing'])],
             'status' => 'nullable|array',
             'status.*' => 'nullable|boolean',
+            'address_two' => 'nullable|array',
+            'address_two.*' => 'nullable|string|max:255',
         ];
     }
 
@@ -63,6 +69,17 @@ class UpdateRequest extends FormRequest
 
                     return;
                 }
+            }
+
+            $addressIds = array_filter($this->input('address_id', []), 'is_numeric');
+            if ($addressIds !== [] && count($addressIds) !== $count) {
+                $validator->errors()->add('address_id', __('failed_messages.customer.address.mismatch'));
+
+                return;
+            }
+
+            if (array_intersect($addressIds, $this->input('deleted_address_ids', [])) !== []) {
+                $validator->errors()->add('deleted_address_ids', __('failed_messages.customer.address.mismatch'));
             }
         });
     }

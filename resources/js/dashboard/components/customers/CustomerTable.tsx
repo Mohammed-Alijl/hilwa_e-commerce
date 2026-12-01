@@ -5,14 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
-import type { CustomerSummary } from '@/types/customers';
+import { formatMobile } from '@/lib/format';
+import type { CustomerDetail } from '@/types/customers';
 
 export type CustomerTableProps = {
-    customers: CustomerSummary[];
-    onDelete?: (customer: CustomerSummary) => void;
+    customers: CustomerDetail[];
+    onDelete?: (customer: CustomerDetail) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
-    onView?: (customer: CustomerSummary) => void;
+    onView?: (customer: CustomerDetail) => void;
 };
 
 /** Customer list table with contact info, status and permission-aware actions. */
@@ -25,7 +26,7 @@ export function CustomerTable({
 }: CustomerTableProps): ReactElement {
     const { t } = useTranslation();
 
-    const columns: DataTableColumn<CustomerSummary>[] = [
+    const columns: DataTableColumn<CustomerDetail>[] = [
         {
             id: 'image',
             header: <span className="sr-only">{t('customers.table.image')}</span>,
@@ -51,6 +52,7 @@ export function CustomerTable({
                 onView ? (
                     <button
                         type="button"
+                        aria-haspopup="dialog"
                         className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         onClick={() => onView(customer)}
                     >
@@ -69,7 +71,7 @@ export function CustomerTable({
         {
             id: 'mobile_number',
             header: t('customers.table.mobileNumber'),
-            cell: (customer) => customer.mobile_number,
+            cell: (customer) => formatMobile(customer.mobile_number),
         },
         {
             id: 'status',
@@ -94,7 +96,11 @@ export function CustomerTable({
                                 href={route('customers.edit', customer.id)}
                                 aria-label={t('customers.table.edit', { name: customer.name })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}
