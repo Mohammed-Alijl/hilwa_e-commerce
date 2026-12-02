@@ -79,22 +79,6 @@ export const navItems: NavItem[] = [
                 children: [{ labelKey: 'nav.cashOnHand', enabled: false }],
             },
             {
-                labelKey: 'nav.marketing',
-                enabled: true,
-                children: [
-                    { labelKey: 'nav.abandonedCart', enabled: false },
-                    { labelKey: 'nav.campaignsSummary', enabled: false },
-                    { labelKey: 'nav.couponReport', enabled: false },
-                    { labelKey: 'nav.pointsReport', enabled: false },
-                    {
-                        labelKey: 'nav.featured',
-                        route: 'featured-products.index',
-                        permission: 'view_marketing',
-                        enabled: true,
-                    },
-                ],
-            },
-            {
                 labelKey: 'nav.sales',
                 enabled: true,
                 children: [
@@ -180,6 +164,12 @@ export const navItems: NavItem[] = [
                 labelKey: 'nav.coupons',
                 route: 'coupons.index',
                 permission: 'view_coupon',
+                enabled: true,
+            },
+            {
+                labelKey: 'nav.featured',
+                route: 'featured-products.index',
+                permission: 'view_marketing',
                 enabled: true,
             },
             { labelKey: 'nav.rewards', permission: 'view_reward', enabled: false },
@@ -278,7 +268,11 @@ export function visibleNavItems(
 
         const children = visibleNavItems(item.children, can);
 
-        return children.length > 0 ? [{ ...item, children }] : [];
+        if (children.length === 0) {
+            return item.route ? [{ ...item, children: undefined }] : [];
+        }
+
+        return [{ ...item, children }];
     });
 }
 

@@ -64,6 +64,16 @@ describe('visibleNavItems', () => {
 
         expect(visibleNavItems(items, can).map((item) => item.labelKey)).toEqual(['nav.customers']);
     });
+
+    it('keeps a routed item without visible children and leaves marketing in its own top-level group', () => {
+        const items = visibleNavItems(navItems, () => true);
+        const reports = items.find((item) => item.labelKey === 'nav.reports');
+        const marketing = items.find((item) => item.labelKey === 'nav.marketing');
+
+        expect(reports?.route).toBe('reports.index');
+        expect(reports?.children).toBeUndefined();
+        expect(marketing?.children?.map((child) => child.labelKey)).toContain('nav.featured');
+    });
 });
 
 describe('activeNavRoute', () => {
