@@ -569,6 +569,14 @@
             "delete": {
                 "title": "حذف التصنيف؟",
                 "description": "سيتم حذف {{name}} نهائيًا."
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} تصنيف",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "اسم التصنيف",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
             }
         },
         "create": {

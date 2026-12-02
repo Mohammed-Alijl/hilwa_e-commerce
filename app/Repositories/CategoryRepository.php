@@ -4,6 +4,8 @@ namespace App\Repositories;
 
 use App\Interfaces\CategoryRepositoryInterface;
 use App\Models\Category;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class CategoryRepository implements CategoryRepositoryInterface
@@ -11,6 +13,16 @@ class CategoryRepository implements CategoryRepositoryInterface
     public function find(int $id): Category
     {
         return Category::findOrFail($id);
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return Category::whereNull('parent_category_id')
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 15));
     }
 
     public function create(array $data): Category

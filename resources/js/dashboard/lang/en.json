@@ -569,6 +569,14 @@
             "delete": {
                 "title": "Delete category?",
                 "description": "This permanently deletes {{name}}."
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} categories",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Category name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
             }
         },
         "create": {

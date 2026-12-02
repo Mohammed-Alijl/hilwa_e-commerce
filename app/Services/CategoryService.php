@@ -137,11 +137,18 @@ class CategoryService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->categories->paginate($filters);
+
             return [
-                'categories' => $this->categories->getParentsCategories()->map(fn (Category $category): array => $this->categorySummary($category))->all(),
+                'categories' => $page->appends($filters)->through(fn (Category $category): array => $this->categorySummary($category))->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Category index data lookup failed', ['error' => $e->getMessage()]);

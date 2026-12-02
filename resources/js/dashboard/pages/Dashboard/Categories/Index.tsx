@@ -1,23 +1,25 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CategoryFilters } from '@/components/categories/CategoryFilters';
 import { CategoryTable } from '@/components/categories/CategoryTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { CategorySummary } from '@/types/categories';
+import type { CategoriesIndexProps, CategorySummary } from '@/types/categories';
 
-type CategoriesIndexProps = {
-    categories: CategorySummary[];
-};
-
-/** Category catalog list with permission-gated create, edit and delete actions. */
+/** Category catalog list with server-owned search, pagination and permission-gated actions. */
 const CategoriesIndex = Object.assign(
-    function CategoriesIndexContent({ categories }: CategoriesIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function CategoriesIndexContent({
+        categories,
+        filters,
+    }: CategoriesIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [categoryToDelete, setCategoryToDelete] = useState<CategorySummary | null>(null);
         const canCreate = can('add_category');
         const canEdit = can('edit_category');
@@ -54,23 +56,38 @@ const CategoriesIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <CategoryFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <CategoryTable
-                                categories={categories}
-                                canEdit={canEdit}
-                                onDelete={can('delete_category') ? setCategoryToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('categories.create')}>
-                                                {t('categories.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {categories.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('categories.index.results', {
+                                    from: number.format(categories.from ?? 0),
+                                    to: number.format(categories.to ?? 0),
+                                    total: number.format(categories.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <CategoryTable
+                            categories={categories.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_category') ? setCategoryToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('categories.create')}>
+                                            {t('categories.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {categories.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={categories.links} />
+                            </div>
+                        ) : null}
                     </Card>
 
                     <ConfirmDialog

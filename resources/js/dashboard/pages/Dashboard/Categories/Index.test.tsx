@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Paginated } from '@/types/models';
 import type { CategorySummary } from '@/types/categories';
 import CategoriesIndex from './Index';
 
@@ -35,6 +36,23 @@ const category: CategorySummary = {
     parent_category_id: null,
 };
 
+const filters = {
+    search: '',
+    per_page: 15,
+    page: 1,
+};
+
+const paginated = {
+    data: [category],
+    links: [],
+    from: 1,
+    to: 1,
+    total: 1,
+    last_page: 1,
+    current_page: 1,
+    per_page: 15,
+} as unknown as Paginated<CategorySummary>;
+
 describe('CategoriesIndex', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -47,7 +65,7 @@ describe('CategoriesIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<CategoriesIndex categories={[category]} />);
+        render(<CategoriesIndex categories={paginated} filters={filters} />);
 
         expect(screen.getByRole('link', { name: 'Create category' })).toHaveAttribute(
             'href',
@@ -66,7 +84,7 @@ describe('CategoriesIndex', () => {
     it('hides mutations when the admin can only view categories', () => {
         page.permissions = ['view_category'];
 
-        render(<CategoriesIndex categories={[category]} />);
+        render(<CategoriesIndex categories={paginated} filters={filters} />);
 
         expect(screen.queryByRole('link', { name: 'Create category' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Delete Clothes' })).not.toBeInTheDocument();

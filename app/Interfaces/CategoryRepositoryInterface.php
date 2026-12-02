@@ -3,12 +3,16 @@
 namespace App\Interfaces;
 
 use App\Models\Category;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface CategoryRepositoryInterface
 {
     /** Find a category or fail. */
     public function find(int $id): Category;
+
+    /** Paginate root categories with optional search. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Persist a prepared category. */
     public function create(array $data): Category;

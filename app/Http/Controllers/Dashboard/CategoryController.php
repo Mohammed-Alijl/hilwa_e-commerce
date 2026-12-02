@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Category\IndexRequest;
 use App\Http\Requests\CategoryRequest;
 use App\Services\CategoryService;
 use Illuminate\Http\RedirectResponse;
@@ -21,9 +22,9 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Categories/Index', $this->categoryService->indexData());
+        return Inertia::render('Dashboard/Categories/Index', $this->categoryService->indexData($request->validated()));
     }
 
     /**

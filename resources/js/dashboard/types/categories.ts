@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the category index table and parent select. */
 export type CategorySummary = {
     id: number;
@@ -12,6 +14,19 @@ export type CategorySummary = {
 /** Full category payload used by the show and edit pages. */
 export type CategoryDetail = CategorySummary & {
     name_translations: Record<string, string>;
+};
+
+/** Normalized query-string state returned by the categories index. */
+export type CategoryFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props supplied by the category index endpoint. */
+export type CategoriesIndexProps = {
+    categories: Paginated<CategorySummary>;
+    filters: CategoryFilters;
 };
 
 /** Language option for the category name translation select. */

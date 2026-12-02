@@ -49,11 +49,30 @@ class CategoryTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Categories/Index')
-                ->has('categories', 1)
-                ->where('categories.0.id', $root->id)
-                ->where('categories.0.name', 'Clothes'));
+                ->has('categories.data', 1)
+                ->where('categories.data.0.id', $root->id)
+                ->where('categories.data.0.name', 'Clothes')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('categories.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_and_paginates_root_categories(): void
+    {
+        $this->category(['name' => ['en' => 'Shoes']]);
+        $match = $this->category(['name' => ['en' => 'Clothes']]);
+        $this->category(['name' => ['en' => 'T-Shirts'], 'parent_category_id' => $match->id]);
+
+        $this->actingAs($this->actingAsAdmin(['view_category']), 'admin')
+            ->get(route('categories.index', ['search' => 'Cloth', 'per_page' => 30]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Index')
+                ->has('categories.data', 1)
+                ->where('categories.data.0.id', $match->id)
+                ->where('filters.search', 'Cloth')
+                ->where('filters.per_page', 30));
     }
 
     public function test_store_creates_english_category_and_uploads_image(): void
