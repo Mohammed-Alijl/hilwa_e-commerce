@@ -22,6 +22,7 @@ const routeMap: Record<string, string> = {
     'orders.index': '/admin/orders',
     'customers.index': '/admin/customers',
     'products.index': '/admin/products',
+    'reports.index': '/admin/reports',
     'attributes.index': '/admin/attributes',
     'users.index': '/admin/users',
     'settings.index': '/admin/settings',
@@ -71,6 +72,7 @@ describe('activeNavRoute', () => {
         expect(activeNavRoute(navItems, '/admin/orders?page=2')).toBe('orders.index');
         expect(activeNavRoute(navItems, '/admin/customers?page=2')).toBe('customers.index');
         expect(activeNavRoute(navItems, '/admin/products/5/edit')).toBe('products.index');
+        expect(activeNavRoute(navItems, '/admin/reports')).toBe('reports.index');
     });
 
     it('does not mark the dashboard or a similarly named path as active', () => {

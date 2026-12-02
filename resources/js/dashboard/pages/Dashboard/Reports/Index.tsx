@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RevenueOrdersChart } from '@/components/dashboard/RevenueOrdersChart';
 import { DateRangeMenu } from '@/components/ui/date-range-menu';
+import { StatusPill } from '@/components/ui/status-pill';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { ReportSummaryProps } from '@/types/reports';
 
@@ -112,7 +113,9 @@ const ReportsIndex = Object.assign(
                                             className="flex items-center justify-between py-2"
                                         >
                                             <span className="text-sm text-muted">
-                                                {status.replace(/_/g, ' ')}
+                                                {t(`orders.status.${status}`, {
+                                                    defaultValue: status,
+                                                })}
                                             </span>
                                             <span className="text-sm font-medium text-foreground">
                                                 {count}
@@ -250,9 +253,7 @@ const ReportsIndex = Object.assign(
                                                 {order.driver_name ?? t('reports.index.unassigned')}
                                             </td>
                                             <td className="py-3 text-foreground">
-                                                <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium border-transparent">
-                                                    {order.status.replace(/_/g, ' ')}
-                                                </span>
+                                                <StatusPill status={order.status} />
                                             </td>
                                             <td className="py-3 text-right text-foreground">
                                                 {order.total.toLocaleString(undefined, {

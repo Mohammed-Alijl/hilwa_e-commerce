@@ -283,7 +283,10 @@ export function visibleNavItems(
 }
 
 function leaves(items: NavItem[]): NavItem[] {
-    return items.flatMap((item) => (item.children ? leaves(item.children) : [item]));
+    return items.flatMap((item) => {
+        const childLeaves = item.children ? leaves(item.children) : [];
+        return item.route ? [item, ...childLeaves] : childLeaves;
+    });
 }
 
 /** First reachable destination under a group, used by the icon-only rail. */
@@ -297,7 +300,7 @@ export function containsRoute(item: NavItem, activeRoute?: string): boolean {
         return false;
     }
 
-    return leaves(item.children ?? [item]).some((leaf) => leaf.route === activeRoute);
+    return leaves([item]).some((leaf) => leaf.route === activeRoute);
 }
 
 /**
