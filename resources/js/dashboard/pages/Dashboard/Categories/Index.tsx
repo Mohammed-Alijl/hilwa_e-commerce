@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CategoryFilters } from '@/components/categories/CategoryFilters';
+import { CategoryShowModal } from '@/components/categories/CategoryShowModal';
 import { CategoryTable } from '@/components/categories/CategoryTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -21,6 +22,7 @@ const CategoriesIndex = Object.assign(
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
         const [categoryToDelete, setCategoryToDelete] = useState<CategorySummary | null>(null);
+        const [categoryToShow, setCategoryToShow] = useState<CategorySummary | null>(null);
         const canCreate = can('add_category');
         const canEdit = can('edit_category');
 
@@ -72,6 +74,7 @@ const CategoriesIndex = Object.assign(
                         <CategoryTable
                             categories={categories.data}
                             canEdit={canEdit}
+                            onView={setCategoryToShow}
                             onDelete={can('delete_category') ? setCategoryToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -89,6 +92,11 @@ const CategoriesIndex = Object.assign(
                             </div>
                         ) : null}
                     </Card>
+
+                    <CategoryShowModal
+                        category={categoryToShow}
+                        onClose={() => setCategoryToShow(null)}
+                    />
 
                     <ConfirmDialog
                         open={categoryToDelete !== null}

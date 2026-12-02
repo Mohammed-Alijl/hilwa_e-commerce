@@ -9,12 +9,11 @@ export type CategorySummary = {
     status: boolean;
     image_url: string | null;
     parent_category_id: number | null;
+    name_translations: Record<string, string>;
 };
 
 /** Full category payload used by the show and edit pages. */
-export type CategoryDetail = CategorySummary & {
-    name_translations: Record<string, string>;
-};
+export type CategoryDetail = CategorySummary;
 
 /** Normalized query-string state returned by the categories index. */
 export type CategoryFilters = {

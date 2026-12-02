@@ -598,7 +598,8 @@
             "status": "Status",
             "parentCategory": "Parent category",
             "noParent": "No parent",
-            "noChildren": "No child categories."
+            "noChildren": "No child categories.",
+            "displayOrder": "Display order"
         },
         "table": {
             "image": "Image",

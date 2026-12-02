@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -34,6 +34,7 @@ const category: CategorySummary = {
     status: true,
     image_url: null,
     parent_category_id: null,
+    name_translations: { en: 'Clothes', ar: 'ملابس' },
 };
 
 const filters = {
@@ -79,6 +80,19 @@ describe('CategoriesIndex', () => {
             '/admin/categories/5',
             expect.objectContaining({ preserveScroll: true }),
         );
+    });
+
+    it('opens the view modal with the category details', async () => {
+        render(<CategoriesIndex categories={paginated} filters={filters} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Clothes' }));
+
+        const dialog = await screen.findByRole('dialog');
+        expect(within(dialog).getByText('Category details')).toBeInTheDocument();
+        expect(within(dialog).getByText('#5')).toBeInTheDocument();
+        expect(within(dialog).getByText('Display order')).toBeInTheDocument();
+        expect(within(dialog).getByText('#0000ff')).toBeInTheDocument();
+        expect(within(dialog).getByText('ملابس')).toBeInTheDocument();
     });
 
     it('hides mutations when the admin can only view categories', () => {

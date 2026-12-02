@@ -12,6 +12,7 @@ export type CategoryTableProps = {
     onDelete?: (category: CategorySummary) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
+    onView?: (category: CategorySummary) => void;
 };
 
 /** Category list table with image, color, order and permission-aware actions. */
@@ -20,6 +21,7 @@ export function CategoryTable({
     onDelete,
     canEdit = false,
     emptyAction,
+    onView,
 }: CategoryTableProps): ReactElement {
     const { t } = useTranslation();
 
@@ -46,14 +48,24 @@ export function CategoryTable({
         {
             id: 'name',
             header: t('categories.table.name'),
-            cell: (category) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('categories.show', category.id)}
-                >
-                    {category.name}
-                </Link>
-            ),
+            cell: (category) =>
+                onView ? (
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(category)}
+                    >
+                        {category.name}
+                    </button>
+                ) : (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('categories.show', category.id)}
+                    >
+                        {category.name}
+                    </Link>
+                ),
         },
         {
             id: 'display_order',

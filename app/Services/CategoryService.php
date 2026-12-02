@@ -213,14 +213,13 @@ class CategoryService
             'status' => (bool) $category->status,
             'image_url' => $category->image ? asset('img/categories/'.$category->image) : null,
             'parent_category_id' => $category->parent_category_id ?? null,
+            'name_translations' => $category->getTranslations('name'),
         ];
     }
 
     private function categoryDetail(Category $category): array
     {
-        return array_merge($this->categorySummary($category), [
-            'name_translations' => $category->getTranslations('name'),
-        ]);
+        return $this->categorySummary($category);
     }
 
     private function categoryData(array $data, array $translations): array

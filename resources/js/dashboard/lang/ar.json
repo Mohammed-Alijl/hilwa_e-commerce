@@ -598,7 +598,8 @@
             "status": "الحالة",
             "parentCategory": "التصنيف الأصل",
             "noParent": "لا يوجد أصل",
-            "noChildren": "لا توجد تصنيفات فرعية."
+            "noChildren": "لا توجد تصنيفات فرعية.",
+            "displayOrder": "ترتيب العرض"
         },
         "table": {
             "image": "الصورة",
