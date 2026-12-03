@@ -31,6 +31,7 @@ const parent: CategoryDetail = {
     status: true,
     image_url: null,
     parent_category_id: null,
+    children_count: 1,
     name_translations: { en: 'Clothes', ar: 'ملابس' },
 };
 
@@ -39,6 +40,7 @@ const child: CategoryDetail = {
     id: 6,
     name: 'Shoes',
     parent_category_id: parent.id,
+    children_count: 0,
     name_translations: { en: 'Shoes' },
 };
 

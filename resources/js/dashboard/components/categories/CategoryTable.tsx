@@ -104,18 +104,22 @@ export function CategoryTable({
                             </Link>
                         </Button>
                     ) : null}
-                    <Button asChild variant="ghost" size="icon">
-                        <Link
-                            href={route('categories.show', category.id)}
-                            aria-label={t('categories.table.children', { name: category.name })}
-                        >
-                            <ListTree
-                                className="h-3.5 w-3.5"
-                                strokeWidth={1.5}
-                                aria-hidden="true"
-                            />
-                        </Link>
-                    </Button>
+                    {category.children_count > 0 ? (
+                        <Button asChild variant="ghost" size="icon">
+                            <Link
+                                href={route('categories.index', {
+                                    parent_category_id: category.id,
+                                })}
+                                aria-label={t('categories.table.children', { name: category.name })}
+                            >
+                                <ListTree
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
+                            </Link>
+                        </Button>
+                    ) : null}
                     {onDelete ? (
                         <Button
                             type="button"

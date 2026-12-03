@@ -13,6 +13,7 @@ import type { CategoryFormData, CategoryFormProps } from '@/types/categories';
 function initialValues(
     category: CategoryFormProps['category'],
     languages: CategoryFormProps['languages'],
+    parentCategoryId: number | null,
 ): CategoryFormData {
     const defaultLanguage = languages.find((language) => language.code === 'en') ?? languages[0];
 
@@ -22,7 +23,7 @@ function initialValues(
         display_order: category ? String(category.display_order) : '1',
         color_code: category?.color_code ?? '#000000',
         status: category?.status ?? true,
-        parent_category_id: category?.parent_category_id ?? null,
+        parent_category_id: category?.parent_category_id ?? parentCategoryId,
         image: null,
     };
 }
@@ -36,7 +37,9 @@ export function CategoryForm({
 }: CategoryFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = category !== null;
-    const form = useForm<CategoryFormData>(initialValues(category, languages));
+    const form = useForm<CategoryFormData>(
+        initialValues(category, languages, parent_category_id ?? null),
+    );
 
     const categoryOptions = categories
         .filter((option) => option.id !== category?.id)

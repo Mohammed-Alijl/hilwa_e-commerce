@@ -9,6 +9,7 @@ export type CategorySummary = {
     status: boolean;
     image_url: string | null;
     parent_category_id: number | null;
+    children_count: number;
     name_translations: Record<string, string>;
 };
 
@@ -20,12 +21,14 @@ export type CategoryFilters = {
     search: string;
     per_page: number;
     page: number;
+    parent_category_id: number | null;
 };
 
 /** Props supplied by the category index endpoint. */
 export type CategoriesIndexProps = {
     categories: Paginated<CategorySummary>;
     filters: CategoryFilters;
+    parent: CategorySummary | null;
 };
 
 /** Language option for the category name translation select. */

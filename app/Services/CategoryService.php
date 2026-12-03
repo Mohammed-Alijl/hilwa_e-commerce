@@ -144,13 +144,16 @@ class CategoryService
     {
         try {
             $page = $this->categories->paginate($filters);
+            $parentId = $filters['parent_category_id'] ?? null;
 
             return [
                 'categories' => $page->appends($filters)->through(fn (Category $category): array => $this->categorySummary($category))->toArray(),
+                'parent' => $parentId !== null ? $this->categorySummary($this->categories->find((int) $parentId)) : null,
                 'filters' => [
                     'search' => $filters['search'] ?? '',
                     'per_page' => $page->perPage(),
                     'page' => $page->currentPage(),
+                    'parent_category_id' => $parentId !== null ? (int) $parentId : null,
                 ],
             ];
         } catch (Throwable $e) {
@@ -216,6 +219,7 @@ class CategoryService
             'status' => (bool) $category->status,
             'image_url' => $category->image ? asset('img/categories/'.$category->image) : null,
             'parent_category_id' => $category->parent_category_id ?? null,
+            'children_count' => (int) ($category->children_count ?? 0),
             'name_translations' => $category->getTranslations('name'),
         ];
     }

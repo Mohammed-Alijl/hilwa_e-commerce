@@ -32,6 +32,7 @@ function summary(id: number, name: string): CategorySummary {
         status: true,
         image_url: null,
         parent_category_id: null,
+        children_count: 0,
         name_translations: { en: name },
     };
 }
@@ -79,5 +80,13 @@ describe('CategoryForm', () => {
         render(<CategoryForm {...props} category={null} />);
 
         expect(screen.getByRole('combobox', { name: 'Language' })).toBeDisabled();
+    });
+
+    it('preselects the parent category when creating a child', () => {
+        render(<CategoryForm {...props} category={null} parent_category_id={5} />);
+
+        expect(screen.getByRole('combobox', { name: 'Parent category' })).toHaveTextContent(
+            'Clothes',
+        );
     });
 });

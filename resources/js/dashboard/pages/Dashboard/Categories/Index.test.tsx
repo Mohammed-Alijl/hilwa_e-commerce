@@ -34,13 +34,23 @@ const category: CategorySummary = {
     status: true,
     image_url: null,
     parent_category_id: null,
+    children_count: 1,
     name_translations: { en: 'Clothes', ar: 'ملابس' },
+};
+
+const leaf: CategorySummary = {
+    ...category,
+    id: 6,
+    name: 'Shoes',
+    parent_category_id: category.id,
+    children_count: 0,
 };
 
 const filters = {
     search: '',
     per_page: 15,
     page: 1,
+    parent_category_id: null,
 };
 
 const paginated = {
@@ -54,19 +64,36 @@ const paginated = {
     per_page: 15,
 } as unknown as Paginated<CategorySummary>;
 
+function paginatedWith(row: CategorySummary): Paginated<CategorySummary> {
+    return { ...paginated, data: [row] };
+}
+
 describe('CategoriesIndex', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         page.permissions = ['view_category', 'add_category', 'edit_category', 'delete_category'];
-        vi.stubGlobal('route', (name: string, id?: number) =>
-            id === undefined
-                ? `/admin/categories/${name.split('.')[1]}`
-                : `/admin/categories/${id}`,
+        vi.stubGlobal(
+            'route',
+            (name: string, params?: number | { parent_category_id?: number }) => {
+                if (name === 'categories.index') {
+                    return typeof params === 'object'
+                        ? `/admin/categories?parent_category_id=${params.parent_category_id}`
+                        : '/admin/categories';
+                }
+
+                if (name === 'categories.child.create') {
+                    return `/admin/categories/create/child/category/${params}`;
+                }
+
+                return params === undefined
+                    ? `/admin/categories/${name.split('.')[1]}`
+                    : `/admin/categories/${params}`;
+            },
         );
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<CategoriesIndex categories={paginated} filters={filters} />);
+        render(<CategoriesIndex categories={paginated} filters={filters} parent={null} />);
 
         expect(screen.getByRole('link', { name: 'Create category' })).toHaveAttribute(
             'href',
@@ -82,17 +109,41 @@ describe('CategoriesIndex', () => {
         );
     });
 
-    it('links each row to its child categories page', () => {
-        render(<CategoriesIndex categories={paginated} filters={filters} />);
+    it('links a category with children to the filtered list', () => {
+        render(<CategoriesIndex categories={paginated} filters={filters} parent={null} />);
 
         expect(screen.getByRole('link', { name: 'View children of Clothes' })).toHaveAttribute(
             'href',
-            '/admin/categories/5',
+            '/admin/categories?parent_category_id=5',
+        );
+    });
+
+    it('hides the children link when the category has no children', () => {
+        render(<CategoriesIndex categories={paginatedWith(leaf)} filters={filters} parent={null} />);
+
+        expect(
+            screen.queryByRole('link', { name: 'View children of Shoes' }),
+        ).not.toBeInTheDocument();
+    });
+
+    it('shows the parent breadcrumb and creates children under that parent', () => {
+        render(<CategoriesIndex categories={paginatedWith(leaf)} filters={filters} parent={category} />);
+
+        expect(screen.getByRole('link', { name: 'Categories' })).toHaveAttribute(
+            'href',
+            '/admin/categories',
+        );
+        expect(
+            screen.getByText('Clothes', { selector: 'span[aria-current="page"]' }),
+        ).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Create category' })).toHaveAttribute(
+            'href',
+            '/admin/categories/create/child/category/5',
         );
     });
 
     it('opens the view modal with the category details', async () => {
-        render(<CategoriesIndex categories={paginated} filters={filters} />);
+        render(<CategoriesIndex categories={paginated} filters={filters} parent={null} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Clothes' }));
 
@@ -107,7 +158,7 @@ describe('CategoriesIndex', () => {
     it('hides mutations when the admin can only view categories', () => {
         page.permissions = ['view_category'];
 
-        render(<CategoriesIndex categories={paginated} filters={filters} />);
+        render(<CategoriesIndex categories={paginated} filters={filters} parent={null} />);
 
         expect(screen.queryByRole('link', { name: 'Create category' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Delete Clothes' })).not.toBeInTheDocument();

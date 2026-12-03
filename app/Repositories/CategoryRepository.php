@@ -17,7 +17,12 @@ class CategoryRepository implements CategoryRepositoryInterface
 
     public function paginate(array $filters): LengthAwarePaginator
     {
-        return Category::whereNull('parent_category_id')
+        return Category::withCount(['childCategories as children_count'])
+            ->when(
+                isset($filters['parent_category_id']),
+                fn (Builder $query) => $query->where('parent_category_id', $filters['parent_category_id']),
+                fn (Builder $query) => $query->whereNull('parent_category_id'),
+            )
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $query->where('name', 'like', '%'.$search.'%');
             })
@@ -50,7 +55,7 @@ class CategoryRepository implements CategoryRepositoryInterface
 
     public function getChildCategories(int $id): Collection
     {
-        return Category::where('parent_category_id', $id)->get();
+        return Category::withCount(['childCategories as children_count'])->where('parent_category_id', $id)->get();
     }
 
     public function getActiveCategories(): Collection

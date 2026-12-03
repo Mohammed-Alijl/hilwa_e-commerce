@@ -17,6 +17,7 @@ const CategoriesIndex = Object.assign(
     function CategoriesIndexContent({
         categories,
         filters,
+        parent,
     }: CategoriesIndexProps): ReactElement {
         const { t, i18n } = useTranslation();
         const { can } = usePermissions();
@@ -25,6 +26,9 @@ const CategoriesIndex = Object.assign(
         const [categoryToShow, setCategoryToShow] = useState<CategorySummary | null>(null);
         const canCreate = can('add_category');
         const canEdit = can('edit_category');
+        const createHref = parent
+            ? route('categories.child.create', parent.id)
+            : route('categories.create');
 
         function confirmDelete(): void {
             if (!categoryToDelete) {
@@ -43,6 +47,18 @@ const CategoriesIndex = Object.assign(
                 <div className="space-y-6">
                     <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
+                            {parent ? (
+                                <p className="mb-2 flex items-center gap-1 text-sm text-muted">
+                                    <Link
+                                        href={route('categories.index')}
+                                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    >
+                                        {t('categories.index.title')}
+                                    </Link>
+                                    <span aria-hidden="true">/</span>
+                                    <span aria-current="page">{parent.name}</span>
+                                </p>
+                            ) : null}
                             <h1 className="text-2xl font-semibold text-foreground">
                                 {t('categories.index.title')}
                             </h1>
@@ -52,9 +68,7 @@ const CategoriesIndex = Object.assign(
                         </div>
                         {canCreate ? (
                             <Button asChild>
-                                <Link href={route('categories.create')}>
-                                    {t('categories.index.create')}
-                                </Link>
+                                <Link href={createHref}>{t('categories.index.create')}</Link>
                             </Button>
                         ) : null}
                     </header>
@@ -79,7 +93,7 @@ const CategoriesIndex = Object.assign(
                             emptyAction={
                                 canCreate ? (
                                     <Button asChild size="sm">
-                                        <Link href={route('categories.create')}>
+                                        <Link href={createHref}>
                                             {t('categories.index.create')}
                                         </Link>
                                     </Button>

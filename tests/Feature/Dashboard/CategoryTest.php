@@ -52,10 +52,31 @@ class CategoryTest extends TestCase
                 ->has('categories.data', 1)
                 ->where('categories.data.0.id', $root->id)
                 ->where('categories.data.0.name', 'Clothes')
+                ->where('categories.data.0.children_count', 1)
+                ->where('parent', null)
                 ->where('filters.search', '')
+                ->where('filters.parent_category_id', null)
                 ->where('filters.per_page', 15));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('categories.index'))->assertForbidden();
+    }
+
+    public function test_index_lists_only_the_children_of_the_selected_parent(): void
+    {
+        $parent = $this->category(['name' => ['en' => 'Clothes']]);
+        $child = $this->category(['name' => ['en' => 'Shirts'], 'parent_category_id' => $parent->id]);
+        $this->category(['name' => ['en' => 'Shoes']]);
+
+        $this->actingAs($this->actingAsAdmin(['view_category']), 'admin')
+            ->get(route('categories.index', ['parent_category_id' => $parent->id]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Categories/Index')
+                ->has('categories.data', 1)
+                ->where('categories.data.0.id', $child->id)
+                ->where('parent.id', $parent->id)
+                ->where('parent.name', 'Clothes')
+                ->where('filters.parent_category_id', $parent->id));
     }
 
     public function test_index_searches_and_paginates_root_categories(): void
