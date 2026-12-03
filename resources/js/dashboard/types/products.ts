@@ -1,7 +1,22 @@
+import type { Paginated } from '@/types/models';
+
 /** One lookup row shared by the product form selects. */
 export type ProductLookup = {
     id: number;
     name: string;
+};
+
+/** Normalized query-string state returned by the products index. */
+export type ProductFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props supplied by the product index endpoint. */
+export type ProductsIndexProps = {
+    products: Paginated<ProductSummary>;
+    filters: ProductFilters;
 };
 
 /** City lookup with its state so the form can filter without another request. */

@@ -95,11 +95,13 @@ class ProductTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Products/Index')
-                ->has('products', 1)
-                ->where('products.0.id', $product->id)
-                ->where('products.0.sku', $product->sku)
-                ->where('products.0.stock_quantity', $product->stock_quantity)
-                ->where('products.0.status', true));
+                ->has('products.data', 1)
+                ->where('products.data.0.id', $product->id)
+                ->where('products.data.0.sku', $product->sku)
+                ->where('products.data.0.stock_quantity', $product->stock_quantity)
+                ->where('products.data.0.status', true)
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15));
     }
 
     public function test_index_exposes_catalog_summary_for_the_react_table(): void
@@ -110,15 +112,49 @@ class ProductTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Products/Index')
-                ->where('products.0.name', 'Existing Product')
-                ->where('products.0.category', $product->category->name)
-                ->where('products.0.unit', $product->unit->name)
-                ->where('products.0.effective_price', fn ($price) => (float) $price === 80.0)
-                ->where('products.0.weight_in_points', fn ($weight) => (float) $weight === 1.0)
-                ->where('products.0.image_url', asset('img/products/existing.png')))
-            ->assertInertia(fn (Assert $page) => $page->has('products.0', fn (Assert $product) => $product
+                ->where('products.data.0.name', 'Existing Product')
+                ->where('products.data.0.category', $product->category->name)
+                ->where('products.data.0.unit', $product->unit->name)
+                ->where('products.data.0.effective_price', fn ($price) => (float) $price === 80.0)
+                ->where('products.data.0.weight_in_points', fn ($weight) => (float) $weight === 1.0)
+                ->where('products.data.0.image_url', asset('img/products/existing.png')))
+            ->assertInertia(fn (Assert $page) => $page->has('products.data.0', fn (Assert $product) => $product
                 ->hasAll(['id', 'name', 'sku', 'price', 'special_price', 'effective_price', 'stock_quantity', 'stock_status', 'status', 'weight_in_points', 'category', 'unit', 'image_url'])
                 ->etc()));
+    }
+
+    public function test_index_searches_products_by_name_or_sku_and_paginates(): void
+    {
+        $this->product(['sku' => 'CLO-1']);
+        $shirt = $this->product(['sku' => 'SHOE-1']);
+        $shirt->setTranslation('name', 'en', 'Sneakers');
+        $shirt->save();
+        $this->product(['sku' => 'CLO-2']);
+
+        $admin = $this->actingAs($this->actingAsAdmin(['view_product']), 'admin');
+
+        $admin->get(route('products.index', ['search' => 'CLO', 'per_page' => 1]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Products/Index')
+                ->has('products.data', 1)
+                ->where('products.data.0.sku', 'CLO-1')
+                ->where('products.total', 2)
+                ->where('products.last_page', 2)
+                ->where('filters.search', 'CLO')
+                ->where('filters.per_page', 1));
+
+        $admin->get(route('products.index', ['search' => 'SHOE']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('products.data', 1)
+                ->where('products.data.0.sku', 'SHOE-1'));
+
+        $admin->get(route('products.index', ['search' => 'Sneakers']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('products.data', 1)
+                ->where('products.data.0.sku', 'SHOE-1'));
     }
 
     public function test_show_and_edit_expose_full_product_relations(): void

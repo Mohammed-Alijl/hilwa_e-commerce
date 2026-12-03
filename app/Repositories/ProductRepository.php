@@ -9,6 +9,8 @@ use App\Models\ProductDiscount;
 use App\Models\ProductFeatured;
 use App\Models\ProductImage;
 use App\Models\Variant;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -17,6 +19,19 @@ class ProductRepository implements ProductRepositoryInterface
     public function list(): Collection
     {
         return Product::with(['images', 'category', 'unit'])->get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return Product::with(['images', 'category', 'unit'])
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->where(function (Builder $query) use ($search) {
+                    $query->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('sku', 'like', '%'.$search.'%');
+                });
+            })
+            ->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 15));
     }
 
     public function detail(int $id): Product

@@ -10,6 +10,7 @@ use App\Interfaces\ProductRepositoryInterface;
 use App\Interfaces\StateRepositoryInterface;
 use App\Interfaces\UnitRepositoryInterface;
 use App\Models\Product;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,16 @@ class ProductService
     {
         try {
             return $this->products->list();
+        } catch (Throwable $e) {
+            Log::error('Product listing failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        try {
+            return $this->products->paginate($filters);
         } catch (Throwable $e) {
             Log::error('Product listing failed', ['error' => $e->getMessage()]);
             throw $e;

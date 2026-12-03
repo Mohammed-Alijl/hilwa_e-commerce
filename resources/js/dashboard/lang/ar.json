@@ -391,6 +391,14 @@
             "delete": {
                 "title": "حذف المنتج؟",
                 "description": "سيتم حذف {{name}} وصوره وخصوماته ومتغيراته نهائيًا."
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} منتج",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "اسم المنتج أو SKU",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
             }
         },
         "create": {

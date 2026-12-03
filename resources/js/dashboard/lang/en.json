@@ -391,6 +391,14 @@
             "delete": {
                 "title": "Delete product?",
                 "description": "This permanently deletes {{name}} and its images, discounts and variants."
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} products",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Product name or SKU",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
             }
         },
         "create": {

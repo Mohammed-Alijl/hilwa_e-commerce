@@ -4,12 +4,16 @@ namespace App\Interfaces;
 
 use App\Models\Product;
 use App\Models\Variant;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface ProductRepositoryInterface
 {
     /** All products. */
     public function list(): Collection;
+
+    /** Paginate products with optional name/SKU search. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Active products for form lookups. */
     public function listActive(): Collection;

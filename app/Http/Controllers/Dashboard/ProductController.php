@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Product\IndexRequest;
 use App\Http\Requests\Product\StoreRequest;
 use App\Http\Requests\Product\UpdateRequest;
 use App\Models\Product;
 use App\Services\ProductService;
-use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -22,10 +22,18 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
+        $filters = $request->validated();
+        $products = $this->productService->paginate($filters);
+
         return Inertia::render('Dashboard/Products/Index', [
-            'products' => $this->mapProducts($this->productService->list()),
+            'products' => $products->appends($filters)->through(fn (Product $product): array => $this->mapSummary($product))->toArray(),
+            'filters' => [
+                'search' => $filters['search'] ?? '',
+                'per_page' => $products->perPage(),
+                'page' => $products->currentPage(),
+            ],
         ]);
     }
 
@@ -86,11 +94,6 @@ class ProductController extends Controller
         $this->productService->delete((int) $id);
 
         return redirect()->back()->with('delete-success', __('success_messages.product.delete.success'));
-    }
-
-    private function mapProducts(Collection $products): array
-    {
-        return $products->map(fn (Product $product): array => $this->mapSummary($product))->all();
     }
 
     private function mapSummary(Product $product): array

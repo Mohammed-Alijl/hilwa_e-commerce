@@ -1,23 +1,22 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ProductFilters } from '@/components/products/ProductFilters';
 import { ProductTable } from '@/components/products/ProductTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { ProductSummary } from '@/types/products';
+import type { ProductsIndexProps, ProductSummary } from '@/types/products';
 
-type ProductsIndexProps = {
-    products: ProductSummary[];
-};
-
-/** Product catalog list with permission-gated create, edit and delete actions. */
+/** Product catalog list with server-owned search, pagination and permission-gated actions. */
 const ProductsIndex = Object.assign(
-    function ProductsIndexContent({ products }: ProductsIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function ProductsIndexContent({ products, filters }: ProductsIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [productToDelete, setProductToDelete] = useState<ProductSummary | null>(null);
         const canCreate = can('add_product');
         const canEdit = can('edit_product');
@@ -54,23 +53,37 @@ const ProductsIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+                    <ProductFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <ProductTable
-                                products={products}
-                                canEdit={canEdit}
-                                onDelete={can('delete_product') ? setProductToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('products.create')}>
-                                                {t('products.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {products.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('products.index.results', {
+                                    from: number.format(products.from ?? 0),
+                                    to: number.format(products.to ?? 0),
+                                    total: number.format(products.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <ProductTable
+                            products={products.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_product') ? setProductToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('products.create')}>
+                                            {t('products.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {products.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={products.links} />
+                            </div>
+                        ) : null}
                     </Card>
                 </div>
 
