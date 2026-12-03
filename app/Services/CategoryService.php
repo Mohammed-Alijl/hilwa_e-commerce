@@ -81,7 +81,10 @@ class CategoryService
         $imageName = null;
         try {
             $fields = $this->categoryData($data, ['en' => $data['name']]);
-            $fields['image'] = $imageName = $this->images->save($data['image'], 'img/categories');
+            $fields['image'] = 'default.png';
+            if (isset($data['image'])) {
+                $fields['image'] = $imageName = $this->images->save($data['image'], 'img/categories');
+            }
 
             return $this->categories->create($fields);
         } catch (Throwable $e) {
@@ -104,7 +107,7 @@ class CategoryService
             }
             $category = DB::transaction(fn () => $this->updateTree($id, $fields));
             $persisted = true;
-            if ($imageName !== null) {
+            if ($imageName !== null && $oldImage !== 'default.png') {
                 $this->images->delete('img/categories/'.$oldImage);
             }
 
@@ -126,7 +129,7 @@ class CategoryService
                 return false;
             }
             $deleted = $this->categories->delete($id);
-            if ($deleted) {
+            if ($deleted && $category->image !== 'default.png') {
                 $this->images->delete('img/categories/'.$category->image);
             }
 

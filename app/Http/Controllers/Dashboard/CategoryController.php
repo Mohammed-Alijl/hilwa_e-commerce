@@ -40,9 +40,9 @@ class CategoryController extends Controller
      */
     public function store(CategoryRequest $request): RedirectResponse
     {
-        $category = $this->categoryService->create($request->validated());
+        $this->categoryService->create($request->validated());
 
-        return redirect()->route($category->parent_category_id ? 'categories.show' : 'categories.index', $category->parent_category_id)
+        return redirect()->route('categories.index')
             ->with('add-success', __('success_messages.category.add.success'));
     }
 

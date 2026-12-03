@@ -217,7 +217,6 @@ export function CategoryForm({
                         accept="image/jpeg,image/png,image/gif,image/svg+xml"
                         files={form.data.image ? [form.data.image] : []}
                         error={form.errors.image}
-                        required={!editing}
                         onFilesChange={(files) => form.setData('image', files[0] ?? null)}
                     />
                 </CardContent>

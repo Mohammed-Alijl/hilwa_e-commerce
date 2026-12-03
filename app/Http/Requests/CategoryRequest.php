@@ -28,7 +28,7 @@ class CategoryRequest extends FormRequest
             'parent_category_id' => 'nullable|numeric|exists:categories,id',
             'language_id' => $this->isMethod('post') ? 'nullable|numeric|exists:languages,id' : 'required|numeric|exists:languages,id',
             'status' => 'required|boolean',
-            'image' => $this->isMethod('post') ? 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048' : 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'color_code' => ['required', 'regex:/^#([0-9a-f]{3}|[0-9a-f]{6})$/i'],
         ];
     }

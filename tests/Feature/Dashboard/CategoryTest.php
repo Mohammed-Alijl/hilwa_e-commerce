@@ -86,13 +86,13 @@ class CategoryTest extends TestCase
         $this->assertFileExists('img/categories/'.$category->image);
     }
 
-    public function test_store_child_preserves_parent_id_and_parent_redirect(): void
+    public function test_store_child_preserves_parent_id_and_redirects_to_the_list(): void
     {
         $parent = $this->category();
         $this->actingAs($this->actingAsAdmin(['add_category']), 'admin')->post(route('categories.store'), [
             'name' => 'Shirts', 'display_order' => 1, 'color_code' => '#0000ff', 'status' => 1,
             'parent_category_id' => $parent->id, 'image' => $this->pngUpload(),
-        ])->assertRedirect(route('categories.show', $parent->id))->assertSessionHas('add-success');
+        ])->assertRedirect(route('categories.index'))->assertSessionHas('add-success');
 
         $this->assertDatabaseHas('categories', ['parent_category_id' => $parent->id, 'name' => json_encode(['en' => 'Shirts'])]);
     }
@@ -246,13 +246,40 @@ class CategoryTest extends TestCase
         $this->assertSame('Clothes', $category->refresh()->getTranslation('name', 'en'));
     }
 
-    public function test_store_requires_image_instead_of_failing_during_upload(): void
+    public function test_store_without_image_uses_the_default_image(): void
     {
-        $this->actingAs($this->actingAsAdmin(['add_category']), 'admin')->postJson(route('categories.store'), [
+        $this->actingAs($this->actingAsAdmin(['add_category']), 'admin')->post(route('categories.store'), [
             'name' => 'Clothes', 'display_order' => 1, 'color_code' => '#0000ff', 'status' => 1,
-        ])->assertUnprocessable()->assertJsonValidationErrors('image');
+        ])->assertRedirect(route('categories.index'))->assertSessionHas('add-success');
 
-        $this->assertDatabaseCount('categories', 0);
+        $this->assertSame('default.png', Category::firstOrFail()->image);
+    }
+
+    public function test_destroy_keeps_the_shared_default_image(): void
+    {
+        mkdir('img/categories', 0777, true);
+        file_put_contents('img/categories/default.png', 'default');
+        $category = $this->category();
+
+        $this->actingAs($this->actingAsAdmin(['delete_category']), 'admin')->delete(route('categories.destroy', $category->id))
+            ->assertRedirect(route('categories.index'))->assertSessionHas('delete-success');
+
+        $this->assertModelMissing($category);
+        $this->assertFileExists('img/categories/default.png');
+    }
+
+    public function test_replacing_the_default_image_keeps_the_shared_file(): void
+    {
+        mkdir('img/categories', 0777, true);
+        file_put_contents('img/categories/default.png', 'default');
+        $category = $this->category();
+
+        $this->actingAs($this->actingAsAdmin(['edit_category']), 'admin')
+            ->put(route('categories.update', $category->id), $this->updateData(['image' => $this->pngUpload()]))
+            ->assertRedirect(route('categories.index'))->assertSessionHas('edit-success');
+
+        $this->assertNotSame('default.png', $category->refresh()->image);
+        $this->assertFileExists('img/categories/default.png');
     }
 
     public function test_store_validates_the_posted_parent_category_id(): void
