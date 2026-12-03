@@ -82,6 +82,15 @@ describe('CategoriesIndex', () => {
         );
     });
 
+    it('links each row to its child categories page', () => {
+        render(<CategoriesIndex categories={paginated} filters={filters} />);
+
+        expect(screen.getByRole('link', { name: 'View children of Clothes' })).toHaveAttribute(
+            'href',
+            '/admin/categories/5',
+        );
+    });
+
     it('opens the view modal with the category details', async () => {
         render(<CategoriesIndex categories={paginated} filters={filters} />);
 
@@ -103,5 +112,6 @@ describe('CategoriesIndex', () => {
         expect(screen.queryByRole('link', { name: 'Create category' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Delete Clothes' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Edit Clothes' })).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'View children of Clothes' })).toBeInTheDocument();
     });
 });

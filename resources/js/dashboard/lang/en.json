@@ -608,6 +608,7 @@
             "color": "Color",
             "status": "Status",
             "actions": "Actions",
+            "children": "View children of {{name}}",
             "edit": "Edit {{name}}",
             "delete": "Delete {{name}}"
         },

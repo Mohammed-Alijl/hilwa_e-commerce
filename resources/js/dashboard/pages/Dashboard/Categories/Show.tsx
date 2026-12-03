@@ -1,17 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CategoryTable } from '@/components/categories/CategoryTable';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { CategoryDetail } from '@/types/categories';
@@ -30,7 +23,7 @@ const CategoriesShow = Object.assign(
         return (
             <>
                 <Head title={t('categories.show.title')} />
-                <div className="mx-auto max-w-6xl space-y-6">
+                <div className="space-y-6">
                     <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
                             <Link
@@ -68,7 +61,7 @@ const CategoriesShow = Object.assign(
                         </div>
                     </header>
 
-                    <div className="grid gap-4 lg:grid-cols-3">
+                    <div className="grid gap-4 lg:grid-cols-2">
                         <Card>
                             <CardHeader>
                                 <CardTitle>{t('categories.show.summary')}</CardTitle>
@@ -125,84 +118,28 @@ const CategoriesShow = Object.assign(
                                 ))}
                             </CardContent>
                         </Card>
-
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>{t('categories.show.children')}</CardTitle>
-                                <CardDescription>
-                                    {t('categories.show.childCount', { count: children.length })}
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                {children.length > 0 ? (
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                <TableHead>{t('categories.table.name')}</TableHead>
-                                                <TableHead>
-                                                    {t('categories.table.displayOrder')}
-                                                </TableHead>
-                                                <TableHead>
-                                                    {t('categories.table.status')}
-                                                </TableHead>
-                                                <TableHead>
-                                                    {t('categories.table.action')}
-                                                </TableHead>
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            {children.map((child) => (
-                                                <TableRow key={child.id}>
-                                                    <TableCell>
-                                                        <Link
-                                                            href={route(
-                                                                'categories.show',
-                                                                child.id,
-                                                            )}
-                                                            className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                                        >
-                                                            {child.name}
-                                                        </Link>
-                                                    </TableCell>
-                                                    <TableCell className="tabular-nums">
-                                                        {child.display_order}
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <Badge
-                                                            tone={
-                                                                child.status ? 'success' : 'neutral'
-                                                            }
-                                                        >
-                                                            {child.status
-                                                                ? t('categories.status.active')
-                                                                : t('categories.status.inactive')}
-                                                        </Badge>
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        {can('edit_category') ? (
-                                                            <Link
-                                                                href={route(
-                                                                    'categories.edit',
-                                                                    child.id,
-                                                                )}
-                                                                className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                                                            >
-                                                                {t('categories.actions.edit')}
-                                                            </Link>
-                                                        ) : null}
-                                                    </TableCell>
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                ) : (
-                                    <p className="text-sm text-muted">
-                                        {t('categories.show.noChildren')}
-                                    </p>
-                                )}
-                            </CardContent>
-                        </Card>
                     </div>
+
+                    <Card className="overflow-hidden">
+                        <CardHeader>
+                            <CardTitle>{t('categories.show.children')}</CardTitle>
+                            <CardDescription>
+                                {t('categories.show.childCount', { count: children.length })}
+                            </CardDescription>
+                        </CardHeader>
+                        {children.length > 0 ? (
+                            <CategoryTable
+                                categories={children}
+                                canEdit={can('edit_category')}
+                            />
+                        ) : (
+                            <CardContent>
+                                <p className="text-sm text-muted">
+                                    {t('categories.show.noChildren')}
+                                </p>
+                            </CardContent>
+                        )}
+                    </Card>
                 </div>
             </>
         );

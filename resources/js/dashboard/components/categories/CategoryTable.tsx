@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Pencil, Trash2 } from 'lucide-react';
+import { ListTree, Pencil, Trash2 } from 'lucide-react';
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
@@ -104,6 +104,18 @@ export function CategoryTable({
                             </Link>
                         </Button>
                     ) : null}
+                    <Button asChild variant="ghost" size="icon">
+                        <Link
+                            href={route('categories.show', category.id)}
+                            aria-label={t('categories.table.children', { name: category.name })}
+                        >
+                            <ListTree
+                                className="h-3.5 w-3.5"
+                                strokeWidth={1.5}
+                                aria-hidden="true"
+                            />
+                        </Link>
+                    </Button>
                     {onDelete ? (
                         <Button
                             type="button"
