@@ -228,8 +228,8 @@ class CategoryService
             'name' => $translations, 'display_order' => $data['display_order'],
             'color_code' => $data['color_code'], 'status' => $data['status'],
         ];
-        if (! empty($data['parent_category_id'])) {
-            $fields['parent_category_id'] = $data['parent_category_id'];
+        if (array_key_exists('parent_category_id', $data)) {
+            $fields['parent_category_id'] = $data['parent_category_id'] ?: null;
         }
 
         return $fields;

@@ -114,6 +114,15 @@ class CategoryTest extends TestCase
                 ->where('children.0.id', $child->id));
     }
 
+    public function test_category_relations_use_the_parent_category_id_column(): void
+    {
+        $parent = $this->category();
+        $child = $this->category(['parent_category_id' => $parent->id]);
+
+        $this->assertTrue($child->parentCategory->is($parent));
+        $this->assertTrue($parent->childCategories->contains($child));
+    }
+
     public function test_edit_shows_languages_and_active_categories(): void
     {
         $category = $this->category();
@@ -139,6 +148,18 @@ class CategoryTest extends TestCase
         $this->assertSame('\u0627\u0644\u0645\u0644\u0627\u0628\u0633', $category->getTranslation('name', 'ar'));
         $this->assertSame('default.png', $category->image);
         $this->assertSame($parent->id, $category->parent_category_id);
+    }
+
+    public function test_update_can_clear_the_parent_category(): void
+    {
+        $parent = $this->category();
+        $category = $this->category(['parent_category_id' => $parent->id]);
+
+        $this->actingAs($this->actingAsAdmin(['edit_category']), 'admin')
+            ->put(route('categories.update', $category->id), $this->updateData(['parent_category_id' => null]))
+            ->assertRedirect(route('categories.index'))->assertSessionHas('edit-success');
+
+        $this->assertNull($category->refresh()->parent_category_id);
     }
 
     public function test_disabling_cascades_but_enabling_does_not_enable_descendants(): void

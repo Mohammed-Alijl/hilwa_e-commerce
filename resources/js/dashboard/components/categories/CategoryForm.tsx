@@ -10,10 +10,15 @@ import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { CategoryFormData, CategoryFormProps } from '@/types/categories';
 
-function initialValues(category: CategoryFormProps['category']): CategoryFormData {
+function initialValues(
+    category: CategoryFormProps['category'],
+    languages: CategoryFormProps['languages'],
+): CategoryFormData {
+    const defaultLanguage = languages.find((language) => language.code === 'en') ?? languages[0];
+
     return {
-        name: category?.name ?? '',
-        language_id: null,
+        name: category ? (category.name_translations.en ?? category.name) : '',
+        language_id: defaultLanguage?.id ?? null,
         display_order: category ? String(category.display_order) : '1',
         color_code: category?.color_code ?? '#000000',
         status: category?.status ?? true,
@@ -31,16 +36,26 @@ export function CategoryForm({
 }: CategoryFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = category !== null;
-    const form = useForm<CategoryFormData>(initialValues(category));
+    const form = useForm<CategoryFormData>(initialValues(category, languages));
 
-    const categoryOptions = categories.map((category) => ({
-        value: String(category.id),
-        label: category.name,
-    }));
+    const categoryOptions = categories
+        .filter((option) => option.id !== category?.id)
+        .map((option) => ({
+            value: String(option.id),
+            label: option.name,
+        }));
     const languageOptions = languages.map((language) => ({
         value: String(language.id),
         label: `${language.name} (${language.code})`,
     }));
+
+    function changeLanguage(value: string): void {
+        const language = languages.find((item) => String(item.id) === value);
+        form.setData('language_id', Number(value));
+        if (category && language) {
+            form.setData('name', category.name_translations[language.code] ?? '');
+        }
+    }
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
@@ -92,7 +107,8 @@ export function CategoryForm({
                             }
                             options={languageOptions}
                             placeholder={t('categories.form.details.selectLanguage')}
-                            onValueChange={(value) => form.setData('language_id', Number(value))}
+                            disabled={!editing}
+                            onValueChange={changeLanguage}
                         />
                         <span id="language_id-error" hidden>
                             {form.errors.language_id}
