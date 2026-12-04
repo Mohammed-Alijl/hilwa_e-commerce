@@ -11,10 +11,15 @@ const formState = vi.hoisted(() => ({
     transform: vi.fn(),
 }));
 
+const routerState = vi.hoisted(() => ({
+    reload: vi.fn(),
+}));
+
 vi.mock('@inertiajs/react', async () => {
     const React = await vi.importActual<typeof import('react')>('react');
 
     return {
+        router: { reload: routerState.reload },
         useForm: (initial: ProductFormData) => {
             const [data, setData] = React.useState(initial);
             formState.data = data;
@@ -264,6 +269,15 @@ describe('ProductForm', () => {
         expect(payload).not.toHaveProperty('featured_status');
         expect(payload).not.toHaveProperty('_method');
         expect(payload).toMatchObject({ product_type: 'simple', attribute_id: [] });
+    });
+
+    it('reloads the attribute lookup when switching to complex with none loaded', () => {
+        render(<ProductForm {...props} product={null} isComplex={false} attributes={[]} />);
+
+        fireEvent.click(screen.getByRole('combobox', { name: 'Product type' }));
+        fireEvent.click(screen.getByRole('option', { name: 'Complex' }));
+
+        expect(routerState.reload).toHaveBeenCalledWith({ only: ['attributes'] });
     });
 
     it('opens the tab that owns the first validation error', () => {

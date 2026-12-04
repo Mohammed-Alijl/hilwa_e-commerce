@@ -1,4 +1,4 @@
-import { useForm } from '@inertiajs/react';
+import { router, useForm } from '@inertiajs/react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -332,12 +332,17 @@ export function ProductForm({
                                         },
                                     ]}
                                     placeholder={t('products.form.details.type')}
-                                    onValueChange={(value) =>
+                                    onValueChange={(value) => {
                                         form.setData(
                                             'product_type',
                                             value === 'complex' ? 'complex' : 'simple',
-                                        )
-                                    }
+                                        );
+
+                                        // A tab opened before the attributes existed keeps empty props until a visit.
+                                        if (value === 'complex' && attributes.length === 0) {
+                                            router.reload({ only: ['attributes'] });
+                                        }
+                                    }}
                                 />
                             </FormField>
                             <FormField
