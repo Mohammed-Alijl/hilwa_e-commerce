@@ -44,7 +44,9 @@ export function StoreForm({ store, languages, states }: StoreFormProps): ReactEl
         const options = { forceFormData: true, preserveScroll: true };
 
         if (store) {
-            form.put(route('stores.update', store.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('stores.update', store.id), options);
         } else {
             form.post(route('stores.store'), options);
         }

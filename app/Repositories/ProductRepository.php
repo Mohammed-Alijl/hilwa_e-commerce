@@ -143,6 +143,11 @@ class ProductRepository implements ProductRepositoryInterface
         ProductFeatured::create(['product_id' => $productId] + $data);
     }
 
+    public function deleteFeatured(int $productId): void
+    {
+        ProductFeatured::where('product_id', $productId)->delete();
+    }
+
     public function variants(int $productId): Collection
     {
         return $this->find($productId)->variants;

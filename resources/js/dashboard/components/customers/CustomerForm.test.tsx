@@ -103,8 +103,9 @@ describe('CustomerForm', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Remove address 1' }));
         fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
 
-        expect(forms.put).toHaveBeenCalledWith('/customers/5');
+        expect(forms.post).toHaveBeenCalledWith('/customers/5');
         expect(forms.payload).toMatchObject({
+            _method: 'put',
             address_id: [],
             latitude: [],
             longitude: [],

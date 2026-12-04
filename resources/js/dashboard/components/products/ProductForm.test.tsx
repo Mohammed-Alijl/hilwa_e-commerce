@@ -7,7 +7,6 @@ const formState = vi.hoisted(() => ({
     data: null as ProductFormData | null,
     errors: {} as Record<string, string>,
     processing: false,
-    put: vi.fn(),
     post: vi.fn(),
     transform: vi.fn(),
 }));
@@ -23,21 +22,30 @@ vi.mock('@inertiajs/react', async () => {
             return {
                 data,
                 errors: formState.errors,
+                hasErrors: Object.keys(formState.errors).length > 0,
                 processing: formState.processing,
                 setData: (
-                    field: keyof ProductFormData | Partial<ProductFormData>,
+                    keyOrData:
+                        | keyof ProductFormData
+                        | Partial<ProductFormData>
+                        | ((current: ProductFormData) => ProductFormData),
                     value?: unknown,
                 ) => {
-                    if (typeof field === 'object') {
-                        setData((current) => ({ ...current, ...field }));
+                    if (typeof keyOrData === 'function') {
+                        setData((current) => keyOrData(current));
                         return;
                     }
 
-                    setData((current) => ({ ...current, [field]: value }));
+                    if (typeof keyOrData === 'string') {
+                        setData((current) => ({ ...current, [keyOrData]: value }));
+                        return;
+                    }
+
+                    // Inertia v2 replaces the whole state when given an object.
+                    setData(keyOrData as ProductFormData);
                 },
                 transform: formState.transform,
                 post: formState.post,
-                put: formState.put,
             };
         },
     };
@@ -164,7 +172,7 @@ describe('ProductForm', () => {
         }
         fireEvent.submit(form);
 
-        expect(formState.put).toHaveBeenCalledWith('/admin/products/5', {
+        expect(formState.post).toHaveBeenCalledWith('/admin/products/5', {
             forceFormData: true,
             preserveScroll: true,
         });
@@ -175,6 +183,7 @@ describe('ProductForm', () => {
         const payload = transform(formState.data as ProductFormData);
 
         expect(payload).toMatchObject({
+            _method: 'put',
             product_type: 'complex',
             spacial_price: '80',
             attribute_id: [1, 2],
@@ -196,6 +205,37 @@ describe('ProductForm', () => {
             AttributeValues: ['Blue', 'Small'],
         });
         expect(payload.variant_image).toEqual([variantImage]);
+    });
+
+    it('keeps the rest of the form when a discount row is added', () => {
+        render(<ProductForm {...props} />);
+
+        fireEvent.mouseDown(screen.getByRole('tab', { name: 'Discounts' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Add discount' }));
+
+        expect(screen.getAllByRole('textbox', { name: 'Discount value' })).toHaveLength(2);
+
+        const form = screen.getByRole('button', { name: 'Save changes' }).closest('form');
+
+        if (!form) {
+            throw new Error('Product form is not rendered');
+        }
+
+        fireEvent.submit(form);
+
+        const transform = formState.transform.mock.calls[0]?.[0] as (
+            data: ProductFormData,
+        ) => Record<string, unknown>;
+        const payload = transform(formState.data as ProductFormData);
+
+        expect(payload).toMatchObject({
+            name_en: 'Water bottle',
+            related_products: [2],
+            cities: [3],
+            discount_type: ['fixed', 'fixed'],
+            discount_value: ['5', ''],
+            discount_date: ['2026-01-01 to 2026-01-31', ''],
+        });
     });
 
     it('posts a simple product without the featured fields', () => {
@@ -222,6 +262,18 @@ describe('ProductForm', () => {
         expect(payload).not.toHaveProperty('featured_date');
         expect(payload).not.toHaveProperty('display_order');
         expect(payload).not.toHaveProperty('featured_status');
+        expect(payload).not.toHaveProperty('_method');
         expect(payload).toMatchObject({ product_type: 'simple', attribute_id: [] });
+    });
+
+    it('opens the tab that owns the first validation error', () => {
+        formState.errors = { discount_value: 'The discount value field is required.' };
+
+        render(<ProductForm {...props} />);
+
+        expect(screen.getByRole('tab', { name: 'Discounts' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
     });
 });

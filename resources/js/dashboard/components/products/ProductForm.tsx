@@ -1,5 +1,5 @@
 import { useForm } from '@inertiajs/react';
-import { useMemo, useState, type FormEvent, type ReactElement } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -75,6 +75,40 @@ function toggleNumber(list: number[], id: number, checked: boolean): number[] {
     return list.filter((value) => value !== id);
 }
 
+/** Tab that owns a validation error, so a failed save never hides its message. */
+function tabForError(key: string): string {
+    if (key.startsWith('images')) {
+        return 'images';
+    }
+
+    if (key.startsWith('discount')) {
+        return 'discounts';
+    }
+
+    if (key.startsWith('related_products')) {
+        return 'related';
+    }
+
+    if (key === 'states' || key.startsWith('cities')) {
+        return 'cities';
+    }
+
+    if (key.startsWith('featured') || key === 'display_order') {
+        return 'featured';
+    }
+
+    if (
+        key.startsWith('attribute') ||
+        key.startsWith('variant') ||
+        key.startsWith('old_variant') ||
+        key === 'AttributeValues'
+    ) {
+        return 'variants';
+    }
+
+    return 'details';
+}
+
 /** Shared create/edit product form; all validation stays in the Laravel request. */
 export function ProductForm({
     product,
@@ -112,6 +146,19 @@ export function ProductForm({
     const [existingImages, setExistingImages] = useState<Record<number, File | null>>({});
     const [newInputs, setNewInputs] = useState<Record<string, VariantInput>>({});
     const [newImages, setNewImages] = useState<Record<string, File | null>>({});
+    const [activeTab, setActiveTab] = useState('details');
+
+    useEffect(() => {
+        if (!form.hasErrors) {
+            return;
+        }
+
+        const firstError = Object.keys(errors)[0];
+
+        if (firstError) {
+            setActiveTab(tabForError(firstError));
+        }
+    }, [errors, form.hasErrors]);
 
     const isComplex = form.data.product_type === 'complex';
     const combinations = useMemo(() => {
@@ -133,11 +180,12 @@ export function ProductForm({
     }));
 
     function setDiscountRows(rows: DiscountRow[]): void {
-        form.setData({
+        form.setData((current) => ({
+            ...current,
             discount_type: rows.map((row) => row.discount_type),
             discount_value: rows.map((row) => row.discount_value),
             discount_date: rows.map((row) => row.discount_date),
-        });
+        }));
     }
 
     function toggleAttribute(id: number, checked: boolean): void {
@@ -218,13 +266,18 @@ export function ProductForm({
                 }
             }
 
+            if (editing) {
+                // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+                payload._method = 'put';
+            }
+
             return payload;
         });
 
         const options = { forceFormData: true, preserveScroll: true };
 
         if (product) {
-            form.put(route('products.update', product.id), options);
+            form.post(route('products.update', product.id), options);
         } else {
             form.post(route('products.store'), options);
         }
@@ -238,7 +291,7 @@ export function ProductForm({
                 </div>
             ) : null}
 
-            <Tabs defaultValue="details">
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList className="flex h-auto flex-wrap justify-start">
                     <TabsTrigger value="details">{t('products.form.tabs.details')}</TabsTrigger>
                     <TabsTrigger value="images">{t('products.form.tabs.images')}</TabsTrigger>

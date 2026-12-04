@@ -64,7 +64,9 @@ export function CategoryForm({
         event.preventDefault();
         const options = { forceFormData: true, preserveScroll: true };
         if (category) {
-            form.put(route('categories.update', category.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('categories.update', category.id), options);
         } else {
             form.post(route('categories.store'), options);
         }

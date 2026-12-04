@@ -32,7 +32,9 @@ export function UnitForm({ unit, languages }: UnitFormProps): ReactElement {
         const options = { forceFormData: true, preserveScroll: true };
 
         if (unit) {
-            form.put(route('units.update', unit.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('units.update', unit.id), options);
         } else {
             form.post(route('units.store'), options);
         }

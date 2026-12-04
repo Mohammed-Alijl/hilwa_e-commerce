@@ -40,7 +40,9 @@ export function DriverForm({ driver, zones }: DriverFormProps): ReactElement {
         const options = { forceFormData: true, preserveScroll: true };
 
         if (driver) {
-            form.put(route('drivers.update', driver.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('drivers.update', driver.id), options);
         } else {
             form.post(route('drivers.store'), options);
         }

@@ -238,12 +238,8 @@ class ProductService
 
     private function writeDiscounts(int $id, array $data): void
     {
-        if (empty($data['discount_type'])) {
-            return;
-        }
-
         $rows = [];
-        foreach ($data['discount_type'] as $index => $type) {
+        foreach ($data['discount_type'] ?? [] as $index => $type) {
             [$start, $end] = $this->parseDiscountRange($data['discount_date'][$index]);
             $rows[] = [
                 'discount_type' => $type,
@@ -258,6 +254,8 @@ class ProductService
     private function writeFeatured(int $id, array $data): void
     {
         if (empty($data['featured_date'])) {
+            $this->products->deleteFeatured($id);
+
             return;
         }
 
@@ -332,10 +330,13 @@ class ProductService
             : 0;
         $counter = 0;
         foreach ($data['variant_price'] as $index => $price) {
+            $image = $data['variant_image'][$index] ?? null;
             $variant = $this->products->createVariant($id, [
                 'price' => $price,
                 'quantity' => $data['variant_quantity'][$index],
-                'image' => $this->images->save($data['variant_image'][$index], 'img/variants'),
+                'image' => $image instanceof UploadedFile
+                    ? $this->images->save($image, 'img/variants')
+                    : null,
             ]);
             for ($i = 0; $i < $perVariant; $i++) {
                 $this->products->attachVariantValueByName($variant->id, $values[$counter++]);

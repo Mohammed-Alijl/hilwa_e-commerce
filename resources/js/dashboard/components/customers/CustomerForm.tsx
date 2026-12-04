@@ -177,6 +177,7 @@ export function CustomerForm({
 
         form.transform((data) => ({
             ...data,
+            ...(customer ? { _method: 'put' } : {}),
             address_id: rows.map((row) => row.id),
             latitude: rows.map((row) => Number(row.latitude)),
             longitude: rows.map((row) => Number(row.longitude)),
@@ -191,7 +192,7 @@ export function CustomerForm({
         const options = { forceFormData: true, preserveScroll: true };
 
         if (customer) {
-            form.put(route('customers.update', customer.id), options);
+            form.post(route('customers.update', customer.id), options);
         } else {
             form.post(route('customers.store'), options);
         }

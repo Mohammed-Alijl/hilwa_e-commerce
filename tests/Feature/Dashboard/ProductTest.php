@@ -368,6 +368,36 @@ class ProductTest extends TestCase
         $this->assertSame('2026-04-01', $discount->start_date);
     }
 
+    public function test_update_removes_all_discounts_when_none_are_sent(): void
+    {
+        $product = $this->product();
+        ProductDiscount::create([
+            'product_id' => $product->id, 'discount_type' => 'fixed', 'discount_value' => 5,
+            'start_date' => '2025-01-01', 'end_date' => '2025-01-31',
+        ]);
+
+        $this->actingAs($this->actingAsAdmin(['edit_product']), 'admin')->put(route('products.update', $product->id),
+            $this->payload()
+        )->assertRedirect(route('products.index'))->assertSessionHas('edit-success');
+
+        $this->assertSame(0, ProductDiscount::where('product_id', $product->id)->count());
+    }
+
+    public function test_update_removes_featured_when_disabled(): void
+    {
+        $product = $this->product();
+        ProductFeatured::create([
+            'product_id' => $product->id, 'start_at' => '2025-01-01', 'end_at' => '2025-01-31',
+            'display_order' => 1, 'status' => 1,
+        ]);
+
+        $this->actingAs($this->actingAsAdmin(['edit_product']), 'admin')->put(route('products.update', $product->id),
+            $this->payload()
+        )->assertRedirect(route('products.index'))->assertSessionHas('edit-success');
+
+        $this->assertSame(0, ProductFeatured::where('product_id', $product->id)->count());
+    }
+
     public function test_update_keeps_old_image_when_a_later_write_fails(): void
     {
         $product = $this->product();

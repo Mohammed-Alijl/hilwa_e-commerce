@@ -39,7 +39,9 @@ export function UserForm(props: UsersFormProps): ReactElement {
         const options = { forceFormData: true, preserveScroll: true };
 
         if (editing && props.user) {
-            form.put(route('users.update', props.user.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('users.update', props.user.id), options);
         } else {
             form.post(route('users.store'), options);
         }

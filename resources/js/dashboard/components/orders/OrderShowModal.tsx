@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogFooter, Di
 import { Button } from '@/components/ui/button';
 
 /** Order detail view in a modal dialog. */
-export function OrderShowModal({ order, drivers }: { order: OrderSummary; drivers: { id: number; name: string }[] }) {
+export function OrderShowModal({ order }: { order: OrderSummary; drivers: { id: number; name: string }[] }) {
     const { t, i18n } = useTranslation();
 
     return (

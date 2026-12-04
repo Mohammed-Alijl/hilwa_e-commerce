@@ -42,7 +42,9 @@ export function AttributeForm({ attribute, languages }: AttributeFormProps): Rea
         const options = { forceFormData: true, preserveScroll: true };
 
         if (attribute) {
-            form.put(route('attributes.update', attribute.id), options);
+            // PHP cannot parse multipart PUT bodies; spoof the method like Blade's @method('PUT').
+            form.transform((data) => ({ ...data, _method: 'put' }));
+            form.post(route('attributes.update', attribute.id), options);
         } else {
             form.post(route('attributes.store'), options);
         }

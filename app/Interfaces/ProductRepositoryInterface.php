@@ -60,6 +60,9 @@ interface ProductRepositoryInterface
     /** Replace the featured row. */
     public function saveFeatured(int $productId, array $data): void;
 
+    /** Remove the featured row. */
+    public function deleteFeatured(int $productId): void;
+
     /** Product variants. */
     public function variants(int $productId): Collection;
 
