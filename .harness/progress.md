@@ -220,3 +220,11 @@
 - [x] Coupon delete dialog interpolates the product name; dates and values are formatted (fixed amounts use the shared currency).
 - [x] Coupon validation rejects zero values and percents above 100 on store and update; edit keeps an inactive current product; create shows the product placeholder.
 - Verification: full PHP suite `441 passed / 2999 assertions`; full Vitest `129 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: EN/AR search, dialog, edit prefill and RTL pass with zero console errors.
+
+## Coupons code rebuild — 2026-12-05
+
+- [x] Rebuilt Coupons as real coupon codes for specific products: new `coupons` table/model/seeder (`DEMO10`–`DEMO25` on demo products), refreshed only the coupons migration, left `product_discounts` (13 rows) untouched.
+- [x] Backend uses `App\Models\Coupon` with unique code validation, code-or-product search, paginated index, and existing routes/permissions/flash keys; added missing `success_messages.coupon.*` keys in EN/AR.
+- [x] React Coupons list/form/show now include the code column/field/detail and a code+product delete dialog; EN/AR strings and Vitest tests updated.
+- Verification: CouponTest `21 passed / 170 assertions`; full PHP suite `444 passed / 3027 assertions`; full Vitest `129 passed / 45 files`; typecheck, ESLint, Prettier (touched files), Pint clean; `npm run build` clean. Browser E2E passed (create/search/edit/delete, AR RTL, zero console errors).
+- Skipped: redemption endpoint (no storefront). Risk: coupon code uniqueness follows MySQL collation (case-insensitive).
