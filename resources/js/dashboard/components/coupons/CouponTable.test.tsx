@@ -9,7 +9,9 @@ vi.mock('@inertiajs/react', () => ({
             {children}
         </a>
     ),
-    usePage: () => ({ props: { currency: 'SAR' } }),
+    usePage: () => ({
+        props: { currency: 'SAR', auth: { permissions: ['view_product'] } },
+    }),
 }));
 
 const coupon = {
@@ -26,30 +28,32 @@ const coupon = {
 describe('CouponTable', () => {
     beforeEach(() => {
         vi.stubGlobal('route', (name: string, id?: number) => {
-            const action = name.split('.')[1];
+            const [resource, action] = name.split('.');
 
             if (id === undefined) {
-                return `/admin/coupons/${action}`;
+                return `/admin/${resource}/${action}`;
             }
 
             return action === 'show' || action === 'destroy'
-                ? `/admin/coupons/${id}`
-                : `/admin/coupons/${id}/${action}`;
+                ? `/admin/${resource}/${id}`
+                : `/admin/${resource}/${id}/${action}`;
         });
     });
 
     it('renders formatted server coupon props and translated column headers', () => {
+        const onView = vi.fn();
         const onDelete = vi.fn();
 
-        render(<CouponTable coupons={[coupon]} onDelete={onDelete} canEdit />);
+        render(<CouponTable coupons={[coupon]} onView={onView} onDelete={onDelete} canEdit />);
 
         expect(screen.getByRole('columnheader', { name: 'Code' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Product' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Start date' })).toBeInTheDocument();
-        expect(screen.getByText('SAVE10')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'SAVE10' }));
+        expect(onView).toHaveBeenCalledWith(coupon);
         expect(screen.getByRole('link', { name: 'Water bottle' })).toHaveAttribute(
             'href',
-            '/admin/coupons/5',
+            '/admin/products/9',
         );
         expect(screen.getByText('Jan 1, 2026')).toBeInTheDocument();
         expect(screen.getByText('Jan 31, 2026')).toBeInTheDocument();

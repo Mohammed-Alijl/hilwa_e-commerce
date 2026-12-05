@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
+import { usePermissions } from '@/hooks/use-permissions';
 import { formatDate, formatMoney, formatNumber } from '@/lib/format';
 import type { CouponRow } from '@/types/coupons';
 import type { SharedData } from '@/types/inertia';
 
 export type CouponTableProps = {
     coupons: CouponRow[];
+    onView?: (coupon: CouponRow) => void;
     onDelete?: (coupon: CouponRow) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
@@ -19,32 +21,52 @@ export type CouponTableProps = {
 /** Coupon list table with product, dates, type/value and permission-aware actions. */
 export function CouponTable({
     coupons,
+    onView,
     onDelete,
     canEdit = false,
     emptyAction,
 }: CouponTableProps): ReactElement {
     const { t, i18n } = useTranslation();
+    const { can } = usePermissions();
     const { currency } = usePage<SharedData>().props;
 
     const columns: DataTableColumn<CouponRow>[] = [
         {
             id: 'code',
             header: t('coupons.index.table.code'),
-            cell: (coupon) => (
-                <span className="font-mono text-sm font-medium text-foreground">{coupon.code}</span>
-            ),
+            cell: (coupon) =>
+                onView ? (
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="font-mono text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(coupon)}
+                    >
+                        {coupon.code}
+                    </button>
+                ) : (
+                    <Link
+                        className="font-mono text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('coupons.show', coupon.id)}
+                    >
+                        {coupon.code}
+                    </Link>
+                ),
         },
         {
             id: 'product_name',
             header: t('coupons.index.table.product'),
-            cell: (coupon) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('coupons.show', coupon.id)}
-                >
-                    {coupon.product_name}
-                </Link>
-            ),
+            cell: (coupon) =>
+                can('view_product') ? (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('products.show', coupon.product_id)}
+                    >
+                        {coupon.product_name}
+                    </Link>
+                ) : (
+                    coupon.product_name
+                ),
         },
         {
             id: 'start_date',
@@ -99,13 +121,14 @@ export function CouponTable({
                     ) : null}
                     {onDelete ? (
                         <Button
-                            variant="danger"
+                            type="button"
+                            variant="ghost"
                             size="icon"
                             className="text-muted hover:text-destructive"
-                            onClick={() => onDelete(coupon)}
                             aria-label={t('coupons.index.table.delete', {
                                 code: coupon.code,
                             })}
+                            onClick={() => onDelete(coupon)}
                         >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>

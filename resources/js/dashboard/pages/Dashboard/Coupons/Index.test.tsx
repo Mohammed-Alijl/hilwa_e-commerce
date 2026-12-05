@@ -106,6 +106,22 @@ describe('CouponsIndex', () => {
         ).not.toBeInTheDocument();
     });
 
+    it('opens the coupon details in a modal from the code', async () => {
+        render(<CouponsIndex coupons={paginated} filters={filters} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'SAVE10' }));
+
+        const dialog = await screen.findByRole('dialog');
+
+        expect(within(dialog).getByText('Coupon details')).toBeInTheDocument();
+        expect(within(dialog).getByText('Water bottle')).toBeInTheDocument();
+        expect(within(dialog).getByText('SAR 12.50')).toBeInTheDocument();
+        expect(within(dialog).getByRole('link', { name: 'Edit coupon' })).toHaveAttribute(
+            'href',
+            '/admin/coupons/5/edit',
+        );
+    });
+
     it('submits the search through the query string', () => {
         render(<CouponsIndex coupons={paginated} filters={filters} />);
 

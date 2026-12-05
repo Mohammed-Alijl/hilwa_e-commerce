@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Toast, ToastClose, ToastProvider, ToastTitle, ToastViewport } from '@/components/ui/toast';
@@ -12,11 +13,20 @@ export function FlashToasts() {
     }, []);
     useFlash(notify);
 
+    const Icon = notice?.error ? CircleAlert : CircleCheck;
+
     return (
         <ToastProvider label={t('shell.notification')}>
             {notice ? (
                 <Toast key={notice.id} type={notice.error ? 'foreground' : 'background'}>
-                    <ToastTitle className={notice.error ? 'text-danger' : undefined}>
+                    <ToastTitle
+                        className={
+                            notice.error
+                                ? 'flex items-center gap-2 text-danger'
+                                : 'flex items-center gap-2 text-success'
+                        }
+                    >
+                        <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {notice.message}
                     </ToastTitle>
                     <ToastClose closeLabel={t('common.close')} />

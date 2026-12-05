@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CouponFilters } from '@/components/coupons/CouponFilters';
+import { CouponShowModal } from '@/components/coupons/CouponShowModal';
 import { CouponTable } from '@/components/coupons/CouponTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -17,6 +18,7 @@ const CouponsIndex = Object.assign(
         const { t, i18n } = useTranslation();
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
+        const [couponToShow, setCouponToShow] = useState<CouponRow | null>(null);
         const [couponToDelete, setCouponToDelete] = useState<CouponRow | null>(null);
         const canCreate = can('add_coupon');
         const canEdit = can('edit_coupon');
@@ -69,6 +71,7 @@ const CouponsIndex = Object.assign(
                         <CouponTable
                             coupons={coupons.data}
                             canEdit={canEdit}
+                            onView={setCouponToShow}
                             onDelete={can('delete_coupon') ? setCouponToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -86,6 +89,8 @@ const CouponsIndex = Object.assign(
                             </div>
                         ) : null}
                     </Card>
+
+                    <CouponShowModal coupon={couponToShow} onClose={() => setCouponToShow(null)} />
 
                     <ConfirmDialog
                         open={couponToDelete !== null}
