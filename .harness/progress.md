@@ -221,6 +221,15 @@
 - [x] Coupon validation rejects zero values and percents above 100 on store and update; edit keeps an inactive current product; create shows the product placeholder.
 - Verification: full PHP suite `441 passed / 2999 assertions`; full Vitest `129 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: EN/AR search, dialog, edit prefill and RTL pass with zero console errors.
 
+## Coupons UI polish — 2026-12-05
+
+- [x] Coupon code opens the details in a `CouponShowModal` (client state on the index) instead of navigating; `coupons.show` stays for direct visits, matching Customers/Attributes.
+- [x] Product names link to the existing `products.show` route when the admin has `view_product`, otherwise plain text.
+- [x] Delete action uses the shared ghost icon button (`text-muted hover:text-destructive`) like the customer list.
+- [x] `FlashToasts` now pairs each server flash with a success/error icon and tone; create/edit/delete toasts confirmed in EN/AR.
+- Verification: CouponTest `21 passed / 170 assertions`; full Vitest `130 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint`, `npm run build` clean. Browser E2E: modal open/Escape, product link, delete button class, create/edit/delete toasts, AR RTL, zero console errors.
+- Skipped: no new notification library — reused the existing Radix flash toast (`sweetalert2` stays legacy-CDN only).
+
 ## Coupons code rebuild — 2026-12-05
 
 - [x] Rebuilt Coupons as real coupon codes for specific products: new `coupons` table/model/seeder (`DEMO10`–`DEMO25` on demo products), refreshed only the coupons migration, left `product_discounts` (13 rows) untouched.
