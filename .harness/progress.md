@@ -207,3 +207,12 @@
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.
 - Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Attributes parity — 2026-12-05
+
+- [x] Attributes list now has server-side search and pagination (15/30/50/100, query-string state) matching Categories; `AttributeTest` covers search and page size.
+- [x] Attribute details open in a modal from the list name, fed by eager-loaded index props; the `attributes.show` route/page stays for direct visits.
+- [x] Create and edit forms match the legacy Blade pages: create is locked to English and submits as "Create attribute"; edit swaps the name from `name_translations` on language change; the frontend type is locked for color/image with values and limited to menu/list for menu/list with values.
+- [x] `AttributeService::formData()` always returns `attribute` (null on create, row with values on edit); `AttributeFormProps` uses `AttributeRow`.
+- Verification: full PHP suite `436 passed / 2935 assertions`; full Vitest `124 passed / 44 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: edit menu attribute offers only Menu/List, color attribute locks the type, zero console exceptions.
+- Known pre-existing: repo-wide `npm run format:check` still reports 25 untouched files.
