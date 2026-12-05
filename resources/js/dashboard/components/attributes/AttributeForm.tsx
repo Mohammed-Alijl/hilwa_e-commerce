@@ -9,10 +9,15 @@ import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { AttributeFormData, AttributeFormProps } from '@/types/attributes';
 
-function initialValues(attribute: AttributeFormProps['attribute']): AttributeFormData {
+function initialValues(
+    attribute: AttributeFormProps['attribute'],
+    languages: AttributeFormProps['languages'],
+): AttributeFormData {
+    const defaultLanguage = languages.find((language) => language.code === 'en') ?? languages[0];
+
     return {
-        name: attribute?.name ?? '',
-        language_id: null,
+        name: attribute ? (attribute.name_translations.en ?? attribute.name) : '',
+        language_id: defaultLanguage?.id ?? null,
         display_order: attribute ? String(attribute.display_order) : '1',
         frontend_type: attribute?.frontend_type ?? 'menu',
         status: attribute?.status ?? true,
@@ -22,20 +27,36 @@ function initialValues(attribute: AttributeFormProps['attribute']): AttributeFor
 /** Shared create/edit attribute form; all validation stays in the Laravel request. */
 export function AttributeForm({ attribute, languages }: AttributeFormProps): ReactElement {
     const { t } = useTranslation();
-    const editing = attribute !== null;
-    const form = useForm<AttributeFormData>(initialValues(attribute));
+    const editing = Boolean(attribute);
+    const form = useForm<AttributeFormData>(initialValues(attribute, languages));
 
     const languageOptions = languages.map((language) => ({
         value: String(language.id),
         label: `${language.name} (${language.code})`,
     }));
 
+    function changeLanguage(value: string): void {
+        const language = languages.find((item) => String(item.id) === value);
+        form.setData('language_id', Number(value));
+        if (attribute && language) {
+            form.setData('name', attribute.name_translations[language.code] ?? '');
+        }
+    }
+
     const frontendTypeOptions = [
-        { value: 'menu', label: t('attributes.form.details.frontendTypes.menu') },
-        { value: 'list', label: t('attributes.form.details.frontendTypes.list') },
-        { value: 'color', label: t('attributes.form.details.frontendTypes.color') },
-        { value: 'image', label: t('attributes.form.details.frontendTypes.image') },
+        { value: 'menu', label: t('attributes.form.frontendTypes.menu') },
+        { value: 'list', label: t('attributes.form.frontendTypes.list') },
+        { value: 'color', label: t('attributes.form.frontendTypes.color') },
+        { value: 'image', label: t('attributes.form.frontendTypes.image') },
     ];
+
+    const hasValues = Boolean(attribute?.values.length);
+    const currentType = attribute?.frontend_type;
+    const typeLocked = hasValues && (currentType === 'color' || currentType === 'image');
+    const availableTypes =
+        hasValues && (currentType === 'list' || currentType === 'menu')
+            ? frontendTypeOptions.filter((option) => ['menu', 'list'].includes(option.value))
+            : frontendTypeOptions;
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
@@ -90,7 +111,8 @@ export function AttributeForm({ attribute, languages }: AttributeFormProps): Rea
                             }
                             options={languageOptions}
                             placeholder={t('attributes.form.details.selectLanguage')}
-                            onValueChange={(value) => form.setData('language_id', Number(value))}
+                            disabled={!editing}
+                            onValueChange={changeLanguage}
                         />
                         <span id="language_id-error" hidden>
                             {form.errors.language_id}
@@ -127,8 +149,9 @@ export function AttributeForm({ attribute, languages }: AttributeFormProps): Rea
                         <Select
                             id="frontend_type"
                             value={form.data.frontend_type}
-                            options={frontendTypeOptions}
+                            options={availableTypes}
                             placeholder={t('attributes.form.details.selectFrontendType')}
+                            disabled={typeLocked}
                             onValueChange={(value) => form.setData('frontend_type', value)}
                         />
                         <span id="frontend_type-error" hidden>

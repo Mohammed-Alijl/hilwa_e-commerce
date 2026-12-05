@@ -48,7 +48,7 @@ export type AttributeLanguage = {
 
 /** Props shared by the attribute create and edit forms. */
 export type AttributeFormProps = {
-    attribute: AttributeDetail | null;
+    attribute: AttributeRow | null;
     languages: AttributeLanguage[];
 };
 

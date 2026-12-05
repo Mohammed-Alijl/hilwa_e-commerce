@@ -100,15 +100,27 @@ class AttributeTest extends TestCase
                 ->where('values.0.id', $value->id));
     }
 
+    public function test_create_form_returns_languages_and_a_null_attribute(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_attribute']), 'admin')
+            ->get(route('attributes.create'))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Attributes/Create')
+                ->where('attribute', null)
+                ->has('languages'));
+    }
+
     public function test_edit_lists_languages(): void
     {
         $attribute = $this->attribute();
+        $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Large', 'frontend_type_value' => 'Large']);
         $this->actingAs($this->actingAsAdmin(['edit_attribute']), 'admin')
             ->get(route('attributes.edit', $attribute->id))->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Attributes/Edit')
                 ->has('languages')
-                ->where('attribute.id', $attribute->id));
+                ->where('attribute.id', $attribute->id)
+                ->where('attribute.values.0.id', $value->id));
     }
 
     public function test_update_preserves_english_and_adds_arabic(): void

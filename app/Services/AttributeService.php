@@ -142,7 +142,9 @@ class AttributeService
                 ])->all(),
             ];
             if ($id !== null) {
-                $data['attribute'] = $this->attributeDetail($this->attributes->find($id));
+                $data['attribute'] = $this->attributeRow($this->attributes->find($id));
+            } else {
+                $data['attribute'] = null;
             }
 
             return $data;
