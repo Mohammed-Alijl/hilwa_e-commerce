@@ -216,3 +216,7 @@
 - [x] `AttributeService::formData()` always returns `attribute` (null on create, row with values on edit); `AttributeFormProps` uses `AttributeRow`.
 - Verification: full PHP suite `436 passed / 2935 assertions`; full Vitest `124 passed / 44 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: edit menu attribute offers only Menu/List, color attribute locks the type, zero console exceptions.
 - Known pre-existing: repo-wide `npm run format:check` still reports 25 untouched files.
+- [x] Coupons list now has server-side product-name search and pagination (15/30/50/100, query-string state) with a results count and permission-aware actions; product names link to the show page.
+- [x] Coupon delete dialog interpolates the product name; dates and values are formatted (fixed amounts use the shared currency).
+- [x] Coupon validation rejects zero values and percents above 100 on store and update; edit keeps an inactive current product; create shows the product placeholder.
+- Verification: full PHP suite `441 passed / 2999 assertions`; full Vitest `129 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: EN/AR search, dialog, edit prefill and RTL pass with zero console errors.
