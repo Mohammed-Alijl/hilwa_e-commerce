@@ -10,6 +10,9 @@ vi.mock('@inertiajs/react', () => ({
             {children}
         </a>
     ),
+    usePage: () => ({
+        props: { auth: { permissions: ['view_product'] } },
+    }),
 }));
 
 const featured: FeaturedProductRow = {
@@ -24,11 +27,15 @@ const featured: FeaturedProductRow = {
 
 describe('FeaturedProductTable', () => {
     beforeEach(() => {
-        vi.stubGlobal('route', (name: string, id?: number) =>
-            id === undefined
-                ? `/admin/${name.split('.')[1]}`
-                : `/admin/featured-products/${id}/edit`,
-        );
+        vi.stubGlobal('route', (name: string, id?: number) => {
+            const [resource, action] = name.split('.');
+
+            if (id === undefined) {
+                return `/admin/${resource}/${action}`;
+            }
+
+            return action === 'show' ? `/admin/${resource}/${id}` : `/admin/${resource}/${id}/edit`;
+        });
     });
 
     it('renders translated headers and the server row values', () => {
@@ -40,6 +47,10 @@ describe('FeaturedProductTable', () => {
         expect(screen.getByRole('columnheader', { name: 'Display order' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Status' })).toBeInTheDocument();
         expect(screen.getByText('Water bottle')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Water bottle' })).toHaveAttribute(
+            'href',
+            '/admin/products/9',
+        );
         expect(screen.getByText('Jan 1, 2026')).toBeInTheDocument();
         expect(screen.getByText('Jan 31, 2026')).toBeInTheDocument();
         expect(screen.getByText('3')).toBeInTheDocument();

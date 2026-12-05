@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
+import { usePermissions } from '@/hooks/use-permissions';
 import { formatDate } from '@/lib/format';
 import type { FeaturedProductRow } from '@/types/featured-products';
 
@@ -23,14 +24,23 @@ export function FeaturedProductTable({
     emptyAction,
 }: FeaturedProductTableProps): ReactElement {
     const { t, i18n } = useTranslation();
+    const { can } = usePermissions();
 
     const columns: DataTableColumn<FeaturedProductRow>[] = [
         {
             id: 'product_name',
             header: t('featuredProducts.index.table.product'),
-            cell: (item) => (
-                <span className="font-medium text-foreground">{item.product_name}</span>
-            ),
+            cell: (item) =>
+                can('view_product') ? (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('products.show', item.product_id)}
+                    >
+                        {item.product_name}
+                    </Link>
+                ) : (
+                    <span className="font-medium text-foreground">{item.product_name}</span>
+                ),
         },
         {
             id: 'start_at',
