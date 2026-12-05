@@ -1,65 +1,110 @@
-import { Head, router, useForm } from '@inertiajs/react';
-import type { ReactNode } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { FeaturedProductFilters } from '@/components/featured-products/FeaturedProductFilters';
 import { FeaturedProductTable } from '@/components/featured-products/FeaturedProductTable';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
+import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { FeaturedProductsIndexProps } from '@/types/featured-products';
+import type { FeaturedProductRow, FeaturedProductsIndexProps } from '@/types/featured-products';
 
-/** Renders the featured products index page with delete confirmation. */
+/** Featured product list with server-owned search, pagination and permission-gated actions. */
 const FeaturedProductsIndex = Object.assign(
-    function FeaturedProductsIndexContent(props: FeaturedProductsIndexProps) {
-        const { t } = useTranslation();
-        const deleteForm = useForm<{ featuredProductId: number | null }>({
-            featuredProductId: null,
-        });
-
-        function handleDelete(featuredProduct: { id: number; productName: string }): void {
-            deleteForm.setData('featuredProductId', featuredProduct.id);
-        }
+    function FeaturedProductsIndexContent({
+        featuredProducts,
+        filters,
+    }: FeaturedProductsIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
+        const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
+        const [featuredToDelete, setFeaturedToDelete] = useState<FeaturedProductRow | null>(null);
+        const canCreate = can('add_marketing');
+        const canEdit = can('edit_marketing');
 
         function confirmDelete(): void {
-            router.delete(
-                route('featured-products.destroy', deleteForm.data.featuredProductId ?? 0),
-                { preserveState: true, onSuccess: () => deleteForm.reset() },
-            );
+            if (!featuredToDelete) {
+                return;
+            }
+
+            router.delete(route('featured-products.destroy', featuredToDelete.id), {
+                preserveScroll: true,
+                onFinish: () => setFeaturedToDelete(null),
+            });
         }
 
         return (
             <>
                 <Head title={t('featuredProducts.index.title')} />
                 <div className="space-y-6">
-                    <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
-                            <h1 className="text-2xl font-semibold leading-tight text-foreground">
+                            <h1 className="text-2xl font-semibold text-foreground">
                                 {t('featuredProducts.index.title')}
                             </h1>
                             <p className="mt-1 text-sm text-muted">
                                 {t('featuredProducts.index.description')}
                             </p>
                         </div>
-                        <a
-                            href={route('featured-products.create')}
-                            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                            {t('featuredProducts.index.createFeatured')}
-                        </a>
+                        {canCreate ? (
+                            <Button asChild>
+                                <Link href={route('featured-products.create')}>
+                                    {t('featuredProducts.index.createFeatured')}
+                                </Link>
+                            </Button>
+                        ) : null}
                     </header>
-                    <FeaturedProductTable
-                        featuredProducts={props.featuredProducts}
-                        onDelete={handleDelete}
-                        canEdit
-                    />
+
+                    <FeaturedProductFilters filters={filters} />
+
+                    <Card className="overflow-hidden">
+                        {featuredProducts.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('featuredProducts.index.results', {
+                                    from: number.format(featuredProducts.from ?? 0),
+                                    to: number.format(featuredProducts.to ?? 0),
+                                    total: number.format(featuredProducts.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <FeaturedProductTable
+                            featuredProducts={featuredProducts.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_marketing') ? setFeaturedToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('featured-products.create')}>
+                                            {t('featuredProducts.index.createFeatured')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {featuredProducts.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={featuredProducts.links} />
+                            </div>
+                        ) : null}
+                    </Card>
+
                     <ConfirmDialog
-                        open={deleteForm.data.featuredProductId !== null}
-                        onOpenChange={(open) => {
-                            if (!open) deleteForm.reset();
-                        }}
-                        onConfirm={confirmDelete}
+                        open={featuredToDelete !== null}
                         title={t('featuredProducts.dialog.delete.title')}
-                        description={t('featuredProducts.dialog.delete.description')}
+                        description={t('featuredProducts.dialog.delete.description', {
+                            name: featuredToDelete?.product_name ?? '',
+                        })}
                         confirmLabel={t('featuredProducts.dialog.delete.confirm')}
                         cancelLabel={t('common.cancel')}
+                        destructive
+                        onConfirm={confirmDelete}
+                        onOpenChange={(open) => {
+                            if (!open) {
+                                setFeaturedToDelete(null);
+                            }
+                        }}
                     />
                 </div>
             </>

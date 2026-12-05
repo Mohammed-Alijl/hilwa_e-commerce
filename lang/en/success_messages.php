@@ -121,4 +121,11 @@ return [
     'coupon.add.success' => 'Coupon Was Added Successfully',
     'coupon.edit.success' => 'Coupon Was Modified Successfully',
     'coupon.delete.success' => 'Coupon Was Deleted Successfully',
+
+    //===================================================================================
+    // FEATURED PRODUCTS=================================================================
+    //===================================================================================
+    'featured-product.add.success' => 'Featured Product Was Added Successfully',
+    'featured-product.edit.success' => 'Featured Product Was Modified Successfully',
+    'featured-product.delete.success' => 'Featured Product Was Deleted Successfully',
 ];

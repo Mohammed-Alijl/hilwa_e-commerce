@@ -739,6 +739,14 @@
             "description": "Manage products featured on the storefront.",
             "createFeatured": "Feature a product",
             "back": "Back to featured products",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by product name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} featured products",
             "table": {
                 "product": "Product",
                 "startAt": "Start date",

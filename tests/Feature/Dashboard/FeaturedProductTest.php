@@ -16,13 +16,13 @@ class FeaturedProductTest extends TestCase
 {
     use RefreshDatabase, ActingAsAdmin;
 
-    private function featuredProduct(array $overrides = []): ProductFeatured
+    private function featuredProduct(array $overrides = [], string $productName = 'Test Product', string $sku = 'TEST-SKU'): ProductFeatured
     {
         $product = Product::create([
-            'name' => 'Test Product',
+            'name' => $productName,
             'description_en' => 'desc en',
             'description_ar' => 'desc ar',
-            'sku' => 'TEST-SKU',
+            'sku' => $sku,
             'price' => 100.00,
             'stock_quantity' => 10,
             'stock_status' => '0',
@@ -83,11 +83,47 @@ class FeaturedProductTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/FeaturedProducts/Index')
-                ->has('featuredProducts', 1)
-                ->where('featuredProducts.0.id', $featured->id)
-                ->where('featuredProducts.0.product_name', 'Test Product'));
+                ->has('featuredProducts.data', 1)
+                ->where('featuredProducts.data.0.id', $featured->id)
+                ->where('featuredProducts.data.0.product_name', 'Test Product')
+                ->where('featuredProducts.data.0.status', true)
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('featured-products.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_by_product_name(): void
+    {
+        $matching = $this->featuredProduct([], 'Searchable Alpha', 'SKU-A');
+        $this->featuredProduct([], 'Other Beta', 'SKU-B');
+
+        $this->actingAs($this->actingAsAdmin(['view_marketing']), 'admin')
+            ->get(route('featured-products.index', ['search' => 'Searchable']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('featuredProducts.data', 1)
+                ->where('featuredProducts.data.0.id', $matching->id)
+                ->where('filters.search', 'Searchable'));
+    }
+
+    public function test_index_paginates_with_the_requested_page_size(): void
+    {
+        foreach (range(1, 5) as $index) {
+            $this->featuredProduct([], "Product {$index}", "SKU-{$index}");
+        }
+
+        $this->actingAs($this->actingAsAdmin(['view_marketing']), 'admin')
+            ->get(route('featured-products.index', ['per_page' => 2, 'page' => 2]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('featuredProducts.data', 2)
+                ->where('featuredProducts.total', 5)
+                ->where('featuredProducts.current_page', 2)
+                ->where('featuredProducts.per_page', 2)
+                ->where('filters.per_page', 2)
+                ->where('filters.page', 2));
     }
 
     public function test_create_shows_product_lookups(): void

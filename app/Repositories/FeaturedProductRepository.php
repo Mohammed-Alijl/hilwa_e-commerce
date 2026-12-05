@@ -4,43 +4,29 @@ namespace App\Repositories;
 
 use App\Interfaces\FeaturedProductRepositoryInterface;
 use App\Models\ProductFeatured;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 
 class FeaturedProductRepository implements FeaturedProductRepositoryInterface
 {
-    public function all(): array
+    public function paginate(array $filters): LengthAwarePaginator
     {
         return ProductFeatured::with('product')
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->whereHas('product', fn (Builder $product) => $product
+                    ->where('name', 'like', '%'.$search.'%'));
+            })
             ->orderBy('display_order')
-            ->get()
-            ->map(fn (ProductFeatured $featured) => [
-                'id' => $featured->id,
-                'product_id' => $featured->product_id,
-                'product_name' => $featured->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
-                'start_at' => $featured->start_at,
-                'end_at' => $featured->end_at,
-                'display_order' => (int) $featured->display_order,
-                'status' => (int) $featured->status,
-            ])
-            ->all();
+            ->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (ProductFeatured $featured): array => $this->row($featured));
     }
 
     public function find(int $id): ?array
     {
         $featured = ProductFeatured::with('product')->find($id);
 
-        if (! $featured) {
-            return null;
-        }
-
-        return [
-            'id' => $featured->id,
-            'product_id' => $featured->product_id,
-            'product_name' => $featured->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
-            'start_at' => $featured->start_at,
-            'end_at' => $featured->end_at,
-            'display_order' => (int) $featured->display_order,
-            'status' => (int) $featured->status,
-        ];
+        return $featured ? $this->row($featured) : null;
     }
 
     public function create(array $data): int
@@ -82,5 +68,19 @@ class FeaturedProductRepository implements FeaturedProductRepositoryInterface
         }
 
         return (bool) $featured->delete();
+    }
+
+    /** @return array<string, mixed> */
+    private function row(ProductFeatured $featured): array
+    {
+        return [
+            'id' => $featured->id,
+            'product_id' => $featured->product_id,
+            'product_name' => $featured->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
+            'start_at' => $featured->start_at,
+            'end_at' => $featured->end_at,
+            'display_order' => (int) $featured->display_order,
+            'status' => (bool) $featured->status,
+        ];
     }
 }

@@ -1,25 +1,35 @@
+import type { Paginated } from '@/types/models';
+
 /** A featured product row shown in the index table. */
 export type FeaturedProductRow = {
     id: number;
-    productId: number;
-    productName: string;
-    startAt: string;
-    endAt: string;
-    displayOrder: number;
+    product_id: number;
+    product_name: string;
+    start_at: string;
+    end_at: string;
+    display_order: number;
     status: boolean;
+};
+
+/** Server-owned list state stored in the query string. */
+export type FeaturedProductFilters = {
+    search: string;
+    per_page: number;
+    page: number;
 };
 
 /** Props for the featured products index page. */
 export type FeaturedProductsIndexProps = {
-    featuredProducts: FeaturedProductRow[];
+    featuredProducts: Paginated<FeaturedProductRow>;
+    filters: FeaturedProductFilters;
 };
 
-/** Featured product form data (create/edit). */
+/** Featured product form data (create/edit), named like the FormRequest rules. */
 export type FeaturedProductFormData = {
-    productId: number;
-    startAt: string;
-    endAt: string;
-    displayOrder: number;
+    product_id: number | null;
+    start_at: string;
+    end_at: string;
+    display_order: number;
     status: boolean;
 };
 

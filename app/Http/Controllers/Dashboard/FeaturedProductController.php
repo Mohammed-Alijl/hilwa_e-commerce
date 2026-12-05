@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\FeaturedProduct\IndexRequest;
 use App\Http\Requests\FeaturedProduct\StoreRequest;
 use App\Http\Requests\FeaturedProduct\UpdateRequest;
 use App\Services\FeaturedProductService;
@@ -19,9 +20,9 @@ class FeaturedProductController extends Controller
         $this->middleware('permission:delete_marketing', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/FeaturedProducts/Index', $this->featuredProduct->indexData());
+        return Inertia::render('Dashboard/FeaturedProducts/Index', $this->featuredProduct->indexData($request->validated()));
     }
 
     public function create(): Response

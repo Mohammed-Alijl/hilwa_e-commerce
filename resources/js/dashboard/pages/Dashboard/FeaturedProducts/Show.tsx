@@ -1,14 +1,16 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
+import { formatDate } from '@/lib/format';
 import type { FeaturedProductsShowProps } from '@/types/featured-products';
 
 /** Renders the featured product show page. */
 const FeaturedProductsShow = Object.assign(
     function FeaturedProductsShowContent(props: FeaturedProductsShowProps) {
-        const { t } = useTranslation();
+        const { t, i18n } = useTranslation();
         const featured = props.featuredProduct;
 
         return (
@@ -25,18 +27,17 @@ const FeaturedProductsShow = Object.assign(
                             </p>
                         </div>
                         <div className="flex items-center gap-2">
-                            <a
-                                href={route('featured-products.edit', featured.id)}
-                                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                                {t('featuredProducts.show.editFeatured')}
-                            </a>
-                            <a
+                            <Button asChild>
+                                <Link href={route('featured-products.edit', featured.id)}>
+                                    {t('featuredProducts.show.editFeatured')}
+                                </Link>
+                            </Button>
+                            <Link
                                 href={route('featured-products.index')}
                                 className="text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                                 {t('featuredProducts.index.back')}
-                            </a>
+                            </Link>
                         </div>
                     </header>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -45,7 +46,7 @@ const FeaturedProductsShow = Object.assign(
                                 {t('featuredProducts.show.product')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {featured.productName}
+                                {featured.product_name}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -53,7 +54,7 @@ const FeaturedProductsShow = Object.assign(
                                 {t('featuredProducts.show.startAt')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {featured.startAt}
+                                {formatDate(featured.start_at, i18n.language)}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -61,7 +62,7 @@ const FeaturedProductsShow = Object.assign(
                                 {t('featuredProducts.show.endAt')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {featured.endAt}
+                                {formatDate(featured.end_at, i18n.language)}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
@@ -69,7 +70,7 @@ const FeaturedProductsShow = Object.assign(
                                 {t('featuredProducts.show.displayOrder')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-foreground">
-                                {featured.displayOrder}
+                                {featured.display_order}
                             </p>
                         </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">

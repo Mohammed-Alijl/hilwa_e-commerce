@@ -11,10 +11,10 @@ import type { FeaturedProductFormData, FeaturedProductsFormProps } from '@/types
 function initialValues(props: FeaturedProductsFormProps): FeaturedProductFormData {
     const featured = props.featuredProduct;
     return {
-        productId: featured?.productId ?? 0,
-        startAt: featured?.startAt ?? '',
-        endAt: featured?.endAt ?? '',
-        displayOrder: featured?.displayOrder ?? 0,
+        product_id: featured?.product_id ?? null,
+        start_at: featured?.start_at ?? '',
+        end_at: featured?.end_at ?? '',
+        display_order: featured?.display_order ?? 0,
         status: featured?.status ?? true,
     };
 }
@@ -48,83 +48,90 @@ export function FeaturedProductForm(props: FeaturedProductsFormProps): ReactElem
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        name="productId"
+                        name="product_id"
                         label={t('featuredProducts.form.details.product')}
-                        error={form.errors.productId}
+                        error={form.errors.product_id}
                         required
                     >
                         <Select
-                            id="productId"
+                            id="product_id"
                             options={props.products.map((product) => ({
                                 value: String(product.id),
                                 label: product.name,
                             }))}
                             placeholder={t('featuredProducts.form.details.selectProduct')}
-                            value={String(form.data.productId)}
-                            onValueChange={(value) => form.setData('productId', Number(value))}
+                            value={
+                                form.data.product_id === null ? '' : String(form.data.product_id)
+                            }
+                            required
+                            aria-invalid={Boolean(form.errors.product_id)}
+                            aria-describedby="product_id-error"
+                            onValueChange={(value) => form.setData('product_id', Number(value))}
                         />
-                        <span id="productId-error" hidden>
-                            {form.errors.productId}
+                        <span id="product_id-error" hidden>
+                            {form.errors.product_id}
                         </span>
                     </FormField>
                     <FormField
-                        name="startAt"
+                        name="start_at"
                         label={t('featuredProducts.form.details.startAt')}
-                        error={form.errors.startAt}
+                        error={form.errors.start_at}
                         required
                     >
                         <Input
-                            id="startAt"
+                            id="start_at"
                             type="date"
-                            value={form.data.startAt}
+                            value={form.data.start_at}
                             required
-                            aria-invalid={Boolean(form.errors.startAt)}
-                            aria-describedby="startAt-error"
-                            onChange={(event) => form.setData('startAt', event.currentTarget.value)}
-                        />
-                        <span id="startAt-error" hidden>
-                            {form.errors.startAt}
-                        </span>
-                    </FormField>
-                    <FormField
-                        name="endAt"
-                        label={t('featuredProducts.form.details.endAt')}
-                        error={form.errors.endAt}
-                        required
-                    >
-                        <Input
-                            id="endAt"
-                            type="date"
-                            value={form.data.endAt}
-                            required
-                            aria-invalid={Boolean(form.errors.endAt)}
-                            aria-describedby="endAt-error"
-                            onChange={(event) => form.setData('endAt', event.currentTarget.value)}
-                        />
-                        <span id="endAt-error" hidden>
-                            {form.errors.endAt}
-                        </span>
-                    </FormField>
-                    <FormField
-                        name="displayOrder"
-                        label={t('featuredProducts.form.details.displayOrder')}
-                        error={form.errors.displayOrder}
-                        required
-                    >
-                        <Input
-                            id="displayOrder"
-                            type="number"
-                            min="0"
-                            value={form.data.displayOrder}
-                            required
-                            aria-invalid={Boolean(form.errors.displayOrder)}
-                            aria-describedby="displayOrder-error"
+                            aria-invalid={Boolean(form.errors.start_at)}
+                            aria-describedby="start_at-error"
                             onChange={(event) =>
-                                form.setData('displayOrder', Number(event.currentTarget.value))
+                                form.setData('start_at', event.currentTarget.value)
                             }
                         />
-                        <span id="displayOrder-error" hidden>
-                            {form.errors.displayOrder}
+                        <span id="start_at-error" hidden>
+                            {form.errors.start_at}
+                        </span>
+                    </FormField>
+                    <FormField
+                        name="end_at"
+                        label={t('featuredProducts.form.details.endAt')}
+                        error={form.errors.end_at}
+                        required
+                    >
+                        <Input
+                            id="end_at"
+                            type="date"
+                            value={form.data.end_at}
+                            required
+                            aria-invalid={Boolean(form.errors.end_at)}
+                            aria-describedby="end_at-error"
+                            onChange={(event) => form.setData('end_at', event.currentTarget.value)}
+                        />
+                        <span id="end_at-error" hidden>
+                            {form.errors.end_at}
+                        </span>
+                    </FormField>
+                    <FormField
+                        name="display_order"
+                        label={t('featuredProducts.form.details.displayOrder')}
+                        error={form.errors.display_order}
+                        required
+                    >
+                        <Input
+                            id="display_order"
+                            type="number"
+                            min="0"
+                            value={form.data.display_order}
+                            required
+                            aria-invalid={Boolean(form.errors.display_order)}
+                            aria-describedby="display_order-error"
+                            onChange={(event) =>
+                                form.setData('display_order', Number(event.currentTarget.value))
+                            }
+                        />
+                        <span id="display_order-error" hidden>
+                            {form.errors.display_order}
                         </span>
                     </FormField>
                     <FormField

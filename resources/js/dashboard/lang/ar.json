@@ -739,6 +739,14 @@
             "description": "إدارة المنتجات المعروضة في الواجهة الأمامية.",
             "createFeatured": "إظهار منتج",
             "back": "العودة إلى المنتجات المميزة",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث باسم المنتج",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} منتج مميز",
             "table": {
                 "product": "المنتج",
                 "startAt": "تاريخ البداية",

@@ -3,20 +3,30 @@
 namespace App\Services;
 
 use App\Interfaces\FeaturedProductRepositoryInterface;
+use App\Interfaces\ProductRepositoryInterface;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class FeaturedProductService
 {
-    public function __construct(private FeaturedProductRepositoryInterface $featuredProduct)
-    {
+    public function __construct(
+        private FeaturedProductRepositoryInterface $featuredProduct,
+        private ProductRepositoryInterface $products,
+    ) {
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->featuredProduct->paginate($filters);
+
             return [
-                'featuredProducts' => $this->featuredProduct->all(),
+                'featuredProducts' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Featured product index failed', ['error' => $e->getMessage()]);
@@ -27,7 +37,7 @@ class FeaturedProductService
     public function formData(): array
     {
         try {
-            $products = app(\App\Interfaces\ProductRepositoryInterface::class)->listActive();
+            $products = $this->products->listActive();
 
             return [
                 'products' => $products->map(fn (\App\Models\Product $p) => [

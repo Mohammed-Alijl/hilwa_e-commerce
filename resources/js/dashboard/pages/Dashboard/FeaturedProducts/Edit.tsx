@@ -21,7 +21,7 @@ const FeaturedProductsEdit = Object.assign(
                             </h1>
                             <p className="mt-1 text-sm text-muted">
                                 {t('featuredProducts.form.edit.description', {
-                                    name: props.featuredProduct?.productName ?? '',
+                                    name: props.featuredProduct?.product_name ?? '',
                                 })}
                             </p>
                         </div>
