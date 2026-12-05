@@ -782,16 +782,6 @@
                 "selectStatus": "اختر الحالة"
             }
         },
-        "show": {
-            "title": "تفاصيل المنتج المميز",
-            "description": "عرض تفاصيل المنتج المميز.",
-            "editFeatured": "تعديل المنتج المميز",
-            "product": "المنتج",
-            "startAt": "تاريخ البداية",
-            "endAt": "تاريخ الانتهاء",
-            "displayOrder": "ترتيب العرض",
-            "status": "الحالة"
-        },
         "status": {
             "active": "نشط",
             "inactive": "غير نشط"

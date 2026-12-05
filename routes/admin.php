@@ -52,10 +52,12 @@ Route::prefix('admin')->group(function () {
             'values' => AttributeValueController::class,
             'categories' => CategoryController::class,
             'coupons' => CouponController::class,
-            'featured-products' => FeaturedProductController::class,
             'products' => ProductController::class,
             'return-requests' => ReturnRequestController::class,
         ]);
+
+        Route::resource('featured-products', FeaturedProductController::class)
+            ->except(['show']);
 
         Route::resource('addresses', CustomerAddressController::class)
             ->only(['index', 'show', 'destroy'])

@@ -38,8 +38,3 @@ export type FeaturedProductsFormProps = {
     products: { id: number; name: string }[];
     featuredProduct?: FeaturedProductRow;
 };
-
-/** Props for the featured products show page. */
-export type FeaturedProductsShowProps = {
-    featuredProduct: FeaturedProductRow;
-};

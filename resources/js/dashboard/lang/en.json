@@ -770,7 +770,7 @@
             },
             "cancel": "Cancel",
             "saveChanges": "Save changes",
-            "createFeatured": "Feature product",
+            "createFeatured": "Feature a product",
             "saving": "Saving…",
             "details": {
                 "product": "Product",
@@ -781,16 +781,6 @@
                 "status": "Status",
                 "selectStatus": "Select a status"
             }
-        },
-        "show": {
-            "title": "Featured product details",
-            "description": "View featured product details.",
-            "editFeatured": "Edit featured product",
-            "product": "Product",
-            "startAt": "Start date",
-            "endAt": "End date",
-            "displayOrder": "Display order",
-            "status": "Status"
         },
         "status": {
             "active": "Active",

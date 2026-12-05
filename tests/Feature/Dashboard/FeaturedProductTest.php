@@ -146,16 +146,11 @@ class FeaturedProductTest extends TestCase
         ]);
     }
 
-    public function test_show_and_edit_display_featured_product_and_products(): void
+    public function test_edit_displays_featured_product_and_products(): void
     {
         $featured = $this->featuredProduct();
         $admin = $this->actingAs($this->actingAsAdmin(['view_marketing', 'edit_marketing']), 'admin');
 
-        $admin->get(route('featured-products.show', $featured->id))
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/FeaturedProducts/Show')
-                ->where('featuredProduct.id', $featured->id));
         $admin->get(route('featured-products.edit', $featured->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -215,7 +210,6 @@ class FeaturedProductTest extends TestCase
         return [
             ['get', 'featured-products.index'],
             ['get', 'featured-products.create'],
-            ['get', 'featured-products.show'],
             ['get', 'featured-products.edit'],
             ['post', 'featured-products.store'],
             ['put', 'featured-products.update'],
@@ -228,7 +222,7 @@ class FeaturedProductTest extends TestCase
     {
         $featured = $this->featuredProduct();
         $this->actingAs($this->actingAsAdmin(), 'admin')
-            ->{$verb}(route($name, in_array($name, ['featured-products.show', 'featured-products.edit', 'featured-products.update', 'featured-products.destroy'], true) ? $featured->id : []))
+            ->{$verb}(route($name, in_array($name, ['featured-products.edit', 'featured-products.update', 'featured-products.destroy'], true) ? $featured->id : []))
             ->assertForbidden();
     }
 }

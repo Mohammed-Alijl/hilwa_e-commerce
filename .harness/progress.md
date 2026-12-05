@@ -221,7 +221,10 @@
 - [x] Coupon validation rejects zero values and percents above 100 on store and update; edit keeps an inactive current product; create shows the product placeholder.
 - Verification: full PHP suite `441 passed / 2999 assertions`; full Vitest `129 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: EN/AR search, dialog, edit prefill and RTL pass with zero console errors.
 
-## Featured products list — 2026-12-05
+## Featured products — 2026-12-05
+
+- [x] Cleanup: deleted the orphaned `featured-products.show` page/route/type/i18n keys (nothing linked to it; the list already shows every field), removed its test and permission case, and unified the English create label ("Feature a product"). Verification: `php artisan test --filter FeaturedProductTest` 14 passed / 107 assertions, typecheck, lint, Prettier and `npm run build` clean; `route:list --name=featured` shows 6 routes.
+
 
 - [x] Follow-up: Arabic "add" label corrected to "إضافة منتج مميز" (list button, create title, submit); the product cell links to `products.show` behind `view_product`. Verified: targeted Vitest 2 passed, typecheck/lint clean, browser shows the link (`/ar/admin/products/103`), the new label, and create → index with "تمت إضافة المنتج المميز بنجاح". Pushed in `4fcf096`.
 - [x] Fixed the list rendering: the table read `featuredProducts.table.*`/`featuredProducts.empty` while the keys live under `featuredProducts.index.*`, and the snake_case server row was typed as camelCase (empty product/date cells, `undefined`). Types, table, form, show and edit now all use the server's snake_case fields.

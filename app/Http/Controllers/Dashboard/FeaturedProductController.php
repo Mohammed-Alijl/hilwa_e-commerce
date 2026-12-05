@@ -14,7 +14,7 @@ class FeaturedProductController extends Controller
 {
     public function __construct(private FeaturedProductService $featuredProduct)
     {
-        $this->middleware('permission:view_marketing', ['only' => ['index', 'show']]);
+        $this->middleware('permission:view_marketing', ['only' => ['index']]);
         $this->middleware('permission:add_marketing', ['only' => ['create', 'store']]);
         $this->middleware('permission:edit_marketing', ['only' => ['edit', 'update']]);
         $this->middleware('permission:delete_marketing', ['only' => ['destroy']]);
@@ -35,11 +35,6 @@ class FeaturedProductController extends Controller
         $this->featuredProduct->create($request->validated());
 
         return Redirect::route('featured-products.index')->with('add-success', __('success_messages.featured-product.add.success'));
-    }
-
-    public function show(int $id): Response
-    {
-        return Inertia::render('Dashboard/FeaturedProducts/Show', $this->featuredProduct->showData($id));
     }
 
     public function edit(int $id): Response
