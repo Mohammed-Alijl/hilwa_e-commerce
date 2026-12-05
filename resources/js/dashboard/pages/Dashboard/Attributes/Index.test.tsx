@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Paginated } from '@/types/models';
-import type { AttributeSummary } from '@/types/attributes';
+import type { AttributeRow } from '@/types/attributes';
 import AttributesIndex from './Index';
 
 const page = vi.hoisted(() => ({ permissions: [] as string[] }));
@@ -27,12 +27,14 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     };
 });
 
-const attribute: AttributeSummary = {
+const attribute: AttributeRow = {
     id: 5,
     name: 'Size',
     display_order: 1,
     frontend_type: 'menu',
     status: true,
+    name_translations: { en: 'Size', ar: 'مقاس' },
+    values: [{ id: 9, name: 'Large', frontend_type_value: 'lg' }],
 };
 
 const filters = {
@@ -50,7 +52,7 @@ const paginated = {
     last_page: 1,
     current_page: 1,
     per_page: 15,
-} as unknown as Paginated<AttributeSummary>;
+} as unknown as Paginated<AttributeRow>;
 
 describe('AttributesIndex', () => {
     beforeEach(() => {
@@ -82,6 +84,25 @@ describe('AttributesIndex', () => {
         expect(router.delete).toHaveBeenCalledWith(
             '/admin/attributes/5',
             expect.objectContaining({ preserveScroll: true }),
+        );
+    });
+
+    it('opens the view modal with translations and values', async () => {
+        render(<AttributesIndex attributes={paginated} filters={filters} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Size' }));
+
+        const dialog = await screen.findByRole('dialog');
+        expect(within(dialog).getByText('Attribute details')).toBeInTheDocument();
+        expect(within(dialog).getByText('#5')).toBeInTheDocument();
+        expect(within(dialog).getByText('Display order')).toBeInTheDocument();
+        expect(within(dialog).getByText('AR')).toBeInTheDocument();
+        expect(within(dialog).getByText('مقاس')).toBeInTheDocument();
+        expect(within(dialog).getByText('Large')).toBeInTheDocument();
+        expect(within(dialog).getByText('lg')).toBeInTheDocument();
+        expect(within(dialog).getByRole('link', { name: 'Edit attribute' })).toHaveAttribute(
+            'href',
+            '/admin/attributes/5',
         );
     });
 

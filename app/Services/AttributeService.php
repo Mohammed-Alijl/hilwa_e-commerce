@@ -23,11 +23,7 @@ class AttributeService
 
             return [
                 'attribute' => $this->attributeDetail($attribute),
-                'values' => $this->attributes->values($id)->map(fn ($value): array => [
-                    'id' => $value->id,
-                    'name' => (string) $value->name,
-                    'frontend_type_value' => (string) $value->frontend_type_value,
-                ])->all(),
+                'values' => $this->attributes->values($id)->map(fn ($value): array => $this->valueSummary($value))->all(),
             ];
         } catch (Throwable $e) {
             Log::error('Attribute detail data lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
@@ -122,7 +118,7 @@ class AttributeService
             $page = $this->attributes->paginate($filters);
 
             return [
-                'attributes' => $page->appends($filters)->through(fn (Attribute $attribute): array => $this->attributeSummary($attribute))->toArray(),
+                'attributes' => $page->appends($filters)->through(fn (Attribute $attribute): array => $this->attributeRow($attribute))->toArray(),
                 'filters' => [
                     'search' => $filters['search'] ?? '',
                     'per_page' => $page->perPage(),
@@ -172,5 +168,21 @@ class AttributeService
         return array_merge($this->attributeSummary($attribute), [
             'name_translations' => $attribute->getTranslations('name'),
         ]);
+    }
+
+    private function attributeRow(Attribute $attribute): array
+    {
+        return array_merge($this->attributeDetail($attribute), [
+            'values' => $attribute->values->map(fn ($value): array => $this->valueSummary($value))->all(),
+        ]);
+    }
+
+    private function valueSummary($value): array
+    {
+        return [
+            'id' => $value->id,
+            'name' => (string) $value->name,
+            'frontend_type_value' => (string) $value->frontend_type_value,
+        ];
     }
 }

@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AttributeFilters } from '@/components/attributes/AttributeFilters';
+import { AttributeShowModal } from '@/components/attributes/AttributeShowModal';
 import { AttributeTable } from '@/components/attributes/AttributeTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -9,7 +10,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { AttributesIndexProps, AttributeSummary } from '@/types/attributes';
+import type { AttributesIndexProps, AttributeRow, AttributeSummary } from '@/types/attributes';
 
 /** Attribute catalog list with server-owned search, pagination and permission-gated actions. */
 const AttributesIndex = Object.assign(
@@ -18,6 +19,7 @@ const AttributesIndex = Object.assign(
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
         const [attributeToDelete, setAttributeToDelete] = useState<AttributeSummary | null>(null);
+        const [attributeToShow, setAttributeToShow] = useState<AttributeRow | null>(null);
         const canCreate = can('add_attribute');
         const canEdit = can('edit_attribute');
 
@@ -69,6 +71,7 @@ const AttributesIndex = Object.assign(
                         <AttributeTable
                             attributes={attributes.data}
                             canEdit={canEdit}
+                            onView={setAttributeToShow}
                             onDelete={can('delete_attribute') ? setAttributeToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -86,6 +89,11 @@ const AttributesIndex = Object.assign(
                             </div>
                         ) : null}
                     </Card>
+
+                    <AttributeShowModal
+                        attribute={attributeToShow}
+                        onClose={() => setAttributeToShow(null)}
+                    />
 
                     <ConfirmDialog
                         open={attributeToDelete !== null}

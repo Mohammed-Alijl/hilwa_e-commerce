@@ -5,13 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
-import type { AttributeSummary } from '@/types/attributes';
+import type { AttributeRow } from '@/types/attributes';
 
 export type AttributeTableProps = {
-    attributes: AttributeSummary[];
-    onDelete?: (attribute: AttributeSummary) => void;
+    attributes: AttributeRow[];
+    onDelete?: (attribute: AttributeRow) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
+    onView?: (attribute: AttributeRow) => void;
 };
 
 /** Attribute list table with frontend type, status and permission-aware actions. */
@@ -20,21 +21,32 @@ export function AttributeTable({
     onDelete,
     canEdit = false,
     emptyAction,
+    onView,
 }: AttributeTableProps): ReactElement {
     const { t } = useTranslation();
 
-    const columns: DataTableColumn<AttributeSummary>[] = [
+    const columns: DataTableColumn<AttributeRow>[] = [
         {
             id: 'name',
             header: t('attributes.table.name'),
-            cell: (attribute) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('attributes.show', attribute.id)}
-                >
-                    {attribute.name}
-                </Link>
-            ),
+            cell: (attribute) =>
+                onView ? (
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(attribute)}
+                    >
+                        {attribute.name}
+                    </button>
+                ) : (
+                    <Link
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={route('attributes.show', attribute.id)}
+                    >
+                        {attribute.name}
+                    </Link>
+                ),
         },
         {
             id: 'display_order',
@@ -69,7 +81,11 @@ export function AttributeTable({
                                 href={route('attributes.edit', attribute.id)}
                                 aria-label={t('attributes.table.edit', { name: attribute.name })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}

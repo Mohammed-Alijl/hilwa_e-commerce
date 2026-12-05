@@ -36,6 +36,7 @@ class AttributeTest extends TestCase
     public function test_index_lists_attributes_and_requires_permission(): void
     {
         $attribute = $this->attribute();
+        $value = AttributeValue::create(['attribute_id' => $attribute->id, 'name' => 'Large', 'frontend_type_value' => 'Large']);
         $this->actingAs($this->actingAsAdmin(['view_attribute']), 'admin')->get(route('attributes.index'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -43,6 +44,9 @@ class AttributeTest extends TestCase
                 ->has('attributes.data', 1)
                 ->where('attributes.data.0.id', $attribute->id)
                 ->where('attributes.data.0.name', 'Size')
+                ->where('attributes.data.0.name_translations.en', 'Size')
+                ->where('attributes.data.0.values.0.id', $value->id)
+                ->where('attributes.data.0.values.0.name', 'Large')
                 ->where('filters.search', '')
                 ->where('filters.per_page', 15));
 

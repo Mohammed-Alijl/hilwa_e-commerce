@@ -13,6 +13,7 @@ class AttributeRepository implements AttributeRepositoryInterface
     public function paginate(array $filters): LengthAwarePaginator
     {
         return Attribute::query()
+            ->with('values')
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $query->where('name', 'like', '%'.$search.'%');
             })

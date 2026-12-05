@@ -1133,6 +1133,7 @@
         },
         "show": {
             "title": "تفاصيل الخاصية",
+            "displayOrder": "ترتيب العرض",
             "summary": "الملخص",
             "translations": "الترجمات",
             "values": "قيم الخاصية",

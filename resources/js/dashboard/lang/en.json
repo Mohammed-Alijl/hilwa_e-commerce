@@ -1133,6 +1133,7 @@
         },
         "show": {
             "title": "Attribute details",
+            "displayOrder": "Display order",
             "summary": "Summary",
             "translations": "Translations",
             "values": "Attribute values",

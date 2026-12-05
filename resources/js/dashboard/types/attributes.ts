@@ -18,7 +18,7 @@ export type AttributeFilters = {
 
 /** Props supplied by the attribute index endpoint. */
 export type AttributesIndexProps = {
-    attributes: Paginated<AttributeSummary>;
+    attributes: Paginated<AttributeRow>;
     filters: AttributeFilters;
 };
 
@@ -27,11 +27,16 @@ export type AttributeDetail = AttributeSummary & {
     name_translations: Record<string, string>;
 };
 
-/** Attribute value used by the show page. */
+/** Attribute value used by the show page and the list modal. */
 export type AttributeValueSummary = {
     id: number;
     name: string;
     frontend_type_value: string;
+};
+
+/** Index row: summary plus the translations and values the view modal needs. */
+export type AttributeRow = AttributeDetail & {
+    values: AttributeValueSummary[];
 };
 
 /** Language option for the attribute name translation select. */
