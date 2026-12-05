@@ -223,6 +223,7 @@
 
 ## Featured products list — 2026-12-05
 
+- [x] Follow-up: Arabic "add" label corrected to "إضافة منتج مميز" (list button, create title, submit); the product cell links to `products.show` behind `view_product`. Verified: targeted Vitest 2 passed, typecheck/lint clean, browser shows the link (`/ar/admin/products/103`), the new label, and create → index with "تمت إضافة المنتج المميز بنجاح". Pushed in `4fcf096`.
 - [x] Fixed the list rendering: the table read `featuredProducts.table.*`/`featuredProducts.empty` while the keys live under `featuredProducts.index.*`, and the snake_case server row was typed as camelCase (empty product/date cells, `undefined`). Types, table, form, show and edit now all use the server's snake_case fields.
 - [x] Added server-side search (product name) and pagination (15/30/50/100, query-string state) with a results count, mirroring Coupons: new `FeaturedProduct\IndexRequest`, `paginate()` on the repository/interface, paginated `indexData()` and a `FeaturedProductFilters` bar.
 - [x] Delete action now uses the shared ghost icon button; create/edit/delete are permission-gated (`add_marketing`/`edit_marketing`/`delete_marketing`) and the form posts the FormRequest field names so it validates again.
