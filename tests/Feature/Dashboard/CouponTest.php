@@ -16,24 +16,27 @@ class CouponTest extends TestCase
 {
     use RefreshDatabase, ActingAsAdmin;
 
-    private function coupon(array $overrides = []): ProductDiscount
+    private function product(string $name = 'Test Product', string $sku = 'TEST-SKU', int $status = 1): Product
     {
-        $product = Product::create([
-            'name' => 'Test Product',
+        return Product::create([
+            'name' => $name,
             'description_en' => 'desc en',
             'description_ar' => 'desc ar',
-            'sku' => 'TEST-SKU',
+            'sku' => $sku,
             'price' => 100.00,
             'stock_quantity' => 10,
             'stock_status' => '0',
-            'status' => 1,
+            'status' => $status,
             'unit_id' => Unit::create(['name' => 'Piece'])->id,
             'category_id' => Category::factory()->create()->id,
         ]);
+    }
 
+    private function coupon(array $overrides = [], string $productName = 'Test Product', string $sku = 'TEST-SKU'): ProductDiscount
+    {
         $coupon = new ProductDiscount();
         $coupon->forceFill(array_merge([
-            'product_id' => $product->id,
+            'product_id' => $this->product($productName, $sku)->id,
             'start_date' => '2026-01-01',
             'end_date' => '2026-12-31',
             'discount_type' => 'percent',
@@ -45,21 +48,8 @@ class CouponTest extends TestCase
 
     private function couponPayload(): array
     {
-        $product = Product::create([
-            'name' => 'Payload Product',
-            'description_en' => 'desc en',
-            'description_ar' => 'desc ar',
-            'sku' => 'PAYLOAD-SKU',
-            'price' => 200.00,
-            'stock_quantity' => 5,
-            'stock_status' => '0',
-            'status' => 1,
-            'unit_id' => Unit::create(['name' => 'Piece'])->id,
-            'category_id' => Category::factory()->create()->id,
-        ]);
-
         return [
-            'product_id' => $product->id,
+            'product_id' => $this->product('Payload Product', 'PAYLOAD-SKU')->id,
             'start_date' => '2026-02-01',
             'end_date' => '2026-02-28',
             'discount_type' => 'fixed',
@@ -75,12 +65,47 @@ class CouponTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Coupons/Index')
-                ->has('coupons', 1)
-                ->where('coupons.0.id', $coupon->id)
-                ->where('coupons.0.product_name', 'Test Product')
-                ->where('coupons.0.discount_type', 'percent'));
+                ->has('coupons.data', 1)
+                ->where('coupons.data.0.id', $coupon->id)
+                ->where('coupons.data.0.product_name', 'Test Product')
+                ->where('coupons.data.0.discount_type', 'percent')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('coupons.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_by_product_name(): void
+    {
+        $matching = $this->coupon([], 'Searchable Alpha', 'SKU-A');
+        $this->coupon([], 'Other Beta', 'SKU-B');
+
+        $this->actingAs($this->actingAsAdmin(['view_coupon']), 'admin')
+            ->get(route('coupons.index', ['search' => 'Searchable']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('coupons.data', 1)
+                ->where('coupons.data.0.id', $matching->id)
+                ->where('filters.search', 'Searchable'));
+    }
+
+    public function test_index_paginates_with_the_requested_page_size(): void
+    {
+        foreach (range(1, 5) as $index) {
+            $this->coupon([], "Product {$index}", "SKU-{$index}");
+        }
+
+        $this->actingAs($this->actingAsAdmin(['view_coupon']), 'admin')
+            ->get(route('coupons.index', ['per_page' => 2, 'page' => 2]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('coupons.data', 2)
+                ->where('coupons.total', 5)
+                ->where('coupons.current_page', 2)
+                ->where('coupons.per_page', 2)
+                ->where('filters.per_page', 2)
+                ->where('filters.page', 2));
     }
 
     public function test_create_shows_product_lookups(): void
@@ -103,6 +128,38 @@ class CouponTest extends TestCase
         ]);
     }
 
+    public function test_store_rejects_a_percent_above_one_hundred_or_a_zero_value(): void
+    {
+        $admin = $this->actingAs($this->actingAsAdmin(['add_coupon']), 'admin');
+
+        $admin->post(route('coupons.store'), array_merge($this->couponPayload(), [
+            'discount_type' => 'percent',
+            'discount_value' => 150,
+        ]))->assertRedirect()->assertSessionHasErrors('discount_value');
+
+        $admin->post(route('coupons.store'), array_merge($this->couponPayload(), [
+            'discount_value' => 0,
+        ]))->assertRedirect()->assertSessionHasErrors('discount_value');
+
+        $this->assertDatabaseCount('product_discounts', 0);
+    }
+
+    public function test_update_rejects_a_percent_above_one_hundred(): void
+    {
+        $coupon = $this->coupon();
+
+        $this->actingAs($this->actingAsAdmin(['edit_coupon']), 'admin')
+            ->put(route('coupons.update', $coupon->id), [
+                'product_id' => $coupon->product_id,
+                'start_date' => '2026-01-01',
+                'end_date' => '2026-12-31',
+                'discount_type' => 'percent',
+                'discount_value' => 150,
+            ])->assertRedirect()->assertSessionHasErrors('discount_value');
+
+        $this->assertSame(10.0, (float) $coupon->fresh()->discount_value);
+    }
+
     public function test_show_and_edit_display_coupon_and_products(): void
     {
         $coupon = $this->coupon();
@@ -121,21 +178,29 @@ class CouponTest extends TestCase
                 ->where('coupon.id', $coupon->id));
     }
 
+    public function test_edit_keeps_the_current_product_when_it_is_inactive(): void
+    {
+        $product = $this->product('Inactive Product', 'INACTIVE-SKU', 0);
+        $coupon = new ProductDiscount();
+        $coupon->forceFill([
+            'product_id' => $product->id,
+            'start_date' => '2026-01-01',
+            'end_date' => '2026-12-31',
+            'discount_type' => 'percent',
+            'discount_value' => 10.00,
+        ])->save();
+
+        $this->actingAs($this->actingAsAdmin(['edit_coupon']), 'admin')
+            ->get(route('coupons.edit', $coupon->id))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('products.0.id', $product->id));
+    }
+
     public function test_update_changes_coupon_fields(): void
     {
         $coupon = $this->coupon();
-        $product = Product::create([
-            'name' => 'Update Product',
-            'description_en' => 'desc en',
-            'description_ar' => 'desc ar',
-            'sku' => 'UPDATE-SKU',
-            'price' => 300.00,
-            'stock_quantity' => 3,
-            'stock_status' => '0',
-            'status' => 1,
-            'unit_id' => Unit::create(['name' => 'Piece'])->id,
-            'category_id' => Category::factory()->create()->id,
-        ]);
+        $product = $this->product('Update Product', 'UPDATE-SKU');
 
         $this->actingAs($this->actingAsAdmin(['edit_coupon']), 'admin')->put(route('coupons.update', $coupon->id), [
             'product_id' => $product->id,

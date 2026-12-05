@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Coupon;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -18,7 +19,12 @@ class UpdateRequest extends FormRequest
             'start_date' => 'sometimes|date',
             'end_date' => 'sometimes|date|after_or_equal:start_date',
             'discount_type' => 'sometimes|in:fixed,percent',
-            'discount_value' => 'sometimes|numeric|min:0',
+            'discount_value' => [
+                'sometimes',
+                'numeric',
+                'gt:0',
+                Rule::when($this->input('discount_type') === 'percent', ['max:100']),
+            ],
         ];
     }
 }

@@ -9,6 +9,7 @@ vi.mock('@inertiajs/react', () => ({
             {children}
         </a>
     ),
+    usePage: () => ({ props: { currency: 'SAR' } }),
 }));
 
 const coupon = {
@@ -23,24 +24,50 @@ const coupon = {
 
 describe('CouponTable', () => {
     beforeEach(() => {
-        vi.stubGlobal('route', (name: string, id?: number) => `/admin/coupons/${id}/${name}`);
+        vi.stubGlobal('route', (name: string, id?: number) => {
+            const action = name.split('.')[1];
+
+            if (id === undefined) {
+                return `/admin/coupons/${action}`;
+            }
+
+            return action === 'show' || action === 'destroy'
+                ? `/admin/coupons/${id}`
+                : `/admin/coupons/${id}/${action}`;
+        });
     });
 
-    it('renders server coupon props and translated column headers', () => {
+    it('renders formatted server coupon props and translated column headers', () => {
         const onDelete = vi.fn();
 
         render(<CouponTable coupons={[coupon]} onDelete={onDelete} canEdit />);
 
         expect(screen.getByRole('columnheader', { name: 'Product' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Start date' })).toBeInTheDocument();
-        expect(screen.getByText('Water bottle')).toBeInTheDocument();
-        expect(screen.getByText('2026-01-01')).toBeInTheDocument();
-        expect(screen.getByText('2026-01-31')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Water bottle' })).toHaveAttribute(
+            'href',
+            '/admin/coupons/5',
+        );
+        expect(screen.getByText('Jan 1, 2026')).toBeInTheDocument();
+        expect(screen.getByText('Jan 31, 2026')).toBeInTheDocument();
         expect(screen.getByText('Fixed')).toBeInTheDocument();
-        expect(screen.getByText('12.5')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Edit Water bottle' })).toBeInTheDocument();
+        expect(screen.getByText('SAR 12.50')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Edit Water bottle' })).toHaveAttribute(
+            'href',
+            '/admin/coupons/5/edit',
+        );
         fireEvent.click(screen.getByRole('button', { name: 'Delete Water bottle' }));
         expect(onDelete).toHaveBeenCalledWith(coupon);
+    });
+
+    it('renders a percent value with the percent sign', () => {
+        render(
+            <CouponTable
+                coupons={[{ ...coupon, discount_type: 'percent', discount_value: 15.5 }]}
+            />,
+        );
+
+        expect(screen.getByText('15.5%')).toBeInTheDocument();
     });
 
     it('uses the translated empty state', () => {

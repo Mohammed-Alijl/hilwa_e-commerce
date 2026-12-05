@@ -11,7 +11,7 @@ import type { CouponFormData, CouponsFormProps } from '@/types/coupons';
 function initialValues(props: CouponsFormProps): CouponFormData {
     const coupon = props.coupon;
     return {
-        product_id: coupon?.product_id ?? 0,
+        product_id: coupon?.product_id ?? null,
         start_date: coupon?.start_date ?? '',
         end_date: coupon?.end_date ?? '',
         discount_type: coupon?.discount_type ?? 'percent',
@@ -58,12 +58,14 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 label: product.name,
                             }))}
                             placeholder={t('coupons.form.details.selectProduct')}
-                            value={String(form.data.product_id)}
+                            value={
+                                form.data.product_id === null ? '' : String(form.data.product_id)
+                            }
+                            required
+                            aria-invalid={Boolean(form.errors.product_id)}
+                            aria-describedby="product_id-error"
                             onValueChange={(value) => form.setData('product_id', Number(value))}
                         />
-                        <span id="product_id-error" hidden>
-                            {form.errors.product_id}
-                        </span>
                     </FormField>
                     <FormField
                         name="start_date"
@@ -82,9 +84,6 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 form.setData('start_date', event.currentTarget.value)
                             }
                         />
-                        <span id="start_date-error" hidden>
-                            {form.errors.start_date}
-                        </span>
                     </FormField>
                     <FormField
                         name="end_date"
@@ -103,9 +102,6 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 form.setData('end_date', event.currentTarget.value)
                             }
                         />
-                        <span id="end_date-error" hidden>
-                            {form.errors.end_date}
-                        </span>
                     </FormField>
                     <FormField
                         name="discount_type"
@@ -131,9 +127,6 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 form.setData('discount_type', value as 'fixed' | 'percent')
                             }
                         />
-                        <span id="discount_type-error" hidden>
-                            {form.errors.discount_type}
-                        </span>
                     </FormField>
                     <FormField
                         name="discount_value"
@@ -145,7 +138,8 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                             id="discount_value"
                             type="number"
                             step="0.01"
-                            min="0"
+                            min="0.01"
+                            max={form.data.discount_type === 'percent' ? 100 : undefined}
                             value={form.data.discount_value}
                             required
                             aria-invalid={Boolean(form.errors.discount_value)}
@@ -154,9 +148,6 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                                 form.setData('discount_value', Number(event.currentTarget.value))
                             }
                         />
-                        <span id="discount_value-error" hidden>
-                            {form.errors.discount_value}
-                        </span>
                     </FormField>
                 </CardContent>
             </Card>

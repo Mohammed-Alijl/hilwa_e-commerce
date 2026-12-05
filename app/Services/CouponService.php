@@ -3,20 +3,31 @@
 namespace App\Services;
 
 use App\Interfaces\CouponRepositoryInterface;
+use App\Interfaces\ProductRepositoryInterface;
+use App\Models\Product;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class CouponService
 {
-    public function __construct(private CouponRepositoryInterface $coupon)
-    {
+    public function __construct(
+        private CouponRepositoryInterface $coupon,
+        private ProductRepositoryInterface $products,
+    ) {
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->coupon->paginate($filters);
+
             return [
-                'coupons' => $this->coupon->all(),
+                'coupons' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Coupon index failed', ['error' => $e->getMessage()]);
@@ -24,19 +35,27 @@ class CouponService
         }
     }
 
-    public function formData(): array
+    public function formData(?int $couponId = null): array
     {
         try {
-            $products = app(\App\Interfaces\ProductRepositoryInterface::class)->listActive();
+            $products = $this->products->listActive();
+
+            if ($couponId !== null) {
+                $coupon = $this->coupon->find($couponId);
+
+                if ($coupon && ! $products->contains('id', $coupon['product_id'])) {
+                    $products->push($this->products->find($coupon['product_id']));
+                }
+            }
 
             return [
-                'products' => $products->map(fn (\App\Models\Product $p) => [
-                    'id' => $p->id,
-                    'name' => $p->getTranslation('name', app()->getLocale()) ?? $p->name,
+                'products' => $products->map(fn (Product $product): array => [
+                    'id' => $product->id,
+                    'name' => $product->getTranslation('name', app()->getLocale()) ?? $product->name,
                 ])->all(),
             ];
         } catch (Throwable $e) {
-            Log::error('Coupon form data failed', ['error' => $e->getMessage()]);
+            Log::error('Coupon form data failed', ['error' => $e->getMessage(), 'id' => $couponId]);
             throw $e;
         }
     }

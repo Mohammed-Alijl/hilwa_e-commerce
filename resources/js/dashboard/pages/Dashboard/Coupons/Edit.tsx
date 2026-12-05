@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CouponForm } from '@/components/coupons/CouponForm';
@@ -25,12 +25,12 @@ const CouponsEdit = Object.assign(
                                 })}
                             </p>
                         </div>
-                        <a
+                        <Link
                             href={route('coupons.index')}
                             className="text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                             {t('coupons.index.back')}
-                        </a>
+                        </Link>
                     </header>
                     <CouponForm products={props.products} coupon={props.coupon} />
                 </div>

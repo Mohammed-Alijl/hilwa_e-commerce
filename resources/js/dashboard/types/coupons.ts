@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** A coupon (product discount) row shown in the coupons index table. */
 export type CouponRow = {
     id: number;
@@ -14,16 +16,24 @@ export type CouponDetail = CouponRow;
 
 /** Fields named exactly like the coupon FormRequest rules. */
 export type CouponFormData = {
-    product_id: number;
+    product_id: number | null;
     start_date: string;
     end_date: string;
     discount_type: 'fixed' | 'percent';
     discount_value: number;
 };
 
+/** Server-owned list state stored in the query string. */
+export type CouponFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
 /** Props for the coupons index page. */
 export type CouponsIndexProps = {
-    coupons: CouponRow[];
+    coupons: Paginated<CouponRow>;
+    filters: CouponFilters;
 };
 
 /** Props for the coupons create/edit forms. */

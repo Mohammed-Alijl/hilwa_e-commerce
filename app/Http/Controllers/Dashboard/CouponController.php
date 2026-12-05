@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Coupon\IndexRequest;
 use App\Http\Requests\Coupon\StoreRequest;
 use App\Http\Requests\Coupon\UpdateRequest;
 use App\Services\CouponService;
@@ -19,9 +20,9 @@ class CouponController extends Controller
         $this->middleware('permission:delete_coupon', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Coupons/Index', $this->coupon->indexData());
+        return Inertia::render('Dashboard/Coupons/Index', $this->coupon->indexData($request->validated()));
     }
 
     public function create(): Response
@@ -45,7 +46,7 @@ class CouponController extends Controller
     {
         return Inertia::render('Dashboard/Coupons/Edit', array_merge(
             $this->coupon->showData($id),
-            $this->coupon->formData()
+            $this->coupon->formData($id)
         ));
     }
 

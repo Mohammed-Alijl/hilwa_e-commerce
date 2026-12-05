@@ -47,13 +47,21 @@ describe('CouponForm', () => {
         expect(spies.post).toHaveBeenCalledWith(
             '/admin/coupons',
             expect.objectContaining({
-                product_id: 0,
+                product_id: null,
                 start_date: '',
                 end_date: '',
                 discount_type: 'percent',
                 discount_value: 0,
             }),
             { preserveScroll: true },
+        );
+    });
+
+    it('shows the product placeholder instead of a blank select', () => {
+        render(<CouponForm products={products} />);
+
+        expect(screen.getByRole('combobox', { name: 'Product' })).toHaveTextContent(
+            'Select a product',
         );
     });
 

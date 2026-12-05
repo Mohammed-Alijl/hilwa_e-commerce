@@ -663,6 +663,14 @@
             "description": "Manage product discount coupons.",
             "createCoupon": "Create coupon",
             "back": "Back to coupons",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Product name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} coupons",
             "table": {
                 "product": "Product",
                 "startDate": "Start date",

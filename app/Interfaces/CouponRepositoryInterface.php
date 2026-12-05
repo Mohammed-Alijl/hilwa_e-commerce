@@ -2,9 +2,11 @@
 
 namespace App\Interfaces;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
 interface CouponRepositoryInterface
 {
-    public function all(): array;
+    public function paginate(array $filters): LengthAwarePaginator;
 
     public function find(int $id): ?array;
 

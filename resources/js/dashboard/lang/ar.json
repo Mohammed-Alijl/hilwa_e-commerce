@@ -663,6 +663,14 @@
             "description": "إدارة كوبونات خصم المنتجات.",
             "createCoupon": "إنشاء كوبون",
             "back": "العودة إلى الكوبونات",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "اسم المنتج",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} كوبونات",
             "table": {
                 "product": "المنتج",
                 "startDate": "تاريخ البداية",
