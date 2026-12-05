@@ -660,33 +660,34 @@
     "coupons": {
         "index": {
             "title": "كوبونات الخصم",
-            "description": "إدارة كوبونات خصم المنتجات.",
+            "description": "إدارة أكواد الخصم للمنتجات.",
             "createCoupon": "إنشاء كوبون",
             "back": "العودة إلى الكوبونات",
             "filters": {
                 "search": "بحث",
-                "searchPlaceholder": "اسم المنتج",
+                "searchPlaceholder": "الكود أو اسم المنتج",
                 "apply": "تطبيق",
                 "rows": "الصفوف",
                 "rowsOption": "{{count}} صفوف"
             },
             "results": "عرض {{from}}–{{to}} من {{total}} كوبونات",
             "table": {
+                "code": "الكود",
                 "product": "المنتج",
                 "startDate": "تاريخ البداية",
                 "endDate": "تاريخ الانتهاء",
                 "type": "النوع",
                 "value": "القيمة",
                 "actions": "إجراءات",
-                "edit": "تعديل {{name}}",
-                "delete": "حذف {{name}}"
+                "edit": "تعديل الكوبون {{code}}",
+                "delete": "حذف الكوبون {{code}}"
             },
             "empty": "لا توجد كوبونات."
         },
         "form": {
             "create": {
                 "title": "إنشاء كوبون",
-                "description": "إنشاء كوبون خصم منتج جديد."
+                "description": "إنشاء كود خصم جديد لمنتج."
             },
             "edit": {
                 "title": "تعديل الكوبون",
@@ -697,6 +698,8 @@
             "createCoupon": "إنشاء كوبون",
             "saving": "جاري الحفظ…",
             "details": {
+                "code": "الكود",
+                "codePlaceholder": "مثال: SAVE10",
                 "product": "المنتج",
                 "selectProduct": "اختر منتجًا",
                 "startDate": "تاريخ البداية",
@@ -710,6 +713,7 @@
             "title": "تفاصيل الكوبون",
             "description": "عرض تفاصيل الكوبون.",
             "editCoupon": "تعديل الكوبون",
+            "code": "الكود",
             "product": "المنتج",
             "startDate": "تاريخ البداية",
             "endDate": "تاريخ الانتهاء",
@@ -723,7 +727,7 @@
         "dialog": {
             "delete": {
                 "title": "حذف الكوبون؟",
-                "description": "هذا يحذف الكوبون لـ {{name}} نهائيًا.",
+                "description": "هذا يحذف الكوبون {{code}} لـ {{product}} نهائيًا.",
                 "confirm": "حذف",
                 "cancel": "إلغاء"
             }

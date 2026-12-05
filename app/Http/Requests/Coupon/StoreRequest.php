@@ -15,6 +15,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'code' => 'required|string|max:50|unique:coupons,code',
             'product_id' => 'required|numeric|exists:products,id',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',

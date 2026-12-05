@@ -28,6 +28,13 @@ export function CouponTable({
 
     const columns: DataTableColumn<CouponRow>[] = [
         {
+            id: 'code',
+            header: t('coupons.index.table.code'),
+            cell: (coupon) => (
+                <span className="font-mono text-sm font-medium text-foreground">{coupon.code}</span>
+            ),
+        },
+        {
             id: 'product_name',
             header: t('coupons.index.table.product'),
             cell: (coupon) => (
@@ -79,7 +86,7 @@ export function CouponTable({
                             <Link
                                 href={route('coupons.edit', coupon.id)}
                                 aria-label={t('coupons.index.table.edit', {
-                                    name: coupon.product_name,
+                                    code: coupon.code,
                                 })}
                             >
                                 <Pencil
@@ -97,7 +104,7 @@ export function CouponTable({
                             className="text-muted hover:text-destructive"
                             onClick={() => onDelete(coupon)}
                             aria-label={t('coupons.index.table.delete', {
-                                name: coupon.product_name,
+                                code: coupon.code,
                             })}
                         >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

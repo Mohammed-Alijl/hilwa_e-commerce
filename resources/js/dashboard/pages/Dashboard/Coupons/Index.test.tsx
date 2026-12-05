@@ -29,6 +29,7 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
 
 const coupon: CouponRow = {
     id: 5,
+    code: 'SAVE10',
     product_id: 9,
     product_name: 'Water bottle',
     start_date: '2026-01-01',
@@ -78,11 +79,11 @@ describe('CouponsIndex', () => {
         );
         expect(screen.getByText('Showing 1–1 of 1 coupons')).toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Delete Water bottle' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Delete coupon SAVE10' }));
 
         const dialog = screen.getByRole('dialog');
         expect(
-            within(dialog).getByText('This permanently deletes the coupon for Water bottle.'),
+            within(dialog).getByText('This permanently deletes coupon SAVE10 for Water bottle.'),
         ).toBeInTheDocument();
 
         fireEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
@@ -99,9 +100,9 @@ describe('CouponsIndex', () => {
         render(<CouponsIndex coupons={paginated} filters={filters} />);
 
         expect(screen.queryByRole('link', { name: 'Create coupon' })).not.toBeInTheDocument();
-        expect(screen.queryByRole('link', { name: 'Edit Water bottle' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Edit coupon SAVE10' })).not.toBeInTheDocument();
         expect(
-            screen.queryByRole('button', { name: 'Delete Water bottle' }),
+            screen.queryByRole('button', { name: 'Delete coupon SAVE10' }),
         ).not.toBeInTheDocument();
     });
 

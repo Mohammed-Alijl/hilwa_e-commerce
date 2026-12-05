@@ -15,6 +15,12 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'code' => [
+                'sometimes',
+                'string',
+                'max:50',
+                Rule::unique('coupons', 'code')->ignore($this->route('coupon')),
+            ],
             'product_id' => 'sometimes|numeric|exists:products,id',
             'start_date' => 'sometimes|date',
             'end_date' => 'sometimes|date|after_or_equal:start_date',

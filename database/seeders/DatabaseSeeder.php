@@ -58,6 +58,8 @@ class DatabaseSeeder extends Seeder
 
             // Orders & Returns
             OrderSeeder::class,
+            // Coupons reference the demo products created by OrderSeeder.
+            CouponSeeder::class,
             OrderItemSeeder::class,
             ReturnRequestSeeder::class,
         ]);

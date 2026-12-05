@@ -114,4 +114,11 @@ return [
     'product.add.success' => 'Product Was Added Successfully',
     'product.edit.success' => 'Product Was Modified Successfully',
     'product.delete.success' => 'Product Was Deleted Successfully',
+
+    //===================================================================================
+    // COUPONS==========================================================================
+    //===================================================================================
+    'coupon.add.success' => 'Coupon Was Added Successfully',
+    'coupon.edit.success' => 'Coupon Was Modified Successfully',
+    'coupon.delete.success' => 'Coupon Was Deleted Successfully',
 ];

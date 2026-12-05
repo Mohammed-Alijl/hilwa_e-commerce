@@ -91,7 +91,8 @@ const CouponsIndex = Object.assign(
                         open={couponToDelete !== null}
                         title={t('coupons.dialog.delete.title')}
                         description={t('coupons.dialog.delete.description', {
-                            name: couponToDelete?.product_name ?? '',
+                            code: couponToDelete?.code ?? '',
+                            product: couponToDelete?.product_name ?? '',
                         })}
                         confirmLabel={t('coupons.dialog.delete.confirm')}
                         cancelLabel={t('common.cancel')}

@@ -14,6 +14,7 @@ vi.mock('@inertiajs/react', () => ({
 
 const coupon = {
     id: 5,
+    code: 'SAVE10',
     product_id: 9,
     product_name: 'Water bottle',
     start_date: '2026-01-01',
@@ -42,8 +43,10 @@ describe('CouponTable', () => {
 
         render(<CouponTable coupons={[coupon]} onDelete={onDelete} canEdit />);
 
+        expect(screen.getByRole('columnheader', { name: 'Code' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Product' })).toBeInTheDocument();
         expect(screen.getByRole('columnheader', { name: 'Start date' })).toBeInTheDocument();
+        expect(screen.getByText('SAVE10')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Water bottle' })).toHaveAttribute(
             'href',
             '/admin/coupons/5',
@@ -52,11 +55,11 @@ describe('CouponTable', () => {
         expect(screen.getByText('Jan 31, 2026')).toBeInTheDocument();
         expect(screen.getByText('Fixed')).toBeInTheDocument();
         expect(screen.getByText('SAR 12.50')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Edit Water bottle' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Edit coupon SAVE10' })).toHaveAttribute(
             'href',
             '/admin/coupons/5/edit',
         );
-        fireEvent.click(screen.getByRole('button', { name: 'Delete Water bottle' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Delete coupon SAVE10' }));
         expect(onDelete).toHaveBeenCalledWith(coupon);
     });
 

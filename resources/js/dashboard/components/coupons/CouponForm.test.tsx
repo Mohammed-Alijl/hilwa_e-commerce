@@ -47,6 +47,7 @@ describe('CouponForm', () => {
         expect(spies.post).toHaveBeenCalledWith(
             '/admin/coupons',
             expect.objectContaining({
+                code: '',
                 product_id: null,
                 start_date: '',
                 end_date: '',
@@ -71,6 +72,7 @@ describe('CouponForm', () => {
                 products={products}
                 coupon={{
                     id: 5,
+                    code: 'SAVE10',
                     product_id: 9,
                     product_name: 'Water bottle',
                     start_date: '2026-01-01',
@@ -86,6 +88,7 @@ describe('CouponForm', () => {
         expect(spies.put).toHaveBeenCalledWith(
             '/admin/coupons',
             expect.objectContaining({
+                code: 'SAVE10',
                 product_id: 9,
                 start_date: '2026-01-01',
                 end_date: '2026-01-31',

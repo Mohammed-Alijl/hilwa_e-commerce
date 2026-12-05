@@ -45,7 +45,15 @@ const CouponsShow = Object.assign(
                             </Link>
                         </div>
                     </header>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="rounded-xl border border-subtle bg-surface p-6">
+                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
+                                {t('coupons.show.code')}
+                            </p>
+                            <p className="mt-2 font-mono text-lg font-semibold text-foreground">
+                                {coupon.code}
+                            </p>
+                        </div>
                         <div className="rounded-xl border border-subtle bg-surface p-6">
                             <p className="text-xs font-medium text-muted uppercase tracking-wider">
                                 {t('coupons.show.product')}

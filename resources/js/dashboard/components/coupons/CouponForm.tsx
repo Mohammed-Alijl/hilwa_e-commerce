@@ -11,6 +11,7 @@ import type { CouponFormData, CouponsFormProps } from '@/types/coupons';
 function initialValues(props: CouponsFormProps): CouponFormData {
     const coupon = props.coupon;
     return {
+        code: coupon?.code ?? '',
         product_id: coupon?.product_id ?? null,
         start_date: coupon?.start_date ?? '',
         end_date: coupon?.end_date ?? '',
@@ -45,6 +46,24 @@ export function CouponForm(props: CouponsFormProps): ReactElement {
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
+                    <FormField
+                        name="code"
+                        label={t('coupons.form.details.code')}
+                        error={form.errors.code}
+                        required
+                    >
+                        <Input
+                            id="code"
+                            value={form.data.code}
+                            placeholder={t('coupons.form.details.codePlaceholder')}
+                            required
+                            maxLength={50}
+                            autoComplete="off"
+                            aria-invalid={Boolean(form.errors.code)}
+                            aria-describedby="code-error"
+                            onChange={(event) => form.setData('code', event.currentTarget.value)}
+                        />
+                    </FormField>
                     <FormField
                         name="product_id"
                         label={t('coupons.form.details.product')}

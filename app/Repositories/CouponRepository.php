@@ -3,7 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\CouponRepositoryInterface;
-use App\Models\ProductDiscount;
+use App\Models\Coupon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -11,75 +11,65 @@ class CouponRepository implements CouponRepositoryInterface
 {
     public function paginate(array $filters): LengthAwarePaginator
     {
-        return ProductDiscount::with('product')
+        return Coupon::with('product')
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
-                $query->whereHas('product', fn (Builder $product) => $product->where('name', 'like', '%'.$search.'%'));
+                $query->where(function (Builder $query) use ($search) {
+                    $query->where('code', 'like', '%'.$search.'%')
+                        ->orWhereHas('product', fn (Builder $product) => $product->where('name', 'like', '%'.$search.'%'));
+                });
             })
             ->orderByDesc('start_date')
             ->orderByDesc('id')
             ->paginate((int) ($filters['per_page'] ?? 15))
-            ->through(fn (ProductDiscount $discount): array => $this->row($discount));
+            ->through(fn (Coupon $coupon): array => $this->row($coupon));
     }
 
     public function find(int $id): ?array
     {
-        $discount = ProductDiscount::with('product')->find($id);
+        $coupon = Coupon::with('product')->find($id);
 
-        return $discount ? $this->row($discount) : null;
+        return $coupon ? $this->row($coupon) : null;
     }
 
     public function create(array $data): int
     {
-        $discount = ProductDiscount::create([
-            'product_id' => $data['product_id'],
-            'start_date' => $data['start_date'],
-            'end_date' => $data['end_date'],
-            'discount_type' => $data['discount_type'],
-            'discount_value' => $data['discount_value'],
-        ]);
-
-        return (int) $discount->id;
+        return (int) Coupon::create($data)->id;
     }
 
     public function update(int $id, array $data): bool
     {
-        $discount = ProductDiscount::find($id);
+        $coupon = Coupon::find($id);
 
-        if (! $discount) {
+        if (! $coupon) {
             return false;
         }
 
-        return (bool) $discount->update([
-            'product_id' => $data['product_id'],
-            'start_date' => $data['start_date'],
-            'end_date' => $data['end_date'],
-            'discount_type' => $data['discount_type'],
-            'discount_value' => $data['discount_value'],
-        ]);
+        return (bool) $coupon->update($data);
     }
 
     public function delete(int $id): bool
     {
-        $discount = ProductDiscount::find($id);
+        $coupon = Coupon::find($id);
 
-        if (! $discount) {
+        if (! $coupon) {
             return false;
         }
 
-        return (bool) $discount->delete();
+        return (bool) $coupon->delete();
     }
 
     /** @return array<string, mixed> */
-    private function row(ProductDiscount $discount): array
+    private function row(Coupon $coupon): array
     {
         return [
-            'id' => $discount->id,
-            'product_id' => $discount->product_id,
-            'product_name' => $discount->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
-            'start_date' => $discount->start_date,
-            'end_date' => $discount->end_date,
-            'discount_type' => $discount->discount_type,
-            'discount_value' => (float) $discount->discount_value,
+            'id' => $coupon->id,
+            'code' => $coupon->code,
+            'product_id' => $coupon->product_id,
+            'product_name' => $coupon->product?->getTranslation('name', app()->getLocale()) ?? 'Unknown',
+            'start_date' => $coupon->start_date,
+            'end_date' => $coupon->end_date,
+            'discount_type' => $coupon->discount_type,
+            'discount_value' => (float) $coupon->discount_value,
         ];
     }
 }

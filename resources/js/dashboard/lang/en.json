@@ -660,33 +660,34 @@
     "coupons": {
         "index": {
             "title": "Coupons",
-            "description": "Manage product discount coupons.",
+            "description": "Manage coupon codes for products.",
             "createCoupon": "Create coupon",
             "back": "Back to coupons",
             "filters": {
                 "search": "Search",
-                "searchPlaceholder": "Product name",
+                "searchPlaceholder": "Code or product name",
                 "apply": "Apply",
                 "rows": "Rows",
                 "rowsOption": "{{count}} rows"
             },
             "results": "Showing {{from}}–{{to}} of {{total}} coupons",
             "table": {
+                "code": "Code",
                 "product": "Product",
                 "startDate": "Start date",
                 "endDate": "End date",
                 "type": "Type",
                 "value": "Value",
                 "actions": "Actions",
-                "edit": "Edit {{name}}",
-                "delete": "Delete {{name}}"
+                "edit": "Edit coupon {{code}}",
+                "delete": "Delete coupon {{code}}"
             },
             "empty": "No coupons found."
         },
         "form": {
             "create": {
                 "title": "Create coupon",
-                "description": "Create a new product discount coupon."
+                "description": "Create a new coupon code for a product."
             },
             "edit": {
                 "title": "Edit coupon",
@@ -697,6 +698,8 @@
             "createCoupon": "Create coupon",
             "saving": "Saving…",
             "details": {
+                "code": "Code",
+                "codePlaceholder": "e.g. SAVE10",
                 "product": "Product",
                 "selectProduct": "Select a product",
                 "startDate": "Start date",
@@ -710,6 +713,7 @@
             "title": "Coupon details",
             "description": "View coupon details.",
             "editCoupon": "Edit coupon",
+            "code": "Code",
             "product": "Product",
             "startDate": "Start date",
             "endDate": "End date",
@@ -723,7 +727,7 @@
         "dialog": {
             "delete": {
                 "title": "Delete coupon?",
-                "description": "This permanently deletes the coupon for {{name}}.",
+                "description": "This permanently deletes coupon {{code}} for {{product}}.",
                 "confirm": "Delete",
                 "cancel": "Cancel"
             }

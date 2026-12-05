@@ -1,8 +1,9 @@
 import type { Paginated } from '@/types/models';
 
-/** A coupon (product discount) row shown in the coupons index table. */
+/** A coupon code for a specific product, shown in the coupons index table. */
 export type CouponRow = {
     id: number;
+    code: string;
     product_id: number;
     product_name: string;
     start_date: string;
@@ -16,6 +17,7 @@ export type CouponDetail = CouponRow;
 
 /** Fields named exactly like the coupon FormRequest rules. */
 export type CouponFormData = {
+    code: string;
     product_id: number | null;
     start_date: string;
     end_date: string;
