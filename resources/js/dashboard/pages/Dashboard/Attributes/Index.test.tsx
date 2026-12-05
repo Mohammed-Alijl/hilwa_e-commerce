@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { router } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Paginated } from '@/types/models';
 import type { AttributeSummary } from '@/types/attributes';
 import AttributesIndex from './Index';
 
@@ -13,8 +14,9 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     return {
         ...actual,
         Head: () => null,
-        router: { delete: vi.fn() },
+        router: { delete: vi.fn(), get: vi.fn() },
         usePage: () => ({
+            url: '/admin/attributes',
             props: { currency: 'SAR', auth: { permissions: page.permissions } },
         }),
         Link: ({ href, children, ...props }: ComponentProps<'a'>) => (
@@ -33,6 +35,23 @@ const attribute: AttributeSummary = {
     status: true,
 };
 
+const filters = {
+    search: '',
+    per_page: 15,
+    page: 1,
+};
+
+const paginated = {
+    data: [attribute],
+    links: [],
+    from: 1,
+    to: 1,
+    total: 1,
+    last_page: 1,
+    current_page: 1,
+    per_page: 15,
+} as unknown as Paginated<AttributeSummary>;
+
 describe('AttributesIndex', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -50,7 +69,7 @@ describe('AttributesIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<AttributesIndex attributes={[attribute]} />);
+        render(<AttributesIndex attributes={paginated} filters={filters} />);
 
         expect(screen.getByRole('link', { name: 'Create attribute' })).toHaveAttribute(
             'href',
@@ -66,10 +85,23 @@ describe('AttributesIndex', () => {
         );
     });
 
+    it('submits the search through the query string', () => {
+        render(<AttributesIndex attributes={paginated} filters={filters} />);
+
+        fireEvent.change(screen.getByLabelText('Search'), { target: { value: 'Size' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+
+        expect(router.get).toHaveBeenCalledWith(
+            '/admin/attributes',
+            { search: 'Size', page: '1' },
+            { preserveState: true, preserveScroll: true, replace: true },
+        );
+    });
+
     it('hides mutations when the admin can only view attributes', () => {
         page.permissions = ['view_attribute'];
 
-        render(<AttributesIndex attributes={[attribute]} />);
+        render(<AttributesIndex attributes={paginated} filters={filters} />);
 
         expect(screen.queryByRole('link', { name: 'Create attribute' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Delete Size' })).not.toBeInTheDocument();

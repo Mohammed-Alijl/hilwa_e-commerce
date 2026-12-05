@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Attribute\IndexRequest;
 use App\Http\Requests\AttributeRequest;
 use App\Services\AttributeService;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,9 @@ class AttributeController extends Controller
         $this->middleware('permission:delete_attribute', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Attributes/Index', $this->attributeService->indexData());
+        return Inertia::render('Dashboard/Attributes/Index', $this->attributeService->indexData($request->validated()));
     }
 
     public function create(): Response

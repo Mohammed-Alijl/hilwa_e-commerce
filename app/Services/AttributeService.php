@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Interfaces\AttributeRepositoryInterface;
 use App\Interfaces\LanguageRepositoryInterface;
 use App\Models\Attribute;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -15,16 +14,6 @@ class AttributeService
         private AttributeRepositoryInterface $attributes,
         private LanguageRepositoryInterface $languages,
     ) {
-    }
-
-    public function list(): Collection
-    {
-        try {
-            return $this->attributes->list();
-        } catch (Throwable $e) {
-            Log::error('Attribute listing failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
     }
 
     public function showData(int $id): array
@@ -127,11 +116,18 @@ class AttributeService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->attributes->paginate($filters);
+
             return [
-                'attributes' => $this->attributes->list()->map(fn (Attribute $attribute): array => $this->attributeSummary($attribute))->all(),
+                'attributes' => $page->appends($filters)->through(fn (Attribute $attribute): array => $this->attributeSummary($attribute))->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Attribute index data lookup failed', ['error' => $e->getMessage()]);

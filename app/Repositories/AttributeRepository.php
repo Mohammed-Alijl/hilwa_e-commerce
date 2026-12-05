@@ -4,13 +4,20 @@ namespace App\Repositories;
 
 use App\Interfaces\AttributeRepositoryInterface;
 use App\Models\Attribute;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class AttributeRepository implements AttributeRepositoryInterface
 {
-    public function list(): Collection
+    public function paginate(array $filters): LengthAwarePaginator
     {
-        return Attribute::get();
+        return Attribute::query()
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 15));
     }
 
     public function find(int $id): Attribute

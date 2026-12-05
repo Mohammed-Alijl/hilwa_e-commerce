@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the attribute index table. */
 export type AttributeSummary = {
     id: number;
@@ -5,6 +7,19 @@ export type AttributeSummary = {
     display_order: number;
     frontend_type: string;
     status: boolean;
+};
+
+/** Normalized query-string state returned by the attributes index. */
+export type AttributeFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props supplied by the attribute index endpoint. */
+export type AttributesIndexProps = {
+    attributes: Paginated<AttributeSummary>;
+    filters: AttributeFilters;
 };
 
 /** Full attribute payload used by the show and edit pages. */

@@ -40,11 +40,38 @@ class AttributeTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Attributes/Index')
-                ->has('attributes', 1)
-                ->where('attributes.0.id', $attribute->id)
-                ->where('attributes.0.name', 'Size'));
+                ->has('attributes.data', 1)
+                ->where('attributes.data.0.id', $attribute->id)
+                ->where('attributes.data.0.name', 'Size')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('attributes.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_by_name_and_paginates(): void
+    {
+        $this->attribute(['name' => ['en' => 'Size']]);
+        $match = $this->attribute(['name' => ['en' => 'Color']]);
+        $this->attribute(['name' => ['en' => 'Material']]);
+
+        $this->actingAs($this->actingAsAdmin(['view_attribute']), 'admin')
+            ->get(route('attributes.index', ['search' => 'Col', 'per_page' => 30]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard/Attributes/Index')
+                ->has('attributes.data', 1)
+                ->where('attributes.data.0.id', $match->id)
+                ->where('filters.search', 'Col')
+                ->where('filters.per_page', 30));
+
+        $this->get(route('attributes.index', ['per_page' => 2, 'page' => 2]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('attributes.data', 1)
+                ->where('attributes.current_page', 2)
+                ->where('attributes.total', 3)
+                ->where('filters.per_page', 2));
     }
 
     public function test_store_creates_english_attribute(): void

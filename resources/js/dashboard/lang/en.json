@@ -1110,6 +1110,14 @@
             "title": "Attributes",
             "description": "Review and manage product attributes.",
             "create": "Create attribute",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Attribute name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} attributes",
             "delete": {
                 "title": "Delete attribute?",
                 "description": "This permanently deletes {{name}}."

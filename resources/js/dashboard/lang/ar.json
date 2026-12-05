@@ -1110,6 +1110,14 @@
             "title": "الخصائص",
             "description": "استعراض وإدارة خصائص المنتجات.",
             "create": "إنشاء خاصية",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "اسم الخاصية",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صفوف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} خصائص",
             "delete": {
                 "title": "حذف الخاصية؟",
                 "description": "سيتم حذف {{name}} نهائيًا."

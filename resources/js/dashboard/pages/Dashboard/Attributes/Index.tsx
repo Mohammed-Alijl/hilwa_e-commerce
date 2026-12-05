@@ -1,23 +1,22 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AttributeFilters } from '@/components/attributes/AttributeFilters';
 import { AttributeTable } from '@/components/attributes/AttributeTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { AttributeSummary } from '@/types/attributes';
+import type { AttributesIndexProps, AttributeSummary } from '@/types/attributes';
 
-type AttributesIndexProps = {
-    attributes: AttributeSummary[];
-};
-
-/** Attribute catalog list with permission-gated create, edit and delete actions. */
+/** Attribute catalog list with server-owned search, pagination and permission-gated actions. */
 const AttributesIndex = Object.assign(
-    function AttributesIndexContent({ attributes }: AttributesIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function AttributesIndexContent({ attributes, filters }: AttributesIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [attributeToDelete, setAttributeToDelete] = useState<AttributeSummary | null>(null);
         const canCreate = can('add_attribute');
         const canEdit = can('edit_attribute');
@@ -54,25 +53,38 @@ const AttributesIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <AttributeFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <AttributeTable
-                                attributes={attributes}
-                                canEdit={canEdit}
-                                onDelete={
-                                    can('delete_attribute') ? setAttributeToDelete : undefined
-                                }
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('attributes.create')}>
-                                                {t('attributes.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {attributes.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('attributes.index.results', {
+                                    from: number.format(attributes.from ?? 0),
+                                    to: number.format(attributes.to ?? 0),
+                                    total: number.format(attributes.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <AttributeTable
+                            attributes={attributes.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_attribute') ? setAttributeToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('attributes.create')}>
+                                            {t('attributes.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {attributes.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={attributes.links} />
+                            </div>
+                        ) : null}
                     </Card>
 
                     <ConfirmDialog

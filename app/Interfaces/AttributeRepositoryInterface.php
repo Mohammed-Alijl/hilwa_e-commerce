@@ -3,12 +3,13 @@
 namespace App\Interfaces;
 
 use App\Models\Attribute;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface AttributeRepositoryInterface
 {
-    /** Get all attributes. */
-    public function list(): Collection;
+    /** Paginate attributes with optional name search. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find an attribute or fail. */
     public function find(int $id): Attribute;
