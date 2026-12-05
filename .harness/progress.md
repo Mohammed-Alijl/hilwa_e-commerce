@@ -221,6 +221,14 @@
 - [x] Coupon validation rejects zero values and percents above 100 on store and update; edit keeps an inactive current product; create shows the product placeholder.
 - Verification: full PHP suite `441 passed / 2999 assertions`; full Vitest `129 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint` and `npm run build` clean. Browser check: EN/AR search, dialog, edit prefill and RTL pass with zero console errors.
 
+## Featured products list — 2026-12-05
+
+- [x] Fixed the list rendering: the table read `featuredProducts.table.*`/`featuredProducts.empty` while the keys live under `featuredProducts.index.*`, and the snake_case server row was typed as camelCase (empty product/date cells, `undefined`). Types, table, form, show and edit now all use the server's snake_case fields.
+- [x] Added server-side search (product name) and pagination (15/30/50/100, query-string state) with a results count, mirroring Coupons: new `FeaturedProduct\IndexRequest`, `paginate()` on the repository/interface, paginated `indexData()` and a `FeaturedProductFilters` bar.
+- [x] Delete action now uses the shared ghost icon button; create/edit/delete are permission-gated (`add_marketing`/`edit_marketing`/`delete_marketing`) and the form posts the FormRequest field names so it validates again.
+- [x] Added the missing `success_messages.featured-product.*` EN/AR keys; dates are formatted with the active locale.
+- Verification: full PHP suite `446 passed / 3071 assertions`; full Vitest `132 passed / 46 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint`, `npm run build` clean. Browser E2E (AR RTL): translated headers, formatted rows, search, pagination (`?per_page=5` → 3 pages), ghost delete, create/edit/delete toasts, zero console errors.
+
 ## Coupons UI polish — 2026-12-05
 
 - [x] Coupon code opens the details in a `CouponShowModal` (client state on the index) instead of navigating; `coupons.show` stays for direct visits, matching Customers/Attributes.
