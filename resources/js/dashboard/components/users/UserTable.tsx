@@ -8,6 +8,7 @@ import type { UserRow } from '@/types/users';
 
 export type UserTableProps = {
     users: UserRow[];
+    onView?: (user: UserRow) => void;
     onDelete?: (user: UserRow) => void;
     canEdit?: boolean;
     emptyAction?: ReactNode;
@@ -16,6 +17,7 @@ export type UserTableProps = {
 /** User list table with contact info, role and permission-aware actions. */
 export function UserTable({
     users,
+    onView,
     onDelete,
     canEdit = false,
     emptyAction,
@@ -27,27 +29,26 @@ export function UserTable({
             id: 'image',
             header: <span className="sr-only">{t('users.table.image')}</span>,
             className: 'w-12',
-            cell: (user) =>
-                user.image ? (
-                    <img src={user.image} alt="" className="h-9 w-9 rounded-lg object-cover" />
-                ) : (
-                    <span
-                        className="block h-9 w-9 rounded-lg bg-surface-muted"
-                        aria-hidden="true"
-                    />
-                ),
+            cell: (user) => (
+                <img src={user.image_url} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            ),
         },
         {
             id: 'name',
             header: t('users.table.name'),
-            cell: (user) => (
-                <Link
-                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={route('users.show', user.id)}
-                >
-                    {user.name}
-                </Link>
-            ),
+            cell: (user) =>
+                onView ? (
+                    <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        onClick={() => onView(user)}
+                    >
+                        {user.name}
+                    </button>
+                ) : (
+                    <span className="font-medium text-foreground">{user.name}</span>
+                ),
         },
         { id: 'email', header: t('users.table.email'), cell: (user) => user.email },
         {

@@ -15,7 +15,7 @@ class AdminController extends Controller
 {
     public function __construct(private AdminService $adminService)
     {
-        $this->middleware('permission:view_user', ['only' => ['index', 'show']]);
+        $this->middleware('permission:view_user', ['only' => ['index']]);
         $this->middleware('permission:add_user', ['only' => ['create', 'store']]);
         $this->middleware('permission:edit_user', ['only' => ['edit', 'update']]);
         $this->middleware('permission:delete_user', ['only' => ['destroy']]);
@@ -36,11 +36,6 @@ class AdminController extends Controller
         $this->adminService->create($request->validated(), $request->file('pic'));
 
         return redirect()->route('users.index')->with('add-success', __('success_messages.user.add.success'));
-    }
-
-    public function show(int $id): Response
-    {
-        return Inertia::render('Dashboard/Users/Show', $this->adminService->showData($id));
     }
 
     public function edit(int $id): Response

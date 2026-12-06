@@ -1385,20 +1385,6 @@
             "title": "Users",
             "description": "Review and manage system users.",
             "createUser": "Create user",
-            "back": "Back to users",
-            "table": {
-                "image": "Image",
-                "name": "Name",
-                "email": "Email",
-                "mobileNumber": "Mobile",
-                "type": "Type",
-                "role": "Role",
-                "status": "Status",
-                "actions": "Actions",
-                "edit": "Edit {{name}}",
-                "delete": "Delete {{name}}"
-            },
-            "empty": "No users found.",
             "filters": {
                 "search": "Search",
                 "searchPlaceholder": "Search by name, email, or mobile",
@@ -1406,7 +1392,8 @@
                 "rows": "Rows",
                 "rowsOption": "{{count}} rows"
             },
-            "results": "Showing {{from}}–{{to}} of {{total}} users"
+            "results": "Showing {{from}}–{{to}} of {{total}} users",
+            "back": "Back to users"
         },
         "form": {
             "create": {
@@ -1439,18 +1426,14 @@
         },
         "show": {
             "title": "User details",
-            "description": "View user details.",
             "editUser": "Edit user",
             "name": "Name",
             "email": "Email",
             "mobileNumber": "Mobile number",
-            "type": "Type",
             "role": "Role",
-            "status": "Status"
-        },
-        "status": {
-            "active": "Active",
-            "inactive": "Inactive"
+            "code": "Code",
+            "city": "City",
+            "address": "Address"
         },
         "dialog": {
             "delete": {
@@ -1459,7 +1442,18 @@
                 "confirm": "Delete",
                 "cancel": "Cancel"
             }
-        }
+        },
+        "table": {
+            "image": "Image",
+            "name": "Name",
+            "email": "Email",
+            "mobileNumber": "Mobile",
+            "role": "Role",
+            "actions": "Actions",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "empty": "No users found."
     },
     "customers": {
         "index": {

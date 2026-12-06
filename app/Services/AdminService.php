@@ -8,14 +8,13 @@ use App\Interfaces\RoleRepositoryInterface;
 use App\Interfaces\StateRepositoryInterface;
 use App\Models\Admin;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class AdminService
@@ -51,6 +50,7 @@ class AdminService
     public function indexData(array $filters = []): array
     {
         try {
+            $filters['exclude_id'] = Auth::guard('admin')->id();
             $page = $this->admins->paginate($filters);
 
             return [
@@ -83,24 +83,6 @@ class AdminService
             return ['roles' => $this->roles->getAll(), 'states' => $this->states->list()];
         } catch (Throwable $e) {
             Log::error('Admin form lookup failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
-    }
-
-    public function showData(int $id): array
-    {
-        try {
-            $admin = $this->admins->find($id);
-
-            return [
-                'user' => $this->userRow($admin),
-                'userRole' => $admin->roles->pluck('name', 'name')->all(),
-            ];
-        } catch (ModelNotFoundException $e) {
-            Log::error('Admin show lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
-            throw ValidationException::withMessages([$e->getMessage()]);
-        } catch (Throwable $e) {
-            Log::error('Admin show failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
         }
     }
@@ -240,8 +222,9 @@ class AdminService
             'last_name' => $admin->last_name,
             'email' => $admin->email,
             'mobile_number' => $admin->mobile_number,
-            'image' => $admin->image,
+            'image_url' => asset('img/admins/'.($admin->image ?: 'default.png')),
             'role' => $admin->roles->pluck('name', 'name')->first(),
+            'city_name' => $admin->city?->name,
             'code' => $admin->code,
             'city_id' => $admin->city_id,
             'address' => $admin->address,

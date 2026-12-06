@@ -8,10 +8,11 @@ export type UserRow = {
     last_name: string;
     email: string;
     mobile_number: string;
-    image: string | null;
+    image_url: string;
     role: string | null;
     code: string;
     city_id: number | null;
+    city_name: string | null;
     address: string | null;
     limit_state: boolean;
 };
@@ -50,10 +51,4 @@ export type UsersFormProps = {
     roles: { id: number; name: string }[];
     states: { id: number; name: string }[];
     user?: UserRow;
-};
-
-/** Props for the users show page. */
-export type UsersShowProps = {
-    user: UserRow;
-    userRole: string[];
 };

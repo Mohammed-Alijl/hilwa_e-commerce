@@ -1385,20 +1385,6 @@
             "title": "المستخدمون",
             "description": "مراجعة وإدارة مستخدمي النظام.",
             "createUser": "إضافة مستخدم",
-            "back": "العودة إلى المستخدمين",
-            "table": {
-                "image": "الصورة",
-                "name": "الاسم",
-                "email": "البريد الإلكتروني",
-                "mobileNumber": "الجوال",
-                "type": "النوع",
-                "role": "الدور",
-                "status": "الحالة",
-                "actions": "إجراءات",
-                "edit": "تعديل {{name}}",
-                "delete": "حذف {{name}}"
-            },
-            "empty": "لا توجد مستخدمين.",
             "filters": {
                 "search": "بحث",
                 "searchPlaceholder": "ابحث بالاسم أو البريد أو الجوال",
@@ -1406,7 +1392,8 @@
                 "rows": "الصفوف",
                 "rowsOption": "{{count}} صف"
             },
-            "results": "عرض {{from}}–{{to}} من {{total}} مستخدم"
+            "results": "عرض {{from}}–{{to}} من {{total}} مستخدم",
+            "back": "العودة إلى المستخدمين"
         },
         "form": {
             "create": {
@@ -1439,18 +1426,14 @@
         },
         "show": {
             "title": "تفاصيل المستخدم",
-            "description": "عرض تفاصيل المستخدم.",
             "editUser": "تعديل المستخدم",
             "name": "الاسم",
             "email": "البريد الإلكتروني",
             "mobileNumber": "رقم الجوال",
-            "type": "النوع",
             "role": "الدور",
-            "status": "الحالة"
-        },
-        "status": {
-            "active": "نشط",
-            "inactive": "غير نشط"
+            "code": "الرمز",
+            "city": "المدينة",
+            "address": "العنوان"
         },
         "dialog": {
             "delete": {
@@ -1459,7 +1442,18 @@
                 "confirm": "حذف",
                 "cancel": "إلغاء"
             }
-        }
+        },
+        "table": {
+            "image": "الصورة",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "mobileNumber": "الجوال",
+            "role": "الدور",
+            "actions": "إجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "empty": "لا توجد مستخدمين."
     },
     "customers": {
         "index": {

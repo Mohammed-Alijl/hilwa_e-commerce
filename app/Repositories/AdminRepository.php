@@ -17,7 +17,8 @@ class AdminRepository implements AdminRepositoryInterface
 
     public function paginate(array $filters): LengthAwarePaginator
     {
-        return Admin::with('roles')
+        return Admin::with(['roles', 'city'])
+            ->when($filters['exclude_id'] ?? null, fn (Builder $query, int $id) => $query->where('id', '!=', $id))
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $query->where(function (Builder $query) use ($search) {
                     $query->where('first_name', 'like', '%'.$search.'%')
@@ -38,16 +39,23 @@ class AdminRepository implements AdminRepositoryInterface
         return [
             'id' => $admin->id,
             'name' => trim("{$admin->first_name} {$admin->last_name}"),
+            'first_name' => $admin->first_name,
+            'last_name' => $admin->last_name,
             'email' => $admin->email,
             'mobile_number' => $admin->mobile_number,
-            'image' => $admin->image,
+            'image_url' => asset('img/admins/'.($admin->image ?: 'default.png')),
             'role' => $admin->roles->pluck('name', 'name')->first(),
+            'code' => $admin->code,
+            'city_id' => $admin->city_id,
+            'city_name' => $admin->city?->name,
+            'address' => $admin->address,
+            'limit_state' => (bool) $admin->limit_state,
         ];
     }
 
     public function find(int $id): Admin
     {
-        return Admin::with('roles')->findOrFail($id);
+        return Admin::with(['roles', 'city'])->findOrFail($id);
     }
 
     public function create(array $data): Admin

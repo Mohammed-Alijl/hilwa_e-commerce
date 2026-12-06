@@ -37,8 +37,9 @@ use Inertia\Inertia;
 
 Route::prefix('admin')->group(function () {
     Route::middleware(['auth:admin'])->group(function () {
+        Route::resource('users', AdminController::class)->except(['show']);
+
         Route::resources([
-            'users' => AdminController::class,
             'customers' => CustomerController::class,
             'roles' => RoleController::class,
             'settings' => SettingController::class,

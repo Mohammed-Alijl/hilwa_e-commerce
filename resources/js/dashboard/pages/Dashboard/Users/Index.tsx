@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserFilters } from '@/components/users/UserFilters';
+import { UserShowModal } from '@/components/users/UserShowModal';
 import { UserTable } from '@/components/users/UserTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -18,6 +19,7 @@ const UsersIndex = Object.assign(
         const { can } = usePermissions();
         const number = new Intl.NumberFormat(i18n.language);
         const [userToDelete, setUserToDelete] = useState<UserRow | null>(null);
+        const [userToShow, setUserToShow] = useState<UserRow | null>(null);
         const canCreate = can('add_user');
         const canEdit = can('edit_user');
 
@@ -69,6 +71,7 @@ const UsersIndex = Object.assign(
                         <UserTable
                             users={users.data}
                             canEdit={canEdit}
+                            onView={setUserToShow}
                             onDelete={can('delete_user') ? setUserToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -86,6 +89,8 @@ const UsersIndex = Object.assign(
                             </div>
                         ) : null}
                     </Card>
+
+                    <UserShowModal user={userToShow} onClose={() => setUserToShow(null)} />
 
                     <ConfirmDialog
                         open={userToDelete !== null}

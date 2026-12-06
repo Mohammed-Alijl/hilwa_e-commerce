@@ -60,15 +60,22 @@ class UserTest extends TestCase
     public function test_index_lists_users_and_requires_permission(): void
     {
         $user = $this->user();
+        $admin = $this->actingAsAdmin(['view_user']);
 
-        $this->actingAs($this->actingAsAdmin(['view_user']), 'admin')->get(route('users.index'))
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Users/Index')
-                ->has('users.data')
-                ->where('filters.search', '')
-                ->where('filters.per_page', 15)
-                ->where('filters.page', 1));
+        $response = $this->actingAs($admin, 'admin')->get(route('users.index'))->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Dashboard/Users/Index')
+            ->has('users.data')
+            ->where('users.data.0.id', $user->id)
+            ->where('users.data.0.image_url', asset('img/admins/default.png'))
+            ->where('users.data.0.city_name', City::firstOrFail()->name)
+            ->where('filters.search', '')
+            ->where('filters.per_page', 15)
+            ->where('filters.page', 1));
+
+        $ids = collect($response->original->getData()['page']['props']['users']['data'])->pluck('id')->all();
+        $this->assertContains($user->id, $ids);
+        $this->assertNotContains($admin->id, $ids);
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('users.index'))->assertForbidden();
     }
@@ -104,7 +111,7 @@ class UserTest extends TestCase
         }
 
         $admin = $this->actingAsAdmin(['view_user']);
-        $total = \App\Models\Admin::count();
+        $total = \App\Models\Admin::count() - 1;
 
         $this->actingAs($admin, 'admin')
             ->get(route('users.index', ['per_page' => 2, 'page' => 2]))
@@ -153,17 +160,11 @@ class UserTest extends TestCase
         $this->assertFileExists('img/admins/'.$user->image);
     }
 
-    public function test_show_and_edit_display_user_and_lookups(): void
+    public function test_edit_displays_user_and_lookups(): void
     {
         $user = $this->user();
-        $admin = $this->actingAs($this->actingAsAdmin(['view_user', 'edit_user']), 'admin');
+        $admin = $this->actingAs($this->actingAsAdmin(['edit_user']), 'admin');
 
-        $admin->get(route('users.show', $user->id))
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Users/Show')
-                ->where('user.id', $user->id)
-                ->where('user.name', 'Existing User'));
         $admin->get(route('users.edit', $user->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -232,7 +233,6 @@ class UserTest extends TestCase
         return [
             ['get', 'users.index'],
             ['get', 'users.create'],
-            ['get', 'users.show'],
             ['get', 'users.edit'],
             ['post', 'users.store'],
             ['put', 'users.update'],
@@ -245,7 +245,7 @@ class UserTest extends TestCase
     {
         $user = $this->user();
         $this->actingAs($this->actingAsAdmin(), 'admin')
-            ->{$verb}(route($name, in_array($name, ['users.show', 'users.edit', 'users.update', 'users.destroy'], true) ? $user->id : []))
+            ->{$verb}(route($name, in_array($name, ['users.edit', 'users.update', 'users.destroy'], true) ? $user->id : []))
             ->assertForbidden();
     }
 }
