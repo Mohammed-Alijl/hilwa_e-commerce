@@ -20,4 +20,11 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./resources/js/dashboard', import.meta.url)),
         },
     },
+    server: {
+        watch: {
+            // Dev-only files change on every request/build/test run; reloading on them
+            // aborts in-flight Inertia visits and form posts.
+            ignored: ['**/storage/**', '**/public/build/**', '**/*.timestamp-*.mjs'],
+        },
+    },
 });

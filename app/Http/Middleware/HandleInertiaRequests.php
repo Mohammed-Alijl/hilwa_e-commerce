@@ -23,7 +23,11 @@ class HandleInertiaRequests extends Middleware
      */
     public function version(Request $request): ?string
     {
-        return parent::version($request);
+        // Dev assets come from Vite; hashing the build manifest would 409-reload
+        // every open tab whenever a production build runs.
+        return app()->environment('local') && file_exists(public_path('hot'))
+            ? null
+            : parent::version($request);
     }
 
     /**

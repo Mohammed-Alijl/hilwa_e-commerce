@@ -242,6 +242,13 @@
 - Verification: CouponTest `21 passed / 170 assertions`; full Vitest `130 passed / 45 files`; `npm run typecheck`, `npm run lint`, Prettier on touched files, `pint`, `npm run build` clean. Browser E2E: modal open/Escape, product link, delete button class, create/edit/delete toasts, AR RTL, zero console errors.
 - Skipped: no new notification library — reused the existing Radix flash toast (`sweetalert2` stays legacy-CDN only).
 
+## Sidebar error and add-user reload fix — 2026-12-06
+
+- Root cause: Vite's dev watcher full-reloaded every open tab on `public/build/**` writes (1251 reloads during builds) and `storage/**` session writes, aborting in-flight Inertia navigations and form POSTs; the error boundary then showed "Something went wrong" until a refresh.
+- `vite.config.js` now ignores `storage/**`, `public/build/**` and Vitest `*.timestamp-*.mjs`; `HandleInertiaRequests::version()` returns null in local dev when `public/hot` exists, so builds no longer 409-reload open tabs.
+- Fixed the `ZoneRepository::listActiveStores()` regression from `ce45422` (`Store::active()` → `Store::where('status', 1)`), which 500'd zone create/edit.
+- Verification: production build with the dev server open → 0 reloads; 5/5 Definitions → Users navigations clean; add-user E2E saved with the AR success flash; zone create/edit render; PHP suite 448 passed / 3134 assertions; Vitest 47 files / 133 tests; typecheck, ESLint, Prettier, Pint pass.
+
 ## Coupons code rebuild — 2026-12-05
 
 - [x] Rebuilt Coupons as real coupon codes for specific products: new `coupons` table/model/seeder (`DEMO10`–`DEMO25` on demo products), refreshed only the coupons migration, left `product_discounts` (13 rows) untouched.

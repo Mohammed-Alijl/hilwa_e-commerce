@@ -81,7 +81,7 @@ class ZoneRepository implements ZoneRepositoryInterface
 
     public function listActiveStores(): Collection
     {
-        return Store::active()->get();
+        return Store::where('status', 1)->get();
     }
 
     public function listStates(): Collection
