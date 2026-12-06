@@ -1753,5 +1753,70 @@
         "paymentServices": "Payment Services",
         "returnProducts": "Return Products",
         "holidays": "Holidays"
+    },
+    "timeslots": {
+        "index": {
+            "title": "Timeslots",
+            "description": "Manage delivery time slots by day.",
+            "create": "Add timeslot",
+            "back": "Back to timeslots",
+            "results": "Showing {{from}}–{{to}} of {{total}} timeslots",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by day name",
+                "day": "Day",
+                "allDays": "All days",
+                "apply": "Apply"
+            }
+        },
+        "table": {
+            "day": "Day",
+            "startTime": "Start time",
+            "endTime": "End time",
+            "totalOrder": "Total orders",
+            "displayOrder": "Display order",
+            "actions": "Actions",
+            "view": "View {{name}}",
+            "edit": "Edit {{name}}",
+            "delete": "Delete {{name}}"
+        },
+        "form": {
+            "create": {
+                "title": "Add timeslot",
+                "description": "Create a delivery timeslot for a day."
+            },
+            "edit": {
+                "title": "Edit timeslot",
+                "description": "Update this delivery timeslot."
+            },
+            "day": "Day",
+            "selectDay": "Select a day",
+            "startTime": "Start time",
+            "endTime": "End time",
+            "totalOrder": "Total orders",
+            "displayOrder": "Display order",
+            "cancel": "Cancel",
+            "saving": "Saving…",
+            "saveChanges": "Save changes",
+            "createTimeslot": "Create timeslot"
+        },
+        "show": {
+            "title": "Timeslot details",
+            "details": "Details",
+            "day": "Day",
+            "startTime": "Start time",
+            "endTime": "End time",
+            "totalOrder": "Total orders",
+            "displayOrder": "Display order",
+            "edit": "Edit timeslot"
+        },
+        "dialog": {
+            "delete": {
+                "title": "Delete timeslot?",
+                "description": "This permanently deletes the {{name}} timeslot.",
+                "confirm": "Delete"
+            }
+        },
+        "empty": "No timeslots found."
     }
 }

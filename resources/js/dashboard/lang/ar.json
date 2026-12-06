@@ -1753,5 +1753,70 @@
         "paymentServices": "خدمات الدفع",
         "returnProducts": "المنتجات المرتجعة",
         "holidays": "العطلات"
+    },
+    "timeslots": {
+        "index": {
+            "title": "الفترات الزمنية",
+            "description": "إدارة فترات التوصيل حسب اليوم.",
+            "create": "إضافة فترة زمنية",
+            "back": "العودة إلى الفترات الزمنية",
+            "results": "عرض {{from}}–{{to}} من {{total}} فترة زمنية",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث باسم اليوم",
+                "day": "اليوم",
+                "allDays": "كل الأيام",
+                "apply": "تطبيق"
+            }
+        },
+        "table": {
+            "day": "اليوم",
+            "startTime": "وقت البدء",
+            "endTime": "وقت الانتهاء",
+            "totalOrder": "إجمالي الطلبات",
+            "displayOrder": "ترتيب العرض",
+            "actions": "الإجراءات",
+            "view": "عرض {{name}}",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "form": {
+            "create": {
+                "title": "إضافة فترة زمنية",
+                "description": "إنشاء فترة توصيل ليوم محدد."
+            },
+            "edit": {
+                "title": "تعديل الفترة الزمنية",
+                "description": "تحديث فترة التوصيل هذه."
+            },
+            "day": "اليوم",
+            "selectDay": "اختر يومًا",
+            "startTime": "وقت البدء",
+            "endTime": "وقت الانتهاء",
+            "totalOrder": "إجمالي الطلبات",
+            "displayOrder": "ترتيب العرض",
+            "cancel": "إلغاء",
+            "saving": "جارٍ الحفظ…",
+            "saveChanges": "حفظ التغييرات",
+            "createTimeslot": "إنشاء فترة زمنية"
+        },
+        "show": {
+            "title": "تفاصيل الفترة الزمنية",
+            "details": "التفاصيل",
+            "day": "اليوم",
+            "startTime": "وقت البدء",
+            "endTime": "وقت الانتهاء",
+            "totalOrder": "إجمالي الطلبات",
+            "displayOrder": "ترتيب العرض",
+            "edit": "تعديل الفترة الزمنية"
+        },
+        "dialog": {
+            "delete": {
+                "title": "حذف الفترة الزمنية؟",
+                "description": "سيؤدي هذا إلى حذف فترة {{name}} نهائيًا.",
+                "confirm": "حذف"
+            }
+        },
+        "empty": "لا توجد فترات زمنية."
     }
 }

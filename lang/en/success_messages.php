@@ -74,6 +74,7 @@ return [
     // TIMESLOT==========================================================================
     //===================================================================================
     'timeslot.add.success' => 'Timeslot Was Added Successfully',
+    'timeslot.delete.success' => 'Timeslot Was Deleted Successfully',
     'timeslot.edit.success' => 'Timeslot Was Modified Successfully',
 
     //===================================================================================
