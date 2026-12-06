@@ -235,7 +235,7 @@ export function CustomerAddressFields({
                             value={String(row.addressType)}
                             options={addressTypes.map((type) => ({
                                 value: String(type.id),
-                                label: t(`customers.address.types.${type.name}`, {
+                                label: t(`customers.address.types.${type.name.toLowerCase()}`, {
                                     defaultValue: type.name,
                                 }),
                             }))}

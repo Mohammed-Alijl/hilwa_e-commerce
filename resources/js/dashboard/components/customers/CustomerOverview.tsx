@@ -91,9 +91,12 @@ export function CustomerOverview({ customer }: CustomerOverviewProps): ReactElem
                             <Card key={address.id}>
                                 <CardHeader className="flex-row items-start justify-between gap-3">
                                     <CardTitle className="text-sm">
-                                        {t(`customers.address.types.${address.address_type_name}`, {
-                                            defaultValue: t('customers.show.address'),
-                                        })}
+                                        {t(
+                                            `customers.address.types.${address.address_type_name.toLowerCase()}`,
+                                            {
+                                                defaultValue: t('customers.show.address'),
+                                            },
+                                        )}
                                     </CardTitle>
                                     <div className="flex flex-wrap justify-end gap-1">
                                         {address.is_default ? (

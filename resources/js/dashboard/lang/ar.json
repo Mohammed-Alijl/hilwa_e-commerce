@@ -800,19 +800,7 @@
             "title": "طلبات الإرجاع",
             "description": "إدارة طلبات الإرجاع والاسترداد من العملاء.",
             "createReturnRequest": "إنشاء طلب إرجاع",
-            "back": "العودة إلى طلبات الإرجاع",
-            "table": {
-                "order": "الطلب",
-                "customer": "العميل",
-                "reason": "السبب",
-                "status": "الحالة",
-                "requestedAt": "تاريخ الطلب",
-                "actions": "إجراءات",
-                "edit": "تعديل الطلب",
-                "delete": "حذف الطلب",
-                "guest": "زائر"
-            },
-            "empty": "لا توجد طلبات إرجاع."
+            "back": "العودة إلى طلبات الإرجاع"
         },
         "form": {
             "create": {
@@ -859,7 +847,19 @@
                 "confirm": "حذف",
                 "cancel": "إلغاء"
             }
-        }
+        },
+        "table": {
+            "order": "الطلب",
+            "customer": "العميل",
+            "reason": "السبب",
+            "status": "الحالة",
+            "requestedAt": "تاريخ الطلب",
+            "actions": "إجراءات",
+            "edit": "تعديل الطلب",
+            "delete": "حذف الطلب",
+            "guest": "زائر"
+        },
+        "empty": "لا توجد طلبات إرجاع."
     },
     "roles": {
         "index": {
@@ -867,14 +867,6 @@
             "description": "إدارة أدوار النظام وصلاحياته.",
             "createRole": "إضافة دور",
             "back": "العودة إلى الأدوار",
-            "table": {
-                "name": "الاسم",
-                "permissions": "الصلاحيات",
-                "actions": "إجراءات",
-                "edit": "تعديل {{name}}",
-                "delete": "حذف {{name}}"
-            },
-            "empty": "لا توجد أدوار.",
             "filters": {
                 "search": "بحث",
                 "searchPlaceholder": "ابحث باسم الدور",
@@ -917,7 +909,15 @@
                 "confirm": "حذف",
                 "cancel": "إلغاء"
             }
-        }
+        },
+        "table": {
+            "name": "الاسم",
+            "permissions": "الصلاحيات",
+            "actions": "إجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "empty": "لا توجد أدوار."
     },
     "cities": {
         "index": {
@@ -1086,17 +1086,7 @@
             "title": "الإعدادات",
             "description": "إدارة إعدادات النظام والتكوين.",
             "createSetting": "إنشاء إعداد",
-            "back": "العودة إلى الإعدادات",
-            "table": {
-                "displayName": "اسم العرض",
-                "key": "المفتاح",
-                "type": "النوع",
-                "value": "القيمة",
-                "actions": "إجراءات",
-                "edit": "تعديل {{name}}",
-                "delete": "حذف {{name}}"
-            },
-            "empty": "لا توجد إعدادات."
+            "back": "العودة إلى الإعدادات"
         },
         "form": {
             "create": {
@@ -1137,7 +1127,17 @@
                 "confirm": "حذف",
                 "cancel": "إلغاء"
             }
-        }
+        },
+        "table": {
+            "displayName": "اسم العرض",
+            "key": "المفتاح",
+            "type": "النوع",
+            "value": "القيمة",
+            "actions": "إجراءات",
+            "edit": "تعديل {{name}}",
+            "delete": "حذف {{name}}"
+        },
+        "empty": "لا توجد إعدادات."
     },
     "attributes": {
         "index": {
@@ -1531,7 +1531,10 @@
             "types": {
                 "home": "المنزل",
                 "office": "العمل",
-                "other": "آخر"
+                "other": "آخر",
+                "work": "العمل",
+                "delivery": "التوصيل",
+                "billing": "الفوترة"
             },
             "useFor": {
                 "delivery": "التوصيل",

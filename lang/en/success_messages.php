@@ -18,6 +18,8 @@ return [
     'user.add.success' => 'User was added successfully',
     'user.destroy' => 'User was deleted successfully',
     'user.edit' => 'User data was updated',
+    'user.edit.success' => 'User data was updated successfully',
+    'user.delete.success' => 'User was deleted successfully',
     'password.change' => 'Password was changed',
     'data.edit' => 'User data has been modified successfully',
 
@@ -40,6 +42,7 @@ return [
     //===================================================================================
     'city.add.success' => 'City Was Added Successfully',
     'city.edit.success' => 'City Was Modified Successfully',
+    'city.delete.success' => 'City Was Deleted Successfully',
 
     //===================================================================================
     // ZONES=============================================================================
@@ -128,4 +131,11 @@ return [
     'featured-product.add.success' => 'Featured Product Was Added Successfully',
     'featured-product.edit.success' => 'Featured Product Was Modified Successfully',
     'featured-product.delete.success' => 'Featured Product Was Deleted Successfully',
+
+    //===================================================================================
+    // RETURN REQUESTS===================================================================
+    //===================================================================================
+    'return-request.add.success' => 'Return request was added successfully',
+    'return-request.edit.success' => 'Return request was updated successfully',
+    'return-request.delete.success' => 'Return request was deleted successfully',
 ];
