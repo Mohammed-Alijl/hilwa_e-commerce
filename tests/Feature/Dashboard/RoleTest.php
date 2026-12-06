@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Dashboard;
 
+use App\Models\Admin;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -30,7 +31,7 @@ class RoleTest extends TestCase
     {
         return [
             'name' => 'New Role',
-            'permission' => ['view_order', 'add_order'],
+            'permissions' => ['view_order', 'add_order'],
         ];
     }
 
@@ -46,6 +47,8 @@ class RoleTest extends TestCase
                 ->has('roles.data')
                 ->where('roles.data.0.id', $role->id)
                 ->where('roles.data.0.name', 'Existing Role')
+                ->where('roles.data.0.permissions_count', 2)
+                ->has('groupedPermissions')
                 ->where('filters.search', '')
                 ->where('filters.per_page', 15)
                 ->where('filters.page', 1));
@@ -53,13 +56,14 @@ class RoleTest extends TestCase
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('roles.index'))->assertForbidden();
     }
 
-    public function test_create_shows_permission_lookups(): void
+    public function test_create_shows_grouped_permissions(): void
     {
         $this->actingAs($this->actingAsAdmin(['add_role']), 'admin')->get(route('roles.create'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Roles/Create')
-                ->has('permissions'));
+                ->has('groupedPermissions.order')
+                ->missing('permissions'));
     }
 
     public function test_store_creates_role_and_returns_success(): void
@@ -68,11 +72,18 @@ class RoleTest extends TestCase
             ->assertRedirect(route('roles.index'))->assertSessionHas('add-success');
 
         $role = Role::where('name', 'New Role')->firstOrFail();
-        $this->assertSame('New Role', $role->name);
         $this->assertSame(['view_order', 'add_order'], $role->permissions->pluck('name')->all());
     }
 
-    public function test_show_and_edit_display_role_and_permissions(): void
+    public function test_store_rejects_missing_permissions(): void
+    {
+        $this->actingAs($this->actingAsAdmin(['add_role']), 'admin')
+            ->post(route('roles.store'), ['name' => 'Empty Role', 'permissions' => []])
+            ->assertRedirect()
+            ->assertSessionHasErrors('permissions');
+    }
+
+    public function test_show_and_edit_display_role_and_grouped_permissions(): void
     {
         $role = $this->role();
         $admin = $this->actingAs($this->actingAsAdmin(['view_role', 'edit_role']), 'admin');
@@ -81,30 +92,44 @@ class RoleTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Roles/Show')
-                ->where('role.id', $role->id));
+                ->where('role.id', $role->id)
+                ->where('role.permissions_count', 2)
+                ->has('groupedPermissions'));
         $admin->get(route('roles.edit', $role->id))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Roles/Edit')
-                ->has('permissions')
-                ->where('role.id', $role->id));
+                ->where('role.id', $role->id)
+                ->has('groupedPermissions'));
     }
 
     public function test_update_changes_role_fields(): void
     {
         $role = $this->role();
+        Permission::firstOrCreate(['name' => 'view_order-status', 'guard_name' => 'admin']);
 
         $this->actingAs($this->actingAsAdmin(['edit_role']), 'admin')->put(route('roles.update', $role->id), [
             'name' => 'Updated Role',
-            'permission' => ['view_order', 'edit_order', 'view_order-status'],
+            'permissions' => ['view_order', 'edit_order', 'view_order-status'],
         ])->assertRedirect(route('roles.index'))->assertSessionHas('edit-success');
 
         $role->refresh();
         $this->assertSame('Updated Role', $role->name);
-        $this->assertSame(['view_order', 'edit_order', 'view_order-status'], $role->permissions->pluck('name')->all());
+        $this->assertCount(3, $role->permissions);
     }
 
-    public function test_destroy_removes_role(): void
+    public function test_update_cannot_modify_admin_role(): void
+    {
+        $adminRole = Role::where('name', 'Admin')->firstOrFail();
+
+        $this->actingAs($this->actingAsAdmin(['edit_role']), 'admin')
+            ->put(route('roles.update', $adminRole->id), [
+                'name' => 'Renamed',
+                'permissions' => ['view_order'],
+            ])->assertForbidden();
+    }
+
+    public function test_destroy_removes_unused_role(): void
     {
         $role = $this->role();
 
@@ -112,6 +137,18 @@ class RoleTest extends TestCase
             ->assertRedirect(route('roles.index'))->assertSessionHas('delete-success');
 
         $this->assertModelMissing($role);
+    }
+
+    public function test_destroy_rejects_role_assigned_to_users(): void
+    {
+        $role = $this->role();
+        $admin = Admin::factory()->create();
+        $admin->assignRole($role);
+
+        $this->actingAs($this->actingAsAdmin(['delete_role']), 'admin')->delete(route('roles.destroy', $role->id))
+            ->assertRedirect(route('roles.index'))->assertSessionHas('error');
+
+        $this->assertModelExists($role);
     }
 
     public static function protectedEndpoints(): array

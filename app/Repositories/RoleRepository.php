@@ -18,6 +18,7 @@ class RoleRepository implements RoleRepositoryInterface
     public function paginate(array $filters): LengthAwarePaginator
     {
         return Role::with('permissions')
+            ->withCount('permissions')
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $query->where('name', 'like', '%'.$search.'%');
             })
@@ -33,6 +34,7 @@ class RoleRepository implements RoleRepositoryInterface
             'id' => $role->id,
             'name' => $role->name,
             'guard_name' => $role->guard_name,
+            'permissions_count' => $role->permissions_count,
             'permissions' => $role->permissions->pluck('name')->all(),
         ];
     }

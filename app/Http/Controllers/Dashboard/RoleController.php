@@ -55,7 +55,9 @@ class RoleController extends Controller
 
     public function destroy(int $id): RedirectResponse
     {
-        $this->role->delete($id);
+        if (! $this->role->delete($id)) {
+            return redirect()->route('roles.index')->with('error', __('failed_messages.role.delete.used'));
+        }
 
         return redirect()->route('roles.index')->with('delete-success', __('success_messages.role.destroy'));
     }

@@ -30,7 +30,7 @@ const RolesCreate = Object.assign(
                             {t('roles.index.back')}
                         </a>
                     </header>
-                    <RoleForm permissions={props.permissions} />
+                    <RoleForm groupedPermissions={props.groupedPermissions} />
                 </div>
             </>
         );

@@ -31,6 +31,7 @@ return [
     'user.password.same' => 'The password and its confirmation do not match. Please try again.',
     'user.roles_name.required' => 'The role is required',
     'user.roles_name.exists' => 'An error occurred. Please try again.',
+    'role.delete.used' => 'This role cannot be deleted because it is assigned to users.',
     'user.pic.mimes' => 'Please select an image with the following extensions: jpeg, jpg, png, svg.',
     'user.pic.max' => 'The image size is too large. Please choose a smaller profile picture.',
     'user.code.required' => 'The code is required.',

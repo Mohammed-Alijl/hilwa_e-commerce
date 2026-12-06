@@ -892,7 +892,11 @@
             "details": {
                 "name": "الاسم",
                 "permissions": "الصلاحيات",
-                "selectPermissions": "اختر الصلاحيات"
+                "selectPermissions": "اختر الصلاحيات",
+                "permissionsHint": "حدد ما يمكن لهذا الدور الوصول إليه.",
+                "selectAll": "تحديد الكل",
+                "selectGroup": "تحديد كل صلاحيات {{group}}",
+                "all": "الكل"
             }
         },
         "show": {
@@ -900,7 +904,8 @@
             "description": "عرض تفاصيل الدور.",
             "editRole": "تعديل الدور",
             "name": "الاسم",
-            "permissions": "الصلاحيات"
+            "permissions": "الصلاحيات",
+            "permissionsCount": "{{count}} صلاحية ممنوحة"
         },
         "dialog": {
             "delete": {
@@ -915,7 +920,10 @@
             "permissions": "الصلاحيات",
             "actions": "إجراءات",
             "edit": "تعديل {{name}}",
-            "delete": "حذف {{name}}"
+            "delete": "حذف {{name}}",
+            "permissionsCount": "صلاحية",
+            "view": "عرض {{name}}",
+            "protected": "محمي"
         },
         "empty": "لا توجد أدوار."
     },

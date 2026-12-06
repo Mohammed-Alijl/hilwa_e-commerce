@@ -6,34 +6,56 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
-import type { RoleFormData, RolesFormProps } from '@/types/roles';
+import type { PermissionOption, RoleFormData, RolesFormProps } from '@/types/roles';
 
 function initialValues(props: RolesFormProps): RoleFormData {
-    const role = props.role;
     return {
-        name: role?.name ?? '',
-        permission: role?.permissions ?? [],
+        name: props.role?.name ?? '',
+        permissions: props.role?.permissions ?? [],
     };
 }
 
-/** Role create/edit form with name and multiple permission grants. */
+function permissionLabel(name: string, group: string): string {
+    const action = name.endsWith(`_${group}`) ? name.slice(0, -(group.length + 1)) : name;
+    return action.replace(/[-_]/g, ' ');
+}
+
+function groupLabel(group: string): string {
+    return group.replace(/[-_]/g, ' ');
+}
+
+/** Role create/edit form with grouped permissions and select-all controls. */
 export function RoleForm(props: RolesFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.role !== undefined;
     const form = useForm<RoleFormData>(initialValues(props));
+    const groups = Object.entries(props.groupedPermissions) as [string, PermissionOption[]][];
+    const allNames = groups.flatMap(([, items]) => items.map((item) => item.name));
+    const allSelected =
+        allNames.length > 0 && allNames.every((name) => form.data.permissions.includes(name));
+
+    function setPermissions(next: string[]): void {
+        form.setData('permissions', Array.from(new Set(next)));
+    }
 
     function togglePermission(name: string, checked: boolean): void {
-        const selected = form.data.permission;
-        form.setData(
-            'permission',
-            checked ? [...selected, name] : selected.filter((grant) => grant !== name),
-        );
+        const selected = form.data.permissions;
+        setPermissions(checked ? [...selected, name] : selected.filter((value) => value !== name));
+    }
+
+    function toggleGroup(items: PermissionOption[], checked: boolean): void {
+        const names = new Set(items.map((item) => item.name));
+        const selected = form.data.permissions.filter((name) => !names.has(name));
+        setPermissions(checked ? [...selected, ...names] : selected);
+    }
+
+    function toggleAll(checked: boolean): void {
+        setPermissions(checked ? allNames : []);
     }
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
         const options = { preserveScroll: true };
-
         if (editing && props.role) {
             form.put(route('roles.update', props.role.id), options);
         } else {
@@ -49,58 +71,128 @@ export function RoleForm(props: RolesFormProps): ReactElement {
                         {editing ? t('roles.form.edit.title') : t('roles.form.create.title')}
                     </CardTitle>
                 </CardHeader>
-                <CardContent className="grid gap-4 sm:grid-cols-2">
-                    <FormField
-                        name="name"
-                        label={t('roles.form.details.name')}
-                        error={form.errors.name}
-                        required
-                    >
-                        <Input
-                            id="name"
-                            value={form.data.name}
+                <CardContent className="space-y-6">
+                    <div className="max-w-md">
+                        <FormField
+                            name="name"
+                            label={t('roles.form.details.name')}
+                            error={form.errors.name}
                             required
-                            aria-invalid={Boolean(form.errors.name)}
-                            aria-describedby="name-error"
-                            onChange={(event) => form.setData('name', event.currentTarget.value)}
-                        />
-                        <span id="name-error" hidden>
-                            {form.errors.name}
-                        </span>
-                    </FormField>
-                    <FormField
-                        name="permission"
-                        label={t('roles.form.details.permissions')}
-                        error={form.errors.permission}
-                        required
-                    >
-                        <div
-                            role="group"
-                            aria-label={t('roles.form.details.permissions')}
-                            className="grid gap-2"
                         >
-                            {props.permissions.map((permission) => (
-                                <label
-                                    key={permission.id}
-                                    htmlFor={`permission-${permission.id}`}
-                                    className="flex items-center gap-2 text-sm text-foreground"
-                                >
-                                    <Checkbox
-                                        id={`permission-${permission.id}`}
-                                        aria-label={permission.name}
-                                        checked={form.data.permission.includes(permission.name)}
-                                        onCheckedChange={(checked) =>
-                                            togglePermission(permission.name, checked === true)
-                                        }
-                                    />
-                                    <span>{permission.name}</span>
-                                </label>
-                            ))}
+                            <Input
+                                id="name"
+                                value={form.data.name}
+                                required
+                                aria-invalid={Boolean(form.errors.name)}
+                                aria-describedby="name-error"
+                                onChange={(event) =>
+                                    form.setData('name', event.currentTarget.value)
+                                }
+                            />
+                            <span id="name-error" hidden>
+                                {form.errors.name}
+                            </span>
+                        </FormField>
+                    </div>
+
+                    <div className="space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <p className="text-sm font-medium text-foreground">
+                                    {t('roles.form.details.permissions')}
+                                    <span className="text-danger" aria-hidden="true">
+                                        {' '}
+                                        *
+                                    </span>
+                                </p>
+                                <p className="text-xs text-muted">
+                                    {t('roles.form.details.permissionsHint')}
+                                </p>
+                            </div>
+                            <label className="flex items-center gap-2 text-sm font-medium text-foreground">
+                                <Checkbox
+                                    checked={allSelected}
+                                    onCheckedChange={(checked) => toggleAll(checked === true)}
+                                    aria-label={t('roles.form.details.selectAll')}
+                                />
+                                <span>{t('roles.form.details.selectAll')}</span>
+                            </label>
                         </div>
-                        <span id="permission-error" hidden>
-                            {form.errors.permission}
-                        </span>
-                    </FormField>
+                        {form.errors.permissions ? (
+                            <p id="permissions-error" role="alert" className="text-xs text-danger">
+                                {form.errors.permissions}
+                            </p>
+                        ) : null}
+
+                        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {groups.map(([group, items]) => {
+                                const names = items.map((item) => item.name);
+                                const selectedCount = names.filter((name) =>
+                                    form.data.permissions.includes(name),
+                                ).length;
+                                const groupChecked =
+                                    names.length > 0 && selectedCount === names.length;
+                                return (
+                                    <div
+                                        key={group}
+                                        className="rounded-xl border border-subtle bg-surface"
+                                    >
+                                        <div className="flex items-center justify-between gap-3 border-b border-subtle px-4 py-3">
+                                            <div>
+                                                <p className="text-sm font-semibold capitalize text-foreground">
+                                                    {groupLabel(group)}
+                                                </p>
+                                                <p className="text-xs text-muted">
+                                                    {selectedCount}/{names.length}
+                                                </p>
+                                            </div>
+                                            <label className="flex items-center gap-2 text-xs font-medium text-muted">
+                                                <Checkbox
+                                                    checked={groupChecked}
+                                                    onCheckedChange={(checked) =>
+                                                        toggleGroup(items, checked === true)
+                                                    }
+                                                    aria-label={t(
+                                                        'roles.form.details.selectGroup',
+                                                        {
+                                                            group: groupLabel(group),
+                                                        },
+                                                    )}
+                                                />
+                                                <span>{t('roles.form.details.all')}</span>
+                                            </label>
+                                        </div>
+                                        <div className="grid gap-2 p-4">
+                                            {items.map((permission) => (
+                                                <label
+                                                    key={permission.id}
+                                                    htmlFor={`permission-${permission.id}`}
+                                                    className="flex items-center gap-2 text-sm text-foreground"
+                                                >
+                                                    <Checkbox
+                                                        id={`permission-${permission.id}`}
+                                                        aria-label={permission.name}
+                                                        checked={form.data.permissions.includes(
+                                                            permission.name,
+                                                        )}
+                                                        onCheckedChange={(checked) =>
+                                                            togglePermission(
+                                                                permission.name,
+                                                                checked === true,
+                                                            )
+                                                        }
+                                                    />
+                                                    <span className="capitalize">
+                                                        {permissionLabel(permission.name, group)}
+                                                    </span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">

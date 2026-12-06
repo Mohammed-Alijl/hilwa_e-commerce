@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Interfaces\PermissionRepositoryInterface;
 use App\Interfaces\RoleRepositoryInterface;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
@@ -13,66 +12,12 @@ use Throwable;
 
 class RoleService
 {
-    private const METHODS = ['view', 'add', 'edit', 'delete'];
-
-    private const MODELS = ['dashboard', 'order', 'customer', 'driver', 'contact-request', 'review', 'category', 'product',
-        'attribute', 'return', 'comment', 'advertisement', 'marketing', 'coupon', 'unit', 'store', 'setting', 'timeslot', 'user',
-        'role', 'city', 'zone', 'log', 'reward', 'cms-page', 'holiday', 'chat', 'order-status', 'pre-sales-customer', 'payment-services'];
+    public const PROTECTED_ROLE = 'Admin';
 
     public function __construct(
         private RoleRepositoryInterface $roles,
         private PermissionRepositoryInterface $permissions,
     ) {
-    }
-
-    public function list(): Collection
-    {
-        try {
-            return $this->roles->getAll();
-        } catch (Throwable $e) {
-            Log::error('Role listing failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
-    }
-
-    public function find(int $id): Role
-    {
-        try {
-            return $this->roles->find($id);
-        } catch (Throwable $e) {
-            Log::error('Role lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
-            throw $e;
-        }
-    }
-
-    public function permissionMetadata(): array
-    {
-        try {
-            return ['permission' => $this->permissions->list(), 'methods' => $this->methods(), 'models' => $this->models()];
-        } catch (Throwable $e) {
-            Log::error('Role permission metadata failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
-    }
-
-    public function methods(): array
-    {
-        try {
-            return self::METHODS;
-        } catch (Throwable $e) {
-            Log::error('Role methods lookup failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
-    }
-
-    public function models(): array
-    {
-        try {
-            return self::MODELS;
-        } catch (Throwable $e) {
-            Log::error('Role models lookup failed', ['error' => $e->getMessage()]);
-            throw $e;
-        }
     }
 
     public function indexData(array $filters = []): array
@@ -87,6 +32,7 @@ class RoleService
                     'per_page' => $page->perPage(),
                     'page' => $page->currentPage(),
                 ],
+                'groupedPermissions' => $this->groupedPermissions(),
             ];
         } catch (Throwable $e) {
             Log::error('Role index failed', ['error' => $e->getMessage()]);
@@ -97,15 +43,7 @@ class RoleService
     public function formData(): array
     {
         try {
-            return [
-                'permissions' => $this->permissions->list()->map(fn (\Spatie\Permission\Models\Permission $p): array => [
-                    'id' => $p->id,
-                    'name' => $p->name,
-                    'guard_name' => $p->guard_name,
-                ])->all(),
-                'methods' => self::METHODS,
-                'models' => self::MODELS,
-            ];
+            return ['groupedPermissions' => $this->groupedPermissions()];
         } catch (Throwable $e) {
             Log::error('Role form data failed', ['error' => $e->getMessage()]);
             throw $e;
@@ -115,7 +53,12 @@ class RoleService
     public function showData(int $id): array
     {
         try {
-            return $this->roleData($this->roles->find($id));
+            $role = $this->roles->find($id);
+
+            return [
+                'role' => $this->rolePayload($role),
+                'groupedPermissions' => $this->groupedPermissions(),
+            ];
         } catch (Throwable $e) {
             Log::error('Role show lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -126,15 +69,12 @@ class RoleService
     {
         try {
             $role = $this->roles->find($id);
-            if ($role->name === 'Admin') {
-                throw new AuthorizationException('The Admin role cannot be edited.');
-            }
+            $this->guardProtected($role);
 
-            return $this->roleData($role) + ['permissions' => $this->permissions->list()->map(fn (\Spatie\Permission\Models\Permission $p): array => [
-                'id' => $p->id,
-                'name' => $p->name,
-                'guard_name' => $p->guard_name,
-            ])->all()];
+            return [
+                'role' => $this->rolePayload($role),
+                'groupedPermissions' => $this->groupedPermissions(),
+            ];
         } catch (Throwable $e) {
             Log::error('Role edit lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -144,10 +84,17 @@ class RoleService
     public function create(array $data): Role
     {
         try {
+            if ($this->isProtectedName($data['name'])) {
+                throw new AuthorizationException('The Admin role cannot be created.');
+            }
+
             return DB::transaction(function () use ($data) {
                 $role = $this->roles->create(['name' => $data['name'], 'guard_name' => 'admin']);
 
-                return $this->roles->syncPermissions($role, $this->permissions->byNames($data['permission'])->all());
+                return $this->roles->syncPermissions(
+                    $role,
+                    $this->permissions->byNames($data['permissions'] ?? [])->all(),
+                );
             });
         } catch (Throwable $e) {
             Log::error('Role creation failed', ['error' => $e->getMessage()]);
@@ -159,9 +106,15 @@ class RoleService
     {
         try {
             return DB::transaction(function () use ($id, $data) {
+                $role = $this->roles->find($id);
+                $this->guardProtected($role);
+
                 $role = $this->roles->update($id, ['name' => $data['name']]);
 
-                return $this->roles->syncPermissions($role, $this->permissions->byNames($data['permission'])->all());
+                return $this->roles->syncPermissions(
+                    $role,
+                    $this->permissions->byNames($data['permissions'] ?? [])->all(),
+                );
             });
         } catch (Throwable $e) {
             Log::error('Role update failed', ['error' => $e->getMessage(), 'id' => $id]);
@@ -172,25 +125,66 @@ class RoleService
     public function delete(int $id): bool
     {
         try {
-            return DB::transaction(fn () => $this->roles->delete($id));
+            return DB::transaction(function () use ($id) {
+                $role = $this->roles->find($id);
+                $this->guardProtected($role);
+
+                if ($role->users()->exists()) {
+                    return false;
+                }
+
+                return $this->roles->delete($id);
+            });
         } catch (Throwable $e) {
             Log::error('Role deletion failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
         }
     }
 
-    private function roleData(Role $role): array
+    /** @return array<string, array<int, array{id:int,name:string}>> */
+    private function groupedPermissions(): array
+    {
+        $grouped = [];
+
+        foreach ($this->permissions->list() as $permission) {
+            [$group] = $this->splitPermission($permission->name);
+            $grouped[$group][] = ['id' => $permission->id, 'name' => $permission->name];
+        }
+
+        ksort($grouped);
+
+        return $grouped;
+    }
+
+    /** @return array{0:string,1:string} */
+    private function splitPermission(string $name): array
+    {
+        $parts = explode('_', $name, 2);
+
+        return [$parts[1] ?? 'other', $parts[0] ?? $name];
+    }
+
+    /** @return array<string, mixed> */
+    private function rolePayload(Role $role): array
     {
         return [
-            'role' => [
-                'id' => $role->id,
-                'name' => $role->name,
-                'guard_name' => $role->guard_name,
-                'permissions' => $role->permissions->pluck('name')->all(),
-            ],
-            'rolePermissions' => $role->permissions->pluck('name')->all(),
-            'methods' => $this->methods(),
-            'models' => $this->models(),
+            'id' => $role->id,
+            'name' => $role->name,
+            'guard_name' => $role->guard_name,
+            'permissions_count' => $role->permissions->count(),
+            'permissions' => $role->permissions->pluck('name')->all(),
         ];
+    }
+
+    private function guardProtected(Role $role): void
+    {
+        if ($this->isProtectedName($role->name)) {
+            throw new AuthorizationException('The Admin role cannot be modified.');
+        }
+    }
+
+    private function isProtectedName(string $name): bool
+    {
+        return strcasecmp($name, self::PROTECTED_ROLE) === 0;
     }
 }

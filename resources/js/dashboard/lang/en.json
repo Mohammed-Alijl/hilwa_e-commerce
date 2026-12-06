@@ -892,7 +892,11 @@
             "details": {
                 "name": "Name",
                 "permissions": "Permissions",
-                "selectPermissions": "Select permissions"
+                "selectPermissions": "Select permissions",
+                "permissionsHint": "Choose what this role can access.",
+                "selectAll": "Select all",
+                "selectGroup": "Select all {{group}} permissions",
+                "all": "All"
             }
         },
         "show": {
@@ -900,7 +904,8 @@
             "description": "View role details.",
             "editRole": "Edit role",
             "name": "Name",
-            "permissions": "Permissions"
+            "permissions": "Permissions",
+            "permissionsCount": "{{count}} permissions granted"
         },
         "dialog": {
             "delete": {
@@ -915,7 +920,10 @@
             "permissions": "Permissions",
             "actions": "Actions",
             "edit": "Edit {{name}}",
-            "delete": "Delete {{name}}"
+            "delete": "Delete {{name}}",
+            "permissionsCount": "permissions",
+            "view": "View {{name}}",
+            "protected": "Protected"
         },
         "empty": "No roles found."
     },
