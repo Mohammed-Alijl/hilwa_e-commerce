@@ -214,7 +214,7 @@ export function CustomerForm({
                         <Input
                             id="first_name"
                             value={form.data.first_name}
-                            autoComplete="given-name"
+                            autoComplete="off"
                             required
                             aria-invalid={Boolean(form.errors.first_name)}
                             aria-describedby="first_name-error"
@@ -235,7 +235,7 @@ export function CustomerForm({
                         <Input
                             id="last_name"
                             value={form.data.last_name}
-                            autoComplete="family-name"
+                            autoComplete="off"
                             required
                             aria-invalid={Boolean(form.errors.last_name)}
                             aria-describedby="last_name-error"
@@ -257,7 +257,7 @@ export function CustomerForm({
                             id="email"
                             type="email"
                             value={form.data.email}
-                            autoComplete="email"
+                            autoComplete="off"
                             required
                             aria-invalid={Boolean(form.errors.email)}
                             aria-describedby="email-error"
@@ -283,7 +283,7 @@ export function CustomerForm({
                                 inputMode="numeric"
                                 maxLength={8}
                                 value={form.data.mobile_number}
-                                autoComplete="tel-national"
+                                autoComplete="off"
                                 required
                                 aria-invalid={Boolean(form.errors.mobile_number)}
                                 aria-describedby="mobile_number-error"
