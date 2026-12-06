@@ -874,7 +874,15 @@
                 "edit": "Edit {{name}}",
                 "delete": "Delete {{name}}"
             },
-            "empty": "No roles found."
+            "empty": "No roles found.",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by role name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} roles"
         },
         "form": {
             "create": {
@@ -916,7 +924,15 @@
             "title": "Cities",
             "description": "Manage delivery cities and their states.",
             "createCity": "Add city",
-            "back": "Back to cities"
+            "back": "Back to cities",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by city or state",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} cities"
         },
         "table": {
             "name": "Name",
@@ -966,7 +982,15 @@
             "title": "Zones",
             "description": "Manage delivery zones assigned to cities and stores.",
             "createZone": "Add zone",
-            "back": "Back to zones"
+            "back": "Back to zones",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by zone, city, or store",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} zones"
         },
         "table": {
             "name": "Name",
@@ -1208,7 +1232,15 @@
             "delete": {
                 "title": "Delete unit?",
                 "description": "This permanently deletes {{name}}."
-            }
+            },
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by unit name",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} units"
         },
         "create": {
             "title": "Create unit",
@@ -1267,7 +1299,15 @@
             "delete": {
                 "title": "Delete store?",
                 "description": "This permanently deletes {{name}}."
-            }
+            },
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by name, email, or mobile",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} stores"
         },
         "create": {
             "title": "Create store",

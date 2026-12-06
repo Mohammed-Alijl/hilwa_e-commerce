@@ -25,8 +25,11 @@ class UnitTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Units/Index')
-                ->has('units', 1)
-                ->where('units.0.name', 'Kilogram'));
+                ->has('units.data', 1)
+                ->where('units.data.0.name', 'Kilogram')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('units.index'))->assertForbidden();
     }

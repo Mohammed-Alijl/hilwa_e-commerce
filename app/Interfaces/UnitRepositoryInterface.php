@@ -3,6 +3,7 @@
 namespace App\Interfaces;
 
 use App\Models\Unit;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface UnitRepositoryInterface
@@ -13,6 +14,9 @@ interface UnitRepositoryInterface
      * @return Collection<int, Unit>
      */
     public function list(): Collection;
+
+    /** Paginated units for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /**
      * Find a unit or fail with a ModelNotFoundException.

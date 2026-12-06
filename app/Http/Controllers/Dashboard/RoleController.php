@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Role\IndexRequest;
 use App\Http\Requests\RoleRequest;
 use App\Services\RoleService;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,9 @@ class RoleController extends Controller
         $this->middleware('permission:delete_role', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Roles/Index', $this->role->indexData());
+        return Inertia::render('Dashboard/Roles/Index', $this->role->indexData($request->validated()));
     }
 
     public function create(): Response

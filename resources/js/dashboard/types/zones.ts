@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** A zone row shown in the index table. */
 export type ZoneRow = {
     id: number;
@@ -10,6 +12,19 @@ export type ZoneRow = {
     postal_codes: string;
 };
 
+/** Server-owned list state stored in the query string. */
+export type ZoneFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props for the zones index page. */
+export type ZonesIndexProps = {
+    zones: Paginated<ZoneRow>;
+    filters: ZoneFilters;
+};
+
 /** Zone form data (create/edit). */
 export type ZoneFormData = {
     name: string;
@@ -17,11 +32,6 @@ export type ZoneFormData = {
     store_id: number;
     status: boolean;
     postal_codes: string;
-};
-
-/** Props for the zones index page. */
-export type ZonesIndexProps = {
-    zones: ZoneRow[];
 };
 
 /** Props for the zones create/edit forms. */

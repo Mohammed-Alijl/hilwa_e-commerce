@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Store\IndexRequest;
 use App\Http\Requests\StoreRequest;
 use App\Services\StoreService;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,9 @@ class StoreController extends Controller
         $this->middleware('permission:delete_store', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Stores/Index', $this->storeService->indexData());
+        return Inertia::render('Dashboard/Stores/Index', $this->storeService->indexData($request->validated()));
     }
 
     public function create(): Response

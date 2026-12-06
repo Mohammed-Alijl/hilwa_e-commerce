@@ -3,6 +3,7 @@
 namespace App\Interfaces;
 
 use App\Models\City;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface CityRepositoryInterface
@@ -13,6 +14,9 @@ interface CityRepositoryInterface
      * @return Collection<int, City>
      */
     public function list(): Collection;
+
+    /** Paginated cities for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /**
      * Find a city or fail with a ModelNotFoundException.

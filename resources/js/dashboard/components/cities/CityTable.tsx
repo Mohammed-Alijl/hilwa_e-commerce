@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Pencil, Trash2 } from 'lucide-react';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table/DataTable';
@@ -10,23 +10,32 @@ export type CityTableProps = {
     cities: CityRow[];
     onDelete?: (city: CityRow) => void;
     canEdit?: boolean;
+    emptyAction?: ReactNode;
 };
 
 /** City list table with name, state and permission-aware actions. */
-export function CityTable({ cities, onDelete, canEdit = false }: CityTableProps): ReactElement {
+export function CityTable({
+    cities,
+    onDelete,
+    canEdit = false,
+    emptyAction,
+}: CityTableProps): ReactElement {
     const { t } = useTranslation();
 
     const columns: DataTableColumn<CityRow>[] = [
         {
             id: 'name',
             header: t('cities.table.name'),
-            cell: (city) => city.name,
+            cell: (city) => (
+                <Link
+                    className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    href={route('cities.show', city.id)}
+                >
+                    {city.name}
+                </Link>
+            ),
         },
-        {
-            id: 'state',
-            header: t('cities.table.state'),
-            cell: (city) => city.state_name,
-        },
+        { id: 'state', header: t('cities.table.state'), cell: (city) => city.state_name || '—' },
         {
             id: 'actions',
             header: <span className="sr-only">{t('cities.table.actions')}</span>,
@@ -39,13 +48,18 @@ export function CityTable({ cities, onDelete, canEdit = false }: CityTableProps)
                                 href={route('cities.edit', city.id)}
                                 aria-label={t('cities.table.edit', { name: city.name })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}
                     {onDelete ? (
                         <Button
-                            variant="danger"
+                            type="button"
+                            variant="ghost"
                             size="icon"
                             className="text-muted hover:text-destructive"
                             onClick={() => onDelete(city)}
@@ -65,14 +79,7 @@ export function CityTable({ cities, onDelete, canEdit = false }: CityTableProps)
             rows={cities}
             rowKey={(city) => String(city.id)}
             emptyTitle={t('cities.empty')}
-            emptyAction={
-                <Link
-                    href={route('cities.create')}
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    {t('cities.index.createCity')}
-                </Link>
-            }
+            emptyAction={emptyAction}
         />
     );
 }

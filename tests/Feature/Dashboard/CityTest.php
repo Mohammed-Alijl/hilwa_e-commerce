@@ -39,13 +39,16 @@ class CityTest extends TestCase
         City::query()->delete();
         $city = $this->city();
 
-        $this->actingAs($this->actingAsAdmin(['view_city']), 'admin')->get(route('cities.index'))
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Dashboard/Cities/Index')
-                ->has('cities')
-                ->where('cities.0.id', $city->id)
-                ->where('cities.0.name', 'Existing City'));
+        $response = $this->actingAs($this->actingAsAdmin(['view_city']), 'admin')->get(route('cities.index'))
+            ->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Dashboard/Cities/Index')
+            ->has('cities.data')
+            ->where('filters.search', '')
+            ->where('filters.per_page', 15)
+            ->where('filters.page', 1));
+        $ids = collect($response->original->getData()['page']['props']['cities']['data'])->pluck('id')->all();
+        $this->assertContains($city->id, $ids);
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('cities.index'))->assertForbidden();
     }

@@ -43,9 +43,12 @@ class RoleTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Roles/Index')
-                ->has('roles')
-                ->where('roles.0.id', $role->id)
-                ->where('roles.0.name', 'Existing Role'));
+                ->has('roles.data')
+                ->where('roles.data.0.id', $role->id)
+                ->where('roles.data.0.name', 'Existing Role')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('roles.index'))->assertForbidden();
     }

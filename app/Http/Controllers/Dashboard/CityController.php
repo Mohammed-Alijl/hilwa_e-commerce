@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\City\IndexRequest;
 use App\Http\Requests\CityRequest;
 use App\Services\CityService;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,9 @@ class CityController extends Controller
         $this->middleware('permission:delete_city', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Cities/Index', $this->city->indexData());
+        return Inertia::render('Dashboard/Cities/Index', $this->city->indexData($request->validated()));
     }
 
     public function create(): Response

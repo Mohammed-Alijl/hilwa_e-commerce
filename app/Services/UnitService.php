@@ -81,11 +81,18 @@ class UnitService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->units->paginate($filters);
+
             return [
-                'units' => $this->units->list()->map(fn (Unit $unit): array => $this->unitSummary($unit))->all(),
+                'units' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
                 'languages' => $this->units->listLanguages()->map(fn ($language): array => [
                     'id' => $language->id,
                     'code' => $language->code,

@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the store index table. */
 export type StoreSummary = {
     id: number;
@@ -30,6 +32,19 @@ export type StoreLanguage = {
 export type StoreState = {
     id: number;
     name: string;
+};
+
+/** Server-owned list state stored in the query string. */
+export type StoreFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props for the stores index page. */
+export type StoresIndexProps = {
+    stores: Paginated<StoreSummary>;
+    filters: StoreFilters;
 };
 
 /** Props shared by the store create and edit forms. */

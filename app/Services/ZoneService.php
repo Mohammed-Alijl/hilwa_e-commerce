@@ -24,20 +24,18 @@ class ZoneService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->zones->paginate($filters);
+
             return [
-                'zones' => $this->zones->list()->map(fn (Zone $zone): array => [
-                    'id' => $zone->id,
-                    'name' => $zone->name,
-                    'city_id' => $zone->city_id,
-                    'city_name' => $zone->city?->name ?? '',
-                    'store_id' => $zone->store_id,
-                    'store_name' => $zone->store?->name ?? '',
-                    'status' => $zone->status,
-                    'postal_codes' => $zone->postal_codes,
-                ])->all(),
+                'zones' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Zone index failed', ['error' => $e->getMessage()]);

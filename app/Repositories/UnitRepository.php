@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Interfaces\UnitRepositoryInterface;
 use App\Models\Language;
 use App\Models\Unit;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 class UnitRepository implements UnitRepositoryInterface
@@ -12,6 +13,21 @@ class UnitRepository implements UnitRepositoryInterface
     public function list(): Collection
     {
         return Unit::get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return Unit::query()
+            ->when($filters['search'] ?? null, function ($query, string $search) {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (Unit $unit): array => [
+                'id' => $unit->id,
+                'name' => $unit->name,
+                'name_translations' => $unit->getTranslations('name'),
+            ]);
     }
 
     public function find(int $id): Unit

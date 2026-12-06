@@ -33,9 +33,12 @@ class StoreTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Stores/Index')
-                ->has('stores', 1)
-                ->where('stores.0.id', $store->id)
-                ->where('stores.0.name', 'Central Store'));
+                ->has('stores.data', 1)
+                ->where('stores.data.0.id', $store->id)
+                ->where('stores.data.0.name', 'Central Store')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('stores.index'))->assertForbidden();
     }

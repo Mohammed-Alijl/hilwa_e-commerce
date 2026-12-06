@@ -1,23 +1,22 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StoreFilters } from '@/components/stores/StoreFilters';
 import { StoreTable } from '@/components/stores/StoreTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { StoreSummary } from '@/types/stores';
+import type { StoreSummary, StoresIndexProps } from '@/types/stores';
 
-type StoresIndexProps = {
-    stores: StoreSummary[];
-};
-
-/** Store catalog list with permission-gated create, edit and delete actions. */
+/** Store catalog list with server-owned search, pagination and permission-gated actions. */
 const StoresIndex = Object.assign(
-    function StoresIndexContent({ stores }: StoresIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function StoresIndexContent({ stores, filters }: StoresIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [storeToDelete, setStoreToDelete] = useState<StoreSummary | null>(null);
         const canCreate = can('add_store');
         const canEdit = can('edit_store');
@@ -54,23 +53,38 @@ const StoresIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <StoreFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <StoreTable
-                                stores={stores}
-                                canEdit={canEdit}
-                                onDelete={can('delete_store') ? setStoreToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('stores.create')}>
-                                                {t('stores.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {stores.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('stores.index.results', {
+                                    from: number.format(stores.from ?? 0),
+                                    to: number.format(stores.to ?? 0),
+                                    total: number.format(stores.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <StoreTable
+                            stores={stores.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_store') ? setStoreToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('stores.create')}>
+                                            {t('stores.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {stores.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={stores.links} />
+                            </div>
+                        ) : null}
                     </Card>
 
                     <ConfirmDialog
@@ -93,7 +107,10 @@ const StoresIndex = Object.assign(
             </>
         );
     },
-    { layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout> },
+    { __scope: true },
+    {
+        layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout>,
+    },
 );
 
 export default StoresIndex;

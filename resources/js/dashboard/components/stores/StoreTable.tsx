@@ -68,7 +68,11 @@ export function StoreTable({
                                 href={route('stores.edit', store.id)}
                                 aria-label={t('stores.table.edit', { name: store.name })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}

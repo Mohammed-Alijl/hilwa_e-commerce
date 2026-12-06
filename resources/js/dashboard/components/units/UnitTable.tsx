@@ -61,7 +61,11 @@ export function UnitTable({
                                 href={route('units.edit', unit.id)}
                                 aria-label={t('units.table.edit', { name: unit.name })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}

@@ -3,12 +3,16 @@
 namespace App\Interfaces;
 
 use App\Models\Store;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface StoreRepositoryInterface
 {
     /** Get all stores. */
     public function list(): Collection;
+
+    /** Paginated stores for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find a store or fail. */
     public function find(int $id): Store;

@@ -1,23 +1,22 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { UnitFilters } from '@/components/units/UnitFilters';
 import { UnitTable } from '@/components/units/UnitTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Pagination } from '@/components/ui/pagination';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
-import type { UnitSummary } from '@/types/units';
+import type { UnitSummary, UnitsIndexProps } from '@/types/units';
 
-type UnitsIndexProps = {
-    units: UnitSummary[];
-};
-
-/** Unit catalog list with permission-gated create, edit and delete actions. */
+/** Unit catalog list with server-owned search, pagination and permission-gated actions. */
 const UnitsIndex = Object.assign(
-    function UnitsIndexContent({ units }: UnitsIndexProps): ReactElement {
-        const { t } = useTranslation();
+    function UnitsIndexContent({ units, filters }: UnitsIndexProps): ReactElement {
+        const { t, i18n } = useTranslation();
         const { can } = usePermissions();
+        const number = new Intl.NumberFormat(i18n.language);
         const [unitToDelete, setUnitToDelete] = useState<UnitSummary | null>(null);
         const canCreate = can('add_unit');
         const canEdit = can('edit_unit');
@@ -52,23 +51,38 @@ const UnitsIndex = Object.assign(
                             </Button>
                         ) : null}
                     </header>
+
+                    <UnitFilters filters={filters} />
+
                     <Card className="overflow-hidden">
-                        <CardContent className="p-0">
-                            <UnitTable
-                                units={units}
-                                canEdit={canEdit}
-                                onDelete={can('delete_unit') ? setUnitToDelete : undefined}
-                                emptyAction={
-                                    canCreate ? (
-                                        <Button asChild size="sm">
-                                            <Link href={route('units.create')}>
-                                                {t('units.index.create')}
-                                            </Link>
-                                        </Button>
-                                    ) : undefined
-                                }
-                            />
-                        </CardContent>
+                        {units.data.length > 0 ? (
+                            <div className="border-b border-subtle px-4 py-3 text-sm text-muted sm:px-5">
+                                {t('units.index.results', {
+                                    from: number.format(units.from ?? 0),
+                                    to: number.format(units.to ?? 0),
+                                    total: number.format(units.total),
+                                })}
+                            </div>
+                        ) : null}
+                        <UnitTable
+                            units={units.data}
+                            canEdit={canEdit}
+                            onDelete={can('delete_unit') ? setUnitToDelete : undefined}
+                            emptyAction={
+                                canCreate ? (
+                                    <Button asChild size="sm">
+                                        <Link href={route('units.create')}>
+                                            {t('units.index.create')}
+                                        </Link>
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
+                        {units.last_page > 1 ? (
+                            <div className="border-t border-subtle p-4 sm:px-5">
+                                <Pagination links={units.links} />
+                            </div>
+                        ) : null}
                     </Card>
 
                     <ConfirmDialog
@@ -91,7 +105,10 @@ const UnitsIndex = Object.assign(
             </>
         );
     },
-    { layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout> },
+    { __scope: true },
+    {
+        layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout>,
+    },
 );
 
 export default UnitsIndex;

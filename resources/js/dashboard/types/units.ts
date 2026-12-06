@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** Row shape shared by the unit index table. */
 export type UnitSummary = {
     id: number;
@@ -13,6 +15,19 @@ export type UnitLanguage = {
     id: number;
     code: string;
     name: string;
+};
+
+/** Server-owned list state stored in the query string. */
+export type UnitFilters = {
+    search: string;
+    per_page: number;
+    page: number;
+};
+
+/** Props for the units index page. */
+export type UnitsIndexProps = {
+    units: Paginated<UnitSummary>;
+    filters: UnitFilters;
 };
 
 /** Props shared by the unit create and edit forms. */

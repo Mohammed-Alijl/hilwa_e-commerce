@@ -51,9 +51,12 @@ class ZoneTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Zones/Index')
-                ->has('zones')
-                ->where('zones.0.id', $zone->id)
-                ->where('zones.0.name', 'Existing Zone'));
+                ->has('zones.data')
+                ->where('zones.data.0.id', $zone->id)
+                ->where('zones.data.0.name', 'Existing Zone')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('zones.index'))->assertForbidden();
     }

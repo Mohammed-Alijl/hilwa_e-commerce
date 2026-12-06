@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Zone\IndexRequest;
 use App\Http\Requests\ZoneRequest;
 use App\Services\ZoneService;
 use Illuminate\Http\RedirectResponse;
@@ -18,9 +19,9 @@ class ZoneController extends Controller
         $this->middleware('permission:delete_zone', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Zones/Index', $this->zone->indexData());
+        return Inertia::render('Dashboard/Zones/Index', $this->zone->indexData($request->validated()));
     }
 
     public function create(): Response

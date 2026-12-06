@@ -3,6 +3,7 @@
 namespace App\Interfaces;
 
 use App\Models\Zone;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface ZoneRepositoryInterface
@@ -13,6 +14,9 @@ interface ZoneRepositoryInterface
      * @return Collection<int, Zone>
      */
     public function list(): Collection;
+
+    /** Paginated zones for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /**
      * Find a zone or fail with a ModelNotFoundException.

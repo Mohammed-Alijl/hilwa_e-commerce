@@ -41,7 +41,7 @@ describe('UnitsIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<UnitsIndex units={[unit]} />);
+        render(<UnitsIndex units={{ data: [unit], current_page: 1, last_page: 1, per_page: 15, total: 1, from: 1, to: 1, links: [] }} filters={{ search: '', per_page: 15, page: 1 }} />);
 
         expect(screen.getByRole('link', { name: 'Create unit' })).toHaveAttribute(
             'href',
@@ -60,7 +60,7 @@ describe('UnitsIndex', () => {
     it('hides mutations when the admin can only view units', () => {
         page.permissions = ['view_unit'];
 
-        render(<UnitsIndex units={[unit]} />);
+        render(<UnitsIndex units={{ data: [unit], current_page: 1, last_page: 1, per_page: 15, total: 1, from: 1, to: 1, links: [] }} filters={{ search: '', per_page: 15, page: 1 }} />);
 
         expect(screen.queryByRole('link', { name: 'Create unit' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Delete Kilogram' })).not.toBeInTheDocument();

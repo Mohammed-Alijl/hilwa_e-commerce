@@ -37,16 +37,18 @@ class CityService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->cities->paginate($filters);
+
             return [
-                'cities' => $this->cities->list()->map(fn (City $city): array => [
-                    'id' => $city->id,
-                    'name' => $city->name,
-                    'state_id' => $city->state_id,
-                    'state_name' => $city->state?->name ?? '',
-                ])->all(),
+                'cities' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('City index failed', ['error' => $e->getMessage()]);

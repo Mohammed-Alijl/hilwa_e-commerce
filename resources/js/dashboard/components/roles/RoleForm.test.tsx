@@ -39,9 +39,9 @@ vi.mock('@inertiajs/react', async () => {
 
 const props: RolesFormProps = {
     permissions: [
-        { id: 1, name: 'view_product', guardName: 'admin' },
-        { id: 2, name: 'add_product', guardName: 'admin' },
-        { id: 3, name: 'view_role', guardName: 'admin' },
+        { id: 1, name: 'view_product', guard_name: 'admin' },
+        { id: 2, name: 'add_product', guard_name: 'admin' },
+        { id: 3, name: 'view_role', guard_name: 'admin' },
     ],
 };
 
@@ -89,7 +89,7 @@ describe('RoleForm', () => {
                 role={{
                     id: 9,
                     name: 'Catalog viewer',
-                    guardName: 'admin',
+                    guard_name: 'admin',
                     permissions: ['view_role', 'view_product'],
                 }}
             />,

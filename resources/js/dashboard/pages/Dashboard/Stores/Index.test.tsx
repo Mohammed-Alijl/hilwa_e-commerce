@@ -47,7 +47,7 @@ describe('StoresIndex', () => {
     });
 
     it('creates, edits and deletes when the admin has the permissions', () => {
-        render(<StoresIndex stores={[store]} />);
+        render(<StoresIndex stores={{ data: [store], current_page: 1, last_page: 1, per_page: 15, total: 1, from: 1, to: 1, links: [] }} filters={{ search: '', per_page: 15, page: 1 }} />);
 
         expect(screen.getByRole('link', { name: 'Create store' })).toHaveAttribute(
             'href',
@@ -66,7 +66,7 @@ describe('StoresIndex', () => {
     it('hides mutations when the admin can only view stores', () => {
         page.permissions = ['view_store'];
 
-        render(<StoresIndex stores={[store]} />);
+        render(<StoresIndex stores={{ data: [store], current_page: 1, last_page: 1, per_page: 15, total: 1, from: 1, to: 1, links: [] }} filters={{ search: '', per_page: 15, page: 1 }} />);
 
         expect(screen.queryByRole('link', { name: 'Create store' })).not.toBeInTheDocument();
         expect(

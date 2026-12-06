@@ -4,13 +4,34 @@ namespace App\Repositories;
 
 use App\Interfaces\CityRepositoryInterface;
 use App\Models\City;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class CityRepository implements CityRepositoryInterface
 {
     public function list(): Collection
     {
-        return City::get();
+        return City::with('state')->get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return City::with('state')
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->where(function (Builder $query) use ($search) {
+                    $query->where('name', 'like', '%'.$search.'%')
+                        ->orWhereHas('state', fn (Builder $state) => $state->where('name', 'like', '%'.$search.'%'));
+                });
+            })
+            ->latest('id')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (City $city): array => [
+                'id' => $city->id,
+                'name' => $city->name,
+                'state_id' => $city->state_id,
+                'state_name' => $city->state?->name ?? '',
+            ]);
     }
 
     public function find(int $id): City

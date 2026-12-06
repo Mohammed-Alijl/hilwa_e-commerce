@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Interfaces\StoreRepositoryInterface;
 use App\Models\Store;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 class StoreRepository implements StoreRepositoryInterface
@@ -11,6 +12,31 @@ class StoreRepository implements StoreRepositoryInterface
     public function list(): Collection
     {
         return Store::get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return Store::query()
+            ->when($filters['search'] ?? null, function ($query, string $search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('mobile_number', 'like', '%'.$search.'%');
+                });
+            })
+            ->latest('id')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (Store $store): array => [
+                'id' => $store->id,
+                'name' => $store->name,
+                'email' => $store->email,
+                'mobile_number' => $store->mobile_number,
+                'open_time' => $store->open_time,
+                'close_time' => $store->close_time,
+                'zip_code' => $store->zip_code,
+                'status' => (bool) $store->status,
+                'city_id' => $store->city_id,
+            ]);
     }
 
     public function find(int $id): Store

@@ -874,7 +874,15 @@
                 "edit": "تعديل {{name}}",
                 "delete": "حذف {{name}}"
             },
-            "empty": "لا توجد أدوار."
+            "empty": "لا توجد أدوار.",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث باسم الدور",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} دور"
         },
         "form": {
             "create": {
@@ -916,7 +924,15 @@
             "title": "المدن",
             "description": "إدارة مدن التوصيل والولايات التابعة لها.",
             "createCity": "إضافة مدينة",
-            "back": "العودة إلى المدن"
+            "back": "العودة إلى المدن",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث بالمدينة أو المحافظة",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} مدينة"
         },
         "table": {
             "name": "اسم المدينة",
@@ -966,7 +982,15 @@
             "title": "المناطق",
             "description": "إدارة مناطق التوصيل المخصصة للمدن والمتاجر.",
             "createZone": "إضافة منطقة",
-            "back": "العودة إلى المناطق"
+            "back": "العودة إلى المناطق",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث بالمنطقة أو المدينة أو المتجر",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} منطقة"
         },
         "table": {
             "name": "اسم المنطقة",
@@ -1208,7 +1232,15 @@
             "delete": {
                 "title": "حذف الوحدة؟",
                 "description": "سيتم حذف {{name}} نهائيًا."
-            }
+            },
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث باسم الوحدة",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} وحدة"
         },
         "create": {
             "title": "إنشاء وحدة",
@@ -1267,7 +1299,15 @@
             "delete": {
                 "title": "حذف المتجر؟",
                 "description": "سيتم حذف {{name}} نهائيًا."
-            }
+            },
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث بالاسم أو البريد أو الجوال",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} متجر"
         },
         "create": {
             "title": "إنشاء متجر",

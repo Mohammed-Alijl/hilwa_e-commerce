@@ -1,3 +1,5 @@
+import type { Paginated } from '@/types/models';
+
 /** A city row shown in the index table. */
 export type CityRow = {
     id: number;
@@ -6,15 +8,23 @@ export type CityRow = {
     state_name: string;
 };
 
-/** City form data (create/edit). */
-export type CityFormData = {
-    name: string;
-    state_id: number;
+/** Server-owned list state stored in the query string. */
+export type CityFilters = {
+    search: string;
+    per_page: number;
+    page: number;
 };
 
 /** Props for the cities index page. */
 export type CitiesIndexProps = {
-    cities: CityRow[];
+    cities: Paginated<CityRow>;
+    filters: CityFilters;
+};
+
+/** City form data (create/edit). */
+export type CityFormData = {
+    name: string;
+    state_id: number;
 };
 
 /** Props for the cities create/edit forms. */

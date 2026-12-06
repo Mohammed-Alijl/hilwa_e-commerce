@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\Unit\IndexRequest;
 use App\Http\Requests\Unit\StoreRequest;
 use App\Http\Requests\Unit\UpdateRequest;
 use App\Services\UnitService;
@@ -19,9 +20,9 @@ class UnitController extends Controller
         $this->middleware('permission:delete_unit', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Units/Index', $this->unitService->indexData());
+        return Inertia::render('Dashboard/Units/Index', $this->unitService->indexData($request->validated()));
     }
 
     public function create(): Response

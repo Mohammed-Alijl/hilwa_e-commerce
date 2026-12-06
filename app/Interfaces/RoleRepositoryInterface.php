@@ -2,6 +2,7 @@
 
 namespace App\Interfaces;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Spatie\Permission\Models\Role;
 
@@ -9,6 +10,9 @@ interface RoleRepositoryInterface
 {
     /** Get roles in their existing display order. */
     public function getAll(): Collection;
+
+    /** Paginated roles for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find a role with its permissions or fail. */
     public function find(int $id): Role;

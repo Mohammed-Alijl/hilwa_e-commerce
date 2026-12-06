@@ -75,16 +75,18 @@ class RoleService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->roles->paginate($filters);
+
             return [
-                'roles' => $this->roles->getAll()->map(fn (Role $role): array => [
-                    'id' => $role->id,
-                    'name' => $role->name,
-                    'guard_name' => $role->guard_name,
-                    'permissions' => $role->permissions->pluck('name')->all(),
-                ])->all(),
+                'roles' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Role index failed', ['error' => $e->getMessage()]);

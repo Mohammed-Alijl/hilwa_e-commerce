@@ -117,11 +117,18 @@ class StoreService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->stores->paginate($filters);
+
             return [
-                'stores' => $this->stores->list()->map(fn (Store $store): array => $this->storeSummary($store))->all(),
+                'stores' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Store index data lookup failed', ['error' => $e->getMessage()]);
