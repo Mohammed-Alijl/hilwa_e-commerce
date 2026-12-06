@@ -11,24 +11,23 @@ import type { UserFormData, UsersFormProps } from '@/types/users';
 
 function initialValues(props: UsersFormProps): UserFormData {
     const user = props.user;
-    const parts = (user?.name ?? '').split(' ');
     return {
-        firstName: parts[0] ?? '',
-        lastName: parts.slice(1).join(' ') ?? '',
+        first_name: user?.first_name ?? '',
+        last_name: user?.last_name ?? '',
         email: user?.email ?? '',
         password: '',
-        confirmPassword: '',
-        rolesName: user?.role ?? '',
+        'confirm-password': '',
+        roles_name: user?.role ?? '',
         pic: null,
-        code: '',
-        mobileNumber: user?.mobileNumber ?? '',
-        cityId: 0,
-        address: '',
-        limitState: false,
+        code: user?.code ?? '',
+        mobile_number: user?.mobile_number ?? '',
+        city_id: user?.city_id ?? null,
+        address: user?.address ?? '',
+        limit_state: user?.limit_state ?? false,
     };
 }
 
-/** User create/edit form with name, email, password, role, image and contact details. */
+/** User create/edit form with the fields the UserRequest validates. */
 export function UserForm(props: UsersFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.user !== undefined;
@@ -57,40 +56,43 @@ export function UserForm(props: UsersFormProps): ReactElement {
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        name="firstName"
+                        name="first_name"
                         label={t('users.form.details.firstName')}
-                        error={form.errors.firstName}
+                        error={form.errors.first_name}
                         required
                     >
                         <Input
-                            id="firstName"
-                            value={form.data.firstName}
+                            id="first_name"
+                            value={form.data.first_name}
                             required
-                            aria-invalid={Boolean(form.errors.firstName)}
-                            aria-describedby="firstName-error"
+                            aria-invalid={Boolean(form.errors.first_name)}
+                            aria-describedby="first_name-error"
                             onChange={(event) =>
-                                form.setData('firstName', event.currentTarget.value)
+                                form.setData('first_name', event.currentTarget.value)
                             }
                         />
+                        <span id="first_name-error" hidden>
+                            {form.errors.first_name}
+                        </span>
                     </FormField>
                     <FormField
-                        name="lastName"
+                        name="last_name"
                         label={t('users.form.details.lastName')}
-                        error={form.errors.lastName}
+                        error={form.errors.last_name}
                         required
                     >
                         <Input
-                            id="lastName"
-                            value={form.data.lastName}
+                            id="last_name"
+                            value={form.data.last_name}
                             required
-                            aria-invalid={Boolean(form.errors.lastName)}
-                            aria-describedby="lastName-error"
+                            aria-invalid={Boolean(form.errors.last_name)}
+                            aria-describedby="last_name-error"
                             onChange={(event) =>
-                                form.setData('lastName', event.currentTarget.value)
+                                form.setData('last_name', event.currentTarget.value)
                             }
                         />
-                        <span id="lastName-error" hidden>
-                            {form.errors.lastName}
+                        <span id="last_name-error" hidden>
+                            {form.errors.last_name}
                         </span>
                     </FormField>
                     <FormField
@@ -122,6 +124,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             id="password"
                             type="password"
                             value={form.data.password}
+                            required={!editing}
                             aria-invalid={Boolean(form.errors.password)}
                             aria-describedby="password-error"
                             onChange={(event) =>
@@ -133,43 +136,46 @@ export function UserForm(props: UsersFormProps): ReactElement {
                         </span>
                     </FormField>
                     <FormField
-                        name="confirmPassword"
+                        name="confirm-password"
                         label={t('users.form.details.confirmPassword')}
-                        error={form.errors.confirmPassword}
+                        error={form.errors['confirm-password']}
                         required={!editing}
                     >
                         <Input
-                            id="confirmPassword"
+                            id="confirm-password"
                             type="password"
-                            value={form.data.confirmPassword}
-                            aria-invalid={Boolean(form.errors.confirmPassword)}
-                            aria-describedby="confirmPassword-error"
+                            value={form.data['confirm-password']}
+                            required={!editing}
+                            aria-invalid={Boolean(form.errors['confirm-password'])}
+                            aria-describedby="confirm-password-error"
                             onChange={(event) =>
-                                form.setData('confirmPassword', event.currentTarget.value)
+                                form.setData('confirm-password', event.currentTarget.value)
                             }
                         />
-                        <span id="confirmPassword-error" hidden>
-                            {form.errors.confirmPassword}
+                        <span id="confirm-password-error" hidden>
+                            {form.errors['confirm-password']}
                         </span>
                     </FormField>
                     <FormField
-                        name="rolesName"
+                        name="roles_name"
                         label={t('users.form.details.role')}
-                        error={form.errors.rolesName}
+                        error={form.errors.roles_name}
                         required
                     >
                         <Select
-                            id="rolesName"
+                            id="roles_name"
                             options={props.roles.map((role) => ({
                                 value: role.name,
                                 label: role.name,
                             }))}
                             placeholder={t('users.form.details.selectRole')}
-                            value={form.data.rolesName}
-                            onValueChange={(value) => form.setData('rolesName', value)}
+                            value={form.data.roles_name}
+                            aria-invalid={Boolean(form.errors.roles_name)}
+                            aria-describedby="roles_name-error"
+                            onValueChange={(value) => form.setData('roles_name', value)}
                         />
-                        <span id="rolesName-error" hidden>
-                            {form.errors.rolesName}
+                        <span id="roles_name-error" hidden>
+                            {form.errors.roles_name}
                         </span>
                     </FormField>
                     <FormField
@@ -191,43 +197,45 @@ export function UserForm(props: UsersFormProps): ReactElement {
                         </span>
                     </FormField>
                     <FormField
-                        name="mobileNumber"
+                        name="mobile_number"
                         label={t('users.form.details.mobileNumber')}
-                        error={form.errors.mobileNumber}
+                        error={form.errors.mobile_number}
                         required
                     >
                         <Input
-                            id="mobileNumber"
-                            value={form.data.mobileNumber}
+                            id="mobile_number"
+                            value={form.data.mobile_number}
                             required
-                            aria-invalid={Boolean(form.errors.mobileNumber)}
-                            aria-describedby="mobileNumber-error"
+                            aria-invalid={Boolean(form.errors.mobile_number)}
+                            aria-describedby="mobile_number-error"
                             onChange={(event) =>
-                                form.setData('mobileNumber', event.currentTarget.value)
+                                form.setData('mobile_number', event.currentTarget.value)
                             }
                         />
-                        <span id="mobileNumber-error" hidden>
-                            {form.errors.mobileNumber}
+                        <span id="mobile_number-error" hidden>
+                            {form.errors.mobile_number}
                         </span>
                     </FormField>
                     <FormField
-                        name="cityId"
+                        name="city_id"
                         label={t('users.form.details.city')}
-                        error={form.errors.cityId}
+                        error={form.errors.city_id}
                         required
                     >
                         <Select
-                            id="cityId"
+                            id="city_id"
                             options={props.states.map((state) => ({
                                 value: String(state.id),
                                 label: state.name,
                             }))}
                             placeholder={t('users.form.details.selectCity')}
-                            value={String(form.data.cityId)}
-                            onValueChange={(value) => form.setData('cityId', Number(value))}
+                            value={form.data.city_id === null ? '' : String(form.data.city_id)}
+                            aria-invalid={Boolean(form.errors.city_id)}
+                            aria-describedby="city_id-error"
+                            onValueChange={(value) => form.setData('city_id', Number(value))}
                         />
-                        <span id="cityId-error" hidden>
-                            {form.errors.cityId}
+                        <span id="city_id-error" hidden>
+                            {form.errors.city_id}
                         </span>
                     </FormField>
                     <FormField
@@ -247,16 +255,16 @@ export function UserForm(props: UsersFormProps): ReactElement {
                         </span>
                     </FormField>
                     <FormField
-                        name="limitState"
+                        name="limit_state"
                         label={t('users.form.details.limitState')}
-                        error={form.errors.limitState}
+                        error={form.errors.limit_state}
                     >
                         <Switch
-                            checked={form.data.limitState}
-                            onCheckedChange={(checked) => form.setData('limitState', checked)}
+                            checked={form.data.limit_state}
+                            onCheckedChange={(checked) => form.setData('limit_state', checked)}
                         />
-                        <span id="limitState-error" hidden>
-                            {form.errors.limitState}
+                        <span id="limit_state-error" hidden>
+                            {form.errors.limit_state}
                         </span>
                     </FormField>
                 </CardContent>

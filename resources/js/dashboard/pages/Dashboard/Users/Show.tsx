@@ -1,15 +1,17 @@
-import { Head } from '@inertiajs/react';
-import type { ReactNode } from 'react';
+import { Head, Link } from '@inertiajs/react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { UsersShowProps } from '@/types/users';
 
-/** Renders the users show page. */
+/** User details page. */
 const UsersShow = Object.assign(
-    function UsersShowContent(props: UsersShowProps) {
+    function UsersShowContent({ user, userRole }: UsersShowProps): ReactElement {
         const { t } = useTranslation();
-        const user = props.user;
+        const { can } = usePermissions();
 
         return (
             <>
@@ -23,74 +25,73 @@ const UsersShow = Object.assign(
                             <p className="mt-1 text-sm text-muted">{t('users.show.description')}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                            <a
-                                href={route('users.edit', user.id)}
-                                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                                {t('users.show.editUser')}
-                            </a>
-                            <a
+                            {can('edit_user') ? (
+                                <Button asChild>
+                                    <Link href={route('users.edit', user.id)}>
+                                        {t('users.show.editUser')}
+                                    </Link>
+                                </Button>
+                            ) : null}
+                            <Link
                                 href={route('users.index')}
                                 className="text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                                 {t('users.index.back')}
-                            </a>
+                            </Link>
                         </div>
                     </header>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.name')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {user.name}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.email')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {user.email}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.mobileNumber')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {user.mobileNumber}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.type')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {user.type}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.role')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {user.role ?? '—'}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('users.show.status')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                <Badge tone={user.status ? 'success' : 'neutral'}>
-                                    {user.status
-                                        ? t('users.status.active')
-                                        : t('users.status.inactive')}
-                                </Badge>
-                            </p>
-                        </div>
-                    </div>
+                    <Card>
+                        <CardContent className="grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.show.name')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {user.name}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.show.email')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {user.email}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.show.mobileNumber')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {user.mobile_number}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.show.role')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {userRole[0] ?? user.role ?? '—'}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.form.details.code')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {user.code || '—'}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('users.form.details.address')}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-foreground">
+                                    {user.address || '—'}
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
                 </div>
             </>
         );

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\User\IndexRequest;
 use App\Http\Requests\User\LookupRequest;
 use App\Http\Requests\User\StoreRequest;
 use App\Http\Requests\User\UpdateRequest;
@@ -20,9 +21,9 @@ class AdminController extends Controller
         $this->middleware('permission:delete_user', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/Users/Index', $this->adminService->indexData());
+        return Inertia::render('Dashboard/Users/Index', $this->adminService->indexData($request->validated()));
     }
 
     public function create(): Response

@@ -48,18 +48,18 @@ class AdminService
         }
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->admins->paginate($filters);
+
             return [
-                'users' => $this->admins->list()->map(fn (Admin $admin): array => [
-                    'id' => $admin->id,
-                    'name' => trim("{$admin->first_name} {$admin->last_name}"),
-                    'email' => $admin->email,
-                    'mobile_number' => $admin->mobile_number,
-                    'image' => $admin->image,
-                    'role' => $admin->roles->pluck('name', 'name')->first(),
-                ])->all(),
+                'users' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Admin index failed', ['error' => $e->getMessage()]);
@@ -93,14 +93,7 @@ class AdminService
             $admin = $this->admins->find($id);
 
             return [
-                'user' => [
-                    'id' => $admin->id,
-                    'name' => trim("{$admin->first_name} {$admin->last_name}"),
-                    'email' => $admin->email,
-                    'mobile_number' => $admin->mobile_number,
-                    'image' => $admin->image,
-                    'role' => $admin->roles->pluck('name', 'name')->first(),
-                ],
+                'user' => $this->userRow($admin),
                 'userRole' => $admin->roles->pluck('name', 'name')->all(),
             ];
         } catch (ModelNotFoundException $e) {
@@ -122,17 +115,16 @@ class AdminService
             }
 
             return [
-                'user' => [
-                    'id' => $admin->id,
-                    'name' => trim("{$admin->first_name} {$admin->last_name}"),
-                    'email' => $admin->email,
-                    'mobile_number' => $admin->mobile_number,
-                    'image' => $admin->image,
-                    'role' => $role,
-                ],
+                'user' => $this->userRow($admin),
                 'userRole' => $role,
-                'roles' => $this->roles->getAll()->pluck('name', 'name')->all(),
-                'states' => $this->states->list(),
+                'roles' => $this->roles->getAll()->map(fn ($role): array => [
+                    'id' => $role->id,
+                    'name' => $role->name,
+                ])->values()->all(),
+                'states' => $this->states->list()->map(fn ($state): array => [
+                    'id' => $state->id,
+                    'name' => $state->name,
+                ])->values()->all(),
             ];
         } catch (Throwable $e) {
             Log::error('Admin edit lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
@@ -236,6 +228,25 @@ class AdminService
             Log::error('Admin code lookup failed', ['error' => $e->getMessage()]);
             throw $e;
         }
+    }
+
+    /** @return array<string, mixed> */
+    private function userRow(Admin $admin): array
+    {
+        return [
+            'id' => $admin->id,
+            'name' => trim("{$admin->first_name} {$admin->last_name}"),
+            'first_name' => $admin->first_name,
+            'last_name' => $admin->last_name,
+            'email' => $admin->email,
+            'mobile_number' => $admin->mobile_number,
+            'image' => $admin->image,
+            'role' => $admin->roles->pluck('name', 'name')->first(),
+            'code' => $admin->code,
+            'city_id' => $admin->city_id,
+            'address' => $admin->address,
+            'limit_state' => (bool) $admin->limit_state,
+        ];
     }
 
     private function updateAccount(int $id, array $data): Admin

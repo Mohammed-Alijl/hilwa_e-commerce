@@ -3,12 +3,16 @@
 namespace App\Interfaces;
 
 use App\Models\Admin;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 interface AdminRepositoryInterface
 {
     /** Get dashboard administrators. */
     public function list(): Collection;
+
+    /** Paginated administrators for the index table. */
+    public function paginate(array $filters): LengthAwarePaginator;
 
     /** Find an administrator and their roles or fail. */
     public function find(int $id): Admin;

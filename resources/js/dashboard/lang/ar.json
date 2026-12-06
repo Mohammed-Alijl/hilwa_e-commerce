@@ -1358,7 +1358,15 @@
                 "edit": "تعديل {{name}}",
                 "delete": "حذف {{name}}"
             },
-            "empty": "لا توجد مستخدمين."
+            "empty": "لا توجد مستخدمين.",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث بالاسم أو البريد أو الجوال",
+                "apply": "تطبيق",
+                "rows": "الصفوف",
+                "rowsOption": "{{count}} صف"
+            },
+            "results": "عرض {{from}}–{{to}} من {{total}} مستخدم"
         },
         "form": {
             "create": {

@@ -1358,7 +1358,15 @@
                 "edit": "Edit {{name}}",
                 "delete": "Delete {{name}}"
             },
-            "empty": "No users found."
+            "empty": "No users found.",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search by name, email, or mobile",
+                "apply": "Apply",
+                "rows": "Rows",
+                "rowsOption": "{{count}} rows"
+            },
+            "results": "Showing {{from}}–{{to}} of {{total}} users"
         },
         "form": {
             "create": {

@@ -1,34 +1,48 @@
+import type { Paginated } from '@/types/models';
+
 /** A user row shown in the index table. */
 export type UserRow = {
     id: number;
     name: string;
+    first_name: string;
+    last_name: string;
     email: string;
-    mobileNumber: string;
-    type: string;
-    status: number;
+    mobile_number: string;
     image: string | null;
     role: string | null;
+    code: string;
+    city_id: number | null;
+    address: string | null;
+    limit_state: boolean;
 };
 
-/** User form data (create/edit). */
-export type UserFormData = {
-    firstName: string;
-    lastName: string;
-    email: string;
-    password: string;
-    confirmPassword: string;
-    rolesName: string;
-    pic: File | null;
-    code: string;
-    mobileNumber: string;
-    cityId: number;
-    address: string;
-    limitState: boolean;
+/** Server-owned list state stored in the query string. */
+export type UserFilters = {
+    search: string;
+    per_page: number;
+    page: number;
 };
 
 /** Props for the users index page. */
 export type UsersIndexProps = {
-    users: UserRow[];
+    users: Paginated<UserRow>;
+    filters: UserFilters;
+};
+
+/** User form data (create/edit), named like the FormRequest rules. */
+export type UserFormData = {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+    'confirm-password': string;
+    roles_name: string;
+    pic: File | null;
+    code: string;
+    mobile_number: string;
+    city_id: number | null;
+    address: string;
+    limit_state: boolean;
 };
 
 /** Props for the users create/edit forms. */

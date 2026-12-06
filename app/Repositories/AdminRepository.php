@@ -4,6 +4,8 @@ namespace App\Repositories;
 
 use App\Interfaces\AdminRepositoryInterface;
 use App\Models\Admin;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class AdminRepository implements AdminRepositoryInterface
@@ -11,6 +13,36 @@ class AdminRepository implements AdminRepositoryInterface
     public function list(): Collection
     {
         return Admin::get();
+    }
+
+    public function paginate(array $filters): LengthAwarePaginator
+    {
+        return Admin::with('roles')
+            ->when($filters['search'] ?? null, function (Builder $query, string $search) {
+                $query->where(function (Builder $query) use ($search) {
+                    $query->where('first_name', 'like', '%'.$search.'%')
+                        ->orWhere('last_name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('mobile_number', 'like', '%'.$search.'%')
+                        ->orWhere('code', 'like', '%'.$search.'%');
+                });
+            })
+            ->latest('id')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (Admin $admin): array => $this->row($admin));
+    }
+
+    /** @return array<string, mixed> */
+    private function row(Admin $admin): array
+    {
+        return [
+            'id' => $admin->id,
+            'name' => trim("{$admin->first_name} {$admin->last_name}"),
+            'email' => $admin->email,
+            'mobile_number' => $admin->mobile_number,
+            'image' => $admin->image,
+            'role' => $admin->roles->pluck('name', 'name')->first(),
+        ];
     }
 
     public function find(int $id): Admin

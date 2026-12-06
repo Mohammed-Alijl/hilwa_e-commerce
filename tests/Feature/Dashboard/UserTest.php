@@ -65,9 +65,57 @@ class UserTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Users/Index')
-                ->has('users'));
+                ->has('users.data')
+                ->where('filters.search', '')
+                ->where('filters.per_page', 15)
+                ->where('filters.page', 1));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('users.index'))->assertForbidden();
+    }
+
+    public function test_index_searches_by_name_email_or_mobile(): void
+    {
+        $match = $this->user();
+        $this->user([
+            'first_name' => 'Other',
+            'last_name' => 'Person',
+            'email' => 'other@example.test',
+            'mobile_number' => '99990000',
+            'code' => 'CODE9999',
+        ]);
+
+        $this->actingAs($this->actingAsAdmin(['view_user']), 'admin')
+            ->get(route('users.index', ['search' => 'Existing']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('users.data', 1)
+                ->where('users.data.0.id', $match->id)
+                ->where('filters.search', 'Existing'));
+    }
+
+    public function test_index_paginates_with_requested_page_size(): void
+    {
+        foreach (range(1, 5) as $i) {
+            $this->user([
+                'email' => "u{$i}@example.test",
+                'mobile_number' => '1000000'.$i,
+                'code' => 'CODE000'.$i,
+            ]);
+        }
+
+        $admin = $this->actingAsAdmin(['view_user']);
+        $total = \App\Models\Admin::count();
+
+        $this->actingAs($admin, 'admin')
+            ->get(route('users.index', ['per_page' => 2, 'page' => 2]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('users.data', 2)
+                ->where('users.total', $total)
+                ->where('users.current_page', 2)
+                ->where('users.per_page', 2)
+                ->where('filters.per_page', 2)
+                ->where('filters.page', 2));
     }
 
     public function test_create_shows_form_lookups(): void
