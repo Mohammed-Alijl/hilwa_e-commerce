@@ -34,6 +34,15 @@ class CityRepository implements CityRepositoryInterface
             ]);
     }
 
+    public function search(string $term, int $limit = 20): Collection
+    {
+        return City::query()
+            ->when($term !== '', fn (Builder $query) => $query->where('name', 'like', '%'.$term.'%'))
+            ->orderBy('name')
+            ->limit($limit)
+            ->get(['id', 'name']);
+    }
+
     public function find(int $id): City
     {
         return City::findOrFail($id);

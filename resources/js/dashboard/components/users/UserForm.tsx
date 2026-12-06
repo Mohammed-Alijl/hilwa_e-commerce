@@ -1,10 +1,12 @@
 import { Link, useForm } from '@inertiajs/react';
-import type { FormEvent, ReactElement } from 'react';
+import axios from 'axios';
+import { useCallback, type FormEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormField } from '@/components/ui/form/FormField';
 import { Input } from '@/components/ui/input';
+import { SearchSelect } from '@/components/ui/search-select';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type { UserFormData, UsersFormProps } from '@/types/users';
@@ -32,6 +34,19 @@ export function UserForm(props: UsersFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.user !== undefined;
     const form = useForm<UserFormData>(initialValues(props));
+    const cityInitialOption =
+        props.user?.city_id != null && props.user.city_name
+            ? { value: String(props.user.city_id), label: props.user.city_name }
+            : null;
+
+    // Stable loader: SearchSelect refetches whenever this identity changes.
+    const loadCities = useCallback(async (search: string) => {
+        const { data } = await axios.get<{ id: number; name: string }[]>(route('cities.lookup'), {
+            params: { search },
+        });
+
+        return data.map((city) => ({ value: String(city.id), label: city.name }));
+    }, []);
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
@@ -47,7 +62,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
     }
 
     return (
-        <form onSubmit={submit} className="space-y-6">
+        <form onSubmit={submit} autoComplete="off" className="space-y-6">
             <Card>
                 <CardHeader>
                     <CardTitle>
@@ -65,6 +80,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             id="first_name"
                             value={form.data.first_name}
                             required
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.first_name)}
                             aria-describedby="first_name-error"
                             onChange={(event) =>
@@ -85,6 +101,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             id="last_name"
                             value={form.data.last_name}
                             required
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.last_name)}
                             aria-describedby="last_name-error"
                             onChange={(event) =>
@@ -106,6 +123,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             type="email"
                             value={form.data.email}
                             required
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.email)}
                             aria-describedby="email-error"
                             onChange={(event) => form.setData('email', event.currentTarget.value)}
@@ -125,6 +143,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             type="password"
                             value={form.data.password}
                             required={!editing}
+                            autoComplete="new-password"
                             aria-invalid={Boolean(form.errors.password)}
                             aria-describedby="password-error"
                             onChange={(event) =>
@@ -146,6 +165,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             type="password"
                             value={form.data['confirm-password']}
                             required={!editing}
+                            autoComplete="new-password"
                             aria-invalid={Boolean(form.errors['confirm-password'])}
                             aria-describedby="confirm-password-error"
                             onChange={(event) =>
@@ -188,9 +208,18 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             id="code"
                             value={form.data.code}
                             required
+                            maxLength={8}
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.code)}
                             aria-describedby="code-error"
-                            onChange={(event) => form.setData('code', event.currentTarget.value)}
+                            onChange={(event) =>
+                                form.setData(
+                                    'code',
+                                    event.currentTarget.value
+                                        .replace(/[^A-Za-z0-9]/g, '')
+                                        .slice(0, 8),
+                                )
+                            }
                         />
                         <span id="code-error" hidden>
                             {form.errors.code}
@@ -206,10 +235,16 @@ export function UserForm(props: UsersFormProps): ReactElement {
                             id="mobile_number"
                             value={form.data.mobile_number}
                             required
+                            maxLength={8}
+                            inputMode="numeric"
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.mobile_number)}
                             aria-describedby="mobile_number-error"
                             onChange={(event) =>
-                                form.setData('mobile_number', event.currentTarget.value)
+                                form.setData(
+                                    'mobile_number',
+                                    event.currentTarget.value.replace(/\D/g, '').slice(0, 8),
+                                )
                             }
                         />
                         <span id="mobile_number-error" hidden>
@@ -222,17 +257,20 @@ export function UserForm(props: UsersFormProps): ReactElement {
                         error={form.errors.city_id}
                         required
                     >
-                        <Select
+                        <SearchSelect
                             id="city_id"
-                            options={props.states.map((state) => ({
-                                value: String(state.id),
-                                label: state.name,
-                            }))}
-                            placeholder={t('users.form.details.selectCity')}
                             value={form.data.city_id === null ? '' : String(form.data.city_id)}
+                            onValueChange={(value) => form.setData('city_id', Number(value))}
+                            loadOptions={loadCities}
+                            initialOption={cityInitialOption}
+                            placeholder={t('users.form.details.selectCity')}
+                            searchPlaceholder={t('users.form.details.citySearch')}
+                            loadingLabel={t('users.form.details.cityLoading')}
+                            emptyLabel={t('users.form.details.cityEmpty')}
+                            errorLabel={t('users.form.details.cityLoadFailed')}
                             aria-invalid={Boolean(form.errors.city_id)}
                             aria-describedby="city_id-error"
-                            onValueChange={(value) => form.setData('city_id', Number(value))}
+                            aria-required
                         />
                         <span id="city_id-error" hidden>
                             {form.errors.city_id}
@@ -246,6 +284,7 @@ export function UserForm(props: UsersFormProps): ReactElement {
                         <Input
                             id="address"
                             value={form.data.address}
+                            autoComplete="off"
                             aria-invalid={Boolean(form.errors.address)}
                             aria-describedby="address-error"
                             onChange={(event) => form.setData('address', event.currentTarget.value)}

@@ -49,6 +49,5 @@ export type UserFormData = {
 /** Props for the users create/edit forms. */
 export type UsersFormProps = {
     roles: { id: number; name: string }[];
-    states: { id: number; name: string }[];
     user?: UserRow;
 };

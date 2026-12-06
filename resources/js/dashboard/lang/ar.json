@@ -1420,8 +1420,12 @@
                 "mobileNumber": "رقم الجوال",
                 "city": "المدينة",
                 "selectCity": "اختر مدينة",
+                "citySearch": "ابحث باسم المدينة…",
+                "cityLoading": "جاري تحميل المدن…",
+                "cityEmpty": "لا توجد مدن مطابقة.",
+                "cityLoadFailed": "تعذر تحميل المدن. حاول مرة أخرى.",
                 "address": "العنوان",
-                "limitState": "تحديد الولاية"
+                "limitState": "تحديد الوصول للمنطقة"
             }
         },
         "show": {

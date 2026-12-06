@@ -1420,8 +1420,12 @@
                 "mobileNumber": "Mobile number",
                 "city": "City",
                 "selectCity": "Select a city",
+                "citySearch": "Search by city name…",
+                "cityLoading": "Loading cities…",
+                "cityEmpty": "No matching cities.",
+                "cityLoadFailed": "Could not load cities. Try again.",
                 "address": "Address",
-                "limitState": "Limit state"
+                "limitState": "Limit access to state"
             }
         },
         "show": {

@@ -27,6 +27,18 @@ class CityService
         }
     }
 
+    public function lookup(string $term): array
+    {
+        try {
+            return $this->cities->search($term)
+                ->map(fn (City $city): array => ['id' => $city->id, 'name' => $city->name])
+                ->all();
+        } catch (Throwable $e) {
+            Log::error('City lookup failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
     public function listStates(): Collection
     {
         try {

@@ -84,6 +84,7 @@ Route::prefix('admin')->group(function () {
         //==AJAX====================================
         //==========================================
         Route::get('state-cities/{id}', [StateController::class, 'getStateCities']);
+        Route::get('city-lookup', [CityController::class, 'lookup'])->name('cities.lookup');
         Route::get('city-zones/{id}', [CityController::class, 'getCityZones']);
         Route::get('attribute-values/{id}', [AttributeController::class, 'getAttributeValues']);
         Route::get('unit-languages/{langId}/{unitId}', [UnitController::class, 'getUnitLanguages'])->name('unit-languages');

@@ -19,6 +19,13 @@ interface CityRepositoryInterface
     public function paginate(array $filters): LengthAwarePaginator;
 
     /**
+     * Search cities by name for lookup selects.
+     *
+     * @return Collection<int, City>
+     */
+    public function search(string $term, int $limit = 20): Collection;
+
+    /**
      * Find a city or fail with a ModelNotFoundException.
      */
     public function find(int $id): City;

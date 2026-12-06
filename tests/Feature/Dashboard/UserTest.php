@@ -131,8 +131,7 @@ class UserTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Users/Create')
-                ->has('roles')
-                ->has('states'));
+                ->has('roles'));
     }
 
     public function test_store_creates_user_and_returns_success(): void
@@ -160,6 +159,37 @@ class UserTest extends TestCase
         $this->assertFileExists('img/admins/'.$user->image);
     }
 
+    public function test_store_rejects_illegal_code_and_mobile_characters(): void
+    {
+        $payload = array_merge($this->userPayload(), [
+            'code' => 'ABCDEFG!',
+            'mobile_number' => '1234567x',
+        ]);
+
+        $this->actingAs($this->actingAsAdmin(['add_user']), 'admin')
+            ->post(route('users.store'), $payload)
+            ->assertRedirect()
+            ->assertSessionHasErrors(['code', 'mobile_number']);
+
+        $this->assertDatabaseMissing('admins', ['email' => 'new-user@example.test']);
+    }
+
+    public function test_city_lookup_returns_matching_cities(): void
+    {
+        $city = City::firstOrFail();
+        $admin = $this->actingAsAdmin([]);
+
+        $this->actingAs($admin, 'admin')
+            ->getJson(route('cities.lookup', ['search' => $city->name]))
+            ->assertOk()
+            ->assertJsonFragment(['id' => $city->id, 'name' => $city->name]);
+
+        $this->actingAs($admin, 'admin')
+            ->getJson(route('cities.lookup', ['search' => 'no-such-city-zzz']))
+            ->assertOk()
+            ->assertJsonCount(0);
+    }
+
     public function test_edit_displays_user_and_lookups(): void
     {
         $user = $this->user();
@@ -170,7 +200,6 @@ class UserTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Users/Edit')
                 ->has('roles')
-                ->has('states')
                 ->where('user.id', $user->id));
     }
 

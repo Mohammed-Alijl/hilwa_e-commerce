@@ -30,7 +30,7 @@ const UsersCreate = Object.assign(
                             {t('users.index.back')}
                         </a>
                     </header>
-                    <UserForm roles={props.roles} states={props.states} />
+                    <UserForm roles={props.roles} />
                 </div>
             </>
         );

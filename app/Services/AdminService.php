@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Interfaces\AdminRepositoryInterface;
 use App\Interfaces\ImageServiceInterface;
 use App\Interfaces\RoleRepositoryInterface;
-use App\Interfaces\StateRepositoryInterface;
 use App\Models\Admin;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
@@ -22,7 +21,6 @@ class AdminService
     public function __construct(
         private AdminRepositoryInterface $admins,
         private RoleRepositoryInterface $roles,
-        private StateRepositoryInterface $states,
         private ImageServiceInterface $images,
     ) {
     }
@@ -80,7 +78,7 @@ class AdminService
     public function createData(): array
     {
         try {
-            return ['roles' => $this->roles->getAll(), 'states' => $this->states->list()];
+            return ['roles' => $this->roles->getAll()];
         } catch (Throwable $e) {
             Log::error('Admin form lookup failed', ['error' => $e->getMessage()]);
             throw $e;
@@ -102,10 +100,6 @@ class AdminService
                 'roles' => $this->roles->getAll()->map(fn ($role): array => [
                     'id' => $role->id,
                     'name' => $role->name,
-                ])->values()->all(),
-                'states' => $this->states->list()->map(fn ($state): array => [
-                    'id' => $state->id,
-                    'name' => $state->name,
                 ])->values()->all(),
             ];
         } catch (Throwable $e) {

@@ -34,8 +34,8 @@ class UpdateRequest extends FormRequest
             'password' => 'nullable|string|same:confirm-password',
             'roles_name' => 'exists:roles,name',
             'pic' => 'nullable|file|mimes:jpeg,jpg,png,svg|max:5000',
-            'code' => 'string|size:8|unique:admins,code,'.$this->route('user'),
-            'mobile_number' => 'size:8|unique:admins,mobile_number,'.$this->route('user'),
+            'code' => 'string|size:8|regex:/^[A-Za-z0-9]{8}$/|unique:admins,code,'.$this->route('user'),
+            'mobile_number' => 'size:8|regex:/^[0-9]{8}$/|unique:admins,mobile_number,'.$this->route('user'),
             'city_id' => 'numeric|exists:cities,id',
             'address' => 'nullable|string|max:255',
         ];
@@ -60,6 +60,7 @@ class UpdateRequest extends FormRequest
             'code.required' => __('failed_message.user.code.required'),
             'code.string' => __('failed_messages.user.code.string'),
             'code.size' => __('failed_messages.user.code.size'),
+            'code.regex' => __('failed_messages.user.code.regex'),
             'mobile_number.required' => __('failed_messages.user.mobile_number.required'),
             'mobile_number.string' => __('failed_messages.user.mobile_number.string'),
             'mobile_number.regex' => __('failed_messages.user.mobile_number.regex'),

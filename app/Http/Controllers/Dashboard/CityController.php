@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Requests\City\IndexRequest;
+use App\Http\Requests\City\LookupRequest;
 use App\Http\Requests\CityRequest;
 use App\Services\CityService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -22,6 +24,11 @@ class CityController extends Controller
     public function index(IndexRequest $request): Response
     {
         return Inertia::render('Dashboard/Cities/Index', $this->city->indexData($request->validated()));
+    }
+
+    public function lookup(LookupRequest $request): JsonResponse
+    {
+        return response()->json($this->city->lookup((string) ($request->validated('search') ?? '')));
     }
 
     public function create(): Response
