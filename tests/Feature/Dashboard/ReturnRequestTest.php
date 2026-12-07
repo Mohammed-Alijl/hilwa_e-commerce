@@ -89,9 +89,10 @@ class ReturnRequestTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/ReturnRequests/Index')
-                ->has('returnRequests', 1)
-                ->where('returnRequests.0.id', $returnRequest->id)
-                ->where('returnRequests.0.status', 'pending'));
+                ->has('returnRequests.data', 1)
+                ->where('returnRequests.data.0.id', $returnRequest->id)
+                ->where('returnRequests.data.0.status', 'pending')
+                ->has('filters'));
 
         $this->actingAs($this->actingAsAdmin([]), 'admin')->get(route('return-requests.index'))->assertForbidden();
     }

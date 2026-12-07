@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Http\Requests\ReturnRequest\IndexRequest;
 use App\Http\Requests\ReturnRequest\StoreRequest;
 use App\Http\Requests\ReturnRequest\UpdateRequest;
 use App\Services\ReturnRequestService;
@@ -19,9 +20,9 @@ class ReturnRequestController extends Controller
         $this->middleware('permission:delete_return', ['only' => ['destroy']]);
     }
 
-    public function index(): Response
+    public function index(IndexRequest $request): Response
     {
-        return Inertia::render('Dashboard/ReturnRequests/Index', $this->returnRequest->indexData());
+        return Inertia::render('Dashboard/ReturnRequests/Index', $this->returnRequest->indexData($request->validated()));
     }
 
     public function create(): Response

@@ -1,44 +1,37 @@
-import { Head } from '@inertiajs/react';
-import type { ReactNode } from 'react';
+import { Head, Link } from '@inertiajs/react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ReturnRequestForm } from '@/components/return-requests/ReturnRequestForm';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import type { ReturnRequestsFormProps } from '@/types/return-requests';
 
-/** Renders the return request create page. */
 const ReturnRequestsCreate = Object.assign(
-    function ReturnRequestsCreateContent(props: ReturnRequestsFormProps) {
+    function ReturnRequestsCreateContent(props: ReturnRequestsFormProps): ReactElement {
         const { t } = useTranslation();
-
         return (
             <>
-                <Head title={t('returnRequests.form.create.title')} />
+                <Head title={t('returnRequests.create.title')} />
                 <div className="space-y-6">
-                    <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                        <div>
-                            <h1 className="text-2xl font-semibold leading-tight text-foreground">
-                                {t('returnRequests.form.create.title')}
-                            </h1>
-                            <p className="mt-1 text-sm text-muted">
-                                {t('returnRequests.form.create.description')}
-                            </p>
-                        </div>
-                        <a
-                            href={route('return-requests.index')}
-                            className="text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                            {t('returnRequests.index.back')}
-                        </a>
+                    <header>
+                        <h1 className="text-2xl font-semibold leading-tight text-foreground">
+                            {t('returnRequests.create.title')}
+                        </h1>
+                        <p className="mt-1 text-sm text-muted">
+                            <Link
+                                href={route('return-requests.index')}
+                                className="text-primary underline-offset-4 hover:underline"
+                            >
+                                {t('returnRequests.index.back')}
+                            </Link>
+                        </p>
                     </header>
-                    <ReturnRequestForm orders={props.orders} />
+                    <ReturnRequestForm {...props} />
                 </div>
             </>
         );
     },
     { __scope: true },
-    {
-        layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout>,
-    },
+    { layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout> },
 );
 
 export default ReturnRequestsCreate;

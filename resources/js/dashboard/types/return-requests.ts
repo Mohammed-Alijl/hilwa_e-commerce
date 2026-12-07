@@ -1,36 +1,41 @@
-import type { ReturnStatus } from '@/types/models';
+import type { Paginated, ReturnStatus } from '@/types/models';
 
-/** A return request row shown in the index table. */
 export type ReturnRequestRow = {
     id: number;
-    orderId: number;
-    orderNumber: string;
-    customerName: string | null;
+    order_id: number;
+    order_number: string | null;
+    customer_name: string | null;
     reason: string;
     status: ReturnStatus;
-    requestedAt: string | null;
-    resolvedAt: string | null;
+    requested_at: string | null;
+    resolved_at: string | null;
 };
 
-/** Props for the return requests index page. */
+export type ReturnRequestFilters = {
+    search: string;
+    status: string;
+    per_page: number;
+    page: number;
+};
+
 export type ReturnRequestsIndexProps = {
-    returnRequests: ReturnRequestRow[];
+    returnRequests: Paginated<ReturnRequestRow>;
+    filters: ReturnRequestFilters;
 };
 
-/** Return request form data (create/edit). */
+export type OrderOption = { id: number; order_number: string | null };
+
 export type ReturnRequestFormData = {
-    orderId: number;
+    order_id: number | '';
     reason: string;
     status: ReturnStatus;
 };
 
-/** Props for the return requests create/edit forms. */
 export type ReturnRequestsFormProps = {
-    orders: { id: number; orderNumber: string }[];
+    orders: OrderOption[];
     returnRequest?: ReturnRequestRow;
 };
 
-/** Props for the return requests show page. */
 export type ReturnRequestsShowProps = {
     returnRequest: ReturnRequestRow;
 };

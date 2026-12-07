@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Interfaces\ReturnRequestRepositoryInterface;
+use App\Models\Order;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -12,11 +14,19 @@ class ReturnRequestService
     {
     }
 
-    public function indexData(): array
+    public function indexData(array $filters = []): array
     {
         try {
+            $page = $this->returnRequest->paginate($filters);
+
             return [
-                'returnRequests' => $this->returnRequest->all(),
+                'returnRequests' => $page->appends($filters)->toArray(),
+                'filters' => [
+                    'search' => $filters['search'] ?? '',
+                    'status' => $filters['status'] ?? '',
+                    'per_page' => $page->perPage(),
+                    'page' => $page->currentPage(),
+                ],
             ];
         } catch (Throwable $e) {
             Log::error('Return request index failed', ['error' => $e->getMessage()]);
@@ -27,16 +37,15 @@ class ReturnRequestService
     public function formData(): array
     {
         try {
-            $orders = \App\Models\Order::orderByDesc('placed_at')
-                ->limit(50)
-                ->get()
-                ->map(fn (\App\Models\Order $o) => [
-                    'id' => $o->id,
-                    'order_number' => $o->order_number,
-                ])->all();
-
             return [
-                'orders' => $orders,
+                'orders' => Order::query()
+                    ->orderByDesc('placed_at')
+                    ->limit(100)
+                    ->get(['id', 'order_number'])
+                    ->map(fn (Order $order): array => [
+                        'id' => $order->id,
+                        'order_number' => $order->order_number,
+                    ])->all(),
             ];
         } catch (Throwable $e) {
             Log::error('Return request form data failed', ['error' => $e->getMessage()]);
@@ -48,11 +57,8 @@ class ReturnRequestService
     {
         try {
             $request = $this->returnRequest->find($id);
-
             if (! $request) {
-                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
-                    "Return request {$id} not found."
-                );
+                throw new ModelNotFoundException("Return request {$id} not found.");
             }
 
             return ['returnRequest' => $request];
@@ -75,12 +81,8 @@ class ReturnRequestService
     public function update(int $id, array $data): void
     {
         try {
-            $updated = $this->returnRequest->update($id, $data);
-
-            if (! $updated) {
-                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
-                    "Return request {$id} not found."
-                );
+            if (! $this->returnRequest->update($id, $data)) {
+                throw new ModelNotFoundException("Return request {$id} not found.");
             }
         } catch (Throwable $e) {
             Log::error('Return request update failed', ['error' => $e->getMessage(), 'id' => $id, 'data' => $data]);
@@ -91,12 +93,8 @@ class ReturnRequestService
     public function destroy(int $id): void
     {
         try {
-            $deleted = $this->returnRequest->delete($id);
-
-            if (! $deleted) {
-                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
-                    "Return request {$id} not found."
-                );
+            if (! $this->returnRequest->delete($id)) {
+                throw new ModelNotFoundException("Return request {$id} not found.");
             }
         } catch (Throwable $e) {
             Log::error('Return request deletion failed', ['error' => $e->getMessage(), 'id' => $id]);

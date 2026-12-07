@@ -4,21 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormField } from '@/components/ui/form/FormField';
-import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import type { ReturnRequestFormData, ReturnRequestsFormProps } from '@/types/return-requests';
-import type { ReturnStatus } from '@/types/models';
 
 function initialValues(props: ReturnRequestsFormProps): ReturnRequestFormData {
     const request = props.returnRequest;
     return {
-        orderId: request?.orderId ?? 0,
+        order_id: request?.order_id ?? '',
         reason: request?.reason ?? '',
         status: request?.status ?? 'pending',
     };
 }
 
-/** Return request create/edit form with order select, reason and status. */
+/** Return request create/edit form. */
 export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.returnRequest !== undefined;
@@ -27,12 +26,9 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
         const options = { preserveScroll: true };
-
-        if (editing && props.returnRequest) {
+        if (editing && props.returnRequest)
             form.put(route('return-requests.update', props.returnRequest.id), options);
-        } else {
-            form.post(route('return-requests.store'), options);
-        }
+        else form.post(route('return-requests.store'), options);
     }
 
     return (
@@ -47,65 +43,76 @@ export function ReturnRequestForm(props: ReturnRequestsFormProps): ReactElement 
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        name="orderId"
+                        name="order_id"
                         label={t('returnRequests.form.details.order')}
-                        error={form.errors.orderId}
+                        error={form.errors.order_id}
                         required
                     >
                         <Select
-                            id="orderId"
+                            id="order_id"
                             options={props.orders.map((order) => ({
                                 value: String(order.id),
-                                label: order.orderNumber,
+                                label: order.order_number ?? `#${order.id}`,
                             }))}
                             placeholder={t('returnRequests.form.details.selectOrder')}
-                            value={String(form.data.orderId)}
-                            onValueChange={(value) => form.setData('orderId', Number(value))}
+                            value={
+                                form.data.order_id === '' ? undefined : String(form.data.order_id)
+                            }
+                            onValueChange={(value) => form.setData('order_id', Number(value))}
                         />
-                        <span id="orderId-error" hidden>
-                            {form.errors.orderId}
+                        <span id="order_id-error" hidden>
+                            {form.errors.order_id}
                         </span>
                     </FormField>
-                    <FormField
-                        name="reason"
-                        label={t('returnRequests.form.details.reason')}
-                        error={form.errors.reason}
-                        required
-                    >
-                        <Input
-                            id="reason"
-                            value={form.data.reason}
+                    {editing ? (
+                        <FormField
+                            name="status"
+                            label={t('returnRequests.form.details.status')}
+                            error={form.errors.status}
                             required
-                            aria-invalid={Boolean(form.errors.reason)}
-                            aria-describedby="reason-error"
-                            onChange={(event) => form.setData('reason', event.currentTarget.value)}
-                        />
-                        <span id="reason-error" hidden>
-                            {form.errors.reason}
-                        </span>
-                    </FormField>
-                    <FormField
-                        name="status"
-                        label={t('returnRequests.form.details.status')}
-                        error={form.errors.status}
-                        required
-                    >
-                        <Select
-                            id="status"
-                            options={[
-                                { value: 'pending', label: t('returnRequests.status.pending') },
-                                { value: 'approved', label: t('returnRequests.status.approved') },
-                                { value: 'rejected', label: t('returnRequests.status.rejected') },
-                                { value: 'completed', label: t('returnRequests.status.completed') },
-                            ]}
-                            placeholder={t('returnRequests.form.details.selectStatus')}
-                            value={form.data.status}
-                            onValueChange={(value) => form.setData('status', value as ReturnStatus)}
-                        />
-                        <span id="status-error" hidden>
-                            {form.errors.status}
-                        </span>
-                    </FormField>
+                        >
+                            <Select
+                                id="status"
+                                options={['pending', 'approved', 'rejected', 'completed'].map(
+                                    (status) => ({
+                                        value: status,
+                                        label: t(`returnRequests.status.${status}`),
+                                    }),
+                                )}
+                                placeholder={t('returnRequests.form.details.status')}
+                                value={form.data.status}
+                                onValueChange={(value) =>
+                                    form.setData('status', value as ReturnRequestFormData['status'])
+                                }
+                            />
+                            <span id="status-error" hidden>
+                                {form.errors.status}
+                            </span>
+                        </FormField>
+                    ) : null}
+                    <div className="sm:col-span-2">
+                        <FormField
+                            name="reason"
+                            label={t('returnRequests.form.details.reason')}
+                            error={form.errors.reason}
+                            required
+                        >
+                            <Textarea
+                                id="reason"
+                                value={form.data.reason}
+                                rows={4}
+                                required
+                                aria-invalid={Boolean(form.errors.reason)}
+                                aria-describedby="reason-error"
+                                onChange={(event) =>
+                                    form.setData('reason', event.currentTarget.value)
+                                }
+                            />
+                            <span id="reason-error" hidden>
+                                {form.errors.reason}
+                            </span>
+                        </FormField>
+                    </div>
                 </CardContent>
             </Card>
             <div className="flex justify-end gap-2">

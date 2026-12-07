@@ -5,6 +5,8 @@ namespace App\Repositories;
 use App\Enums\ReturnStatus;
 use App\Interfaces\ReturnRequestRepositoryInterface;
 use App\Models\ReturnRequest;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 
 class ReturnRequestRepository implements ReturnRequestRepositoryInterface
 {
@@ -13,42 +15,31 @@ class ReturnRequestRepository implements ReturnRequestRepositoryInterface
         return ReturnRequest::where('status', ReturnStatus::Pending)->count();
     }
 
-    public function all(): array
+    public function paginate(array $filters): LengthAwarePaginator
     {
-        return ReturnRequest::with(['order', 'order.customer'])
-            ->orderByDesc('requested_at')
-            ->get()
-            ->map(fn (ReturnRequest $request) => [
-                'id' => $request->id,
-                'order_id' => $request->order_id,
-                'order_number' => $request->order?->order_number,
-                'customer_name' => $request->order?->customer?->name,
-                'reason' => $request->reason,
-                'status' => $request->status->value,
-                'requested_at' => $request->requested_at?->toIso8601String(),
-                'resolved_at' => $request->resolved_at?->toIso8601String(),
-            ])
-            ->all();
+        return ReturnRequest::query()
+            ->select('return_requests.*')
+            ->leftJoin('orders', 'orders.id', '=', 'return_requests.order_id')
+            ->leftJoin('users as customers', 'customers.id', '=', 'orders.customer_id')
+            ->with(['order:id,order_number,customer_id', 'order.customer:id,name'])
+            ->when($filters['search'] ?? null, function (Builder $query, string $search): void {
+                $query->where(function (Builder $inner) use ($search): void {
+                    $inner->where('orders.order_number', 'like', '%'.$search.'%')
+                        ->orWhere('customers.name', 'like', '%'.$search.'%')
+                        ->orWhere('return_requests.reason', 'like', '%'.$search.'%');
+                });
+            })
+            ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('return_requests.status', $status))
+            ->orderByDesc('return_requests.requested_at')
+            ->paginate((int) ($filters['per_page'] ?? 15))
+            ->through(fn (ReturnRequest $request): array => $this->payload($request));
     }
 
     public function find(int $id): ?array
     {
-        $request = ReturnRequest::with(['order', 'order.customer'])->find($id);
+        $request = ReturnRequest::with(['order:id,order_number,customer_id', 'order.customer:id,name'])->find($id);
 
-        if (! $request) {
-            return null;
-        }
-
-        return [
-            'id' => $request->id,
-            'order_id' => $request->order_id,
-            'order_number' => $request->order?->order_number,
-            'customer_name' => $request->order?->customer?->name,
-            'reason' => $request->reason,
-            'status' => $request->status->value,
-            'requested_at' => $request->requested_at?->toIso8601String(),
-            'resolved_at' => $request->resolved_at?->toIso8601String(),
-        ];
+        return $request ? $this->payload($request) : null;
     }
 
     public function create(array $data): int
@@ -66,18 +57,19 @@ class ReturnRequestRepository implements ReturnRequestRepositoryInterface
     public function update(int $id, array $data): bool
     {
         $request = ReturnRequest::find($id);
-
         if (! $request) {
             return false;
         }
 
+        $status = $data['status'] ?? $request->status->value;
+
         return (bool) $request->update([
             'order_id' => $data['order_id'] ?? $request->order_id,
             'reason' => $data['reason'] ?? $request->reason,
-            'status' => $data['status'] ?? $request->status,
-            'resolved_at' => isset($data['status']) && in_array($data['status'], [ReturnStatus::Approved->value, ReturnStatus::Rejected->value, ReturnStatus::Completed->value])
-                ? now()
-                : $request->resolved_at,
+            'status' => $status,
+            'resolved_at' => in_array($status, [ReturnStatus::Approved->value, ReturnStatus::Rejected->value, ReturnStatus::Completed->value], true)
+                ? ($request->resolved_at ?? now())
+                : null,
         ]);
     }
 
@@ -85,10 +77,21 @@ class ReturnRequestRepository implements ReturnRequestRepositoryInterface
     {
         $request = ReturnRequest::find($id);
 
-        if (! $request) {
-            return false;
-        }
+        return $request ? (bool) $request->delete() : false;
+    }
 
-        return (bool) $request->delete();
+    /** @return array<string, mixed> */
+    private function payload(ReturnRequest $request): array
+    {
+        return [
+            'id' => $request->id,
+            'order_id' => $request->order_id,
+            'order_number' => $request->order?->order_number,
+            'customer_name' => $request->order?->customer?->name,
+            'reason' => $request->reason,
+            'status' => $request->status->value,
+            'requested_at' => $request->requested_at?->toIso8601String(),
+            'resolved_at' => $request->resolved_at?->toIso8601String(),
+        ];
     }
 }

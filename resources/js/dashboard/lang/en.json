@@ -244,8 +244,6 @@
         "collapseSidebar": "Collapse sidebar",
         "expandSidebar": "Expand sidebar",
         "backOffice": "HILWA BACK OFFICE",
-        "workspace": "Workspace",
-        "storeStatusUnavailable": "Store status unavailable",
         "messagesUnavailable": "Messages unavailable",
         "fullscreen": "Fullscreen",
         "language": "Language",
@@ -800,7 +798,17 @@
             "title": "Return Requests",
             "description": "Manage customer return and refund requests.",
             "createReturnRequest": "Create return request",
-            "back": "Back to return requests"
+            "back": "Back to return requests",
+            "results": "Showing {{from}}-{{to}} of {{total}}",
+            "filters": {
+                "search": "Search",
+                "searchPlaceholder": "Search order, customer, reason...",
+                "status": "Status",
+                "allStatuses": "All statuses",
+                "rows": "Rows per page",
+                "rowsOption": "{{count}} rows",
+                "apply": "Apply"
+            }
         },
         "form": {
             "create": {
@@ -857,7 +865,8 @@
             "actions": "Actions",
             "edit": "Edit return request",
             "delete": "Delete return request",
-            "guest": "Guest"
+            "guest": "Guest",
+            "view": "View return request {{name}}"
         },
         "empty": "No return requests found."
     },

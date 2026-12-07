@@ -244,8 +244,6 @@
         "collapseSidebar": "طي الشريط الجانبي",
         "expandSidebar": "توسيع الشريط الجانبي",
         "backOffice": "لوحة تحكم hilwa",
-        "workspace": "مساحة العمل",
-        "storeStatusUnavailable": "حالة المتجر غير متاحة",
         "messagesUnavailable": "الرسائل غير متاحة",
         "fullscreen": "ملء الشاشة",
         "language": "اللغة",
@@ -800,7 +798,17 @@
             "title": "طلبات الإرجاع",
             "description": "إدارة طلبات الإرجاع والاسترداد من العملاء.",
             "createReturnRequest": "إنشاء طلب إرجاع",
-            "back": "العودة إلى طلبات الإرجاع"
+            "back": "العودة إلى طلبات الإرجاع",
+            "results": "عرض {{from}}-{{to}} من {{total}}",
+            "filters": {
+                "search": "بحث",
+                "searchPlaceholder": "ابحث برقم الطلب أو العميل أو السبب...",
+                "status": "الحالة",
+                "allStatuses": "كل الحالات",
+                "rows": "عدد الصفوف",
+                "rowsOption": "{{count}} صف",
+                "apply": "تطبيق"
+            }
         },
         "form": {
             "create": {
@@ -857,7 +865,8 @@
             "actions": "إجراءات",
             "edit": "تعديل الطلب",
             "delete": "حذف الطلب",
-            "guest": "زائر"
+            "guest": "زائر",
+            "view": "عرض طلب الإرجاع {{name}}"
         },
         "empty": "لا توجد طلبات إرجاع."
     },

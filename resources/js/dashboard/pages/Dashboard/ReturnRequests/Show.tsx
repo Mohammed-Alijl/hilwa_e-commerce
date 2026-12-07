@@ -1,114 +1,99 @@
-import { Head } from '@inertiajs/react';
-import type { ReactNode } from 'react';
+import { Head, Link } from '@inertiajs/react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
+import { formatDate } from '@/lib/format';
 import type { ReturnRequestsShowProps } from '@/types/return-requests';
 
-/** Renders the return request show page. */
-const ReturnRequestsShow = Object.assign(
-    function ReturnRequestsShowContent(props: ReturnRequestsShowProps) {
-        const { t } = useTranslation();
-        const request = props.returnRequest;
+const STATUS_TONE = {
+    pending: 'warning',
+    approved: 'success',
+    rejected: 'danger',
+    completed: 'neutral',
+} as const;
 
+const ReturnRequestsShow = Object.assign(
+    function ReturnRequestsShowContent({ returnRequest }: ReturnRequestsShowProps): ReactElement {
+        const { t, i18n } = useTranslation();
+        const rows = [
+            [t('returnRequests.show.order'), returnRequest.order_number ?? '—'],
+            [t('returnRequests.show.customer'), returnRequest.customer_name ?? '—'],
+            [
+                t('returnRequests.show.requestedAt'),
+                formatDate(returnRequest.requested_at, i18n.language),
+            ],
+            [
+                t('returnRequests.show.resolvedAt'),
+                returnRequest.resolved_at
+                    ? formatDate(returnRequest.resolved_at, i18n.language)
+                    : '—',
+            ],
+        ];
         return (
             <>
                 <Head title={t('returnRequests.show.title')} />
                 <div className="space-y-6">
                     <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                         <div>
-                            <h1 className="text-2xl font-semibold leading-tight text-foreground">
-                                {t('returnRequests.show.title')}
-                            </h1>
+                            <div className="flex items-center gap-3">
+                                <h1 className="text-2xl font-semibold leading-tight text-foreground">
+                                    {returnRequest.order_number ?? `#${returnRequest.id}`}
+                                </h1>
+                                <Badge tone={STATUS_TONE[returnRequest.status]}>
+                                    {t(`returnRequests.status.${returnRequest.status}`)}
+                                </Badge>
+                            </div>
                             <p className="mt-1 text-sm text-muted">
-                                {t('returnRequests.show.description')}
+                                {returnRequest.customer_name ?? '—'}
                             </p>
                         </div>
                         <div className="flex items-center gap-2">
-                            <a
-                                href={route('return-requests.edit', request.id)}
-                                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                                {t('returnRequests.show.editReturnRequest')}
-                            </a>
-                            <a
-                                href={route('return-requests.index')}
-                                className="text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                                {t('returnRequests.index.back')}
-                            </a>
+                            <Button asChild>
+                                <Link href={route('return-requests.edit', returnRequest.id)}>
+                                    {t('returnRequests.show.editReturnRequest')}
+                                </Link>
+                            </Button>
+                            <Button variant="outline" asChild>
+                                <Link href={route('return-requests.index')}>
+                                    {t('returnRequests.index.back')}
+                                </Link>
+                            </Button>
                         </div>
                     </header>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.order')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {request.orderNumber}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.customer')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {request.customerName ?? t('returnRequests.table.guest')}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.status')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                <Badge
-                                    tone={
-                                        request.status === 'pending'
-                                            ? 'warning'
-                                            : request.status === 'approved'
-                                              ? 'success'
-                                              : request.status === 'rejected'
-                                                ? 'danger'
-                                                : 'neutral'
-                                    }
-                                >
-                                    {request.status.replace(/_/g, ' ')}
-                                </Badge>
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.requestedAt')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {request.requestedAt ?? '—'}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.resolvedAt')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground">
-                                {request.resolvedAt ?? '—'}
-                            </p>
-                        </div>
-                        <div className="rounded-xl border border-subtle bg-surface p-6 col-span-full">
-                            <p className="text-xs font-medium text-muted uppercase tracking-wider">
-                                {t('returnRequests.show.reason')}
-                            </p>
-                            <p className="mt-2 text-lg font-semibold text-foreground break-words">
-                                {request.reason}
-                            </p>
-                        </div>
-                    </div>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>{t('returnRequests.show.title')}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                {rows.map(([label, value]) => (
+                                    <div key={label}>
+                                        <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                            {label}
+                                        </p>
+                                        <p className="mt-1 text-sm text-foreground">{value}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div>
+                                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                                    {t('returnRequests.show.reason')}
+                                </p>
+                                <p className="mt-1 text-sm text-foreground">
+                                    {returnRequest.reason}
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
                 </div>
             </>
         );
     },
     { __scope: true },
-    {
-        layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout>,
-    },
+    { layout: (page: ReactNode) => <DashboardLayout>{page}</DashboardLayout> },
 );
 
 export default ReturnRequestsShow;
