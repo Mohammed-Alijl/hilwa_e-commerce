@@ -90,7 +90,7 @@ describe('locale bootstrap and shell', () => {
     it('uses the server Arabic locale for navigation, drawer and menu labels on the first render', async () => {
         await boot('ar');
         expect(screen.getByRole('link', { name: 'العملاء' })).toBeInTheDocument();
-        expect(screen.getByText('مساحة العمل')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'ملء الشاشة' })).toBeInTheDocument();
         fireEvent.keyDown(screen.getByRole('button', { name: 'اللغة' }), { key: 'Enter' });
         expect(await screen.findByRole('menuitem', { name: 'العربية' })).toHaveAttribute(
             'href',
@@ -105,6 +105,6 @@ describe('locale bootstrap and shell', () => {
         await i18n.changeLanguage('ar');
         await boot('en');
         expect(screen.getByRole('link', { name: 'Customers' })).toBeInTheDocument();
-        expect(screen.getByText('Workspace')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Fullscreen' })).toBeInTheDocument();
     });
 });

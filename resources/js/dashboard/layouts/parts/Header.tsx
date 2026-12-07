@@ -18,7 +18,7 @@ async function toggleFullscreen(): Promise<void> {
     }
 }
 
-/** Workspace and account controls for the persistent dashboard shell. */
+/** Account and shell controls for the persistent dashboard header. */
 export function Header({
     collapsed,
     onToggleSidebar,
@@ -50,11 +50,6 @@ export function Header({
                     <Menu className="h-5 w-5" aria-hidden="true" />
                 </IconButton>
             </DialogTrigger>
-            <span className="text-xs text-muted">{t('shell.workspace')}</span>
-            <span className="hidden items-center gap-2 text-xs text-muted lg:ms-5 lg:flex">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-muted" />
-                {t('shell.storeStatusUnavailable')}
-            </span>
             <div className="min-w-0 flex-1" />
             <IconButton
                 variant="ghost"

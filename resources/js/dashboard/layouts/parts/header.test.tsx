@@ -47,11 +47,11 @@ function renderHeader(onToggleSidebar = vi.fn()) {
 }
 
 describe('Header', () => {
-    it('shows the workspace without claiming an unknown store or message status', () => {
+    it('keeps the header controls without placeholder status text', () => {
         const toggle = vi.fn();
         renderHeader(toggle);
-        expect(screen.getByText('Workspace')).toBeInTheDocument();
-        expect(screen.getByText('Store status unavailable')).toBeInTheDocument();
+        expect(screen.queryByText('Workspace')).toBeNull();
+        expect(screen.queryByText('Store status unavailable')).toBeNull();
         expect(screen.getByRole('button', { name: 'Messages unavailable' })).toBeDisabled();
         expect(screen.getByRole('button', { name: 'Fullscreen' })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
