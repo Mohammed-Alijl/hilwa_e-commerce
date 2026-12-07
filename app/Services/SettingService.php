@@ -8,11 +8,9 @@ use App\Interfaces\ZipCodeRepositoryInterface;
 use App\Models\Setting;
 use App\Models\StaticSetting;
 use App\Models\ZipCode;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class SettingService
@@ -35,18 +33,6 @@ class SettingService
                     'key' => $s->key,
                     'value' => $s->value,
                     'type' => $s->type,
-                ])->all(),
-                'setting' => [
-                    'id' => null,
-                    'display_name' => '',
-                    'namespace' => '',
-                    'key' => '',
-                    'value' => '',
-                    'type' => 'string',
-                ],
-                'zipCodes' => $this->zipCodes->list()->map(fn (ZipCode $z): array => [
-                    'id' => $z->id,
-                    'zip_code' => $z->zip_code,
                 ])->all(),
                 'types' => ['string', 'integer', 'float', 'boolean', 'color'],
             ];
@@ -124,9 +110,6 @@ class SettingService
     {
         try {
             return DB::transaction(fn () => $this->settings->update($id, $this->prepare($data)));
-        } catch (ModelNotFoundException $e) {
-            Log::error('Setting update lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
-            throw ValidationException::withMessages([$e->getMessage()]);
         } catch (Throwable $e) {
             Log::error('Setting update failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -137,9 +120,6 @@ class SettingService
     {
         try {
             return DB::transaction(fn () => $this->settings->delete($id));
-        } catch (ModelNotFoundException $e) {
-            Log::error('Setting delete lookup failed', ['error' => $e->getMessage(), 'id' => $id]);
-            throw ValidationException::withMessages([$e->getMessage()]);
         } catch (Throwable $e) {
             Log::error('Setting deletion failed', ['error' => $e->getMessage(), 'id' => $id]);
             throw $e;
@@ -173,15 +153,21 @@ class SettingService
         }
     }
 
-    /** Mirror the legacy value/boolean_value split: blank text falls back to the flag. */
+    /** Normalize the value/boolean split from the form. */
     private function prepare(array $data): array
     {
+        $type = $data['type'] ?? 'string';
+        $value = $data['value'] ?? null;
+        if ($type === 'boolean') {
+            $value = filter_var($data['boolean_value'] ?? $value ?? false, FILTER_VALIDATE_BOOL) ? '1' : '0';
+        }
+
         return [
             'display_name' => $data['display_name'],
             'namespace' => $data['namespace'],
             'key' => $data['key'],
-            'type' => $data['type'],
-            'value' => filled($data['value'] ?? null) ? $data['value'] : ($data['boolean_value'] ?? null),
+            'type' => $type,
+            'value' => $value,
         ];
     }
 }

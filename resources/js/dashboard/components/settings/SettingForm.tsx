@@ -12,33 +12,34 @@ import type { SettingFormData, SettingsFormProps } from '@/types/settings';
 function initialValues(props: SettingsFormProps): SettingFormData {
     const setting = props.setting;
     return {
-        displayName: setting?.displayName ?? '',
+        display_name: setting?.display_name ?? '',
         namespace: setting?.namespace ?? '',
         key: setting?.key ?? '',
         type: setting?.type ?? 'string',
-        value: setting?.value ?? '',
-        booleanValue: setting?.type === 'boolean' ? setting.value === 'true' : false,
+        value: setting?.type === 'boolean' ? '' : (setting?.value ?? ''),
+        boolean_value:
+            setting?.type === 'boolean' ? setting.value === '1' || setting.value === 'true' : false,
     };
 }
 
-/** Setting create/edit form with name, namespace, key, type and value. */
+/** Setting create/edit form. */
 export function SettingForm(props: SettingsFormProps): ReactElement {
     const { t } = useTranslation();
     const editing = props.setting !== undefined;
     const form = useForm<SettingFormData>(initialValues(props));
+    const isBoolean = form.data.type === 'boolean';
 
     function submit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
+        form.transform((data) => ({
+            ...data,
+            value: isBoolean ? '' : data.value,
+            boolean_value: isBoolean ? data.boolean_value : false,
+        }));
         const options = { preserveScroll: true };
-
-        if (editing && props.setting) {
-            form.put(route('settings.update', props.setting.id), options);
-        } else {
-            form.post(route('settings.store'), options);
-        }
+        if (editing && props.setting) form.put(route('settings.update', props.setting.id), options);
+        else form.post(route('settings.store'), options);
     }
-
-    const isBoolean = form.data.type === 'boolean';
 
     return (
         <form onSubmit={submit} className="space-y-6">
@@ -50,23 +51,23 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                 </CardHeader>
                 <CardContent className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        name="displayName"
+                        name="display_name"
                         label={t('settings.form.details.displayName')}
-                        error={form.errors.displayName}
+                        error={form.errors.display_name}
                         required
                     >
                         <Input
-                            id="displayName"
-                            value={form.data.displayName}
+                            id="display_name"
+                            value={form.data.display_name}
                             required
-                            aria-invalid={Boolean(form.errors.displayName)}
-                            aria-describedby="displayName-error"
+                            aria-invalid={Boolean(form.errors.display_name)}
+                            aria-describedby="display_name-error"
                             onChange={(event) =>
-                                form.setData('displayName', event.currentTarget.value)
+                                form.setData('display_name', event.currentTarget.value)
                             }
                         />
-                        <span id="displayName-error" hidden>
-                            {form.errors.displayName}
+                        <span id="display_name-error" hidden>
+                            {form.errors.display_name}
                         </span>
                     </FormField>
                     <FormField
@@ -115,10 +116,7 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                     >
                         <Select
                             id="type"
-                            options={props.types.map((type) => ({
-                                value: type,
-                                label: type,
-                            }))}
+                            options={props.types.map((type) => ({ value: type, label: type }))}
                             placeholder={t('settings.form.details.selectType')}
                             value={form.data.type}
                             onValueChange={(value) => form.setData('type', value)}
@@ -129,14 +127,19 @@ export function SettingForm(props: SettingsFormProps): ReactElement {
                     </FormField>
                     {isBoolean ? (
                         <FormField
-                            name="booleanValue"
+                            name="boolean_value"
                             label={t('settings.form.details.booleanValue')}
-                            error={form.errors.booleanValue}
+                            error={form.errors.boolean_value}
                         >
                             <Switch
-                                checked={form.data.booleanValue}
-                                onCheckedChange={(checked) => form.setData('booleanValue', checked)}
+                                checked={form.data.boolean_value}
+                                onCheckedChange={(checked) =>
+                                    form.setData('boolean_value', checked)
+                                }
                             />
+                            <span id="boolean_value-error" hidden>
+                                {form.errors.boolean_value}
+                            </span>
                         </FormField>
                     ) : (
                         <FormField

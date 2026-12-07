@@ -21,7 +21,7 @@ const SettingsEdit = Object.assign(
                             </h1>
                             <p className="mt-1 text-sm text-muted">
                                 {t('settings.form.edit.description', {
-                                    name: props.setting?.displayName ?? '',
+                                    name: props.setting?.display_name ?? '',
                                 })}
                             </p>
                         </div>

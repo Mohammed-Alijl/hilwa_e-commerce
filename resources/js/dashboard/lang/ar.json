@@ -1126,7 +1126,8 @@
             "displayName": "اسم العرض",
             "key": "المفتاح",
             "type": "النوع",
-            "value": "القيمة"
+            "value": "القيمة",
+            "namespace": "النطاق"
         },
         "dialog": {
             "delete": {
@@ -1143,7 +1144,8 @@
             "value": "القيمة",
             "actions": "إجراءات",
             "edit": "تعديل {{name}}",
-            "delete": "حذف {{name}}"
+            "delete": "حذف {{name}}",
+            "view": "عرض {{name}}"
         },
         "empty": "لا توجد إعدادات."
     },

@@ -1126,7 +1126,8 @@
             "displayName": "Display name",
             "key": "Key",
             "type": "Type",
-            "value": "Value"
+            "value": "Value",
+            "namespace": "Namespace"
         },
         "dialog": {
             "delete": {
@@ -1143,7 +1144,8 @@
             "value": "Value",
             "actions": "Actions",
             "edit": "Edit {{name}}",
-            "delete": "Delete {{name}}"
+            "delete": "Delete {{name}}",
+            "view": "View {{name}}"
         },
         "empty": "No settings found."
     },

@@ -101,13 +101,13 @@ class SettingTest extends TestCase
             'namespace' => 'app',
             'key' => 'updated_key',
             'type' => 'boolean',
-            'value' => 'true',
+            'boolean_value' => true,
         ])->assertRedirect(route('settings.index'))->assertSessionHas('edit-success');
 
         $setting->refresh();
         $this->assertSame('Updated Setting', $setting->display_name);
         $this->assertSame('updated_key', $setting->key);
-        $this->assertSame('true', $setting->value);
+        $this->assertSame('1', $setting->value);
         $this->assertSame('boolean', $setting->type);
     }
 

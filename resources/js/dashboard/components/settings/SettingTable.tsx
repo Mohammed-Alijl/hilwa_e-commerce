@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
-import type { ReactElement } from 'react';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,60 +11,76 @@ export type SettingTableProps = {
     settings: SettingRow[];
     onDelete?: (setting: SettingRow) => void;
     canEdit?: boolean;
+    emptyAction?: ReactNode;
 };
 
-/** Setting list table with name, key, type, value and actions. */
+/** Settings list. */
 export function SettingTable({
     settings,
     onDelete,
     canEdit = false,
+    emptyAction,
 }: SettingTableProps): ReactElement {
     const { t } = useTranslation();
 
     const columns: DataTableColumn<SettingRow>[] = [
         {
-            id: 'displayName',
+            id: 'display_name',
             header: t('settings.table.displayName'),
-            cell: (setting) => setting.displayName,
+            cell: (setting) => (
+                <Link
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                    href={route('settings.show', setting.id)}
+                >
+                    {setting.display_name}
+                </Link>
+            ),
         },
-        {
-            id: 'key',
-            header: t('settings.table.key'),
-            cell: (setting) => setting.key,
-        },
+        { id: 'key', header: t('settings.table.key'), cell: (setting) => setting.key },
         {
             id: 'type',
             header: t('settings.table.type'),
             cell: (setting) => <Badge tone="neutral">{setting.type}</Badge>,
         },
-        {
-            id: 'value',
-            header: t('settings.table.value'),
-            cell: (setting) => setting.value ?? '—',
-        },
+        { id: 'value', header: t('settings.table.value'), cell: (setting) => setting.value ?? '—' },
         {
             id: 'actions',
             header: <span className="sr-only">{t('settings.table.actions')}</span>,
             className: 'text-end',
             cell: (setting) => (
                 <div className="flex items-center justify-end gap-1">
+                    <Button asChild variant="ghost" size="icon">
+                        <Link
+                            href={route('settings.show', setting.id)}
+                            aria-label={t('settings.table.view', { name: setting.display_name })}
+                        >
+                            <Eye className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </Link>
+                    </Button>
                     {canEdit ? (
                         <Button asChild variant="ghost" size="icon">
                             <Link
                                 href={route('settings.edit', setting.id)}
-                                aria-label={t('settings.table.edit', { name: setting.displayName })}
+                                aria-label={t('settings.table.edit', {
+                                    name: setting.display_name,
+                                })}
                             >
-                                <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                <Pencil
+                                    className="h-3.5 w-3.5"
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : null}
                     {onDelete ? (
                         <Button
-                            variant="danger"
+                            type="button"
+                            variant="ghost"
                             size="icon"
                             className="text-muted hover:text-destructive"
                             onClick={() => onDelete(setting)}
-                            aria-label={t('settings.table.delete', { name: setting.displayName })}
+                            aria-label={t('settings.table.delete', { name: setting.display_name })}
                         >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                         </Button>
@@ -80,15 +96,7 @@ export function SettingTable({
             rows={settings}
             rowKey={(setting) => String(setting.id)}
             emptyTitle={t('settings.empty')}
-            emptyAction={
-                <Link
-                    href={route('settings.create')}
-                    className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    {t('settings.index.createSetting')}
-                </Link>
-            }
+            emptyAction={emptyAction}
         />
     );
 }

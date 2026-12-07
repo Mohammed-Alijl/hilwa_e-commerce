@@ -33,10 +33,7 @@ class SettingController extends Controller
 
     public function store(StoreRequest $request)
     {
-        $this->setting->create($request->validated() + [
-            'value' => $request->input('value'),
-            'boolean_value' => $request->input('boolean_value'),
-        ]);
+        $this->setting->create($request->validated());
 
         return Redirect::route('settings.index')->with('add-success', __('success_messages.setting.add.success'));
     }
@@ -53,10 +50,7 @@ class SettingController extends Controller
 
     public function update(UpdateRequest $request, int $id)
     {
-        $this->setting->update($id, $request->validated() + [
-            'value' => $request->input('value'),
-            'boolean_value' => $request->input('boolean_value'),
-        ]);
+        $this->setting->update($id, $request->validated());
 
         return Redirect::route('settings.index')->with('edit-success', __('success_messages.setting.edit.success'));
     }

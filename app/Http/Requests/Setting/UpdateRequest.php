@@ -14,10 +14,10 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'display_name' => 'sometimes|string|max:255',
-            'namespace' => 'sometimes|string|max:255',
-            'key' => 'sometimes|string|max:255|unique:settings,key,'.$this->route('setting'),
-            'type' => 'sometimes|in:string,integer,float,boolean,color',
+            'display_name' => 'required|string|max:255',
+            'namespace' => 'required|string|max:255',
+            'key' => 'required|string|max:255|unique:settings,key,'.$this->route('setting'),
+            'type' => 'required|in:string,integer,float,boolean,color',
             'value' => 'nullable|string',
             'boolean_value' => 'nullable|boolean',
         ];
