@@ -17,8 +17,8 @@ class InertiaLocaleTest extends TestCase
     {
         // Localized route prefixes are registered at boot, before a test request exists.
         $this->tearDown();
-        if ($locale === 'ar') {
-            putenv(LaravelLocalization::ENV_ROUTE_KEY.'=ar');
+        if ($locale === 'en') {
+            putenv(LaravelLocalization::ENV_ROUTE_KEY.'=en');
         }
         $this->setUp();
 
@@ -43,8 +43,8 @@ class InertiaLocaleTest extends TestCase
     public static function locales(): array
     {
         return [
-            'English' => ['en', '/admin/preview', 'ltr'],
-            'Arabic' => ['ar', '/ar/admin/preview', 'rtl'],
+            'English' => ['en', '/en/admin/preview', 'ltr'],
+            'Arabic' => ['ar', '/admin/preview', 'rtl'],
         ];
     }
 }

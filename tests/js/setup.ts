@@ -1,7 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
-import '@/lib/i18n';
+import { afterEach, beforeEach } from 'vitest';
+import i18n from '@/lib/i18n';
+
+// The app boots in Arabic; component tests assert English copy unless they opt in.
+beforeEach(async () => {
+    await i18n.changeLanguage('en');
+});
 
 // Vitest runs without globals, so Testing Library cannot register its own cleanup.
 afterEach(cleanup);

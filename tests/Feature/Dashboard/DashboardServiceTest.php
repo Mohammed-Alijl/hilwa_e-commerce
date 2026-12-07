@@ -70,7 +70,7 @@ class DashboardServiceTest extends TestCase
             'filters', 'kpis', 'revenueSeries', 'statusCounts', 'latestOrders', 'lowStock',
             'topSelling', 'alerts', 'driverSnapshot', 'cashOnHand', 'lastUpdatedAt',
         ], array_keys($summary));
-        $this->assertSame('today', $summary['filters']['range']);
+        $this->assertSame('30d', $summary['filters']['range']);
     }
 
     public function test_summary_logs_repository_errors_and_rethrows_them(): void

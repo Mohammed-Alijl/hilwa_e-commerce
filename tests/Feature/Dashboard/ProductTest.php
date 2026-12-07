@@ -112,7 +112,7 @@ class ProductTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Products/Index')
-                ->where('products.data.0.name', 'Existing Product')
+                ->where('products.data.0.name', $product->name)
                 ->where('products.data.0.category', $product->category->name)
                 ->where('products.data.0.unit', $product->unit->name)
                 ->where('products.data.0.effective_price', fn ($price) => (float) $price === 80.0)

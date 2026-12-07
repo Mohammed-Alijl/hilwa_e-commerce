@@ -82,7 +82,7 @@ class UnitTest extends TestCase
     public function test_update_sets_translation_for_requested_language(): void
     {
         $admin = $this->actingAsAdmin(['edit_unit']);
-        $unit = Unit::create(['name' => 'Kilogram']);
+        $unit = Unit::create(['name' => ['en' => 'Kilogram']]);
         $arabic = Language::where('code', 'ar')->firstOrFail();
 
         $this->actingAs($admin, 'admin')

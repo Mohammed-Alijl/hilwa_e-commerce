@@ -356,7 +356,7 @@ class CustomerTest extends TestCase
                 'mobile_number' => '11112222', 'address_id' => [99999],
             ] + $this->addressArrays())
             ->assertRedirect(route('customers.edit', $customer->id))
-            ->assertSessionHasErrors(['address_id' => 'Address not found']);
+            ->assertSessionHasErrors(['address_id' => __('failed_messages.customer.address.not_found')]);
     }
 
     public function test_update_composes_the_name_from_first_and_last_name(): void

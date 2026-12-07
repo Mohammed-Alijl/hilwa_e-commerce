@@ -18,7 +18,7 @@ class DashboardService
     public function summary(array $filters): array
     {
         try {
-            $range = $filters['range'] ?? 'today';
+            $range = $filters['range'] ?? '30d';
             [$from, $to, $fromDate, $toDate] = $this->dateBounds($range, $filters);
 
             return [

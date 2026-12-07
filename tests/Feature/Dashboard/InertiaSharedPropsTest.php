@@ -31,7 +31,7 @@ class InertiaSharedPropsTest extends TestCase
                 ->missing('auth.admin.remember_token')
                 ->has('auth.permissions', 1)
                 ->where('auth.permissions.0', 'view_dashboard')
-                ->where('locale', 'en')
+                ->where('locale', 'ar')
                 ->where('locales.en', fn ($url) => is_string($url) && str_starts_with($url, 'http'))
                 ->where('locales.ar', fn ($url) => is_string($url) && str_starts_with($url, 'http'))
                 ->has('flash')

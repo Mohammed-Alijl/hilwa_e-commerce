@@ -4,7 +4,7 @@ import ar from '@/lang/ar.json';
 import en from '@/lang/en.json';
 
 void i18n.use(initReactI18next).init({
-    lng: 'en',
+    lng: 'ar',
     fallbackLng: 'en',
     resources: {
         en: { translation: en },

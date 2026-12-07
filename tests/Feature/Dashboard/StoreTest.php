@@ -89,7 +89,7 @@ class StoreTest extends TestCase
 
     public function test_update_preserves_english_and_adds_arabic_name(): void
     {
-        $store = Store::create($this->storeData());
+        $store = Store::create(array_replace($this->storeData(), ['name' => ['en' => 'Central Store']]));
         $data = array_replace($this->storeData(), [
             'language_id' => Language::where('code', 'ar')->firstOrFail()->id,
             'name' => '\u0627\u0644\u0645\u062a\u062c\u0631\u0627\u0644\u0645\u0643\u064a', 'status' => 0, 'latitude' => 25.3,
@@ -132,7 +132,7 @@ class StoreTest extends TestCase
 
     public function test_update_requires_language_before_writing(): void
     {
-        $store = Store::create($this->storeData());
+        $store = Store::create(array_replace($this->storeData(), ['name' => ['en' => 'Central Store']]));
         $this->actingAs($this->actingAsAdmin(['edit_store']), 'admin')->putJson(route('stores.update', $store->id), $this->storeData())
             ->assertUnprocessable()->assertJsonValidationErrors('language_id');
 

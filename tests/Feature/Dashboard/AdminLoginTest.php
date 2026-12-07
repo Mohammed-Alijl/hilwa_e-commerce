@@ -132,7 +132,12 @@ class AdminLoginTest extends TestCase
             $this->fail('Expected a throttling validation exception.');
         } catch (ValidationException $e) {
             $this->assertArrayHasKey('email', $e->errors());
-            $this->assertStringContainsString('Too many login attempts', $e->errors()['email'][0]);
+            // Compare with the translated message, ignoring the countdown number.
+            $normalize = fn (string $message): string => preg_replace('/\d+/', '#', $message);
+            $this->assertSame(
+                $normalize(trans('auth.throttle', ['seconds' => 1, 'minutes' => 1])),
+                $normalize($e->errors()['email'][0]),
+            );
         }
     }
 }

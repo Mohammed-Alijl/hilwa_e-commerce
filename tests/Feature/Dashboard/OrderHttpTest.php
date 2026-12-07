@@ -155,7 +155,7 @@ class OrderHttpTest extends TestCase
 
         $order = Order::sole();
         $response->assertRedirect(route('orders.show', $order->id))
-            ->assertSessionHas('add-success', 'Order was added successfully');
+            ->assertSessionHas('add-success', __('success_messages.order.add.success'));
         $this->assertDatabaseHas('orders', [
             'id' => $order->id, 'customer_id' => $data['customer_id'],
             'status' => 'pending', 'subtotal' => '25.87', 'total' => '30.00',
@@ -173,7 +173,7 @@ class OrderHttpTest extends TestCase
         $this->actingAs($this->actingAsAdmin(['edit_order']), 'admin')
             ->put(route('orders.update', $order->id), $data)
             ->assertRedirect(route('orders.show', $order->id))
-            ->assertSessionHas('edit-success', 'Order was updated successfully');
+            ->assertSessionHas('edit-success', __('success_messages.order.edit.success'));
 
         $this->assertDatabaseHas('orders', ['id' => $order->id, 'total' => '30.00']);
         $this->assertDatabaseMissing('order_items', ['id' => $old->id]);
@@ -187,7 +187,7 @@ class OrderHttpTest extends TestCase
 
         $admin->post(route('orders.status.update', $order->id), ['status' => 'confirmed'])
             ->assertRedirect(route('orders.show', $order->id))
-            ->assertSessionHas('edit-success', 'Order was updated successfully');
+            ->assertSessionHas('edit-success', __('success_messages.order.edit.success'));
         $driver = User::factory()->driver()->create();
         $admin->put(route('orders.driver.update', $order->id), ['driver_id' => $driver->id])
             ->assertRedirect(route('orders.show', $order->id));

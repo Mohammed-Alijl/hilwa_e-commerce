@@ -11,7 +11,7 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase, ActingAsAdmin;
 
-    public function test_dashboard_defaults_to_today_and_returns_the_inertia_contract(): void
+    public function test_dashboard_defaults_to_the_last_30_days_and_returns_the_inertia_contract(): void
     {
         $this->actingAs($this->actingAsAdmin(['view_dashboard']), 'admin');
 
@@ -19,7 +19,7 @@ class DashboardTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard/Index')
-                ->where('filters.range', 'today')
+                ->where('filters.range', '30d')
                 ->has('kpis')
                 ->has('revenueSeries')
                 ->has('statusCounts')
