@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { usePermissions } from '@/hooks/use-permissions';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
+import { SettingShowModal } from '@/components/settings/SettingShowModal';
 import { SettingTable } from '@/components/settings/SettingTable';
 import type { SettingRow, SettingsIndexProps } from '@/types/settings';
 
@@ -14,6 +15,7 @@ const SettingsIndex = Object.assign(
     function SettingsIndexContent(props: SettingsIndexProps): ReactElement {
         const { t } = useTranslation();
         const { can } = usePermissions();
+        const [toShow, setToShow] = useState<SettingRow | null>(null);
         const [toDelete, setToDelete] = useState<SettingRow | null>(null);
         const canCreate = can('add_setting');
         const canEdit = can('edit_setting');
@@ -51,6 +53,7 @@ const SettingsIndex = Object.assign(
                         <SettingTable
                             settings={props.settings}
                             canEdit={canEdit}
+                            onView={setToShow}
                             onDelete={can('delete_setting') ? setToDelete : undefined}
                             emptyAction={
                                 canCreate ? (
@@ -63,6 +66,7 @@ const SettingsIndex = Object.assign(
                             }
                         />
                     </Card>
+                    <SettingShowModal setting={toShow} onClose={() => setToShow(null)} />
                     <ConfirmDialog
                         open={toDelete !== null}
                         title={t('settings.dialog.delete.title')}
