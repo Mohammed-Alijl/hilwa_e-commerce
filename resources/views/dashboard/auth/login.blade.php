@@ -1,108 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Hilwa Admin Dashboard">
-    <meta name="author" content="Mohammed Alajel">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link rel="shortcut icon" href="https://hwdolive.hilwawater.sa/images/hilwa-water-logo.svg" />
+        <title>{{ __('auth.login.title') }} · Hilwa</title>
 
-    <link rel="canonical" href="https://demo.adminkit.io/pages-sign-in.html" />
+        @vite(['resources/css/dashboard.css'])
+    </head>
 
-    <title>Sign In | Hilwa</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <!-- Choose your prefered color scheme -->
-    <!-- <link href="css/light.css" rel="stylesheet"> -->
-    <!-- <link href="css/dark.css" rel="stylesheet"> -->
-
-    <!-- BEGIN SETTINGS -->
-    <!-- Remove this after purchasing -->
-    <link class="js-stylesheet" href="{{URL::asset('css/light.css')}}" rel="stylesheet">
-{{--    <script src="{{URL::asset('js/settings.js')}}"></script>--}}
-    <style>
-        body {
-            opacity: 0;
-        }
-    </style>
-    <!-- END SETTINGS -->
-</head>
-<!--
-  HOW TO USE:
-  data-theme: default (default), dark, light, colored
-  data-layout: fluid (default), boxed
-  data-sidebar-position: left (default), right
-  data-sidebar-layout: default (default), compact
--->
-
-<body data-theme="default" data-layout="fluid" data-sidebar-position="left" data-sidebar-layout="default">
-<main class="d-flex w-100 h-100">
-    <div class="container d-flex flex-column">
-        <div class="row vh-100">
-            <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5 mx-auto d-table h-100">
-                <div class="d-table-cell align-middle">
-
-                    <div class="text-center mt-4">
-                        <h1 class="h2">Welcome back!</h1>
-                        <p class="lead">
-                            Sign in to your account to continue
-                        </p>
+    <body class="font-dashboard antialiased bg-background text-foreground">
+        <main class="flex min-h-screen items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <div class="mb-8 flex flex-col items-center gap-3 text-center">
+                    <div class="flex items-center gap-2.5">
+                        <img src="{{ asset('img/hilwa-mark.svg') }}" alt="" width="36" height="36" class="h-9 w-9" aria-hidden="true">
+                        <span class="text-2xl font-semibold tracking-tight">hilwa</span>
                     </div>
-
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="m-sm-3">
-                                <div class="d-grid gap-2 mb-3">
-                                    <img src="https://hwdolive.hilwawater.sa/images/hilwa-water-logo.svg" style="width: 50%;transform: translate(50%, 0px);">
-                                </div>
-                                <div class="row">
-                                    <div class="col">
-                                        <hr>
-                                    </div>
-                                    <div class="col-auto text-uppercase d-flex align-items-center">Sign in</div>
-                                    <div class="col">
-                                        <hr>
-                                    </div>
-                                </div>
-                                <form method="post" action="{{route('admin.login.store')}}">
-                                    @csrf
-                                    <div class="mb-3">
-                                        <label class="form-label">Email</label>
-                                        <input class="form-control form-control-lg" type="email" name="email" placeholder="Enter your email"/>
-                                        @error('email')
-                                        <p class="mt-2 erro">{{ $message }}</p>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Password</label>
-                                        <input class="form-control form-control-lg" type="password" name="password" placeholder="Enter your password" />
-                                    </div>
-                                    <div>
-                                        <div class="form-check align-items-center">
-                                            <input id="customControlInline" type="checkbox" class="form-check-input" name="remember"
-                                                   checked>
-                                            <label class="form-check-label text-small" for="customControlInline">Remember me</label>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2 mt-3">
-                                        <input type="submit" class="btn btn-lg btn-primary" value="Sign in">
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="text-sm text-muted">{{ __('auth.login.tagline') }}</p>
                 </div>
+
+                <section class="rounded-xl border border-subtle bg-surface p-6 md:p-8">
+                    <div class="mb-6 text-center">
+                        <h1 class="text-xl font-semibold">{{ __('auth.login.heading') }}</h1>
+                        <p class="mt-1.5 text-sm text-muted">{{ __('auth.login.subheading') }}</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('admin.login.store') }}" class="space-y-4">
+                        @csrf
+
+                        <div class="space-y-2">
+                            <label for="email" class="text-sm font-medium text-foreground">{{ __('auth.login.email') }}</label>
+                            <input id="email" name="email" type="email" dir="ltr" required autofocus
+                                autocomplete="username" value="{{ old('email') }}"
+                                placeholder="{{ __('auth.login.email_placeholder') }}"
+                                class="block h-10 w-full rounded-lg border border-subtle bg-surface px-3 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 @error('email') border-danger @enderror"
+                                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                            @error('email')
+                                <p id="email-error" class="text-xs text-danger" role="alert">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="password" class="text-sm font-medium text-foreground">{{ __('auth.login.password') }}</label>
+                            <input id="password" name="password" type="password" dir="ltr" required
+                                autocomplete="current-password"
+                                placeholder="{{ __('auth.login.password_placeholder') }}"
+                                class="block h-10 w-full rounded-lg border border-subtle bg-surface px-3 text-sm text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 @error('password') border-danger @enderror"
+                                @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+                            @error('password')
+                                <p id="password-error" class="text-xs text-danger" role="alert">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <label for="remember" class="flex w-fit items-center gap-2 text-sm text-muted">
+                            <input id="remember" name="remember" type="checkbox" value="1"
+                                class="h-4 w-4 rounded border-subtle text-primary focus:ring-2 focus:ring-ring">
+                            {{ __('auth.login.remember') }}
+                        </label>
+
+                        <button type="submit"
+                            class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                            {{ __('auth.login.submit') }}
+                        </button>
+                    </form>
+                </section>
             </div>
-        </div>
-    </div>
-</main>
-
-<script src="{{URL::asset('js/app.js')}}"></script>
-
-</body>
-
+        </main>
+    </body>
 </html>

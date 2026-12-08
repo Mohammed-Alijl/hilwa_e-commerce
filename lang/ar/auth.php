@@ -17,4 +17,17 @@ return [
     'password' => 'كلمة السر غير صحيحة',
     'throttle' => 'محاولات كثيرة لتسجيل الدخول الرجاء المحاولة بعد :seconds',
 
+    'login' => [
+        'title' => 'تسجيل الدخول',
+        'heading' => 'مرحباً بعودتك',
+        'subheading' => 'سجّل الدخول إلى حسابك للمتابعة',
+        'email' => 'البريد الإلكتروني',
+        'email_placeholder' => 'you@example.com',
+        'password' => 'كلمة المرور',
+        'password_placeholder' => 'أدخل كلمة المرور',
+        'remember' => 'تذكرني',
+        'submit' => 'تسجيل الدخول',
+        'tagline' => 'مياه · WATER',
+    ],
+
 ];
