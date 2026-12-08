@@ -27,6 +27,7 @@ return [
         'password_placeholder' => 'Enter your password',
         'remember' => 'Remember me',
         'submit' => 'Sign in',
+        'demo' => 'Sign in as demo',
         'tagline' => 'WATER · مياه',
     ],
 

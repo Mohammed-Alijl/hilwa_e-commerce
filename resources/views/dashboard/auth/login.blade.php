@@ -63,7 +63,26 @@
                             class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                             {{ __('auth.login.submit') }}
                         </button>
+
+                        {{-- Demo access is a local-only convenience; never render it with debug off. --}}
+                        @if(config('app.debug'))
+                            <button type="button" id="demo-login"
+                                class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-subtle bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                {{ __('auth.login.demo') }}
+                            </button>
+                        @endif
                     </form>
+
+                    @if(config('app.debug'))
+                        <script>
+                            document.getElementById('demo-login').addEventListener('click', function () {
+                                var form = this.form;
+                                form.elements.email.value = 'admin@admin.com';
+                                form.elements.password.value = '123456789';
+                                form.submit();
+                            });
+                        </script>
+                    @endif
                 </section>
             </div>
         </main>

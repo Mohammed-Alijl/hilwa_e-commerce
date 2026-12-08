@@ -27,6 +27,7 @@ return [
         'password_placeholder' => 'أدخل كلمة المرور',
         'remember' => 'تذكرني',
         'submit' => 'تسجيل الدخول',
+        'demo' => 'دخول تجريبي',
         'tagline' => 'مياه · WATER',
     ],
 
