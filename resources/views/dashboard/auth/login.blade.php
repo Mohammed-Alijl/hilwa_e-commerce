@@ -10,7 +10,14 @@
     </head>
 
     <body class="font-dashboard antialiased bg-background text-foreground">
-        <main class="flex min-h-screen items-center justify-center p-4">
+        <main class="relative flex min-h-screen items-center justify-center p-4">
+            {{-- Full-page locale link keeps Laravel's locale middleware the source of truth. --}}
+            @php($otherLocale = app()->getLocale() === 'ar' ? 'en' : 'ar')
+            <a href="{{ LaravelLocalization::getLocalizedURL($otherLocale) }}"
+                class="absolute top-4 start-4 inline-flex h-9 items-center rounded-lg border border-subtle bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                {{ LaravelLocalization::getSupportedLocales()[$otherLocale]['native'] }}
+            </a>
+
             <div class="w-full max-w-md">
                 <div class="mb-8 flex flex-col items-center gap-3 text-center">
                     <div class="flex items-center gap-2.5">
