@@ -11,11 +11,13 @@
 
     <body class="font-dashboard antialiased bg-background text-foreground">
         <main class="relative flex min-h-screen items-center justify-center p-4">
-            {{-- Full-page locale link keeps Laravel's locale middleware the source of truth. --}}
+            {{-- Full-page locale link keeps Laravel's locale middleware the source of truth.
+                 forceDefaultLocation keeps the /ar prefix so LocaleSessionRedirect can leave the en session. --}}
             @php($otherLocale = app()->getLocale() === 'ar' ? 'en' : 'ar')
-            <a href="{{ LaravelLocalization::getLocalizedURL($otherLocale) }}"
-                class="absolute top-4 start-4 inline-flex h-9 items-center rounded-lg border border-subtle bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                {{ LaravelLocalization::getSupportedLocales()[$otherLocale]['native'] }}
+            <a href="{{ LaravelLocalization::getLocalizedURL($otherLocale, null, [], true) }}"
+                aria-label="{{ __('auth.login.language') }}"
+                class="absolute top-4 start-4 inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                {{ strtoupper($otherLocale) }}
             </a>
 
             <div class="w-full max-w-md">

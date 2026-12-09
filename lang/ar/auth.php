@@ -28,6 +28,7 @@ return [
         'remember' => 'تذكرني',
         'submit' => 'تسجيل الدخول',
         'demo' => 'دخول تجريبي',
+        'language' => 'اللغة',
         'tagline' => 'مياه · WATER',
     ],
 

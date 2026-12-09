@@ -28,6 +28,7 @@ return [
         'remember' => 'Remember me',
         'submit' => 'Sign in',
         'demo' => 'Sign in as demo',
+        'language' => 'Language',
         'tagline' => 'WATER · مياه',
     ],
 
